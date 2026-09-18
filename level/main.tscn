@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dauv3v4ldo0xw"]
+
+[ext_resource type="Texture2D" uid="uid://bnblcikw057bv" path="res://assets/background/layer_1.png" id="1_414cb"]
+[ext_resource type="Texture2D" uid="uid://bjt5v3isvqb3n" path="res://assets/background/layer_2.png" id="2_0ukcc"]
+[ext_resource type="PackedScene" uid="uid://bwfkl2b5qpolm" path="res://player/player.tscn" id="3_nt2wp"]
+
+[node name="main" type="Node2D" unique_id=871139879]
+
+[node name="layer01" type="Parallax2D" parent="." unique_id=721459683]
+
+[node name="Sprite2D" type="Sprite2D" parent="layer01" unique_id=650107768]
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("1_414cb")
+
+[node name="layer02" type="Parallax2D" parent="." unique_id=702535924]
+
+[node name="Sprite2D" type="Sprite2D" parent="layer02" unique_id=1101918805]
+position = Vector2(320, 232)
+scale = Vector2(2, 2)
+texture = ExtResource("2_0ukcc")
+
+[node name="Player" parent="." unique_id=1714502411 instance=ExtResource("3_nt2wp")]
+position = Vector2(200, 152)
