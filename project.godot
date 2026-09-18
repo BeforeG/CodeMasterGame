@@ -10,19 +10,24 @@ config_version=5
 
 [application]
 
-config/name="htmlgame"
+config/name="CodeMaster"
 run/main_scene="uid://dauv3v4ldo0xw"
 config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/image="uid://badrif5awqc20"
 config/icon="res://icon.svg"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=2
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
 
 [input]
 
