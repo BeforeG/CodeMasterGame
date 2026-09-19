@@ -4,9 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://bjt5v3isvqb3n" path="res://assets/background/layer_2.png" id="2_0ukcc"]
 [ext_resource type="PackedScene" uid="uid://bwfkl2b5qpolm" path="res://player/player.tscn" id="3_nt2wp"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(1273, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
+size = Vector2(20, 238)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nt2wp"]
+
 [node name="main" type="Node2D" unique_id=871139879]
 
 [node name="layer01" type="Parallax2D" parent="." unique_id=721459683]
+scroll_scale = Vector2(0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="layer01" unique_id=650107768]
 position = Vector2(320, 180)
@@ -14,6 +23,8 @@ scale = Vector2(2, 2)
 texture = ExtResource("1_414cb")
 
 [node name="layer02" type="Parallax2D" parent="." unique_id=702535924]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(640, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="layer02" unique_id=1101918805]
 position = Vector2(320, 232)
@@ -22,3 +33,30 @@ texture = ExtResource("2_0ukcc")
 
 [node name="Player" parent="." unique_id=1714502411 instance=ExtResource("3_nt2wp")]
 position = Vector2(200, 152)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1712825429]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=343338064]
+position = Vector2(680.5, 281)
+shape = SubResource("RectangleShape2D_4bu10")
+debug_color = Color(0.93930215, 0.14596915, 0.50347495, 0.41960785)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1714929631]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=186296526]
+visible = false
+position = Vector2(594, 68)
+shape = SubResource("RectangleShape2D_g4y6t")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=2076944321]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=2093048457]
+position = Vector2(503, 48)
+shape = SubResource("RectangleShape2D_g4y6t")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1122097975]
+physics_material_override = SubResource("PhysicsMaterial_nt2wp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1373796079]
+position = Vector2(82, 151)
+shape = SubResource("RectangleShape2D_g4y6t")

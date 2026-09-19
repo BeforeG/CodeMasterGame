@@ -1,16 +1,92 @@
-extends CharacterBody2D
-class_name player
+extends Character #自定义Character类继承CharacterBody2D
+class_name Player
 
+# 角色参数设置
+# 基础移动参数
+@export_group("Movement")
+@export var jump_velocity: = 400.0
+@export var jump_cut_height := 0.5      #跳跃高度控制系数
+@export var coyote_time := 0.1          #土狼时间窗口
+@export var air_friction := 100.0       # 空中阻力（每秒减多少速度）
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@export var dash_speed := 600.0         #冲刺速度
+@export var dash_cooldown_time := 0.1   #冲刺冷却时间
+@export var dash_duration := 0.3        #冲刺持续时长
+
+@export var wall_slide_speed: = 150.0
+@export var wall_friction := 50.0      # 墙面阻力（每秒减多少速度）
+@export var wall_jump_velocity: = Vector2(200.0, 300.0) #墙上起跳速度
+
+@export var attack_velocity = [Vector2(30, 10), Vector2(0, 0), Vector2(50, 10)] #角色攻击速度向量
+@export var attack_velocity_duration = 0.1 #角色攻击初速度持续时间
+@export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
+var combo_reset_timer := combo_reset_time #连击计时器  
+
+## 玩家正常时应与层2和层3碰撞（二进制110，十进制6）
+#var normal_mask = (1 << 1) | (1 << 2)
+## 按下"下"键时，玩家应与层2碰撞，忽略层3（二进制100，十进制4）
+#var pass_through_mask = 1 << 1
+
+# 角色状态
+var can_double_jump: = true
+var jump_pressed: = false
+var dash_pressed: = false
+var down_pressed: = false
+var attack_pressed: = false
+
+# 水平方向向量
+var direction: float = 0
+var facingRight: = true  #角色初始是否朝右
+
+var dash_cooldown_timer := 0.0
+
+var wall_detected: = false
+
+@onready var up_raycast: RayCast2D = %UpRayCast
+@onready var down_raycast: RayCast2D = %DownRayCast
 
 func _ready() -> void:
-	#animation_player.play("Idle");
-	pass
+	super()
 
 func _physics_process(delta: float) -> void:
-	pass
+	dash_cooldown_timer -= delta   #冲刺cd计时器计时
+	combo_reset_timer -= delta     #连击计时器计时
+	raycast_collision_detection()  #检测射线更新状态
+	super(delta)
+	
+# 处理控制输入
+func _handle_input() ->void:
+	direction = Input.get_axis("Left", "Right")
+	#判断当前帧
+	jump_pressed = Input.is_action_just_pressed("Jump")
+	dash_pressed = Input.is_action_just_pressed("Dash") 
+	attack_pressed = Input.is_action_just_pressed("Attack") 
+	#判断持续按压
+	down_pressed = Input.is_action_pressed("Down") #持续下降
 
-func _process(delta: float) -> void:
-	pass
+func can_combo() -> bool:
+	return combo_reset_timer > 0
+	
+func can_dash() -> bool:
+	return (dash_cooldown_timer <= 0.0) && (not wall_detected) && (not state_machine.current_state.name == "DashState")
+	
+func raycast_collision_detection() -> void:
+	wall_detected = up_raycast.is_colliding() && down_raycast.is_colliding()
+	
+#根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
+func update_facing_direction() -> void:
+	if signf(velocity.x) != 0:
+		if(velocity.x > 0 && _sprite.scale.x < 0) || (velocity.x < 0 && _sprite.scale.x > 0):
+			_sprite.scale.x *= -1
+			facing_direction *= -1
+			up_raycast.target_position.x *= -1
+			down_raycast.target_position.x *= -1
+
+func set_current_animation_finished() -> void:
+	state_machine.current_state.animation_finished = true
+	
+func change_state_delay(state_name) -> void:
+	await get_tree().physics_frame
+	state_machine.change_state(state_name)
+	
 	
