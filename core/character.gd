@@ -23,7 +23,7 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # 节点初始化
 # 精灵图
-@onready var _sprite: Sprite2D = $Sprite2D
+@onready var _sprite: Node2D = $Sprite2D
 # 动画
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 # 状态机
@@ -32,6 +32,8 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 # 当前动画名称
 var current_animation: String = ""
 var facing_direction: = 1       #朝向
+# 水平方向向量
+var direction: float = 0
 
 func _ready() -> void:
 	# 初始化状态机

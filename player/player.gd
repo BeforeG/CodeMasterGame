@@ -4,7 +4,7 @@ class_name Player
 # 角色参数设置
 # 基础移动参数
 @export_group("Movement")
-@export var jump_velocity: = 400.0
+@export var jump_velocity: = 450.0
 @export var jump_cut_height := 0.5      #跳跃高度控制系数
 @export var coyote_time := 0.1          #土狼时间窗口
 @export var air_friction := 100.0       # 空中阻力（每秒减多少速度）
@@ -34,8 +34,7 @@ var dash_pressed: = false
 var down_pressed: = false
 var attack_pressed: = false
 
-# 水平方向向量
-var direction: float = 0
+
 var facingRight: = true  #角色初始是否朝右
 
 var dash_cooldown_timer := 0.0

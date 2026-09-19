@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cuy8vd4vrdeu"]
+
+[ext_resource type="Script" uid="uid://bk3lnssisxbfg" path="res://enemy/skeleton.gd" id="1_j7igh"]
+[ext_resource type="Texture2D" uid="uid://dqabrqcxpwhd6" path="res://assets/enemy/skeleton/Skeleton Walk.png" id="2_ncfh6"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://core/base_state_machine.gd" id="3_ncfh6"]
+[ext_resource type="Script" uid="uid://bo7048dc0t3ta" path="res://enemy/states/enemy_walk_state.gd" id="4_iwk34"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
+radius = 6.0
+height = 48.0
+
+[sub_resource type="Animation" id="Animation_j7igh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/WalkSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ncfh6"]
+resource_name = "Walk"
+loop_mode = 1
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/WalkSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07692308, 0.15384616, 0.23076923, 0.30769232, 0.3846154, 0.46153846, 0.53846157, 0.61538464, 0.6923077, 0.7692308, 0.84615386, 0.9230769, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iwk34"]
+_data = {
+&"RESET": SubResource("Animation_j7igh"),
+&"Walk": SubResource("Animation_ncfh6")
+}
+
+[node name="Skeleton" type="CharacterBody2D" unique_id=459143825]
+script = ExtResource("1_j7igh")
+speed = 120.0
+metadata/_custom_type_script = "uid://bc3p1a8li8kll"
+
+[node name="Sprite2D" type="Node2D" parent="." unique_id=6401250]
+scale = Vector2(2, 2)
+
+[node name="WalkSprite" type="Sprite2D" parent="Sprite2D" unique_id=297657082]
+texture = ExtResource("2_ncfh6")
+hframes = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
+position = Vector2(-6, 8)
+shape = SubResource("CapsuleShape2D_4bu10")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
+libraries/ = SubResource("AnimationLibrary_iwk34")
+
+[node name="StateMachine" type="Node" parent="." unique_id=697872083]
+script = ExtResource("3_ncfh6")
+
+[node name="WalkState" type="Node" parent="StateMachine" unique_id=267327660]
+script = ExtResource("4_iwk34")
