@@ -21,6 +21,7 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	cancel_dash_if_needed()
 	duration_timer -= delta
+	
 	if duration_timer <= 0:
 		if player.is_on_floor():
 			state_machine.change_state(&"IdleState")

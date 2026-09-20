@@ -13,7 +13,9 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
-	if (player.velocity.y > 0 && state_machine.current_state.name != &"JumpAttackState"):
+	if state_machine.current_state.name != name:
+		return
+	if player.velocity.y > 0:
 		state_machine.change_state(&"FallState")	
 
 func _exit() -> void:

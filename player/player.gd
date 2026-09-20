@@ -15,7 +15,7 @@ class_name Player
 
 @export var wall_slide_speed: = 150.0
 @export var wall_friction := 50.0      # 墙面阻力（每秒减多少速度）
-@export var wall_jump_velocity: = Vector2(200.0, 300.0) #墙上起跳速度
+@export var wall_jump_velocity: = Vector2(200.0, 400.0) #墙上起跳速度
 
 @export var attack_velocity = [Vector2(30, 10), Vector2(0, 0), Vector2(50, 10)] #角色攻击速度向量
 @export var attack_velocity_duration = 0.1 #角色攻击初速度持续时间
