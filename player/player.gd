@@ -41,7 +41,6 @@ var dash_pressed: = false
 var down_pressed: = false
 var attack_pressed: = false
 
-
 var facingRight: = true  #角色初始是否朝右
 
 var dash_cooldown_timer := 0.0

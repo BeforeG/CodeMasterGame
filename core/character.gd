@@ -10,12 +10,12 @@ class_name Character
 # 重力[默认： 980.0]
 var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-# 动画参数 暂时没用
-#@export_group("Animation")
+# 动画参数
+@export_group("动画参数")
 #@export var base_animation_speed = 1.0
 #@export var max_animation_speed = 1.5
 #@export var wall_slide_anim_scale = 0.7
-#@export_range(0.0, 1.0) var speed_scale_factor = 0.5
+@export_range(0.0, 2.0) var speed_scale_factor = 0.5
 
 # 混合空间参数 暂时没用
 #@export_group("Blend Space")
@@ -54,8 +54,11 @@ func _physics_process(delta: float) -> void:
 	_update_animation_parameters()
 
 ## 播放动画
-func play_animation(anim_name: String, force_restart: bool = false) -> void:
-	_animation_player.play(anim_name)
+func play_animation(anim_name: StringName = &"", 
+					custom_speed: float = 1.0, 
+					from_end: bool = false, 
+					force_restart: bool = false) -> void:
+	_animation_player.play(anim_name, -1, custom_speed, from_end)
 	
 ## 是否正在移动
 func is_moving() -> bool:

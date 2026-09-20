@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://cuy8vd4vrdeu"]
 
-[ext_resource type="Script" uid="uid://bk3lnssisxbfg" path="res://enemy/skeleton.gd" id="1_j7igh"]
+[ext_resource type="Script" uid="uid://bk3lnssisxbfg" path="res://enemy/skeleon/skeleton.gd" id="1_j7igh"]
 [ext_resource type="Texture2D" uid="uid://dqabrqcxpwhd6" path="res://assets/enemy/skeleton/Skeleton Walk.png" id="2_ncfh6"]
 [ext_resource type="Texture2D" uid="uid://6swicjy3iodq" path="res://assets/enemy/skeleton/Skeleton Idle.png" id="3_byckc"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://core/base_state_machine.gd" id="3_ncfh6"]
 [ext_resource type="Texture2D" uid="uid://d2pp78x8pjvqv" path="res://assets/enemy/skeleton/Skeleton Hit.png" id="4_4hmy0"]
-[ext_resource type="Script" uid="uid://bo7048dc0t3ta" path="res://enemy/states/enemy_walk_state.gd" id="4_iwk34"]
 [ext_resource type="Texture2D" uid="uid://b288mseop732i" path="res://assets/enemy/skeleton/Skeleton Dead.png" id="5_fm46q"]
-[ext_resource type="Script" uid="uid://daoaxvcbbf6bj" path="res://enemy/states/enemy_idle_state.gd" id="6_jejaf"]
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://core/component/health/health_component.tscn" id="7_3ndd4"]
 [ext_resource type="PackedScene" uid="uid://dgn3mb78rct8s" path="res://core/component/hurtbox/hurt_box_component.tscn" id="7_4hmy0"]
-[ext_resource type="Script" uid="uid://bvdukxmcpesgd" path="res://enemy/states/enemy_hurt_state.gd" id="8_8s1if"]
-[ext_resource type="Script" uid="uid://2xue5tsgtmse" path="res://enemy/states/enemy_die_state.gd" id="10_2eyuj"]
+[ext_resource type="Script" uid="uid://bo7048dc0t3ta" path="res://enemy/states/01_enemy_walk_state.gd" id="7_8t05t"]
+[ext_resource type="Script" uid="uid://daoaxvcbbf6bj" path="res://enemy/states/02_enemy_idle_state.gd" id="8_8t05t"]
+[ext_resource type="Script" uid="uid://bvdukxmcpesgd" path="res://enemy/states/03_enemy_hurt_state.gd" id="9_8t05t"]
+[ext_resource type="Script" uid="uid://2xue5tsgtmse" path="res://enemy/states/04_enemy_die_state.gd" id="10_8t05t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 8.0
@@ -468,8 +468,7 @@ height = 48.0
 [node name="Skeleton" type="CharacterBody2D" unique_id=459143825]
 collision_layer = 4
 script = ExtResource("1_j7igh")
-max_hp = 20
-speed = 120.0
+speed = 50.0
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Node2D" parent="." unique_id=6401250]
@@ -478,23 +477,36 @@ scale = Vector2(2.5, 2.5)
 
 [node name="WalkSprite" type="Sprite2D" parent="Sprite2D" unique_id=297657082]
 texture = ExtResource("2_ncfh6")
+offset = Vector2(4, 0)
 hframes = 13
 
 [node name="IdleSprite" type="Sprite2D" parent="Sprite2D" unique_id=1863967284]
 texture = ExtResource("3_byckc")
+offset = Vector2(5, 0)
 hframes = 11
 
 [node name="HurtSprite" type="Sprite2D" parent="Sprite2D" unique_id=1933759253]
 texture = ExtResource("4_4hmy0")
+offset = Vector2(2, 0)
 hframes = 8
 
 [node name="DieSprite" type="Sprite2D" parent="Sprite2D" unique_id=1659910482]
 texture = ExtResource("5_fm46q")
+offset = Vector2(-1, 0)
 hframes = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
 position = Vector2(0, -24)
 shape = SubResource("CapsuleShape2D_4bu10")
+
+[node name="WallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1283706038]
+unique_name_in_owner = true
+target_position = Vector2(15, 0)
+
+[node name="GroundRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1986127186]
+unique_name_in_owner = true
+position = Vector2(28, 24)
+target_position = Vector2(0, 23)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
 libraries/ = SubResource("AnimationLibrary_iwk34")
@@ -503,26 +515,27 @@ autoplay = &"Idle"
 [node name="StateMachine" type="Node" parent="." unique_id=697872083]
 script = ExtResource("3_ncfh6")
 
-[node name="IdleState" type="Node" parent="StateMachine" unique_id=519586596]
-script = ExtResource("6_jejaf")
-
 [node name="WalkState" type="Node" parent="StateMachine" unique_id=267327660]
-script = ExtResource("4_iwk34")
+script = ExtResource("7_8t05t")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=519586596]
+script = ExtResource("8_8t05t")
 
 [node name="HurtState" type="Node" parent="StateMachine" unique_id=392547972]
-script = ExtResource("8_8s1if")
+script = ExtResource("9_8t05t")
 
 [node name="DieState" type="Node" parent="StateMachine" unique_id=467870156]
-script = ExtResource("10_2eyuj")
+script = ExtResource("10_8t05t")
 
 [node name="HealthComponent" parent="." unique_id=1104693461 instance=ExtResource("7_3ndd4")]
 
 [node name="HurtBoxComponent" parent="." unique_id=245693059 instance=ExtResource("7_4hmy0")]
+position = Vector2(10, 0)
 collision_layer = 64
 collision_mask = 8
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=586226368]
-position = Vector2(0, -24)
+position = Vector2(-10, -24)
 shape = SubResource("CapsuleShape2D_g4y6t")
 debug_color = Color(0.9916528, 0, 0.26881176, 0.41960785)
