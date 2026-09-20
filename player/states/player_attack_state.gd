@@ -10,6 +10,7 @@ func _ready() -> void:
 	super()
 	
 func _enter() -> void:
+	super()
 	animation_finished = false
 	#攻击动画索引检查
 	if (combo_index > combo_limit) || not player.can_combo():
@@ -18,15 +19,18 @@ func _enter() -> void:
 	#根据控制按键更新攻击方向 值1 if 条件 else 值2
 	attack_direction = player.direction if player.direction != 0 else player.facing_direction
 	#设置攻击初始速度向量
-	player.velocity.x = player.attack_velocity[combo_index - 1].x * attack_direction
-	player.velocity.y = -player.attack_velocity[combo_index - 1].y
-	player.update_facing_direction() #速度更新设置方向
+	player.set_character_velocity(Vector2(
+		player.attack_velocity[combo_index - 1].x * attack_direction,
+		-player.attack_velocity[combo_index - 1].y
+	))
+
 	#初始攻击速度保持时间   
 	attack_velocity_timer = player.attack_velocity_duration;
 	
-	player._animation_player.play("Attack_" + str(combo_index));
+	player.play_animation(&"Attack_" + str(combo_index));
 	
 func _physics_update(delta: float) -> void:
+	super(delta)
 	attack_velocity_timer -= delta
 	if attack_velocity_timer < 0: #计时器小于0设置水平速度=0
 		player.velocity.x = 0
@@ -36,12 +40,13 @@ func _physics_update(delta: float) -> void:
 		combo_attack_queued = true
 	if animation_finished:
 		if combo_attack_queued:
-			player.change_state_delay("AttackState")
+			player.change_state_delay(&"AttackState")
 		else:
-			state_machine.change_state("IdleState")
+			state_machine.change_state(&"IdleState")
 
 	
 func _exit() -> void:
+	super()
 	animation_finished = false
 	combo_attack_queued = false
 	combo_index += 1

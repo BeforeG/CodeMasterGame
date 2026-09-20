@@ -6,15 +6,15 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	player._animation_player.play("Run")
+	player.play_animation(&"Run")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if(player.direction == 0 || player.wall_detected):
-		state_machine.change_state("IdleState");
+		state_machine.change_state(&"IdleState");
 		return
-	player.velocity.x = player.direction * player.speed
-	player.update_facing_direction()
+	player.set_character_velocity(Vector2(
+		player.direction * player.speed, player.velocity.y))
 			
 func _exit() -> void:
 	super()

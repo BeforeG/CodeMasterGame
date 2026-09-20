@@ -5,24 +5,19 @@ func _ready() -> void:
 	super()
 	
 func _enter() -> void:
-	pass
+	super()
 
 func _physics_update(delta: float) -> void:
-
+	super(delta)
 	if not player.is_on_floor() && player.velocity.y <= 0:
-		state_machine.change_state("FallState")
+		state_machine.change_state(&"FallState")
 		return
 	if player.jump_pressed:
-		state_machine.change_state("JumpState")
+		state_machine.change_state(&"JumpState")
 		return	
 	if player.attack_pressed:
-		state_machine.change_state("AttackState")
-
-	
-			#//this.player.velocity.y< 0 防止动画切换跳帧
-		#if (this.player.velocity.y <= 0 && cha)
-			#this.stateMachine.change(this.player.fallState);
+		state_machine.change_state(&"AttackState")
 
 
 func _exit() -> void:
-	pass
+	super()

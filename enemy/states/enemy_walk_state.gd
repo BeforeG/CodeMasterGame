@@ -1,4 +1,4 @@
-extends BaseState
+extends EnemyState
 class_name EnemyWalkState
 
 func _ready() -> void:
@@ -6,7 +6,7 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	character.direction = 1
-	character._animation_player.play("Walk")
+	character.play_animation(&"Walk")
 
 func _physics_update(delta: float) -> void:
 	super(delta)

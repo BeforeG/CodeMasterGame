@@ -5,8 +5,8 @@ class_name Character
 # 基础移动参数
 @export_group("基础移动参数")
 @export var speed: = 300.0                   #移动速度
-@export var max_fall_speed := 900.0
-@export_range(0.0, 1.0) var friction: = 0.2 #摩擦力
+@export var max_fall_speed := 900.0          #最大下降速度
+@export_range(0.0, 1.0) var friction: = 0.2  #摩擦力
 # 重力[默认： 980.0]
 var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -29,60 +29,76 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
 
-# 当前动画名称
-var current_animation: String = ""
-var facing_direction: = 1       #朝向
-# 水平方向向量
-var direction: float = 0
+var current_animation: String = ""      # 当前动画名称
+var facing_direction: = 1               # 朝向
+var direction: float = 0                # 水平方向向量
+
+var is_knocked: = false                 # 是否被击退
+
 
 func _ready() -> void:
-	# 初始化状态机
+	# 初始化状态机中的所有状态
 	if state_machine:
 		state_machine.initialize(self)
 
-
 func _physics_process(delta: float) -> void:
-	# 处理每一帧的输入
+	# 处理当前帧的输入
 	_handle_input()
-	
+	# 处理状态机当前状态
 	state_machine.physics_process(delta)
-
-	# 应用地面摩擦力
-	_apply_ground_friction()
+	## 应用地面摩擦力
+	#_apply_ground_friction()
 	# 应用最终移动
 	move_and_slide()
 	# 更新动画参数
 	_update_animation_parameters()
 
 ## 播放动画
-@warning_ignore("unused_parameter")
 func play_animation(anim_name: String, force_restart: bool = false) -> void:
-	pass
+	_animation_player.play(anim_name)
 	
 ## 是否正在移动
 func is_moving() -> bool:
 	return abs(velocity.x) > 0.1
+	
+## 设置速度		
+func set_character_velocity(velocity: Vector2) -> void:
+	if is_knocked: #如果被击退不设置速度
+		return
+	set_velocity(velocity)
+	_update_facing_direction()
+	
+## 延时设置击退状态	
+func _knocked_delay(knock_back: Vector2, duration: float) -> void:
+	is_knocked = true
+	velocity = knock_back
+	await get_tree().create_timer(duration).timeout
+	velocity = Vector2.ZERO
+	is_knocked = false
+	
+## 延时到下一帧切换状态	
+func change_state_delay(state_name) -> void:
+	await get_tree().physics_frame
+	state_machine.change_state(state_name)
 		
-## 应用重力
-func _apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y += gravity * delta
-
-## 更新朝向
-func update_facing_direction() -> void:
-	pass
-			
-
 ## 应用地面摩擦力
 func _apply_ground_friction() -> void:
 	if is_on_floor() and abs(velocity.x) > 0.1:
 		velocity.x *= (1 - friction)
+
+## 当前状态的动画结束后，回调该函数		
+func set_current_animation_finished() -> void:
+	state_machine.current_state.animation_finished = true
 		
 ## 更新动画参数 NOTE 这里先不执行
 func _update_animation_parameters() -> void:
 	##TODO
 	pass
 	
-# 处理控制输入
+## 处理控制输入 需要子类自行处理
 func _handle_input() ->void:
+	pass
+	
+## 更新朝向 需要子类自行处理
+func _update_facing_direction() -> void:
 	pass

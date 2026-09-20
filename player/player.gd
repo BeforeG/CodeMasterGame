@@ -1,4 +1,4 @@
-extends Character #自定义Character类继承CharacterBody2D
+extends Character #Character类继承CharacterBody2D
 class_name Player
 
 # 角色参数设置
@@ -21,6 +21,9 @@ class_name Player
 @export var attack_velocity_duration = 0.1 #角色攻击初速度持续时间
 @export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
 var combo_reset_timer := combo_reset_time #连击计时器  
+
+# 攻击组件
+@onready var hit_box: HitBox = $HitBoxComponent
 
 ## 玩家正常时应与层2和层3碰撞（二进制110，十进制6）
 #var normal_mask = (1 << 1) | (1 << 2)
@@ -55,37 +58,38 @@ func _physics_process(delta: float) -> void:
 	
 # 处理控制输入
 func _handle_input() ->void:
-	direction = Input.get_axis("Left", "Right")
+	direction = Input.get_axis(&"Left", &"Right")
 	#判断当前帧
-	jump_pressed = Input.is_action_just_pressed("Jump")
-	dash_pressed = Input.is_action_just_pressed("Dash") 
-	attack_pressed = Input.is_action_just_pressed("Attack") 
+	jump_pressed = Input.is_action_just_pressed(&"Jump")
+	dash_pressed = Input.is_action_just_pressed(&"Dash") 
+	attack_pressed = Input.is_action_just_pressed(&"Attack") 
 	#判断持续按压
-	down_pressed = Input.is_action_pressed("Down") #持续下降
+	down_pressed = Input.is_action_pressed(&"Down") #持续下降
 
+#是否可以使用连击
 func can_combo() -> bool:
 	return combo_reset_timer > 0
-	
+
+#是否可以冲刺
 func can_dash() -> bool:
 	return (dash_cooldown_timer <= 0.0) && (not wall_detected) && (not state_machine.current_state.name == "DashState")
 	
+#射线检测是否遇到墙面
 func raycast_collision_detection() -> void:
 	wall_detected = up_raycast.is_colliding() && down_raycast.is_colliding()
 	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
-func update_facing_direction() -> void:
+func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:
-		if(velocity.x > 0 && _sprite.scale.x < 0) || (velocity.x < 0 && _sprite.scale.x > 0):
+		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
 			_sprite.scale.x *= -1
 			facing_direction *= -1
 			up_raycast.target_position.x *= -1
 			down_raycast.target_position.x *= -1
+			hit_box.scale.x *= -1
 
-func set_current_animation_finished() -> void:
-	state_machine.current_state.animation_finished = true
+
 	
-func change_state_delay(state_name) -> void:
-	await get_tree().physics_frame
-	state_machine.change_state(state_name)
+
 	
 	

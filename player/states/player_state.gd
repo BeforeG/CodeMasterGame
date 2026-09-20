@@ -3,7 +3,6 @@ class_name PlayerState
 
 var player: Player
 
-
 func _ready():	
 	player = character as Player
 
@@ -12,5 +11,5 @@ func physics_update(delta: float) -> void:
 	if not is_active:
 		return
 	if player.dash_pressed && player.can_dash():
-		state_machine.change_state("DashState")
+		state_machine.change_state(&"DashState")
 	_physics_update(delta)

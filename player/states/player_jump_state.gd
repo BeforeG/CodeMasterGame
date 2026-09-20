@@ -6,14 +6,15 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	player.velocity.y = -player.jump_velocity
-	player._animation_player.play("Jump")
+	player.set_character_velocity(Vector2(
+			player.velocity.x,
+		   -player.jump_velocity))
+	player.play_animation(&"Jump")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
-	if (player.velocity.y >= 0 && state_machine.current_state.name != "JumpAttackState"):
-		state_machine.change_state("FallState")	
-
+	if (player.velocity.y > 0 && state_machine.current_state.name != &"JumpAttackState"):
+		state_machine.change_state(&"FallState")	
 
 func _exit() -> void:
 	super()
