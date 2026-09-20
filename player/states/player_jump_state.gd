@@ -13,8 +13,7 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
-	if state_machine.current_state.name != name:
-		return
+	if not is_active: return #检查super()后是否切换了状态
 	if player.velocity.y > 0:
 		state_machine.change_state(&"FallState")	
 

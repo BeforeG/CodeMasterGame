@@ -4,23 +4,27 @@ class_name Player
 # 角色参数设置
 # 基础移动参数
 @export_group("Movement")
-@export var jump_velocity: = 450.0
+@export var can_turn_in_air: = true     #空中是否能变向
+@export var jump_velocity: = 450.0      #起跳速度
 @export var jump_cut_height := 0.5      #跳跃高度控制系数
 @export var coyote_time := 0.1          #土狼时间窗口
-@export var air_friction := 100.0       # 空中阻力（每秒减多少速度）
+@export var air_friction := 100.0       #空中阻力（每秒减多少速度）
+@export var air_acceleration: = 20000            #空中变向加速度
 
 @export var dash_speed := 600.0         #冲刺速度
 @export var dash_cooldown_time := 0.1   #冲刺冷却时间
 @export var dash_duration := 0.3        #冲刺持续时长
 
-@export var wall_slide_speed: = 150.0
-@export var wall_friction := 50.0      # 墙面阻力（每秒减多少速度）
+@export var wall_slide_speed: = 250.0   # 墙上下滑速度
+@export var wall_friction := 250.0      # 墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity: = Vector2(200.0, 400.0) #墙上起跳速度
 
 @export var attack_velocity = [Vector2(30, 10), Vector2(0, 0), Vector2(50, 10)] #角色攻击速度向量
 @export var attack_velocity_duration = 0.1 #角色攻击初速度持续时间
 @export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
-var combo_reset_timer := combo_reset_time #连击计时器  
+var combo_reset_timer := combo_reset_time #连击计时器 
+
+@export var jump_attack_velocity = Vector2(200, 100)  #角色跳跃攻击速度向量 
 
 # 攻击组件
 @onready var hit_box: HitBox = $HitBoxComponent

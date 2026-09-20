@@ -10,6 +10,7 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
+	if not is_active: return #检查super()后是否切换了状态
 	if player.jump_pressed:
 		state_machine.change_state(&"WallJumpState");
 		return
@@ -20,7 +21,7 @@ func _physics_update(delta: float) -> void:
 		))
 	else:
 		player.set_character_velocity(Vector2(
-			player.velocity.x,
+			player.direction,
 			move_toward(player.velocity.y, 0, player.wall_friction * delta)
 		))
 	if not player.wall_detected:

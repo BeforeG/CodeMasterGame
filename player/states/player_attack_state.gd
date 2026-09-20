@@ -31,6 +31,8 @@ func _enter() -> void:
 	
 func _physics_update(delta: float) -> void:
 	super(delta)
+	if not is_active: return #检查super()后是否切换了状态
+	
 	attack_velocity_timer -= delta
 	if attack_velocity_timer < 0: #计时器小于0设置水平速度=0
 		player.velocity.x = 0

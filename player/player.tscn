@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cf4kwru0tp778" path="res://player/states/player_wall_jump_state.gd" id="10_8t03j"]
 [ext_resource type="Script" uid="uid://d00u4t7if8hrc" path="res://player/states/player_attack_state.gd" id="11_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://core/component/hitbox/hit_box_component.tscn" id="12_ebec5"]
+[ext_resource type="Script" uid="uid://cfbrxbgfo6xkd" path="res://player/states/player_jumpattack_state.gd" id="12_yllr7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 14.0
@@ -253,8 +254,8 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ebec5"]
 resource_name = "Jump_Attack_End"
-length = 0.8
-step = 0.2
+length = 0.5714286
+step = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -262,10 +263,24 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"times": PackedFloat32Array(0, 0.14285715, 0.2857143, 0.42857143, 0.5714286),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [79, 80, 81, 82, 83]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5714286),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"set_current_animation_finished"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_2ieo8"]
@@ -437,6 +452,9 @@ script = ExtResource("10_8t03j")
 
 [node name="AttackState" type="Node" parent="StateMachine" unique_id=882653807]
 script = ExtResource("11_2ieo8")
+
+[node name="JumpAttackState" type="Node" parent="StateMachine" unique_id=919338044]
+script = ExtResource("12_yllr7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1080588226]
 offset = Vector2(0, -110)

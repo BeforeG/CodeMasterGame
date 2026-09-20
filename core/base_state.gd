@@ -32,12 +32,13 @@ func enter() -> bool:
 	_enter()
 	_debug("enter()")
 	return true
-
+	
 ## 退出状态
 func exit() -> bool:
 	if not is_active:
 		return false
 	is_active = false
+	animation_finished = false
 	_exit()
 	_debug("exit()")
 	return true

@@ -90,9 +90,8 @@ func _apply_ground_friction() -> void:
 func set_current_animation_finished() -> void:
 	state_machine.current_state.animation_finished = true
 		
-## 更新动画参数 NOTE 这里先不执行
+## TODO  更新动画参数 NOTE 这里先不执行
 func _update_animation_parameters() -> void:
-	##TODO
 	pass
 	
 ## 处理控制输入 需要子类自行处理
