@@ -1,2 +1,0 @@
-extends BaseState
-class_name EnemyState

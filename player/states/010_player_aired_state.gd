@@ -9,7 +9,7 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
-	print(player.velocity.x, "==",-player.velocity.x, "==", player.air_acceleration * delta)
+	#print(player.velocity.x, "==",-player.velocity.x, "==", player.air_acceleration * delta)
 	if player.can_turn_in_air && player.direction != 0 && player.direction != player.facing_direction: #空中可以转向
 		player.set_character_velocity(Vector2(
 			move_toward(player.velocity.x, -player.velocity.x, player.air_acceleration * delta),

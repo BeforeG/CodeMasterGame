@@ -5,7 +5,8 @@ func _ready() -> void:
 	super()
 	
 func _enter() -> void:
-	character.play_animation(&"Hurt")
+	super()
+	enemy.play_animation(&"Hurt")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -13,4 +14,4 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"IdleState")
 
 func _exit() -> void:
-	animation_finished = false
+	super()

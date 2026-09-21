@@ -5,7 +5,7 @@ class_name BaseState
 var state_machine:StateMachine
 var character:Character
 
-var is_debug: bool = true  #是否打印调试信息
+var is_debug: bool = false  #是否打印调试信息
 
 ## 当前状态是否活跃
 var is_active: bool = false

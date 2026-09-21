@@ -3,20 +3,90 @@
 [ext_resource type="Texture2D" uid="uid://bd1ggwl27jevq" path="res://assets/player/Warrior_Sheet-Effect.png" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://cp06gkbjgorhb" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://core/base_state_machine.gd" id="3_g1dw6"]
-[ext_resource type="Script" uid="uid://boaykfqprkd2m" path="res://player/states/player_idle_state.gd" id="4_g6k8r"]
-[ext_resource type="Script" uid="uid://d0tldk1rp2c4c" path="res://player/states/player_run_state.gd" id="5_qjkh3"]
-[ext_resource type="Script" uid="uid://fy0jvcea2eid" path="res://player/states/player_fall_state.gd" id="6_g6k8r"]
-[ext_resource type="Script" uid="uid://d3p3cna12p4tl" path="res://player/states/player_jump_state.gd" id="7_boad6"]
-[ext_resource type="Script" uid="uid://dcegk3gx4s5i6" path="res://player/states/player_dash_state.gd" id="8_rgyib"]
-[ext_resource type="Script" uid="uid://dnr7h016bgclv" path="res://player/states/player_wall_state.gd" id="9_hg6s5"]
-[ext_resource type="Script" uid="uid://cf4kwru0tp778" path="res://player/states/player_wall_jump_state.gd" id="10_8t03j"]
-[ext_resource type="Script" uid="uid://d00u4t7if8hrc" path="res://player/states/player_attack_state.gd" id="11_2ieo8"]
+[ext_resource type="Script" uid="uid://boaykfqprkd2m" path="res://player/states/021_player_idle_state.gd" id="4_g6k8r"]
+[ext_resource type="Script" uid="uid://d0tldk1rp2c4c" path="res://player/states/022_player_run_state.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://fy0jvcea2eid" path="res://player/states/011_player_fall_state.gd" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://d3p3cna12p4tl" path="res://player/states/012_player_jump_state.gd" id="7_boad6"]
+[ext_resource type="Script" uid="uid://dcegk3gx4s5i6" path="res://player/states/040_player_dash_state.gd" id="8_rgyib"]
+[ext_resource type="Script" uid="uid://dnr7h016bgclv" path="res://player/states/060_player_wall_state.gd" id="9_hg6s5"]
+[ext_resource type="Script" uid="uid://cf4kwru0tp778" path="res://player/states/013_player_wall_jump_state.gd" id="10_8t03j"]
+[ext_resource type="Script" uid="uid://d00u4t7if8hrc" path="res://player/states/030_player_attack_state.gd" id="11_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://core/component/hitbox/hit_box_component.tscn" id="12_ebec5"]
-[ext_resource type="Script" uid="uid://cfbrxbgfo6xkd" path="res://player/states/player_jumpattack_state.gd" id="12_yllr7"]
+[ext_resource type="Script" uid="uid://cfbrxbgfo6xkd" path="res://player/states/050_player_jumpattack_state.gd" id="12_yllr7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 14.0
 height = 64.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wodsf"]
+animation = &"Attack_1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tqiix"]
+animation = &"Attack_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e7oew"]
+animation = &"Attack_3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c35mf"]
+animation = &"Dash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yllr7"]
+animation = &"Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kb6p2"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_65viv"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x7c3f"]
+animation = &"Jump_Attack_End"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bjvpn"]
+animation = &"Jump_Attack_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_32hag"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s7qer"]
+animation = &"Wall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yllr7"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kb6p2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wodsf"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_32hag"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g4y6t"]
+states/Attack_1/node = SubResource("AnimationNodeAnimation_wodsf")
+states/Attack_1/position = Vector2(503.72723, 87)
+states/Attack_2/node = SubResource("AnimationNodeAnimation_tqiix")
+states/Attack_2/position = Vector2(503.72723, 166)
+states/Attack_3/node = SubResource("AnimationNodeAnimation_e7oew")
+states/Attack_3/position = Vector2(503.72723, 241)
+states/Dash/node = SubResource("AnimationNodeAnimation_c35mf")
+states/Dash/position = Vector2(293.72723, 476)
+states/End/position = Vector2(1118, 157)
+states/Fall/node = SubResource("AnimationNodeAnimation_yllr7")
+states/Fall/position = Vector2(300.72723, 280)
+states/Idle/node = SubResource("AnimationNodeAnimation_kb6p2")
+states/Idle/position = Vector2(293.72723, 100)
+states/Jump/node = SubResource("AnimationNodeAnimation_65viv")
+states/Jump/position = Vector2(142.72723, 280)
+states/Jump_Attack_End/node = SubResource("AnimationNodeAnimation_x7c3f")
+states/Jump_Attack_End/position = Vector2(807.7273, 355)
+states/Jump_Attack_Start/node = SubResource("AnimationNodeAnimation_bjvpn")
+states/Jump_Attack_Start/position = Vector2(556.72723, 355)
+states/Run/node = SubResource("AnimationNodeAnimation_32hag")
+states/Run/position = Vector2(293.72723, 210)
+states/Start/position = Vector2(74, 100)
+states/Wall/node = SubResource("AnimationNodeAnimation_s7qer")
+states/Wall/position = Vector2(293.72723, 378)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_yllr7"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_kb6p2"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_wodsf"), "Jump_Attack_Start", "Jump_Attack_End", SubResource("AnimationNodeStateMachineTransition_32hag")]
+graph_offset = Vector2(-135.27275, 0)
 
 [sub_resource type="Animation" id="Animation_boad6"]
 resource_name = "Attack_1"
@@ -220,8 +290,9 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_oul6g"]
 resource_name = "Idle"
+length = 0.71428573
 loop_mode = 1
-step = 0.2
+step = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -229,7 +300,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"times": PackedFloat32Array(0, 0.14285715, 0.2857143, 0.42857143, 0.5714286, 0.71428573),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5]
@@ -423,6 +494,10 @@ unique_name_in_owner = true
 position = Vector2(0, 14)
 target_position = Vector2(15, 0)
 
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1328520300]
+tree_root = SubResource("AnimationNodeStateMachine_g4y6t")
+anim_player = NodePath("../AnimationPlayer")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870988879]
 libraries/ = SubResource("AnimationLibrary_rkbax")
 
@@ -457,11 +532,10 @@ script = ExtResource("11_2ieo8")
 script = ExtResource("12_yllr7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1080588226]
-offset = Vector2(0, -110)
+offset = Vector2(0, -100)
 process_callback = 0
 position_smoothing_enabled = true
 drag_left_margin = 0.3
-drag_top_margin = 0.4
 drag_right_margin = 0.3
 
 [node name="HitBoxComponent" parent="." unique_id=2049188521 instance=ExtResource("12_ebec5")]
