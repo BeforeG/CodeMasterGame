@@ -39,3 +39,51 @@ func change_state(target_state_name:String) -> void:
 	pre_state_name = current_state.name
 	current_state = target_state
 	current_state.enter()
+	
+	
+#extends Node TODO AI给改的，有时间看一下
+#class_name StateMachine
+#
+#@export var start_state: BaseState
+#
+#var current_state: BaseState = null
+#var pre_state_name: StringName = &""
+#var states: Dictionary = {}
+#
+#func _ready() -> void:
+	## 收集所有状态
+	#for child in get_children():
+		#if child is BaseState:
+			#states[child.name] = child
+#
+#func initialize(character: Node) -> void:
+	#for state in states.values():
+		#state.state_machine = self
+		#state.character = character
+		#state.setup()
+#
+	#current_state = start_state if start_state else get_child(0)
+	#if current_state == null:
+		#push_error("StateMachine 没有可用状态")
+		#return
+	#current_state.enter()
+#
+#func update(delta: float) -> void:
+	#if current_state and current_state.is_active:
+		#current_state.update(delta)
+#
+#func physics_process(delta: float) -> void:
+	#if current_state and current_state.is_active:
+		#current_state.physics_update(delta)
+#
+#func change_state(target_state_name: StringName) -> void:
+	#var target_state: BaseState = states.get(target_state_name)
+	#if target_state == null:
+		#push_warning("状态不存在: %s" % target_state_name)
+		#return
+	#if target_state == current_state:
+		#return
+	#current_state.exit()
+	#pre_state_name = current_state.name
+	#current_state = target_state
+	#current_state.enter()

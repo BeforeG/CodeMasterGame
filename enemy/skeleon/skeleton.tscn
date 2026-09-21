@@ -17,6 +17,48 @@
 radius = 8.0
 height = 48.0
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mlrpi"]
+animation = &"Die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tortr"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lm50s"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8t05t"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mlrpi"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tortr"]
+nodes/output/position = Vector2(780, 200)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_mlrpi")
+nodes/TimeScale/position = Vector2(520, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8t05t")
+nodes/Animation/position = Vector2(280, 160)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8t05t"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lm50s"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3gkv3"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wccdh"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yllr7"]
+states/Die/node = SubResource("AnimationNodeAnimation_mlrpi")
+states/Die/position = Vector2(546, 307)
+states/Hurt/node = SubResource("AnimationNodeAnimation_tortr")
+states/Hurt/position = Vector2(372, 307)
+states/Idle/node = SubResource("AnimationNodeAnimation_lm50s")
+states/Idle/position = Vector2(413, 214)
+states/Walk/node = SubResource("AnimationNodeBlendTree_tortr")
+states/Walk/position = Vector2(413, 100)
+transitions = ["Hurt", "Die", SubResource("AnimationNodeStateMachineTransition_8t05t"), "Start", "Walk", SubResource("AnimationNodeStateMachineTransition_lm50s"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_3gkv3"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_wccdh")]
+
 [sub_resource type="Animation" id="Animation_fm46q"]
 resource_name = "Die"
 length = 1.5
@@ -390,7 +432,7 @@ tracks/9/keys = {
 [sub_resource type="Animation" id="Animation_ncfh6"]
 resource_name = "Walk"
 loop_mode = 1
-step = 0.08
+step = 0.0833
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -477,7 +519,7 @@ scale = Vector2(2.5, 2.5)
 
 [node name="WalkSprite" type="Sprite2D" parent="Sprite2D" unique_id=297657082]
 texture = ExtResource("2_ncfh6")
-offset = Vector2(4, 0)
+offset = Vector2(4, -1)
 hframes = 13
 
 [node name="IdleSprite" type="Sprite2D" parent="Sprite2D" unique_id=1863967284]
@@ -501,16 +543,20 @@ shape = SubResource("CapsuleShape2D_4bu10")
 
 [node name="WallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1283706038]
 unique_name_in_owner = true
-target_position = Vector2(15, 0)
+target_position = Vector2(40, 0)
 
 [node name="GroundRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1986127186]
 unique_name_in_owner = true
 position = Vector2(28, 24)
-target_position = Vector2(0, 23)
+target_position = Vector2(0, 33)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=413675210]
+tree_root = SubResource("AnimationNodeStateMachine_yllr7")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Walk/TimeScale/scale = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
 libraries/ = SubResource("AnimationLibrary_iwk34")
-autoplay = &"Idle"
 
 [node name="StateMachine" type="Node" parent="." unique_id=697872083]
 script = ExtResource("3_ncfh6")

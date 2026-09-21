@@ -14,7 +14,7 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"IdleState")
 		return
 	enemy.set_character_velocity(Vector2(
-		enemy.facing_direction * enemy.speed,
+		enemy.facing_direction * enemy.speed * enemy.speed_scale,
 		min(enemy.velocity.y + enemy.gravity * delta, enemy.max_fall_speed)
 	))	
 

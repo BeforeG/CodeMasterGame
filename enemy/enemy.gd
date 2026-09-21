@@ -12,6 +12,8 @@ class_name Enemy
 var wall_detected: = false
 var ground_detected: = false
 
+var speed_scale:float = 1
+
 func _ready() -> void:
 	super()
 	health_component.init_health(max_hp)
@@ -50,3 +52,6 @@ func _update_facing_direction() ->void:
 			wall_ray_cast.target_position.x *= -1
 			ground_ray_cast.position.x *= -1
 			#hit_box.scale.x *= -1
+			
+func _update_animation_parameters() -> void: 
+	_animation_tree["parameters/Walk/TimeScale/scale"] = speed_scale
