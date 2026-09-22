@@ -8,6 +8,7 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
+	player.allow_gravity = false #NOTE 重要 冲刺状态要关闭重力
 	player.dash_cooldown_timer = player.dash_cooldown_time
 	player.set_character_velocity(Vector2(
 		player.facing_direction * player.dash_speed,
@@ -39,6 +40,7 @@ func _exit() -> void:
 	super()
 	player.dash_cooldown_timer = player.dash_cooldown_time;
 	player.velocity.x = 0
+	player.allow_gravity = true #NOTE 重要 退出状态打开重力
 	
 func cancel_dash_if_needed() -> void:
 	if player.wall_detected:

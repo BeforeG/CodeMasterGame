@@ -6,6 +6,7 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
+	player.allow_gravity = false #NOTE 重要 墙上状态要关闭重力
 	player.play_animation(&"Wall")
 
 func _physics_update(delta: float) -> void:
@@ -40,3 +41,4 @@ func _physics_update(delta: float) -> void:
 
 func _exit() -> void:
 	super()
+	player.allow_gravity = true #NOTE 重要 退出状态打开重力

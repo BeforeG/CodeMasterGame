@@ -29,6 +29,7 @@ func enter() -> bool:
 	if is_active:
 		return false
 	is_active = true
+	animation_finished = false
 	_enter()
 	_debug("enter()")
 	return true
@@ -55,6 +56,8 @@ func physics_update(delta: float) -> void:
 	if not is_active:
 		return
 	_physics_update(delta)
+	## TODO 动画更新参数调用 先放到这里调用
+	_update_animation_parameters()
 	#_debug("physics_update()")
 
 
@@ -82,6 +85,13 @@ func _update(_delta: float) -> void:
 func _physics_update(_delta: float) -> void:
 	pass
 
+## 当前状态的动画结束后，回调该函数		
+func set_animation_finished() -> void:
+	animation_finished = true
+
+## 更新动画参数
+func _update_animation_parameters() -> void:
+	pass
 	
 func _debug(debug_str: String) -> void:
 	if not is_debug:

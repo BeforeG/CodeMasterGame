@@ -1,4 +1,4 @@
-extends EnemyState
+extends EnemyGroundState
 class_name EnemyIdleState
 
 var state_timer:float = 0

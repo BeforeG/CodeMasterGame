@@ -37,8 +37,9 @@ var current_animation: String = ""      # 当前动画名称
 var facing_direction: = 1               # 朝向
 var direction: float = 0                # 水平方向向量
 
-var is_knocked: = false                 # 是否被击退
+var allow_gravity := true               # 是否允许应用重力
 
+var is_knocked: = false                 # 是否被击退
 
 func _ready() -> void:
 	# 初始化状态机中的所有状态
@@ -52,10 +53,15 @@ func _physics_process(delta: float) -> void:
 	state_machine.physics_process(delta)
 	## 应用地面摩擦力
 	#_apply_ground_friction()
+	## 应用重力
+	_apply_gravity(delta)
 	# 应用最终移动
 	move_and_slide()
-	# 更新动画参数
-	_update_animation_parameters()
+	
+## 应用重力
+func _apply_gravity(delta: float) -> void:
+	if allow_gravity && not is_on_floor():
+		velocity.y = min(velocity.y + gravity * delta, max_fall_speed)	
 
 ## 播放动画 ## 废弃 
 #func play_animation(anim_name: StringName = &"", 
@@ -74,11 +80,11 @@ func is_moving() -> bool:
 	return abs(velocity.x) > 0.1
 	
 ## 设置速度		
-func set_character_velocity(velocity: Vector2) -> void:
+func set_character_velocity(velocity: Vector2, flip_h:bool = true) -> void:
 	if is_knocked: #如果被击退不设置速度
 		return
 	set_velocity(velocity)
-	_update_facing_direction()
+	if flip_h : _update_facing_direction()
 	
 ## 延时设置击退状态	
 func _knocked_delay(knock_back: Vector2, duration: float) -> void:
@@ -97,32 +103,6 @@ func change_state_delay(state_name) -> void:
 func _apply_ground_friction() -> void:
 	if is_on_floor() and abs(velocity.x) > 0.1:
 		velocity.x *= (1 - friction)
-
-## 当前状态的动画结束后，回调该函数		
-func set_current_animation_finished() -> void:
-	state_machine.current_state.animation_finished = true
-		
-## 更新动画参数
-func _update_animation_parameters() -> void:
-	pass
-	## 更新动画速度
-	#var speed_scale = base_animation_speed
-	#if is_moving():
-		## 根据移动速度调整动画速度
-		#var speed_factor = abs(velocity.x) / SPEED * speed_scale_factor
-		#speed_scale = base_animation_speed + speed_factor * (max_animation_speed - base_animation_speed)
-	#elif is_on_wall() and velocity.y > 0:
-		## 墙壁滑行时减慢动画
-		#speed_scale = wall_slide_anim_scale
-	#_animation_tree["parameters/TimeScale/scale"] = speed_scale
-	#
-	## 更新Move状态的混合位置
-	#if current_animation == "Move":
-		#var blend_pos = 0.0  # 默认为移动动画
-		#if not is_on_floor():
-			## 在空中时，根据垂直速度更新混合位置
-			#blend_pos = clampf(velocity.y / (JUMP_VELOCITY * air_blend_threshold), -1.0, 1.0)
-		#_animation_tree["parameters/StateMachine/Move/blend_position"] = blend_pos
 
 	
 ## 处理控制输入 需要子类自行处理

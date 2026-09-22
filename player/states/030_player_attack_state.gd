@@ -11,7 +11,6 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	animation_finished = false
 	#攻击动画索引检查
 	if (combo_index > combo_limit) || not player.can_combo():
 		combo_index = 1
@@ -36,7 +35,6 @@ func _physics_update(delta: float) -> void:
 	attack_velocity_timer -= delta
 	if attack_velocity_timer < 0: #计时器小于0设置水平速度=0
 		player.velocity.x = 0
-	player.velocity.y = min(player.velocity.y + player.gravity * delta, player.max_fall_speed)
 	
 	if player.attack_pressed && combo_index < combo_limit:
 		combo_attack_queued = true
@@ -49,7 +47,6 @@ func _physics_update(delta: float) -> void:
 	
 func _exit() -> void:
 	super()
-	animation_finished = false
 	combo_attack_queued = false
 	combo_index += 1
 	player.combo_reset_timer = player.combo_reset_time #重置连击时间
