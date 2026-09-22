@@ -23,14 +23,7 @@ func _ready() -> void:
 	direction = 1 if randi() % 10 > 5 else -1
 
 func _physics_process(delta: float) -> void:
-	raycast_collision_detection() ## TODO先做检测再调用super 但是这里可以在基类设置一个空方法
 	super(delta)
-
-
-#墙体，地面射线检测
-func raycast_collision_detection() -> void:
-	wall_detected = wall_ray_cast.is_colliding()
-	ground_detected = ground_ray_cast.is_colliding()
 	
 #目标检测	
 func target_detection() -> bool:	
@@ -44,6 +37,11 @@ func get_target_reference() -> Object:
 	else:
 		target = null	
 	return target	
+
+#override
+func _collision_detection() -> void:
+	wall_detected = wall_ray_cast.is_colliding()
+	ground_detected = ground_ray_cast.is_colliding()
 	
 #override	
 func _update_facing_direction() ->void:
@@ -55,11 +53,11 @@ func _update_facing_direction() ->void:
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
 			
-# 受伤 
+#override
 func _on_take_damaged(_hit_box:HitBox) -> void:
 	state_machine.change_state(&"HurtState")
 	
-# 死亡  生命组件中的信号连接函数
+#override
 func _on_die() -> void:
 	state_machine.change_state(&"DieState")			
 			

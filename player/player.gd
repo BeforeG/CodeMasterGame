@@ -26,7 +26,6 @@ var combo_reset_timer := combo_reset_time #连击计时器
 
 @export var jump_attack_velocity = Vector2(200, 100)  #角色跳跃攻击速度向量 
 
-
 # 角色状态
 var can_double_jump: = true
 var jump_pressed: = false
@@ -46,14 +45,24 @@ var wall_detected: = false
 func _ready() -> void:
 	super()
 
-
 func _physics_process(delta: float) -> void:
 	dash_cooldown_timer -= delta   #冲刺cd计时器计时
 	combo_reset_timer -= delta     #连击计时器计时
-	raycast_collision_detection()  #检测射线更新状态
 	super(delta)
 	
-# 处理控制输入
+#是否可以使用连击
+func can_combo() -> bool:
+	return combo_reset_timer > 0
+
+#是否可以冲刺
+func can_dash() -> bool:
+	return (dash_cooldown_timer <= 0.0) && (not wall_detected) && (not state_machine.current_state.name == "DashState")
+	
+#override
+func _collision_detection() -> void:
+	wall_detected = up_raycast.is_colliding() && down_raycast.is_colliding()
+	
+#override
 func _handle_input() ->void:
 	direction = Input.get_axis(&"Left", &"Right")
 	#判断当前帧
@@ -63,18 +72,7 @@ func _handle_input() ->void:
 	#判断持续按压
 	down_pressed = Input.is_action_pressed(&"Down") #持续下降
 
-#是否可以使用连击
-func can_combo() -> bool:
-	return combo_reset_timer > 0
-
-#是否可以冲刺
-func can_dash() -> bool:
-	return (dash_cooldown_timer <= 0.0) && (not wall_detected) && (not state_machine.current_state.name == "DashState")
-	
-#射线检测是否遇到墙面
-func raycast_collision_detection() -> void:
-	wall_detected = up_raycast.is_colliding() && down_raycast.is_colliding()
-	
+#override	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
 func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:

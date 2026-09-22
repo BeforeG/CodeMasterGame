@@ -14,6 +14,7 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # 节点初始化
 # 精灵图
+@warning_ignore("unused_private_class_variable")
 @onready var _sprite: Node2D = $Sprite2D
 # 动画
 #@onready var _animation_player: AnimationPlayer = $AnimationPlayer #废弃
@@ -29,7 +30,7 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var hurt_box_component: HurtBox = $HurtBoxComponent
 
 var current_animation: String = ""      # 当前动画名称
-var facing_direction: = 1               # 朝向
+var facing_direction:int = 1               # 朝向
 var direction: float = 0                # 水平方向向量
 
 var allow_gravity := true               # 是否允许应用重力
@@ -59,6 +60,8 @@ func _ready() -> void:
 		hurt_box_component.take_damaged.connect(health_component.take_damaged)
 		
 func _physics_process(delta: float) -> void:
+	# 碰撞检测更新状态
+	_collision_detection()  
 	# 处理当前帧的输入
 	_handle_input()
 	# 处理状态机当前状态
@@ -92,10 +95,10 @@ func is_moving() -> bool:
 	return abs(velocity.x) > 0.1
 	
 ## 设置速度并根据条件设置翻转逻辑
-func set_character_velocity(velocity: Vector2, flip_h:bool = true) -> void:
+func set_character_velocity(_velocity: Vector2, flip_h:bool = true) -> void:
 	if is_knocked: #如果被击退不设置速度
 		return
-	set_velocity(velocity)
+	set_velocity(_velocity)
 	if flip_h : _update_facing_direction()
 	
 ## 延时设置击退状态	
@@ -116,6 +119,9 @@ func _apply_ground_friction() -> void:
 	if is_on_floor() and abs(velocity.x) > 0.1:
 		velocity.x *= (1 - friction)
 
+## 碰撞检测更新状态 需要子类自行处理 
+func _collision_detection() -> void:
+	pass
 
 ## 处理控制输入 需要子类自行处理
 func _handle_input() ->void:

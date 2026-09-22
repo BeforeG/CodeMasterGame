@@ -3,7 +3,7 @@ class_name PlayerAttackState
 
 var combo_index: = 1 #攻击动画索引
 var combo_limit: = 3 #最大连击数
-var attack_direction: = 1 #攻击方向 这是个中间临时保存数据的变量
+var attack_direction:int = 1 #攻击方向 这是个中间临时保存数据的变量
 var attack_velocity_timer: = 0.0 #攻击速度保持计时器
 var combo_attack_queued: = false #记录攻击动作未结束，连续按下攻击
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _enter() -> void:
 		combo_index = 1
 		
 	#根据控制按键更新攻击方向 值1 if 条件 else 值2
-	attack_direction = player.direction if player.direction != 0 else player.facing_direction
+	attack_direction = floori(player.direction) if player.direction != 0 else player.facing_direction
 	#设置攻击初始速度向量
 	player.set_character_velocity(Vector2(
 		player.attack_velocity[combo_index - 1].x * attack_direction,
