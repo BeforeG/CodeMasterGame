@@ -1,11 +1,7 @@
 extends Character
 class_name Enemy
 
-@export var max_hp: = 100
 @export var idle_time:float = 2.0
-
-@onready var hurt_box: HurtBox = $HurtBoxComponent
-@onready var health_component: HealthComponent = $HealthComponent
 
 @onready var wall_ray_cast: RayCast2D = %WallRayCast
 @onready var ground_ray_cast: RayCast2D = %GroundRayCast
@@ -24,38 +20,24 @@ var target:Object = null                  #攻击目标引用对象
 
 func _ready() -> void:
 	super()
-	health_component.init_health(max_hp)
-
-	hurt_box.take_damaged.connect(health_component.take_damaged)
-	# 这里受伤是不是应该先通知health，根据health的情况再调用本类的take_damage????
-	# hurt_box.take_damaged.connect(on_take_damaged) 先注释掉
-	health_component.unit_damaged.connect(_on_take_damaged)
-	health_component.unit_die.connect(_on_die)
-	
 	direction = 1 if randi() % 10 > 5 else -1
 
 func _physics_process(delta: float) -> void:
 	raycast_collision_detection() ## TODO先做检测再调用super 但是这里可以在基类设置一个空方法
 	super(delta)
 
-# 受伤 
-func _on_take_damaged(_hit_box:HitBox) -> void:
-	state_machine.change_state(&"HurtState")
-	
-	
-# 死亡  生命组件中的信号连接函数
-func _on_die() -> void:
-	state_machine.change_state(&"DieState")
-	
-#射线检测
+
+#墙体，地面射线检测
 func raycast_collision_detection() -> void:
 	wall_detected = wall_ray_cast.is_colliding()
 	ground_detected = ground_ray_cast.is_colliding()
 	
+#目标检测	
 func target_detection() -> bool:	
 	#get_collider()返回射线相交的第一个物体
 	return target_ray_cast.is_colliding() && target_ray_cast.get_collider().name == "Player"
-	
+
+#如果检测到目标返回目标对象	
 func get_target_reference() -> Object:
 	if target_detection():
 		target = target_ray_cast.get_collider() as Player
@@ -72,4 +54,12 @@ func _update_facing_direction() ->void:
 			wall_ray_cast.target_position.x *= -1
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
+			
+# 受伤 
+func _on_take_damaged(_hit_box:HitBox) -> void:
+	state_machine.change_state(&"HurtState")
+	
+# 死亡  生命组件中的信号连接函数
+func _on_die() -> void:
+	state_machine.change_state(&"DieState")			
 			

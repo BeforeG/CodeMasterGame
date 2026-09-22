@@ -26,13 +26,6 @@ var combo_reset_timer := combo_reset_time #连击计时器
 
 @export var jump_attack_velocity = Vector2(200, 100)  #角色跳跃攻击速度向量 
 
-# 攻击组件
-@onready var hit_box: HitBox = $HitBoxComponent
-
-## 玩家正常时应与层2和层3碰撞（二进制110，十进制6）
-#var normal_mask = (1 << 1) | (1 << 2)
-## 按下"下"键时，玩家应与层2碰撞，忽略层3（二进制100，十进制4）
-#var pass_through_mask = 1 << 1
 
 # 角色状态
 var can_double_jump: = true
@@ -52,11 +45,7 @@ var wall_detected: = false
 
 func _ready() -> void:
 	super()
-	hit_box.monitoring = false    # 默认关，攻击帧才开
-	hit_box.monitorable = false   # Hitbox 不需要被别人检测，关掉省性能
-	
-	#hurt_box.monitoring = false    # Hurtbox 不主动检测别人
-	#hurt_box.monitorable = true    # 但能被 Hitbox 检测到
+
 
 func _physics_process(delta: float) -> void:
 	dash_cooldown_timer -= delta   #冲刺cd计时器计时
@@ -94,7 +83,7 @@ func _update_facing_direction() -> void:
 			facing_direction *= -1
 			up_raycast.target_position.x *= -1
 			down_raycast.target_position.x *= -1
-			hit_box.scale.x *= -1
+			hit_box_component.scale.x *= -1
 
 
 	

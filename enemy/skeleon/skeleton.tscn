@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://2xue5tsgtmse" path="res://enemy/states/030_enemy_die_state.gd" id="10_8t05t"]
 [ext_resource type="Script" uid="uid://bmit0iw3etflr" path="res://enemy/states/040_enemy_attack_state.gd" id="12_tortr"]
 [ext_resource type="Script" uid="uid://da1wpufftqp5q" path="res://enemy/states/050_enemy_battle_state.gd" id="13_lm50s"]
+[ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://core/component/hitbox/hit_box_component.tscn" id="15_3gkv3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 8.0
@@ -701,6 +702,9 @@ _data = {
 &"Walk": SubResource("Animation_ncfh6")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4bu10"]
+radius = 33.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4y6t"]
 radius = 13.0
 height = 48.0
@@ -791,6 +795,14 @@ script = ExtResource("12_tortr")
 script = ExtResource("13_lm50s")
 
 [node name="HealthComponent" parent="." unique_id=1104693461 instance=ExtResource("7_3ndd4")]
+
+[node name="HitBoxComponent" parent="." unique_id=2049188521 instance=ExtResource("15_3gkv3")]
+collision_layer = 32
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent" unique_id=94143074]
+position = Vector2(46, -33)
+shape = SubResource("CircleShape2D_4bu10")
 
 [node name="HurtBoxComponent" parent="." unique_id=245693059 instance=ExtResource("7_4hmy0")]
 position = Vector2(10, 0)

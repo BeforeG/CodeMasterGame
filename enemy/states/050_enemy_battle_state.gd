@@ -20,19 +20,15 @@ func _enter() -> void:
 			- enemy.retret_velocity.y
 		),false)
 	enemy.play_animation(&"Battle")
-	print("EnemyBattleState_enter()",enemy.get_rid(),"===",enemy.velocity)
 
 func _physics_update(delta: float) -> void:
-	print("EnemyBattleState__physics_update(1)", enemy.velocity)
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	print("EnemyBattleState__physics_update(2)", enemy.velocity)
 	if enemy.target_detection(): #当前帧还能检测到target 就更新battletime
 		_update_battle_time() #TODO 更新时间函数可以修改一下 用delta能不能行
 	if _battle_time_is_over():   #超过持续时长就切换状态
 		state_machine.change_state(&"IdleState")
 		return
-	print("EnemyBattleState__physics_update(3)", enemy.velocity)
 	if(enemy.is_on_floor()): #在地面
 		if (enemy.target_detection() #能检测到目标
 		&& _distance_to_player() < enemy.attack_distance): #进入到攻击范围
@@ -45,7 +41,6 @@ func _physics_update(delta: float) -> void:
 				enemy.direction * enemy.battle_move_speed,
 				enemy.velocity.y
 			))	
-		print("EnemyBattleState__physics_update(4)", enemy.velocity)
 func _exit() -> void:
 	super()
 
