@@ -19,8 +19,8 @@ var target:Object = null                  #攻击目标引用对象
 @export var battle_move_speed:float = 100      #追击时移动速度
 @export var attack_distance:float = 50         #距离目标多远开始攻击
 @export var battle_time_duration:float = 5     #攻击状态保持的持续时间，每次攻击后会刷新重新计时
-@export var min_retret_distance:float = 50      #最小后撤距离防止重叠攻击不到
-@export var retret_velocity:Vector2 = Vector2(20,10) #后撤速度向量
+@export var min_retret_distance:float = 30     #最小后撤距离防止重叠攻击不到
+@export var retret_velocity:Vector2 = Vector2(80,50) #后撤速度向量
 
 func _ready() -> void:
 	super()

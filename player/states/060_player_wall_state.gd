@@ -9,6 +9,7 @@ func _enter() -> void:
 	player.allow_gravity = false #NOTE 重要 墙上状态要关闭重力
 	player.play_animation(&"Wall")
 
+##TODO 按左右键 有bug
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
@@ -28,8 +29,7 @@ func _physics_update(delta: float) -> void:
 	if not player.wall_detected:
 		state_machine.change_state(&"FallState");
 	if player.is_on_floor():
-		player.set_character_velocity(Vector2(
-			-player.facing_direction, 0))
+		player.set_character_velocity(Vector2(-player.facing_direction, 0))
 		state_machine.change_state(&"IdleState");
 	
 		#if (Input.getAxisY() > 0){

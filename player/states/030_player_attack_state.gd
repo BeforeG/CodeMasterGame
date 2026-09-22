@@ -34,7 +34,7 @@ func _physics_update(delta: float) -> void:
 	
 	attack_velocity_timer -= delta
 	if attack_velocity_timer < 0: #计时器小于0设置水平速度=0
-		player.velocity.x = 0
+		player.set_character_velocity(Vector2(0, player.velocity.y))
 	
 	if player.attack_pressed && combo_index < combo_limit:
 		combo_attack_queued = true

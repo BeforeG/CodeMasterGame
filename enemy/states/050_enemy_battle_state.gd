@@ -19,9 +19,8 @@ func _enter() -> void:
 			-_direction_to_target() * enemy.retret_velocity.x,
 			- enemy.retret_velocity.y
 		),false)
-		pass	
 	enemy.play_animation(&"Battle")
-	print("EnemyBattleState_enter()", enemy.velocity)
+	print("EnemyBattleState_enter()",enemy.get_rid(),"===",enemy.velocity)
 
 func _physics_update(delta: float) -> void:
 	print("EnemyBattleState__physics_update(1)", enemy.velocity)
@@ -33,19 +32,19 @@ func _physics_update(delta: float) -> void:
 	if _battle_time_is_over():   #超过持续时长就切换状态
 		state_machine.change_state(&"IdleState")
 		return
-	print("EnemyBattleState__physics_update(3)", enemy.velocity)	
-	if (enemy.target_detection() #能检测到目标
-	   && (abs(enemy.global_position.x - target.global_position.x) < enemy.attack_distance)#进入到攻击范围
-	   ): 
-		enemy.direction = 0 #停止移动
-		enemy.set_character_velocity(Vector2(0, enemy.velocity.y))
-		state_machine.change_state(&"AttackState")
-	else:
-		enemy.direction = _direction_to_target()
-		enemy.set_character_velocity(Vector2(
-			enemy.direction * enemy.battle_move_speed,
-			enemy.velocity.y
-		))	
+	print("EnemyBattleState__physics_update(3)", enemy.velocity)
+	if(enemy.is_on_floor()): #在地面
+		if (enemy.target_detection() #能检测到目标
+		&& _distance_to_player() < enemy.attack_distance): #进入到攻击范围
+			enemy.direction = 0 #停止移动
+			enemy.set_character_velocity(Vector2(0, 0))
+			state_machine.change_state(&"AttackState")
+		else:
+			enemy.direction = _direction_to_target()
+			enemy.set_character_velocity(Vector2(
+				enemy.direction * enemy.battle_move_speed,
+				enemy.velocity.y
+			))	
 		print("EnemyBattleState__physics_update(4)", enemy.velocity)
 func _exit() -> void:
 	super()

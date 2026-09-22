@@ -19,8 +19,8 @@ class_name Player
 @export var wall_friction := 250.0      # 墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity: = Vector2(200.0, 400.0) #墙上起跳速度
 
-@export var attack_velocity = [Vector2(30, 10), Vector2(0, 0), Vector2(50, 10)] #角色攻击速度向量
-@export var attack_velocity_duration = 0.1 #角色攻击初速度持续时间
+@export var attack_velocity = [Vector2(50, 50), Vector2(0, 0), Vector2(50, 150)] #角色攻击速度向量
+@export var attack_velocity_duration = 0.3 #角色攻击初速度持续时间
 @export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
 var combo_reset_timer := combo_reset_time #连击计时器 
 
@@ -52,6 +52,11 @@ var wall_detected: = false
 
 func _ready() -> void:
 	super()
+	hit_box.monitoring = false    # 默认关，攻击帧才开
+	hit_box.monitorable = false   # Hitbox 不需要被别人检测，关掉省性能
+	
+	#hurt_box.monitoring = false    # Hurtbox 不主动检测别人
+	#hurt_box.monitorable = true    # 但能被 Hitbox 检测到
 
 func _physics_process(delta: float) -> void:
 	dash_cooldown_timer -= delta   #冲刺cd计时器计时

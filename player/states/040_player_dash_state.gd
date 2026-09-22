@@ -10,14 +10,11 @@ func _enter() -> void:
 	super()
 	player.allow_gravity = false #NOTE 重要 冲刺状态要关闭重力
 	player.dash_cooldown_timer = player.dash_cooldown_time
-	player.set_character_velocity(Vector2(
-		player.facing_direction * player.dash_speed,
-		0
-	))	
+	#冲刺状态y轴速度为0		
+	player.set_character_velocity(Vector2(player.facing_direction * player.dash_speed, 0))
 	player.play_animation(&"Dash")
 	duration_timer = player.dash_duration
 	
-
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
@@ -29,13 +26,7 @@ func _physics_update(delta: float) -> void:
 			state_machine.change_state(&"IdleState")
 		else:
 			state_machine.change_state(&"FallState")
-		return
-			
-	player.set_character_velocity(Vector2(
-		player.facing_direction * player.dash_speed,
-		0
-	))
-
+	
 func _exit() -> void:
 	super()
 	player.dash_cooldown_timer = player.dash_cooldown_time;
