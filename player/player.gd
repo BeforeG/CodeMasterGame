@@ -81,9 +81,38 @@ func _update_facing_direction() -> void:
 			facing_direction *= -1
 			up_raycast.target_position.x *= -1
 			down_raycast.target_position.x *= -1
-			hit_box_component.scale.x *= -1
+			hit_box.scale.x *= -1
 
+#override
+func _on_take_damaged(_hit_box:HitBox) -> void:
+	var target = _hit_box.owner
+	var knock_direction = 1 if target.global_position.x < global_position.x else -1
+	_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
+	vfx.play_on_damage_vfx()
+	
+# =========================================================
+# 信号回调
+# =========================================================
 
+#攻击到目标的回调函数
+func _on_hit(_hurtbox: HurtBox) -> void:
+	print("player_on_hit:", _hurtbox)
+	# 命中反馈
+	# 比如 hitstop、音效
+	pass
+
+#被攻击到，伤害还未生效
+func _on_hurt(_info: DamageInfo) -> void:
+	#逻辑决策
+	pass
+
+#伤害已经生效
+func _on_damaged(_info: DamageInfo) -> void:
+	#视觉/音效反馈
+	pass
+
+func _on_died(_info: DamageInfo) -> void:
+	pass
 	
 
 	

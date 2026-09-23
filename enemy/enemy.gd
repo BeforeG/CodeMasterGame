@@ -11,6 +11,7 @@ var wall_detected: = false         #墙体检测
 var ground_detected: = false       #地面边缘检测
 
 var target:Object = null                  #攻击目标引用对象
+var target_name:StringName = &"Player"    #用来判断目标实体对象
 
 @export var battle_move_speed:float = 100      #追击时移动速度
 @export var attack_distance:float = 50         #距离目标多远开始攻击
@@ -26,16 +27,14 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	
 #目标检测	
-func target_detection() -> bool:	
-	#get_collider()返回射线相交的第一个物体
-	return target_ray_cast.is_colliding() && target_ray_cast.get_collider().name == "Player"
+func target_detected() -> bool:	
+	#get_collider()返回射线相交的第一个物体 ## TODO 这里用名称做校验，不确定有没有更好的方案
+	return target_ray_cast.is_colliding() && target_ray_cast.get_collider().name == target_name
 
 #如果检测到目标返回目标对象	
 func get_target_reference() -> Object:
-	if target_detection():
-		target = target_ray_cast.get_collider() as Player
-	else:
-		target = null	
+	if target == null && target_detected():
+		target = target_ray_cast.get_collider() as Player	
 	return target	
 
 #override
@@ -52,12 +51,38 @@ func _update_facing_direction() ->void:
 			wall_ray_cast.target_position.x *= -1
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
+			hit_box.scale.x *= -1
 			
+# =========================================================
+# 信号回调
+# =========================================================
+
 #override
-func _on_take_damaged(_hit_box:HitBox) -> void:
-	state_machine.change_state(&"HurtState")
-	
+func _on_hit(_hurtbox: HurtBox) -> void:
+	# 命中反馈
+	# 比如 hitstop、音效
+	pass
+
 #override
-func _on_die() -> void:
+func _on_hurt(_info: DamageInfo) -> void:
+	print("enemy_on_hurt:", _info)
+	# 1. 无敌检查
+	if is_invincible: return
+	# 2. 扣血
+	health.take_damage(_info)
+
+#override
+func _on_damaged(_info: DamageInfo) -> void:
+	print("enemy_on_damaged:", _info)
+	#被攻击后设置目标对象
+	if target_name == _info.attacker.name:
+		target = _info.attacker
+	var knock_direction = 1 if target.global_position.x < global_position.x else -1
+	_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
+	vfx.play_on_damage_vfx()
+	state_machine.change_state(&"BattleState")
+
+#override
+func _on_died(_info: DamageInfo) -> void:
 	state_machine.change_state(&"DieState")			
 			

@@ -9,7 +9,7 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
-	if enemy.target_detection():
+	if enemy.target_detected():
 		state_machine.change_state(&"BattleState")
 
 func _exit() -> void:

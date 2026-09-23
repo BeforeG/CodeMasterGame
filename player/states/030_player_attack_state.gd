@@ -26,6 +26,11 @@ func _enter() -> void:
 	#初始攻击速度保持时间   
 	attack_velocity_timer = player.attack_velocity_duration;
 	
+	# 构造 DamageInfo 并设置给 Hitbox
+	var info := DamageInfo.new()
+	info.amount = combo_index
+	player.hit_box.set_damage_info(info)
+	
 	player.play_animation(&"Attack_" + str(combo_index));
 	
 func _physics_update(delta: float) -> void:

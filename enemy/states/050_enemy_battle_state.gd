@@ -10,6 +10,9 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
+	
+	_update_battle_time() #这里设置时间是因为被攻击后被动进入状态
+	
 	if target == null:
 		target = enemy.get_target_reference()
 	
@@ -24,13 +27,13 @@ func _enter() -> void:
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	if enemy.target_detection(): #当前帧还能检测到target 就更新battletime
+	if enemy.target_detected(): #当前帧还能检测到target 就更新battletime
 		_update_battle_time() #TODO 更新时间函数可以修改一下 用delta能不能行
 	if _battle_time_is_over():   #超过持续时长就切换状态
 		state_machine.change_state(&"IdleState")
 		return
 	if(enemy.is_on_floor()): #在地面
-		if (enemy.target_detection() #能检测到目标
+		if (enemy.target_detected() #能检测到目标
 		&& _distance_to_player() < enemy.attack_distance): #进入到攻击范围
 			enemy.direction = 0 #停止移动
 			enemy.set_character_velocity(Vector2(0, 0))

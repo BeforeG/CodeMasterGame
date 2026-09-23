@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bmit0iw3etflr" path="res://enemy/states/040_enemy_attack_state.gd" id="12_tortr"]
 [ext_resource type="Script" uid="uid://da1wpufftqp5q" path="res://enemy/states/050_enemy_battle_state.gd" id="13_lm50s"]
 [ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://core/component/hitbox/hit_box_component.tscn" id="15_3gkv3"]
+[ext_resource type="Script" uid="uid://bkrkn0yvsrpjy" path="res://core/base_vfx.gd" id="18_57o4x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 8.0
@@ -814,3 +815,6 @@ monitoring = false
 position = Vector2(-10, -24)
 shape = SubResource("CapsuleShape2D_g4y6t")
 debug_color = Color(0.9916528, 0, 0.26881176, 0.41960785)
+
+[node name="VFX" type="Node" parent="." unique_id=19971115]
+script = ExtResource("18_57o4x")

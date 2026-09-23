@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Character
 
 # 角色参数
-@export var max_hp: = 100
+@export var max_hp:int = 100
 # 基础移动参数
 @export_group("基础移动参数")
 @export var speed: = 300.0                   #移动速度
@@ -23,11 +23,13 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
 # 生命组件
-@onready var health_component: HealthComponent = $HealthComponent
+@onready var health: Health = $HealthComponent
 # 攻击组件
-@onready var hit_box_component: HitBox = $HitBoxComponent
+@onready var hit_box: HitBox = $HitBoxComponent
 # 受击组件
-@onready var hurt_box_component: HurtBox = $HurtBoxComponent
+@onready var hurt_box: HurtBox = $HurtBoxComponent
+# VFX组件
+@onready var vfx: BaseVFX = $VFX
 
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1               # 朝向
@@ -36,28 +38,36 @@ var direction: float = 0                # 水平方向向量
 var allow_gravity := true               # 是否允许应用重力
 
 var is_knocked: = false                 # 是否被击退
+@export var knock_back_power:Vector2 = Vector2(30, 30)#被击退的速度向量
+@export var knock_back_duration:float = 0.2 #被击退持续间
+
+@export var heavy_damage_threshold:float = 0.01  # 重击阈值
+@export var heavy_knock_back_power:Vector2 = Vector2(60, 50)#被重击的速度向量
+@export var heavy_knock_back_duration:float = 0.2 #被重击持续时间
+
+var is_invincible: = false          #是否无敌状态
 
 func _ready() -> void:
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)
+	_init_components()
 	
-	# 生命组件初始化
-	if health_component:		
-		health_component.init_health(max_hp)
-		health_component.unit_damaged.connect(_on_take_damaged)
-		health_component.unit_die.connect(_on_die)
-	
-	# 攻击组件初始化
-	if hit_box_component:
-		hit_box_component.monitoring = false    # 默认关，攻击帧才开
-		hit_box_component.monitorable = false   # Hitbox 不需要被别人检测，关掉省性能
-	
-	# 受击组件初始化
-	if hurt_box_component:
-		hurt_box_component.monitoring = false    # Hurtbox 不主动检测别人
-		hurt_box_component.monitorable = true    # 但能被 Hitbox 检测到
-		hurt_box_component.take_damaged.connect(health_component.take_damaged)
+## 初始化组件	
+func _init_components():
+	# 生命组件
+	if health:
+		health.init_health(max_hp)
+		health.damaged.connect(_on_damaged)
+		health.died.connect(_on_died)
+
+	# 攻击组件
+	if hit_box:
+		hit_box.hit.connect(_on_hit)
+
+	# 受击组件
+	if hurt_box:
+		hurt_box.hurt.connect(_on_hurt) 
 		
 func _physics_process(delta: float) -> void:
 	# 碰撞检测更新状态
@@ -101,8 +111,9 @@ func set_character_velocity(_velocity: Vector2, flip_h:bool = true) -> void:
 	set_velocity(_velocity)
 	if flip_h : _update_facing_direction()
 	
-## 延时设置击退状态	
-func _knocked_delay(knock_back: Vector2, duration: float) -> void:
+## 设置击退	
+func _knockback(knock_back: Vector2, duration: float) -> void:
+	if is_knocked: return
 	is_knocked = true
 	velocity = knock_back
 	await get_tree().create_timer(duration).timeout
@@ -131,10 +142,25 @@ func _handle_input() ->void:
 func _update_facing_direction() -> void:
 	pass
 	
-## 受伤 需要子类自行处理
-func _on_take_damaged(_hit_box:HitBox) -> void:
+# =========================================================
+# 信号回调
+# =========================================================
+
+#攻击到目标的回调函数
+func _on_hit(_hurtbox: HurtBox) -> void:
+	# 命中反馈
+	# 比如 hitstop、音效
 	pass
-	
-## 死亡 需要子类自行处理
-func _on_die() -> void:
+
+#被攻击到，伤害还未生效
+func _on_hurt(_info: DamageInfo) -> void:
+	#逻辑决策
+	pass
+
+#伤害已经生效
+func _on_damaged(_info: DamageInfo) -> void:
+	#视觉/音效反馈
+	pass
+
+func _on_died(_info: DamageInfo) -> void:
 	pass
