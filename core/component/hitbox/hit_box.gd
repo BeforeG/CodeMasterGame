@@ -13,17 +13,17 @@ func _ready():
 	visible = false
 	area_entered.connect(_on_area_entered)
 
-# 设置本次攻击的 DamageInfo
+# 设置本次攻击的 DamageInfo 状态机中的 攻击状态 在enter方法中调用
 func set_damage_info(info: DamageInfo):
 	damage_info = info
 
-# 动画调用：开判定
+# 动画帧调用：开判定
 func activate():
 	hit_targets.clear()
 	monitoring = true
 	visible = true
 
-# 动画调用：关判定
+# 动画帧调用：关判定
 func deactivate():
 	monitoring = false
 	visible = false

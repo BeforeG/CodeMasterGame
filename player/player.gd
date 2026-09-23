@@ -68,7 +68,7 @@ func _handle_input() ->void:
 	#判断当前帧
 	jump_pressed = Input.is_action_just_pressed(&"Jump")
 	dash_pressed = Input.is_action_just_pressed(&"Dash") 
-	attack_pressed = Input.is_action_just_pressed(&"Attack") 
+	attack_pressed = Input.is_action_pressed(&"Attack") 
 	#判断持续按压
 	down_pressed = Input.is_action_pressed(&"Down") #持续下降
 
