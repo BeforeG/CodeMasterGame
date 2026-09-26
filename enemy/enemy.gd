@@ -19,9 +19,18 @@ var target_name:StringName = &"Player"    #用来判断目标实体对象
 @export var min_retret_distance:float = 30     #最小后撤距离防止重叠攻击不到
 @export var retret_velocity:Vector2 = Vector2(80,50) #后撤速度向量
 
+@onready var label: Label = $Label
+
+@export var stunned_duration:float = 1                #击晕时间
+@export var stunned_velocity:Vector2 = Vector2(80,50) #击晕速度向量
+var can_be_stunned:bool = false                        #可以被击晕
+
 func _ready() -> void:
 	super()
 	direction = 1 if randi() % 10 > 5 else -1
+	
+	if label:
+		label.text = "1" if can_be_stunned else "0"
 
 func _physics_process(delta: float) -> void:
 	super(delta)
@@ -36,6 +45,11 @@ func get_target_reference() -> Object:
 	if target == null && target_detected():
 		target = target_ray_cast.get_collider() as Player	
 	return target	
+	
+#可以被反击的窗口控制
+func enable_counter_window(enable:bool) -> void:
+	can_be_stunned = enable
+	label.text = "1" if can_be_stunned else "0"
 
 #override
 func _collision_detection() -> void:
@@ -52,20 +66,20 @@ func _update_facing_direction() ->void:
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
 			hit_box.scale.x *= -1
-			
-# =========================================================
-# 信号回调
-# =========================================================
 
+#region	信号回调
 #override
 func _on_hit(_hurtbox: HurtBox) -> void:
 	# 命中反馈
 	# 比如 hitstop、音效
-	pass
+	super(_hurtbox)
+
+func _on_counter(_hurtbox: HurtBox) -> void:
+	super(_hurtbox)
 
 #override
 func _on_hurt(_info: DamageInfo) -> void:
-	print("enemy_on_hurt:", _info)
+	super(_info)
 	# 1. 无敌检查
 	if is_invincible: return
 	# 2. 扣血
@@ -73,7 +87,7 @@ func _on_hurt(_info: DamageInfo) -> void:
 
 #override
 func _on_damaged(_info: DamageInfo) -> void:
-	print("enemy_on_damaged:", _info)
+	super(_info)
 	#被攻击后设置目标对象
 	if target_name == _info.attacker.name:
 		target = _info.attacker
@@ -83,6 +97,14 @@ func _on_damaged(_info: DamageInfo) -> void:
 	state_machine.change_state(&"BattleState")
 
 #override
+func _on_stunned(_counter_box: CounterBox) -> void:
+	super(_counter_box)
+	state_machine.change_state(&"StunnedState")
+
+#override
 func _on_died(_info: DamageInfo) -> void:
+	super(_info)
+	hit_box.deactivate()
+	hurt_box.set_invincible(true)
 	state_machine.change_state(&"DieState")			
-			
+#endregion			

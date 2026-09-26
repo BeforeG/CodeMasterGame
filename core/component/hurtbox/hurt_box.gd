@@ -6,6 +6,7 @@ extends Area2D
 ## 不扣血、不切状态，只负责"被打了"和"无敌开关"。
 
 signal hurt(info: DamageInfo)          # 收到伤害
+signal stunned(counter_box: CounterBox)        # 被弹反
 
 # ===== 无敌 =====
 var is_invincible := false
@@ -19,11 +20,16 @@ func take_hit(info: DamageInfo) -> void:
 	if is_invincible and not info.ignore_invincible:
 		return
 	hurt.emit(info)
+	
+func take_counter(counter_box:CounterBox) -> void:
+	stunned.emit(counter_box)
 
 # ===== 无敌开关 =====
 func set_invincible(v: bool) -> void:
 	is_invincible = v
-	monitorable = not v                # 无敌时别人检测不到
+	visible = not v 
+	set_deferred("monitorable", not v)  # 延迟到物理帧安全时机执行
+				
 
 
 #废弃

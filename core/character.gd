@@ -26,6 +26,8 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var health: Health = $HealthComponent
 # 攻击组件
 @onready var hit_box: HitBox = $HitBoxComponent
+# 反击组件
+@onready var counter_box: CounterBox
 # 受击组件
 @onready var hurt_box: HurtBox = $HurtBoxComponent
 # VFX组件
@@ -60,14 +62,17 @@ func _init_components():
 		health.init_health(max_hp)
 		health.damaged.connect(_on_damaged)
 		health.died.connect(_on_died)
-
 	# 攻击组件
 	if hit_box:
 		hit_box.hit.connect(_on_hit)
-
 	# 受击组件
 	if hurt_box:
 		hurt_box.hurt.connect(_on_hurt) 
+		hurt_box.stunned.connect(_on_stunned)
+	#	
+	counter_box = get_node_or_null("CounterComponent") as CounterBox
+	if counter_box:
+		counter_box.counter.connect(_on_counter)
 		
 func _physics_process(delta: float) -> void:
 	# 碰撞检测更新状态
@@ -151,6 +156,9 @@ func _on_hit(_hurtbox: HurtBox) -> void:
 	# 命中反馈
 	# 比如 hitstop、音效
 	pass
+	
+func _on_counter(_hurtbox: HurtBox) -> void:
+	pass
 
 #被攻击到，伤害还未生效
 func _on_hurt(_info: DamageInfo) -> void:
@@ -161,6 +169,11 @@ func _on_hurt(_info: DamageInfo) -> void:
 func _on_damaged(_info: DamageInfo) -> void:
 	#视觉/音效反馈
 	pass
+
+func _on_stunned(_counter_box: CounterBox) -> void:
+	pass
+	
+
 
 func _on_died(_info: DamageInfo) -> void:
 	pass

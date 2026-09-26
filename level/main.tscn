@@ -127,27 +127,153 @@ position = Vector2(200, 152)
 
 [node name="Skeleton" parent="." unique_id=459143825 instance=ExtResource("8_j70lj")]
 position = Vector2(2526, -11)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton2" parent="." unique_id=966145435 instance=ExtResource("8_j70lj")]
 position = Vector2(2084, 42)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton3" parent="." unique_id=153862428 instance=ExtResource("8_j70lj")]
 position = Vector2(464, 76)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton4" parent="." unique_id=1187231270 instance=ExtResource("8_j70lj")]
 position = Vector2(829, -24)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton5" parent="." unique_id=1934005144 instance=ExtResource("8_j70lj")]
 position = Vector2(1178, 123)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton6" parent="." unique_id=746785381 instance=ExtResource("8_j70lj")]
 position = Vector2(1543, 3)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton7" parent="." unique_id=1646179077 instance=ExtResource("8_j70lj")]
 position = Vector2(2323, 49)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton8" parent="." unique_id=531366805 instance=ExtResource("8_j70lj")]
 position = Vector2(1883, -101)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 
 [node name="Skeleton9" parent="." unique_id=1362954467 instance=ExtResource("8_j70lj")]
 position = Vector2(126, 12)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+max_hp = null
+max_fall_speed = null
+friction = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null

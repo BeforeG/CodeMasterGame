@@ -11,6 +11,7 @@ func _enter() -> void:
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
+	
 	if animation_finished:
 		state_machine.change_state(&"BattleState")
 

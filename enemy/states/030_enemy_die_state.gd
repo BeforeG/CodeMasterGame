@@ -5,6 +5,7 @@ func _ready() -> void:
 	super()
 	
 func _enter() -> void:
+	state_machine.can_change_state = false
 	enemy.play_animation(&"Die")
 	enemy.set_physics_process(false)
 

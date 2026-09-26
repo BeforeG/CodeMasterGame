@@ -9,6 +9,9 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
+	if player.counter_attack_pressed:
+		state_machine.change_state(&"CounterAttackState")
+		return
 	if not player.is_on_floor() && player.velocity.y <= 0:
 		state_machine.change_state(&"FallState")
 		return
@@ -16,7 +19,8 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"JumpState")
 		return	
 	if player.attack_pressed:
-		state_machine.change_state(&"AttackState")
+		state_machine.change_state(&"AttackState")	
+		return	
 
 
 func _exit() -> void:

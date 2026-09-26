@@ -20,12 +20,12 @@ func set_damage_info(info: DamageInfo):
 # 动画帧调用：开判定
 func activate():
 	hit_targets.clear()
-	monitoring = true
+	set_deferred("monitoring", true)
 	visible = true
 
 # 动画帧调用：关判定
 func deactivate():
-	monitoring = false
+	set_deferred("monitoring", false)
 	visible = false
 
 func _on_area_entered(area: Area2D):
@@ -36,7 +36,9 @@ func _try_hit(hurtbox: HurtBox):
 	if damage_info == null:
 		return
 	var target = hurtbox.owner
-	if target == null or target in hit_targets:
+	if (target == null 
+	  || target in hit_targets
+	  || not hurtbox.has_method("take_hit")):
 		return
 	hit_targets.append(target)
 

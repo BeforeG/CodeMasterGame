@@ -6,6 +6,8 @@ class_name StateMachine
 var current_state:BaseState = null
 ## 上一个状态
 var pre_state_name: StringName = &""
+## 状态机可以切换状态
+var can_change_state:bool = true 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED  #禁用process
@@ -32,6 +34,7 @@ func physics_process(delta: float) -> void:
 		current_state.physics_update(delta)
 	
 func change_state(target_state_name:String) -> void:
+	if not can_change_state: return #保护状态保证状态不会切换
 	var target_state = get_node(target_state_name)
 	if not target_state:
 		return

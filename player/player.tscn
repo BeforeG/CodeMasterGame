@@ -12,10 +12,12 @@
 [ext_resource type="Script" uid="uid://cf4kwru0tp778" path="res://player/states/013_player_wall_jump_state.gd" id="10_8t03j"]
 [ext_resource type="Script" uid="uid://d00u4t7if8hrc" path="res://player/states/030_player_attack_state.gd" id="11_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://core/component/hitbox/hit_box_component.tscn" id="12_ebec5"]
-[ext_resource type="Script" uid="uid://cfbrxbgfo6xkd" path="res://player/states/050_player_jumpattack_state.gd" id="12_yllr7"]
+[ext_resource type="Script" uid="uid://cfbrxbgfo6xkd" path="res://player/states/050_player_jump_attack_state.gd" id="12_yllr7"]
+[ext_resource type="Script" uid="uid://cplekl7hj3tr6" path="res://player/states/070_player_counter_attack_state.gd" id="13_tqiix"]
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://core/component/health/health_component.tscn" id="13_wodsf"]
 [ext_resource type="PackedScene" uid="uid://dgn3mb78rct8s" path="res://core/component/hurtbox/hurt_box_component.tscn" id="14_kb6p2"]
 [ext_resource type="Script" uid="uid://bkrkn0yvsrpjy" path="res://core/base_vfx.gd" id="16_32hag"]
+[ext_resource type="PackedScene" uid="uid://bkv58tscq6u35" path="res://core/component/counter/counter_box_component.tscn" id="16_e7oew"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 14.0
@@ -30,6 +32,12 @@ animation = &"Attack_2"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e7oew"]
 animation = &"Attack_3"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g4c7l"]
+animation = &"Counter_Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_knn7v"]
+animation = &"Counter_Attack_Performed"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c35mf"]
 animation = &"Dash"
 
@@ -43,10 +51,10 @@ animation = &"Idle"
 animation = &"Jump"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x7c3f"]
-animation = &"Jump_Attack_End"
+animation = &"Jump_Attack"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bjvpn"]
-animation = &"Jump_Attack_Start"
+animation = &"Jump_Attack_Performed"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_32hag"]
 animation = &"Run"
@@ -61,7 +69,9 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wodsf"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_32hag"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s7qer"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7pqkx"]
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g4y6t"]
 states/Attack_1/node = SubResource("AnimationNodeAnimation_wodsf")
@@ -70,26 +80,30 @@ states/Attack_2/node = SubResource("AnimationNodeAnimation_tqiix")
 states/Attack_2/position = Vector2(503.72723, 166)
 states/Attack_3/node = SubResource("AnimationNodeAnimation_e7oew")
 states/Attack_3/position = Vector2(503.72723, 241)
+states/Counter_Attack/node = SubResource("AnimationNodeAnimation_g4c7l")
+states/Counter_Attack/position = Vector2(530.0036, 412.0326)
+states/Counter_Attack_Performed/node = SubResource("AnimationNodeAnimation_knn7v")
+states/Counter_Attack_Performed/position = Vector2(873.00366, 412.0326)
 states/Dash/node = SubResource("AnimationNodeAnimation_c35mf")
-states/Dash/position = Vector2(293.72723, 476)
+states/Dash/position = Vector2(389, -19)
 states/End/position = Vector2(1118, 157)
 states/Fall/node = SubResource("AnimationNodeAnimation_yllr7")
-states/Fall/position = Vector2(300.72723, 280)
+states/Fall/position = Vector2(293.72723, 423)
 states/Idle/node = SubResource("AnimationNodeAnimation_kb6p2")
 states/Idle/position = Vector2(293.72723, 100)
 states/Jump/node = SubResource("AnimationNodeAnimation_65viv")
-states/Jump/position = Vector2(142.72723, 280)
-states/Jump_Attack_End/node = SubResource("AnimationNodeAnimation_x7c3f")
-states/Jump_Attack_End/position = Vector2(807.7273, 355)
-states/Jump_Attack_Start/node = SubResource("AnimationNodeAnimation_bjvpn")
-states/Jump_Attack_Start/position = Vector2(556.72723, 355)
+states/Jump/position = Vector2(124.727234, 423)
+states/Jump_Attack/node = SubResource("AnimationNodeAnimation_x7c3f")
+states/Jump_Attack/position = Vector2(522.0036, 329)
+states/Jump_Attack_Performed/node = SubResource("AnimationNodeAnimation_bjvpn")
+states/Jump_Attack_Performed/position = Vector2(823.0036, 329)
 states/Run/node = SubResource("AnimationNodeAnimation_32hag")
 states/Run/position = Vector2(293.72723, 210)
 states/Start/position = Vector2(74, 100)
 states/Wall/node = SubResource("AnimationNodeAnimation_s7qer")
-states/Wall/position = Vector2(293.72723, 378)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_yllr7"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_kb6p2"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_wodsf"), "Jump_Attack_Start", "Jump_Attack_End", SubResource("AnimationNodeStateMachineTransition_32hag")]
-graph_offset = Vector2(-135.27275, 0)
+states/Wall/position = Vector2(293.72723, 307)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_yllr7"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_kb6p2"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_wodsf"), "Jump_Attack", "Jump_Attack_Performed", SubResource("AnimationNodeStateMachineTransition_s7qer"), "Counter_Attack", "Counter_Attack_Performed", SubResource("AnimationNodeStateMachineTransition_7pqkx")]
+graph_offset = Vector2(-97.9964, 166.92905)
 
 [sub_resource type="Animation" id="Animation_boad6"]
 resource_name = "Attack_1"
@@ -235,6 +249,85 @@ tracks/2/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_32hag"]
+resource_name = "Counter_Attack"
+length = 0.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [22, 22]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CounterComponent")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"activate"
+}, {
+"args": [],
+"method": &"deactivate"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_tqiix"]
+resource_name = "Counter_Attack_Performed"
+length = 0.21428572
+step = 0.0714
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.071428575, 0.14285715, 0.21428572),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [22, 23, 23, 23]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StateMachine/CounterAttackState")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.21428572),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"set_animation_finished"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CounterComponent")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"deactivate"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_g6k8r"]
 resource_name = "Dash"
 length = 0.6
@@ -305,8 +398,25 @@ tracks/0/keys = {
 "values": [41, 42, 43, 44]
 }
 
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "Jump_Attack"
+length = 0.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [77, 78]
+}
+
 [sub_resource type="Animation" id="Animation_ebec5"]
-resource_name = "Jump_Attack_End"
+resource_name = "Jump_Attack_Performed"
 length = 0.5714286
 step = 0.15
 tracks/0/type = "value"
@@ -334,23 +444,6 @@ tracks/1/keys = {
 "args": [],
 "method": &"set_animation_finished"
 }]
-}
-
-[sub_resource type="Animation" id="Animation_2ieo8"]
-resource_name = "Jump_Attack_Start"
-length = 0.2
-step = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [77, 78]
 }
 
 [sub_resource type="Animation" id="Animation_g1dw6"]
@@ -409,12 +502,14 @@ _data = {
 &"Attack_1": SubResource("Animation_boad6"),
 &"Attack_2": SubResource("Animation_rgyib"),
 &"Attack_3": SubResource("Animation_hg6s5"),
+&"Counter_Attack": SubResource("Animation_32hag"),
+&"Counter_Attack_Performed": SubResource("Animation_tqiix"),
 &"Dash": SubResource("Animation_g6k8r"),
 &"Fall": SubResource("Animation_rkbax"),
 &"Idle": SubResource("Animation_oul6g"),
 &"Jump": SubResource("Animation_yw30f"),
-&"Jump_Attack_End": SubResource("Animation_ebec5"),
-&"Jump_Attack_Start": SubResource("Animation_2ieo8"),
+&"Jump_Attack": SubResource("Animation_2ieo8"),
+&"Jump_Attack_Performed": SubResource("Animation_ebec5"),
 &"RESET": SubResource("Animation_g1dw6"),
 &"Run": SubResource("Animation_qjkh3"),
 &"Wall": SubResource("Animation_8t03j")
@@ -422,6 +517,9 @@ _data = {
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4bu10"]
 radius = 39.012817
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4y6t"]
+radius = 24.020824
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4y6t"]
 radius = 11.0
@@ -492,6 +590,9 @@ script = ExtResource("11_2ieo8")
 [node name="JumpAttackState" type="Node" parent="StateMachine" unique_id=919338044]
 script = ExtResource("12_yllr7")
 
+[node name="CounterAttackState" type="Node" parent="StateMachine" unique_id=900121744]
+script = ExtResource("13_tqiix")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1080588226]
 offset = Vector2(0, -100)
 process_callback = 0
@@ -502,7 +603,6 @@ drag_right_margin = 0.3
 [node name="HealthComponent" parent="." unique_id=990915196 instance=ExtResource("13_wodsf")]
 
 [node name="HitBoxComponent" parent="." unique_id=2049188521 instance=ExtResource("12_ebec5")]
-visible = false
 collision_layer = 8
 collision_mask = 64
 monitoring = false
@@ -512,6 +612,15 @@ monitorable = false
 position = Vector2(53, -38)
 shape = SubResource("CircleShape2D_4bu10")
 debug_color = Color(0.14730701, 0.51945204, 0.99999994, 0.41960785)
+
+[node name="CounterComponent" parent="." unique_id=436504902 instance=ExtResource("16_e7oew")]
+collision_layer = 8
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CounterComponent" unique_id=1393816224]
+position = Vector2(24, -32)
+shape = SubResource("CircleShape2D_g4y6t")
+debug_color = Color(0, 0, 0.69803923, 0.41960785)
 
 [node name="HurtBoxComponent" parent="." unique_id=245693059 instance=ExtResource("14_kb6p2")]
 collision_layer = 16

@@ -6,25 +6,27 @@ class_name Player
 @export_group("Movement")
 @export var can_turn_in_air: = true     #空中是否能变向
 @export var jump_velocity: = 450.0      #起跳速度
-@export var jump_cut_height := 0.5      #跳跃高度控制系数
-@export var coyote_time := 0.1          #土狼时间窗口
-@export var air_friction := 100.0       #空中阻力（每秒减多少速度）
+@export var jump_cut_height: = 0.5      #跳跃高度控制系数
+@export var coyote_time: = 0.1          #土狼时间窗口
+@export var air_friction: = 100.0       #空中阻力（每秒减多少速度）
 @export var air_acceleration: = 20000            #空中变向加速度
 
-@export var dash_speed := 600.0         #冲刺速度
-@export var dash_cooldown_time := 0.1   #冲刺冷却时间
-@export var dash_duration := 0.3        #冲刺持续时长
+@export var dash_speed: = 600.0         #冲刺速度
+@export var dash_cooldown_time: = 0.1   #冲刺冷却时间
+@export var dash_duration: = 0.3        #冲刺持续时长
 
 @export var wall_slide_speed: = 250.0   # 墙上下滑速度
-@export var wall_friction := 250.0      # 墙面阻力（每秒减多少速度）
+@export var wall_friction: = 250.0      # 墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity: = Vector2(200.0, 400.0) #墙上起跳速度
 
-@export var attack_velocity = [Vector2(50, 50), Vector2(0, 0), Vector2(50, 150)] #角色攻击速度向量
-@export var attack_velocity_duration = 0.3 #角色攻击初速度持续时间
+@export var attack_velocity: = [Vector2(50, 50), Vector2(0, 0), Vector2(50, 150)] #角色攻击速度向量
+@export var attack_velocity_duration: = 0.3 #角色攻击初速度持续时间
 @export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
-var combo_reset_timer := combo_reset_time #连击计时器 
+var combo_reset_timer: = combo_reset_time #连击计时器 
 
-@export var jump_attack_velocity = Vector2(200, 100)  #角色跳跃攻击速度向量 
+@export var jump_attack_velocity: = Vector2(200, 100)  #角色跳跃攻击速度向量 
+
+@export var counter_attack_duration: = 0.2  #弹反状态持续时间
 
 # 角色状态
 var can_double_jump: = true
@@ -32,10 +34,11 @@ var jump_pressed: = false
 var dash_pressed: = false
 var down_pressed: = false
 var attack_pressed: = false
+var counter_attack_pressed: = false
 
 var facingRight: = true  #角色初始是否朝右
 
-var dash_cooldown_timer := 0.0
+var dash_cooldown_timer: = 0.0
 
 var wall_detected: = false
 
@@ -68,8 +71,9 @@ func _handle_input() ->void:
 	#判断当前帧
 	jump_pressed = Input.is_action_just_pressed(&"Jump")
 	dash_pressed = Input.is_action_just_pressed(&"Dash") 
-	attack_pressed = Input.is_action_pressed(&"Attack") 
+	counter_attack_pressed = Input.is_action_just_pressed(&"CounterAttack") 
 	#判断持续按压
+	attack_pressed = Input.is_action_pressed(&"Attack") 
 	down_pressed = Input.is_action_pressed(&"Down") #持续下降
 
 #override	
@@ -82,6 +86,7 @@ func _update_facing_direction() -> void:
 			up_raycast.target_position.x *= -1
 			down_raycast.target_position.x *= -1
 			hit_box.scale.x *= -1
+			counter_box.scale.x *= -1
 
 #override
 func _on_take_damaged(_hit_box:HitBox) -> void:
@@ -96,19 +101,28 @@ func _on_take_damaged(_hit_box:HitBox) -> void:
 
 #攻击到目标的回调函数
 func _on_hit(_hurtbox: HurtBox) -> void:
-	print("player_on_hit:", _hurtbox)
+	super(_hurtbox)
+	#print("player_on_hit:", _hurtbox)
 	# 命中反馈
 	# 比如 hitstop、音效
 	pass
-
+	
+func _on_counter(_hurtbox: HurtBox) -> void:
+	print( "_hurtbox:", _hurtbox, " name:",state_machine.current_state.name)
+	if state_machine.current_state.name == "CounterAttackState":
+		state_machine.current_state.counter_successed = true
+	
 #被攻击到，伤害还未生效
 func _on_hurt(_info: DamageInfo) -> void:
 	#逻辑决策
-	pass
+	super(_info)
 
 #伤害已经生效
 func _on_damaged(_info: DamageInfo) -> void:
 	#视觉/音效反馈
+	super(_info)
+
+func _on_stunned(_counter_box: CounterBox) -> void:
 	pass
 
 func _on_died(_info: DamageInfo) -> void:
