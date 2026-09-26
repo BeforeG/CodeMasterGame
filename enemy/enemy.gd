@@ -21,8 +21,8 @@ var target_name:StringName = &"Player"    #用来判断目标实体对象
 
 @onready var label: Label = $Label
 
-@export var stunned_duration:float = 1                #击晕时间
-@export var stunned_velocity:Vector2 = Vector2(80,50) #击晕速度向量
+@export var stunned_duration:float = 0.5                #击晕时间
+@export var stunned_velocity:Vector2 = Vector2(400,200) #击晕速度向量
 var can_be_stunned:bool = false                        #可以被击晕
 
 func _ready() -> void:
