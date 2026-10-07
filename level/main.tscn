@@ -9,6 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://buvumtv77n65g" path="res://assets/background/Grass_background_2.png" id="5_j70lj"]
 [ext_resource type="PackedScene" uid="uid://cuy8vd4vrdeu" path="res://enemy/skeleon/skeleton.tscn" id="8_j70lj"]
 [ext_resource type="Texture2D" uid="uid://bwddefeirpjs2" path="res://assets/background/brush.png" id="9_ry1g7"]
+[ext_resource type="Shader" uid="uid://cor0ystywrnd8" path="res://shader/crt.gdshader" id="10_tdkxd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_htemk"]
+shader = ExtResource("10_tdkxd")
+shader_parameter/virtual_resolution = Vector2(320, 180)
+shader_parameter/scan_line_amount = 0.5
+shader_parameter/warp_amount = 0.05
+shader_parameter/vignette_amount = 0.5
+shader_parameter/vignette_intensity = 0.3
+shader_parameter/brightness_boost = 1.2
 
 [node name="main" type="Node2D" unique_id=871139879]
 
@@ -277,3 +287,13 @@ knock_back_duration = null
 heavy_damage_threshold = null
 heavy_knock_back_power = null
 heavy_knock_back_duration = null
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=982614491]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1629918765]
+material = SubResource("ShaderMaterial_htemk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
