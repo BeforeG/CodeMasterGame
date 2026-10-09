@@ -127,7 +127,7 @@ func _set_time_scale(v: float):
 	
 #被攻击到，伤害还未生效
 func _on_hurt(_info: DamageInfo) -> void:
-	#逻辑决策
+	#逻辑决策受伤逻辑
 	super(_info)
 
 #伤害已经生效
