@@ -108,9 +108,22 @@ func _on_hit(_hurtbox: HurtBox) -> void:
 	pass
 	
 func _on_counter(_hurtbox: HurtBox) -> void:
-	print( "_hurtbox:", _hurtbox, " name:",state_machine.current_state.name)
+
+	#缓动 TODO
+	#var tween = create_tween()
+	#var _default_scale := 1.0
+	#var duration: float = 1
+	#var target_scale: float = 0.3
+	#var ease_time: float = 0.1
+	#tween.tween_method(_set_time_scale, Engine.time_scale, target_scale, ease_time)
+	#tween.tween_interval(duration)
+	#tween.tween_method(_set_time_scale, target_scale, _default_scale, ease_time)
+	
 	if state_machine.current_state.name == "CounterAttackState":
 		state_machine.current_state.counter_successed = true
+
+func _set_time_scale(v: float):
+	Engine.time_scale = v		
 	
 #被攻击到，伤害还未生效
 func _on_hurt(_info: DamageInfo) -> void:

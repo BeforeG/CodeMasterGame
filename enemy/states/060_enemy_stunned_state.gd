@@ -21,7 +21,7 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	stunned_timer -= delta
-	if stunned_timer < 0:
+	if stunned_timer < 0 and enemy.is_on_floor() :
 		state_machine.change_state(&"IdleState")
 
 func _exit() -> void:
