@@ -289,6 +289,7 @@ heavy_knock_back_power = null
 heavy_knock_back_duration = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=982614491]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1629918765]
 material = SubResource("ShaderMaterial_htemk")

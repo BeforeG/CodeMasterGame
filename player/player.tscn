@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://core/component/health/health_component.tscn" id="13_wodsf"]
 [ext_resource type="PackedScene" uid="uid://dgn3mb78rct8s" path="res://core/component/hurtbox/hurt_box_component.tscn" id="14_kb6p2"]
 [ext_resource type="Script" uid="uid://bkrkn0yvsrpjy" path="res://core/base_vfx.gd" id="16_32hag"]
-[ext_resource type="PackedScene" uid="uid://bkv58tscq6u35" path="res://core/component/counter/counter_box_component.tscn" id="16_e7oew"]
+[ext_resource type="PackedScene" uid="uid://bkv58tscq6u35" path="res://core/component/counterbox/counter_box_component.tscn" id="16_e7oew"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 14.0
