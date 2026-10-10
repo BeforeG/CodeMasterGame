@@ -114,6 +114,7 @@ func set_character_velocity(_velocity: Vector2, flip_h:bool = true) -> void:
 	if is_knocked: #如果被击退不设置速度
 		return
 	set_velocity(_velocity)
+	
 	if flip_h : _update_facing_direction()
 	
 ## 设置击退	

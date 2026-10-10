@@ -57,7 +57,7 @@ func _update_animation_parameters() -> void:
 #根据目标位置计算方向
 #func _direction_to_target() -> int:
 	#if target == null:
-		#return 0;
+		#return 0
 	#else:
 		#return 1 if target.global_position.x > enemy.global_position.x else -1
 		

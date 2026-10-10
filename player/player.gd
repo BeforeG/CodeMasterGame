@@ -3,44 +3,50 @@ class_name Player
 
 # 角色参数设置
 # 基础移动参数
-@export_group("Movement")
+@export_group("控制参数")
 @export var can_turn_in_air: = true     #空中是否能变向
 @export var jump_velocity: = 450.0      #起跳速度
 @export var jump_cut_height: = 0.5      #跳跃高度控制系数
-@export var coyote_time: = 0.1          #土狼时间窗口
-@export var air_friction: = 100.0       #空中阻力（每秒减多少速度）
-@export var air_acceleration: = 20000            #空中变向加速度
+
+@export var coyote_time: = 0.15          #土狼时间窗口
+@export var jump_buffer_time := 0.15     #跳跃缓冲
+
+@export var air_friction: = 150.0       #空中阻力（每秒减多少速度）
+@export var air_acceleration: = 20000.0       #空中变向加速度
 
 @export var dash_speed: = 600.0         #冲刺速度
 @export var dash_cooldown_time: = 0.1   #冲刺冷却时间
 @export var dash_duration: = 0.3        #冲刺持续时长
 
-@export var wall_slide_speed: = 250.0   # 墙上下滑速度
-@export var wall_friction: = 250.0      # 墙面阻力（每秒减多少速度）
-@export var wall_jump_velocity: = Vector2(200.0, 400.0) #墙上起跳速度
+@export var wall_slide_speed: = 250.0   #墙上下滑速度
+@export var wall_friction: = 1500.0      #墙面阻力（每秒减多少速度）
+@export var wall_jump_velocity: = Vector2(speed, jump_velocity) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
+@export var wall_jump_cooldown: = 0.3  #离墙锁定输入冷却时间
 
+@export_group("攻击参数")
 @export var attack_velocity: = [Vector2(50, 50), Vector2(0, 0), Vector2(50, 150)] #角色攻击速度向量
 @export var attack_velocity_duration: = 0.3 #角色攻击初速度持续时间
 @export var combo_reset_time: = 0.8    #攻击间隔超过此值将不能连击
-var combo_reset_timer: = combo_reset_time #连击计时器 
-
-@export var jump_attack_velocity: = Vector2(200, 100)  #角色跳跃攻击速度向量 
-
+@export var jump_attack_velocity: = Vector2(200, 100)  #角色下落攻击速度向量 
 @export var counter_attack_duration: = 0.2  #弹反状态持续时间
 
 # 角色状态
-var can_double_jump: = true
-var jump_pressed: = false
-var dash_pressed: = false
-var down_pressed: = false
-var attack_pressed: = false
-var counter_attack_pressed: = false
+#var can_double_jump:bool = true #TODO 连跳
+var jump_pressed:bool = false
+var dash_pressed:bool = false
+var down_pressed:bool = false
+var attack_pressed:bool = false
+var counter_attack_pressed:bool = false
 
-var facingRight: = true  #角色初始是否朝右
+var _coyote_timer:float = 0.0            #土狼时间计时器
+var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
+var dash_cooldown_timer:float = 0.0      #冲刺冷却计时器 状态机负责重置
+var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
+var combo_reset_timer:float = 0.0        #连击计时器  状态机负责重置
 
-var dash_cooldown_timer: = 0.0
-
-var wall_detected: = false
+var wall_detected:bool = false
+var can_move: bool = true	
+var can_wall_jump: bool = false
 
 @onready var up_raycast: RayCast2D = %UpRayCast
 @onready var down_raycast: RayCast2D = %DownRayCast
@@ -49,27 +55,82 @@ func _ready() -> void:
 	super()
 
 func _physics_process(delta: float) -> void:
-	dash_cooldown_timer -= delta   #冲刺cd计时器计时
-	combo_reset_timer -= delta     #连击计时器计时
+	# 更新player特有的计数器
+	_update_timer(delta)
 	super(delta)
+	
+	
+func _update_timer(delta: float) -> void:
+	# 1. 更新土狼计时器
+	if is_on_floor():
+		_coyote_timer = coyote_time
+	else:
+		_coyote_timer -= delta
+		if _coyote_timer < 0:
+			_coyote_timer = 0
+
+	# 2. 更新跳跃缓冲计时器
+	#if Input.is_action_just_pressed(&"Jump"): 
+	if jump_pressed:
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer -= delta
+		if _jump_buffer_timer < 0:
+			_jump_buffer_timer = 0
+			
+	# 3. 更新冲刺cd计时器	
+	if dash_cooldown_timer > 0:
+		dash_cooldown_timer -= delta
+	
+	# 4. 更新连击计时器
+	if combo_reset_timer > 0:
+		combo_reset_timer -= delta 
+	
+	# 5. 更新离墙锁定输入计时器
+	if wall_jump_cooldown_timer > 0:
+		wall_jump_cooldown_timer -= delta 
 	
 #是否可以使用连击
 func can_combo() -> bool:
 	return combo_reset_timer > 0
 
+#设置是否可以移动	
+func set_can_move(value:bool) -> void:
+	can_move  = value
+	if not value:
+		velocity.x = 0     # 锁定移动时立刻清空水平速度
+		
+#设置是否可以在墙上跳跃 用来起跳动画
+func set_can_wall_jump(value:bool) -> void:	
+	can_wall_jump  = value
+
 #是否可以冲刺
 func can_dash() -> bool:
-	return (dash_cooldown_timer <= 0.0) && (not wall_detected) && (not state_machine.current_state.name == "DashState")
-	
+	return ((dash_cooldown_timer <= 0.0) 
+		and (not wall_detected) 
+		and (not state_machine.current_state.name == "DashState"))
+
+#可以跳跃	
+func can_jump() -> bool:
+	return is_on_floor() or _coyote_timer > 0
+
+#想要跳跃
+func wants_to_jump() -> bool:
+	return _jump_buffer_timer > 0	
+
 #override
 func _collision_detection() -> void:
-	wall_detected = up_raycast.is_colliding() && down_raycast.is_colliding()
+	wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
 	
 #override
 func _handle_input() ->void:
-	direction = Input.get_axis(&"Left", &"Right")
+	if not can_move or wall_jump_cooldown_timer > 0: 
+		direction = 0
+		jump_pressed = false
+	else:
+		direction = Input.get_axis(&"Left", &"Right")
+		jump_pressed = Input.is_action_just_pressed(&"Jump")
 	#判断当前帧
-	jump_pressed = Input.is_action_just_pressed(&"Jump")
 	dash_pressed = Input.is_action_just_pressed(&"Dash") 
 	counter_attack_pressed = Input.is_action_just_pressed(&"CounterAttack") 
 	#判断持续按压

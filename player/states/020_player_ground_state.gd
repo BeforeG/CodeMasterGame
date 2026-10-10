@@ -15,7 +15,7 @@ func _physics_update(delta: float) -> void:
 	if not player.is_on_floor() && player.velocity.y <= 0:
 		state_machine.change_state(&"FallState")
 		return
-	if player.jump_pressed:
+	if player.can_jump() and player.wants_to_jump():
 		state_machine.change_state(&"JumpState")
 		return	
 	if player.attack_pressed:

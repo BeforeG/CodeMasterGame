@@ -6,9 +6,10 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
+	if state_machine.pre_state_name == "WallState": #如果是从墙上下滑，需要翻转
+		player.set_character_velocity(Vector2(-player.facing_direction,0))
 	player.set_character_velocity(Vector2(0,0))
-	player.play_animation(&"Idle")
-
+		
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
@@ -18,7 +19,8 @@ func _physics_update(delta: float) -> void:
 		player.set_character_velocity(Vector2(
 			player.direction * player.speed,
 			player.velocity.y))
-		state_machine.change_state(&"RunState");
-	
+		state_machine.change_state(&"RunState")
+		
+
 func _exit() -> void:
 	super()

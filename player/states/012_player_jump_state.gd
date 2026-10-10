@@ -7,9 +7,10 @@ func _ready() -> void:
 func _enter() -> void:
 	super()
 	player.set_character_velocity(Vector2(
-			player.velocity.x,
-		   -player.jump_velocity))
-	player.play_animation(&"Jump")
+		player.direction * player.speed if player.direction != 0 else 0.0,
+		-player.jump_velocity))
+
+	#player.play_animation(&"Air")
 
 func _physics_update(delta: float) -> void:
 	super(delta)

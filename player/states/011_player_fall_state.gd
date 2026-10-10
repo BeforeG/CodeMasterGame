@@ -6,7 +6,7 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	player.play_animation(&"Fall")
+	#player.play_animation(&"Fall")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -15,6 +15,8 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"IdleState")
 	if player.wall_detected:
 		state_machine.change_state(&"WallState")
+	if player.wants_to_jump() && player.can_jump():
+		state_machine.change_state(&"JumpState")
 
 func _exit() -> void:
 	super()

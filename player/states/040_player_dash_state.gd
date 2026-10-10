@@ -1,7 +1,7 @@
 extends PlayerState
 class_name PlayerDashState
 
-var duration_timer:float = 0;
+var duration_timer:float = 0
 
 func _ready() -> void:
 	super()
@@ -12,7 +12,7 @@ func _enter() -> void:
 	player.dash_cooldown_timer = player.dash_cooldown_time
 	#冲刺状态y轴速度为0		
 	player.set_character_velocity(Vector2(player.facing_direction * player.dash_speed, 0))
-	player.play_animation(&"Dash")
+	#player.play_animation(&"Dash")
 	duration_timer = player.dash_duration
 	
 func _physics_update(delta: float) -> void:
@@ -29,14 +29,14 @@ func _physics_update(delta: float) -> void:
 	
 func _exit() -> void:
 	super()
-	player.dash_cooldown_timer = player.dash_cooldown_time;
+	player.dash_cooldown_timer = player.dash_cooldown_time
 	player.velocity.x = 0
 	player.allow_gravity = true #NOTE 重要 退出状态打开重力
 	
 func cancel_dash_if_needed() -> void:
 	if player.wall_detected:
 		if player.is_on_floor():
-			state_machine.change_state(&"IdleState");
+			state_machine.change_state(&"IdleState")
 		else:
-			state_machine.change_state(&"WallState");
+			state_machine.change_state(&"WallState")
 	

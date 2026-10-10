@@ -11,7 +11,7 @@ func _enter() -> void:
 	super()
 	counter_successed = false
 	counter_timer = player.counter_attack_duration
-	player.play_animation(&"Counter_Attack")
+	#player.play_animation(&"Counter_Attack")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -19,7 +19,7 @@ func _physics_update(delta: float) -> void:
 	counter_timer -= delta
 	if counter_successed:
 		counter_successed = false
-		player.play_animation(&"Counter_Attack_Performed")
+		#player.play_animation(&"Counter_Attack_Performed")
 	if animation_finished:
 		state_machine.change_state(&"IdleState")
 		return
