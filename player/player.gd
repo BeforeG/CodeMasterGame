@@ -18,7 +18,7 @@ class_name Player
 #@export var dash_cooldown_time: = 0.1   #冲刺冷却时间
 #@export var dash_duration: = 0.5        #冲刺持续时长
 
-@export var wall_slide_speed: = 250.0   #墙上下滑速度
+@export var wall_slide_speed: = 500.0   #墙上下滑速度
 @export var wall_friction: = 1500.0      #墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity: = Vector2(speed, jump_velocity) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
 @export var wall_jump_cooldown: = 0.4  #离墙锁定输入冷却时间

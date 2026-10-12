@@ -55,7 +55,7 @@ func change_state(target_state_name:String) -> void:
 	if not target_state:
 		return
 	current_state.exit()
-	pre_state_name = current_state.name
+	pre_state_name = current_state.id
 	current_state = target_state
 	current_state.enter()
 	

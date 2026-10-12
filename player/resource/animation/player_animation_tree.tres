@@ -89,9 +89,6 @@ transitions = ["Start", "ToBlock", SubResource("AnimationNodeStateMachineTransit
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w7j2h"]
 animation = &"Crouch/OnCrouch"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n0b8q"]
-animation = &"Crouch/OutCrouch"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jfgyi"]
 animation = &"Crouch/ToCrouch"
 
@@ -102,24 +99,18 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j3r50"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b3u7s"]
 advance_mode = 2
 advance_expression = "not down_pressed"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_utr5e"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kewli"]
-states/End/position = Vector2(1255, 175)
+states/End/position = Vector2(1097, 175)
 states/OnCrouch/node = SubResource("AnimationNodeAnimation_w7j2h")
 states/OnCrouch/position = Vector2(817, 175)
-states/OutCrouch/node = SubResource("AnimationNodeAnimation_n0b8q")
-states/OutCrouch/position = Vector2(1062, 175)
 states/Start/position = Vector2(362, 175)
 states/ToCrouch/node = SubResource("AnimationNodeAnimation_jfgyi")
 states/ToCrouch/position = Vector2(569, 175)
-transitions = ["Start", "ToCrouch", SubResource("AnimationNodeStateMachineTransition_b2j0d"), "ToCrouch", "OnCrouch", SubResource("AnimationNodeStateMachineTransition_7l6ig"), "OnCrouch", "OutCrouch", SubResource("AnimationNodeStateMachineTransition_j3r50"), "OutCrouch", "End", SubResource("AnimationNodeStateMachineTransition_utr5e")]
+transitions = ["Start", "ToCrouch", SubResource("AnimationNodeStateMachineTransition_b2j0d"), "ToCrouch", "OnCrouch", SubResource("AnimationNodeStateMachineTransition_7l6ig"), "OnCrouch", "End", SubResource("AnimationNodeStateMachineTransition_b3u7s")]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jd2rm"]
 animation = &"Dash/DashEnd"
@@ -270,6 +261,9 @@ transitions = ["Start", "Jump", SubResource("AnimationNodeStateMachineTransition
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m27bf"]
 animation = &"JumpAndFall/Land"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sd00x"]
+animation = &"Crouch/OutCrouch"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xcnuv"]
 animation = &"Attack/AirAttack"
 
@@ -329,10 +323,6 @@ advance_expression = "velocity.y < 0"
 advance_mode = 2
 advance_expression = "wall_detected
 "
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_art4l"]
-advance_mode = 2
-advance_expression = "is_on_floor()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gswnw"]
 advance_mode = 2
@@ -395,14 +385,12 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kewli"]
-switch_mode = 2
-advance_mode = 2
-advance_expression = "not down_pressed and velocity.x == 0 and is_on_floor()"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_do7qw"]
 advance_mode = 2
-advance_expression = "down_pressed and velocity.x == 0 and is_on_floor()"
+advance_expression = "down_pressed 
+and velocity.x == 0
+and velocity.y == 0
+and is_on_floor()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2h6tc"]
 switch_mode = 2
@@ -418,7 +406,8 @@ advance_expression = "not (can_jump() and wants_to_jump()) and is_on_floor()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1e5ma"]
 advance_mode = 2
-advance_expression = "is_on_floor() and direction != 0"
+advance_expression = "is_on_floor() 
+and direction != 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_klrf3"]
 advance_mode = 2
@@ -436,6 +425,26 @@ advance_expression = "counter_attack_pressed and velocity.x == 0 and is_on_floor
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ula2"]
+advance_mode = 2
+advance_expression = "not down_pressed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ts20"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q5cay"]
+advance_mode = 2
+advance_expression = "down_pressed 
+and velocity.x == 0
+and velocity.y == 0
+and is_on_floor()
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m4a8t"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
 [resource]
 states/AirAttack/node = SubResource("AnimationNodeAnimation_mmwog")
 states/AirAttack/position = Vector2(1041.0037, 728.2003)
@@ -448,38 +457,40 @@ states/Attack_2/position = Vector2(1041.0037, 234.3075)
 states/Attack_3/node = SubResource("AnimationNodeAnimation_knn7v")
 states/Attack_3/position = Vector2(1041.0037, 298.3075)
 states/BackDash/node = SubResource("AnimationNodeAnimation_swiik")
-states/BackDash/position = Vector2(-12.890198, 328.16388)
+states/BackDash/position = Vector2(842.1098, -38.83612)
 states/BatterAttack/node = SubResource("AnimationNodeAnimation_237xx")
-states/BatterAttack/position = Vector2(38.109787, 129.20032)
+states/BatterAttack/position = Vector2(998.1098, 86.20032)
 states/Block/node = SubResource("AnimationNodeStateMachine_3qyyh")
-states/Block/position = Vector2(183.10979, 395.6944)
+states/Block/position = Vector2(323.1098, 251)
 states/Crouch/node = SubResource("AnimationNodeStateMachine_kewli")
-states/Crouch/position = Vector2(356.1098, 147)
+states/Crouch/position = Vector2(152.1098, 23)
 states/Dash/node = SubResource("AnimationNodeStateMachine_237xx")
-states/Dash/position = Vector2(-0.890213, 553.1639)
+states/Dash/position = Vector2(777.1098, 944.1639)
 states/DashHeavyAttack/node = SubResource("AnimationNodeAnimation_8pxes")
-states/DashHeavyAttack/position = Vector2(-0.890213, 251)
+states/DashHeavyAttack/position = Vector2(1005.1098, 1)
 states/DashLightAttack/node = SubResource("AnimationNodeAnimation_fmu53")
-states/DashLightAttack/position = Vector2(-0.890213, 621.1639)
+states/DashLightAttack/position = Vector2(1033.1097, 955.1639)
 states/DragonRiseAttack/node = SubResource("AnimationNodeAnimation_wpyo2")
-states/DragonRiseAttack/position = Vector2(783.1098, 783.2003)
+states/DragonRiseAttack/position = Vector2(1064.0037, 834.2003)
 states/End/position = Vector2(667, 58)
 states/Ground/node = SubResource("AnimationNodeStateMachine_b8hi5")
 states/Ground/position = Vector2(552.0036, 251)
 states/JumpAndFall/node = SubResource("AnimationNodeStateMachine_a2xo5")
 states/JumpAndFall/position = Vector2(552.0036, 560.1639)
 states/Land/node = SubResource("AnimationNodeAnimation_m27bf")
-states/Land/position = Vector2(476.1098, 453.92526)
+states/Land/position = Vector2(145.1098, 477.16382)
+states/OutCrouch/node = SubResource("AnimationNodeAnimation_sd00x")
+states/OutCrouch/position = Vector2(404.1098, 23)
 states/Start/position = Vector2(552.0036, 58)
 states/UpAirAttack/node = SubResource("AnimationNodeStateMachine_pjwc4")
 states/UpAirAttack/position = Vector2(1064.0037, 639.1639)
 states/UpAttack/node = SubResource("AnimationNodeAnimation_gswnw")
 states/UpAttack/position = Vector2(1041.0037, 572.1639)
 states/WallJump/node = SubResource("AnimationNodeAnimation_q28gw")
-states/WallJump/position = Vector2(257.0036, 744.1639)
+states/WallJump/position = Vector2(463.0036, 937.1639)
 states/WallJumping/node = SubResource("AnimationNodeAnimation_pnw6m")
-states/WallJumping/position = Vector2(257.0036, 859.1639)
+states/WallJumping/position = Vector2(552.0036, 761.1639)
 states/WallSliding/node = SubResource("AnimationNodeAnimation_ge24q")
-states/WallSliding/position = Vector2(257.0036, 626.1639)
-transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_2uvqg"), "Ground", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_dx5ib"), "JumpAndFall", "WallSliding", SubResource("AnimationNodeStateMachineTransition_a2xo5"), "WallSliding", "Ground", SubResource("AnimationNodeStateMachineTransition_art4l"), "WallSliding", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_gswnw"), "WallSliding", "WallJump", SubResource("AnimationNodeStateMachineTransition_xcnuv"), "WallJump", "WallJumping", SubResource("AnimationNodeStateMachineTransition_j55il"), "WallJumping", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hjies"), "WallJump", "WallSliding", SubResource("AnimationNodeStateMachineTransition_mmwog"), "Dash", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_237xx"), "Attack_1", "Ground", SubResource("AnimationNodeStateMachineTransition_g4c7l"), "Attack_3", "Ground", SubResource("AnimationNodeStateMachineTransition_7pqkx"), "AirHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_knn7v"), "Attack_2", "Ground", SubResource("AnimationNodeStateMachineTransition_3dxkp"), "UpAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_6wior"), "UpAirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_rptt4"), "AirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_pjwc4"), "DashHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_or4qq"), "DashLightAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hggc2"), "Crouch", "Ground", SubResource("AnimationNodeStateMachineTransition_kewli"), "Ground", "Crouch", SubResource("AnimationNodeStateMachineTransition_do7qw"), "BatterAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_2h6tc"), "DragonRiseAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_8rogd"), "JumpAndFall", "Land", SubResource("AnimationNodeStateMachineTransition_swiik"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_1e5ma"), "Land", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_klrf3"), "BackDash", "Ground", SubResource("AnimationNodeStateMachineTransition_sd00x"), "Ground", "Block", SubResource("AnimationNodeStateMachineTransition_3qyyh"), "Block", "Ground", SubResource("AnimationNodeStateMachineTransition_b22p0")]
-graph_offset = Vector2(-219.89021, 74.694405)
+states/WallSliding/position = Vector2(296.0036, 805.1639)
+transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_2uvqg"), "Ground", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_dx5ib"), "JumpAndFall", "WallSliding", SubResource("AnimationNodeStateMachineTransition_a2xo5"), "WallSliding", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_gswnw"), "WallSliding", "WallJump", SubResource("AnimationNodeStateMachineTransition_xcnuv"), "WallJump", "WallJumping", SubResource("AnimationNodeStateMachineTransition_j55il"), "WallJumping", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hjies"), "WallJump", "WallSliding", SubResource("AnimationNodeStateMachineTransition_mmwog"), "Dash", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_237xx"), "Attack_1", "Ground", SubResource("AnimationNodeStateMachineTransition_g4c7l"), "Attack_3", "Ground", SubResource("AnimationNodeStateMachineTransition_7pqkx"), "AirHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_knn7v"), "Attack_2", "Ground", SubResource("AnimationNodeStateMachineTransition_3dxkp"), "UpAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_6wior"), "UpAirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_rptt4"), "AirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_pjwc4"), "DashHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_or4qq"), "DashLightAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hggc2"), "Ground", "Crouch", SubResource("AnimationNodeStateMachineTransition_do7qw"), "BatterAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_2h6tc"), "DragonRiseAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_8rogd"), "JumpAndFall", "Land", SubResource("AnimationNodeStateMachineTransition_swiik"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_1e5ma"), "Land", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_klrf3"), "BackDash", "Ground", SubResource("AnimationNodeStateMachineTransition_sd00x"), "Ground", "Block", SubResource("AnimationNodeStateMachineTransition_3qyyh"), "Block", "Ground", SubResource("AnimationNodeStateMachineTransition_b22p0"), "Crouch", "OutCrouch", SubResource("AnimationNodeStateMachineTransition_5ula2"), "OutCrouch", "Ground", SubResource("AnimationNodeStateMachineTransition_5ts20"), "Land", "Crouch", SubResource("AnimationNodeStateMachineTransition_q5cay"), "WallSliding", "Land", SubResource("AnimationNodeStateMachineTransition_m4a8t")]
+graph_offset = Vector2(-219.89021, 95.49268)
