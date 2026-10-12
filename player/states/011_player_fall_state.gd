@@ -12,11 +12,18 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	if player.is_on_floor():
-		state_machine.change_state(&"IdleState")
+		if player.wants_to_jump() && player.can_jump():
+			state_machine.change_state(&"JumpState")
+			return
+		if player.direction == 0:
+			state_machine.change_state(&"IdleState")
+		else:
+			state_machine.change_state(&"RunState")
+		return
 	if player.wall_detected:
 		state_machine.change_state(&"WallState")
-	if player.wants_to_jump() && player.can_jump():
-		state_machine.change_state(&"JumpState")
+		return
+
 
 func _exit() -> void:
 	super()
