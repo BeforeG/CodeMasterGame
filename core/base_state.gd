@@ -4,6 +4,7 @@ class_name BaseState
 
 var state_machine:StateMachine
 var character:Character
+var id:StringName
 
 var is_debug: bool = true  #是否打印调试信息
 
@@ -56,8 +57,7 @@ func physics_update(delta: float) -> void:
 	if not is_active:
 		return
 	_physics_update(delta)
-	## TODO 动画更新参数调用 先放到这里调用
-	_update_animation_parameters()
+	_update_animation_parameters() #TODO 先放这处理
 	#_debug("physics_update()")
 
 
@@ -89,11 +89,15 @@ func _physics_update(_delta: float) -> void:
 func set_animation_finished() -> void:
 	animation_finished = true
 
-## 更新动画参数
-func _update_animation_parameters() -> void:
+## 动画事件回调（由 Call Method Track 触发）=====
+func on_anim_event(_event_name: String) -> void:
 	pass
+
+## 更新动画参数
+func _update_animation_parameters() -> void: 
+	pass 
 	
 func _debug(debug_str: String) -> void:
 	if not is_debug:
 		return
-	print("[State] " + name + ": " + debug_str)
+	print("[State] " + id + ": " + debug_str)

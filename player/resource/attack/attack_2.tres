@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dhcc2mbmalyt"]
+
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://player/data/cancel_rule.gd" id="1_eq6b3"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://player/data/attack_data.gd" id="2_v7h5o"]
+
+[resource]
+script = ExtResource("2_v7h5o")
+id = "Attack_2"
+anim_name = "Attack_2"
+combo_chain = Array[String](["Attack_3"])
+metadata/_custom_type_script = "uid://08yt8f8p57la"

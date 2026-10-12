@@ -9,7 +9,7 @@ func _ready() -> void:
 func _enter() -> void:
 	super()
 	state_timer = enemy.idle_time
-	enemy.set_character_velocity(Vector2(0, 0))
+	enemy.set_character_velocity(Vector2.ZERO)
 	enemy.play_animation(&"Idle")
 
 func _physics_update(delta: float) -> void:

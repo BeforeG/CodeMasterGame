@@ -101,9 +101,9 @@ func _apply_gravity(delta: float) -> void:
 	#_animation_player.play(anim_name, -1, custom_speed, from_end)
 	
 func play_animation(anim_name: StringName = &"") -> void:
-	if current_animation != anim_name:
-		current_animation = anim_name
-		_animation_state_machine.travel(anim_name)
+	#if current_animation != anim_name:
+		#current_animation = anim_name
+	_animation_state_machine.travel(anim_name)
 	
 ## 是否正在移动
 func is_moving() -> bool:

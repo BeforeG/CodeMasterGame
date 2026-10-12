@@ -6,13 +6,20 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	if state_machine.pre_state_name == "WallState": #如果是从墙上下滑，需要翻转
+	if state_machine.pre_state_name == &"WallState": #如果是从墙上下滑，需要翻转
 		player.set_character_velocity(Vector2(-player.facing_direction,0))
-	player.set_character_velocity(Vector2(0,0))
-		
+	player.set_character_velocity(Vector2.ZERO)
+	player.play_animation(&"Ground")
+	
+
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
+	
+	if player.down_pressed:
+		state_machine.change_state(&"CrouchState")
+		return
+	
 	if player.direction == player.facing_direction && player.wall_detected:
 		return
 	if player.direction != 0:

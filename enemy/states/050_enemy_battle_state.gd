@@ -36,7 +36,7 @@ func _physics_update(delta: float) -> void:
 		if (enemy.target_detected() #能检测到目标
 		&& _distance_to_player() < enemy.attack_distance): #进入到攻击范围
 			enemy.direction = 0 #停止移动
-			enemy.set_character_velocity(Vector2(0, 0))
+			enemy.set_character_velocity(Vector2.ZERO)
 			state_machine.change_state(&"AttackState")
 		else:
 			enemy.direction = _direction_to_target()

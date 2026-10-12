@@ -9,6 +9,8 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	super(delta)
+	if not is_active: return #检查super()后是否切换了状态
+	
 	if player.counter_attack_pressed:
 		state_machine.change_state(&"CounterAttackState")
 		return
@@ -18,9 +20,20 @@ func _physics_update(delta: float) -> void:
 	if player.can_jump() and player.wants_to_jump():
 		state_machine.change_state(&"JumpState")
 		return	
+
 	if player.attack_pressed:
-		state_machine.change_state(&"AttackState")	
+		if player.up_pressed:
+			state_machine.change_state(&"Attack/UpAttack")
+		else:
+			state_machine.change_state(&"Attack/Attack_1")
 		return	
+	if player.heavy_attack_pressed:
+		if player.up_pressed:
+			state_machine.change_state(&"Attack/DragonRiseAttack")
+			return
+		else:
+			state_machine.change_state(&"Attack/Attack_3")
+			return
 
 
 func _exit() -> void:

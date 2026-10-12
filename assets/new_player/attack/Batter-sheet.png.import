@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd1ggwl27jevq"
-path="res://.godot/imported/Warrior_Sheet-Effect.png-6c8c5ec91c6241d03683ed2bfb1a8597.ctex"
+uid="uid://b5j7bfnq2hhhw"
+path="res://.godot/imported/Batter-sheet.png-1d2366d3120e7356d0e9108b29926513.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Warrior_Sheet-Effect.png"
-dest_files=["res://.godot/imported/Warrior_Sheet-Effect.png-6c8c5ec91c6241d03683ed2bfb1a8597.ctex"]
+source_file="res://assets/new_player/attack/Batter-sheet.png"
+dest_files=["res://.godot/imported/Batter-sheet.png-1d2366d3120e7356d0e9108b29926513.ctex"]
 
 [params]
 

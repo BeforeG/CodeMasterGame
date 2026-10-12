@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://saw2l75mbj3s"]
+
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://player/data/cancel_rule.gd" id="1_bbyn3"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://player/data/attack_data.gd" id="2_qay6q"]
+
+[resource]
+script = ExtResource("2_qay6q")
+attack_velocity = Vector2(800, 0)
+velocity_duration = 0.3
+id = "Dash"
+anim_name = "Dash"
+combo_chain = Array[String](["DashLightAttack", "DashHeavyAttack"])
+metadata/_custom_type_script = "uid://08yt8f8p57la"

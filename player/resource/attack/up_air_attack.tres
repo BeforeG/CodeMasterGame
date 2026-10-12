@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cb21a7i6inr45"]
+
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://player/data/cancel_rule.gd" id="1_vvvri"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://player/data/attack_data.gd" id="2_r6qrc"]
+
+[resource]
+script = ExtResource("2_r6qrc")
+attack_velocity = Vector2(20, -600)
+velocity_duration = 0.3
+allow_gravity = true
+id = "UpAirAttack"
+anim_name = "UpAirAttack"
+metadata/_custom_type_script = "uid://08yt8f8p57la"
