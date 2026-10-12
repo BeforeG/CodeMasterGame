@@ -6,7 +6,7 @@ class_name CancelRule
 @export var require_grounded: bool = false
 @export var require_buff: String = ""
 
-func can_cancel(player, combat_state) -> bool:
+func can_cancel(player, _combat_state) -> bool:
 	if input_action != "" and not Input.is_action_just_pressed(input_action):
 		return false
 	if require_grounded and not player.is_on_floor():

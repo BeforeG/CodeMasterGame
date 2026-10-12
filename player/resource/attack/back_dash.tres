@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bsqcm2qevak5c"]
+
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://player/data/cancel_rule.gd" id="1_8fx5a"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://player/data/attack_data.gd" id="2_qkvlt"]
+
+[resource]
+script = ExtResource("2_qkvlt")
+attack_velocity = Vector2(-800, -50)
+allow_gravity = true
+flip_based_on_velocity = false
+id = "BackDash"
+anim_name = "BackDash"
+combo_chain = Array[String](["DashHeavyAttack"])
+metadata/_custom_type_script = "uid://08yt8f8p57la"

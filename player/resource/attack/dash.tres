@@ -9,5 +9,5 @@ attack_velocity = Vector2(800, 0)
 velocity_duration = 0.3
 id = "Dash"
 anim_name = "Dash"
-combo_chain = Array[String](["DashLightAttack", "DashHeavyAttack"])
+combo_chain = Array[String](["DashLightAttack"])
 metadata/_custom_type_script = "uid://08yt8f8p57la"

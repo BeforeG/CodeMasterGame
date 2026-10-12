@@ -121,7 +121,7 @@ func on_anim_event(event_name: String) -> void:
 			_combo_window_open = false
 		"velocity_start":
 			_velocity_active = true
-			player.set_character_velocity(_attack_velocity)
+			player.set_character_velocity(_attack_velocity, _combat_data.flip_based_on_velocity)
 			player.allow_gravity = _combat_data.allow_gravity
 		"velocity_end":
 			_velocity_active = false

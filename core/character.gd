@@ -110,12 +110,12 @@ func is_moving() -> bool:
 	return abs(velocity.x) > 0.1
 	
 ## 设置速度并根据条件设置翻转逻辑
-func set_character_velocity(_velocity: Vector2, flip_h:bool = true) -> void:
+func set_character_velocity(_velocity: Vector2, _flip_based_on_velocity:bool = true) -> void:
 	if is_knocked: #如果被击退不设置速度
 		return
 	set_velocity(_velocity)
 	
-	if flip_h : _update_facing_direction()
+	if _flip_based_on_velocity : _update_facing_direction()
 	
 ## 设置击退	
 func _knockback(knock_back: Vector2, duration: float) -> void:

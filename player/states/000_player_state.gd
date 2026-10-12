@@ -12,5 +12,8 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	##TODO 从墙上起跳感觉不应该允许冲刺
 	if player.dash_pressed && player.can_dash():
-		state_machine.change_state(&"Attack/Dash")
+		if player.is_on_floor():
+			state_machine.change_state(&"Attack/BackDash")
+		else:			
+			state_machine.change_state(&"Attack/Dash")
 		

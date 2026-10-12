@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_l2u06")
-attack_velocity = Vector2(200, 0)
+attack_velocity = Vector2(900, 0)
 id = "DashHeavyAttack"
 anim_name = "DashHeavyAttack"
 metadata/_custom_type_script = "uid://08yt8f8p57la"

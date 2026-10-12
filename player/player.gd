@@ -65,9 +65,7 @@ const ATTACK_DATA_LIST := [
 	preload("uid://ovtv830mu38f"), #dash_heavy_attack
 	preload("uid://be8a7ktm6n5gu"), #batter_attack
 	preload("uid://boxd58f6dv8aj"), #dragon_rise_attack
-	
-	
-	
+	preload("uid://bsqcm2qevak5c"), #back_dash
 ]
 
 func _ready() -> void:
@@ -144,7 +142,8 @@ func can_dash() -> bool:
 		#and (not wall_detected) 
 		#and (not state_machine.current_state.name == "DashState"))
 	return (not wall_detected 
-		and (not state_machine.current_state.name == &"Attack/Dash"))
+		and (not state_machine.current_state.name == &"Attack/Dash")
+		and (not state_machine.current_state.name == &"Attack/BackDash"))
 
 #可以跳跃	
 func can_jump() -> bool:

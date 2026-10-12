@@ -20,7 +20,7 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"CrouchState")
 		return
 	
-	if player.direction == player.facing_direction && player.wall_detected:
+	if player.direction == player.facing_direction and player.wall_detected:
 		return
 	if player.direction != 0:
 		player.set_character_velocity(Vector2(
