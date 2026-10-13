@@ -37,7 +37,11 @@ func _enter() -> void:
 	#如果技能的持续时间大于0，设置计时器
 	if _combat_data.velocity_duration > 0:
 		_velocity_duration_timer = _combat_data.velocity_duration
-		on_anim_event("velocity_end")	
+		on_anim_event("velocity_end")
+	
+	if _combat_data.cooldown_after_release:
+		#进入攻击状态时开始冷却
+		SkillSystem.start_timer(_combat_data.id)	
 	
 	player.play_animation(_combat_data.anim_name)
 	#player.combat_started.emit(data)
@@ -64,8 +68,7 @@ func _physics_update(delta: float) -> void:
 
 	# 后摇阶段：处理取消
 	if _in_recovery:
-		if _try_cancel():
-			return
+		if _try_cancel(): return
 			
 	if animation_finished:
 		if player.is_on_floor():
@@ -82,7 +85,10 @@ func _exit() -> void:
 	_total_duration_timer = _combat_data.total_duration
 	_velocity_duration_timer = 0
 	
-	player.allow_gravity = true #技能结束后默认开启重力wwwwww
+	player.allow_gravity = true #技能结束后默认开启重力
+	if not _combat_data.cooldown_after_release:
+		#进入攻击状态时开始冷却
+		SkillSystem.start_timer(_combat_data.id)
 
 ##设置攻击数据
 func setup(data: CombatData):
@@ -90,15 +96,18 @@ func setup(data: CombatData):
 
 #处理取消
 func _try_cancel() -> bool:
-	# 连段优先
+	# 连击优先
 	if _combo_queued and not _combat_data.combo_chain.is_empty():
 		var next_id:String
 		if _combat_data.combo_chain.size() > 1: #数组大于1时，第一个配置地面后续，第二个配置空中攻击	
 			next_id = _combat_data.combo_chain[0] if player.is_on_floor() else _combat_data.combo_chain[1]
 		else:
 			next_id = _combat_data.combo_chain[0]
-		state_machine.change_state(&"Attack/" + next_id)
-		return true
+			
+		# 连击冷却检查
+		if SkillSystem.can_use(next_id):
+			state_machine.change_state(&"Attack/" + next_id)
+			return true
 
 	# 遍历取消规则
 	for rule in _combat_data.cancel_rules:

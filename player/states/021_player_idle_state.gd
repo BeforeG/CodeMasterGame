@@ -14,6 +14,10 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 
+	if player.block_pressed and SkillSystem.can_use(&"Block"):
+		state_machine.change_state(&"Attack/Block")
+		return
+
 	if player.down_pressed:
 		state_machine.change_state(&"CrouchState")
 		return

@@ -7,4 +7,5 @@
 script = ExtResource("2_f10b7")
 id = "AirAttack"
 anim_name = "AirAttack"
+cooldown = 2.0
 metadata/_custom_type_script = "uid://08yt8f8p57la"

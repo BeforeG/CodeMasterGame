@@ -23,7 +23,7 @@ func _physics_update(delta: float) -> void:
 		))
 	# 空中阻力：线性减速到 0，和帧率无关
 	
-	if player.attack_pressed:
+	if player.attack_pressed and SkillSystem.can_use(&"AirAttack"):
 		state_machine.change_state(&"Attack/AirAttack")
 		return
 		

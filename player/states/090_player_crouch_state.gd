@@ -20,7 +20,7 @@ func _physics_update(delta: float) -> void:
 		if player.attack_pressed :
 			_combo_queued = true
 			
-	if _combo_queued:
+	if _combo_queued and SkillSystem.can_use(&"BatterAttack"):
 		state_machine.change_state(&"Attack/BatterAttack")
 		return
 			

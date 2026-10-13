@@ -10,5 +10,6 @@ allow_gravity = true
 flip_based_on_velocity = false
 id = "BackDash"
 anim_name = "BackDash"
+cooldown = 0.8
 combo_chain = Array[String](["DashHeavyAttack"])
 metadata/_custom_type_script = "uid://08yt8f8p57la"

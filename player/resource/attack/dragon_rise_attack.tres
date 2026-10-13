@@ -8,5 +8,6 @@ script = ExtResource("2_c04ge")
 attack_velocity = Vector2(20, -600)
 id = "DragonRiseAttack"
 anim_name = "DragonRiseAttack"
+cooldown = 3.0
 combo_chain = Array[String](["AirHeavyAttack"])
 metadata/_custom_type_script = "uid://08yt8f8p57la"

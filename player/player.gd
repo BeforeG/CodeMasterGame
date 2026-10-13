@@ -37,7 +37,8 @@ var down_pressed:bool = false
 var up_pressed:bool = false
 var attack_pressed:bool = false
 var heavy_attack_pressed:bool = false
-var counter_attack_pressed:bool = false
+var block_pressed:bool = false
+#var counter_attack_pressed:bool = false
 
 var _coyote_timer:float = 0.0            #土狼时间计时器
 var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
@@ -66,6 +67,7 @@ const ATTACK_DATA_LIST := [
 	preload("uid://be8a7ktm6n5gu"), #batter_attack
 	preload("uid://boxd58f6dv8aj"), #dragon_rise_attack
 	preload("uid://bsqcm2qevak5c"), #back_dash
+	preload("uid://it8idiv8hd20"), #block
 ]
 
 func _ready() -> void:
@@ -83,6 +85,8 @@ func _ready() -> void:
 		var state := PlayerCombatState.new()
 		state.setup(attack_data)   #装载技能数据
 		state_machine.register(&"Attack/" + attack_data.id, state, self)
+		
+		SkillSystem.register(attack_data)
 
 	super()
 
@@ -143,7 +147,8 @@ func can_dash() -> bool:
 		#and (not state_machine.current_state.name == "DashState"))
 	return (not wall_detected 
 		and (not state_machine.current_state.name == &"Attack/Dash")
-		and (not state_machine.current_state.name == &"Attack/BackDash"))
+		and (not state_machine.current_state.name == &"Attack/BackDash")
+		and (not state_machine.current_state.name == &"WallJumpState"))
 
 #可以跳跃	
 func can_jump() -> bool:
@@ -173,11 +178,11 @@ func _handle_input() ->void:
 		jump_pressed = Input.is_action_just_pressed(&"Jump")
 	#判断当前帧
 	dash_pressed = Input.is_action_just_pressed(&"Dash") 
-	counter_attack_pressed = Input.is_action_just_pressed(&"CounterAttack") 
 	attack_pressed = Input.is_action_just_pressed(&"Attack")
 	heavy_attack_pressed = Input.is_action_just_pressed(&"HeavyAttack")  
 	#判断持续按压
 	#attack_pressed = Input.is_action_pressed(&"Attack") 
+	block_pressed = Input.is_action_pressed(&"Block") 
 	down_pressed = Input.is_action_pressed(&"Down") 
 	up_pressed = Input.is_action_pressed(&"Up") 
 

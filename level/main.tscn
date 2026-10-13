@@ -133,7 +133,7 @@ centered = false
 vframes = 2
 
 [node name="Player" parent="." unique_id=1714502411 instance=ExtResource("3_nt2wp")]
-position = Vector2(218, 309)
+position = Vector2(228, 197)
 
 [node name="Skeleton" parent="." unique_id=459143825 instance=ExtResource("8_j70lj")]
 process_mode = 4

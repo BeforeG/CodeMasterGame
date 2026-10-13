@@ -85,9 +85,6 @@ func _update(_delta: float) -> void:
 func _physics_update(_delta: float) -> void:
 	pass
 
-## 当前状态的动画结束后，回调该函数		
-func set_animation_finished() -> void:
-	animation_finished = true
 
 ## 动画事件回调（由 Call Method Track 触发）=====
 func on_anim_event(_event_name: String) -> void:

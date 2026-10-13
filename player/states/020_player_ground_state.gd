@@ -11,9 +11,6 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	
-	if player.counter_attack_pressed:
-		state_machine.change_state(&"CounterAttackState")
-		return
 	if not player.is_on_floor() && player.velocity.y <= 0:
 		state_machine.change_state(&"FallState")
 		return
@@ -23,17 +20,22 @@ func _physics_update(delta: float) -> void:
 
 	if player.attack_pressed:
 		if player.up_pressed:
-			state_machine.change_state(&"Attack/UpAttack")
+			if SkillSystem.can_use(&"UpAttack"):
+				state_machine.change_state(&"Attack/UpAttack")
+				return
 		else:
-			state_machine.change_state(&"Attack/Attack_1")
-		return	
+			if SkillSystem.can_use(&"Attack_1"):
+				state_machine.change_state(&"Attack/Attack_1")
+				return	
 	if player.heavy_attack_pressed:
 		if player.up_pressed:
-			state_machine.change_state(&"Attack/DragonRiseAttack")
-			return
+			if SkillSystem.can_use(&"DragonRiseAttack"):
+				state_machine.change_state(&"Attack/DragonRiseAttack")
+				return
 		else:
-			state_machine.change_state(&"Attack/Attack_3")
-			return
+			if SkillSystem.can_use(&"Attack_3"):
+				state_machine.change_state(&"Attack/Attack_3")
+				return
 
 
 func _exit() -> void:
