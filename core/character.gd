@@ -21,17 +21,17 @@ var gravity: int = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var _animation_tree: AnimationTree = $AnimationTree
 @onready var _animation_state_machine: AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/playback")
 # 状态机
-@onready var state_machine: StateMachine = $StateMachine
+@onready var state_machine: StateMachine = $StateMachine 
 # 生命组件
-@onready var health: Health = $HealthComponent
+var health: Health
 # 攻击组件
-@onready var hit_box: HitBox = $HitBoxComponent
+var hit_box: HitBox
 # 反击组件
-@onready var counter_box: CounterBox
+var counter_box: CounterBox
 # 受击组件
-@onready var hurt_box: HurtBox = $HurtBoxComponent
+var hurt_box: HurtBox
 # VFX组件
-@onready var vfx: BaseVFX = $VFX
+var vfx: BaseVFX
 
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1               # 朝向
@@ -50,6 +50,15 @@ var is_knocked: = false                 # 是否被击退
 var is_invincible: = false          #是否无敌状态
 
 func _ready() -> void:
+	
+	health = get_node_or_null("HealthComponent")
+	# 攻击组件
+	hit_box = get_node_or_null("HitBoxComponent")
+	# 受击组件
+	hurt_box = get_node_or_null("HurtBoxComponent")
+	# VFX组件
+	vfx = get_node_or_null("VFX")
+	
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)

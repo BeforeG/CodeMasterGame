@@ -50,6 +50,7 @@ var wall_detected:bool = false
 var can_move: bool = true	
 var can_wall_jump: bool = false
 
+
 @onready var up_raycast: RayCast2D = %UpRayCast
 @onready var down_raycast: RayCast2D = %DownRayCast
 
@@ -158,7 +159,7 @@ func can_jump() -> bool:
 func wants_to_jump() -> bool:
 	return _jump_buffer_timer > 0
 	
-
+#给攻击状态中转做的桥接，动画无法直接调用状态中的函数
 func on_anim_event(event_name: String) -> void:
 	var state:BaseState = state_machine.current_state
 	if state.has_method("on_anim_event"):

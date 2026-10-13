@@ -813,7 +813,7 @@ metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Node2D" parent="." unique_id=6401250]
 position = Vector2(0, -40)
-scale = Vector2(2.5, 2.5)
+scale = Vector2(2, 2)
 
 [node name="WalkSprite" type="Sprite2D" parent="Sprite2D" unique_id=297657082]
 texture = ExtResource("2_ncfh6")

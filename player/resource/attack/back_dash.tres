@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_qkvlt")
-attack_velocity = Vector2(-800, -50)
+attack_velocity = Vector2(-800, -80)
 allow_gravity = true
 flip_based_on_velocity = false
 id = "BackDash"

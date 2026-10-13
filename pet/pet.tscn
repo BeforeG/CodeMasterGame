@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dtpbest8uc8ia"]
+
+[ext_resource type="Script" uid="uid://ciptx2s36hm70" path="res://pet/pet.gd" id="1_m2gbw"]
+[ext_resource type="Texture2D" uid="uid://baj6nl5a3bb8b" path="res://assets/pet/lucky.png" id="2_ma8a3"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://core/base_state_machine.gd" id="3_ma8a3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m2gbw"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ma8a3"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_m2gbw"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hvnc7"]
+nodes/output/position = Vector2(780, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ma8a3")
+nodes/Animation/position = Vector2(293, 144)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_m2gbw")
+nodes/TimeScale/position = Vector2(540, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mdwvh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j6gt8"]
+advance_mode = 2
+advance_expression = "velocity.x != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4tmus"]
+advance_mode = 2
+advance_expression = "velocity.x == 0
+"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4bu10"]
+states/Idle/node = SubResource("AnimationNodeAnimation_m2gbw")
+states/Idle/position = Vector2(417, 100)
+states/Run/node = SubResource("AnimationNodeBlendTree_hvnc7")
+states/Run/position = Vector2(663, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_mdwvh"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_j6gt8"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_4tmus")]
+
+[sub_resource type="Animation" id="Animation_m2gbw"]
+resource_name = "Idle"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.100000024, 0.20000005, 0.29999995, 0.4000001, 0.5, 0.6, 0.70000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_ff2q3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_ma8a3"]
+resource_name = "Run"
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hvnc7"]
+_data = {
+&"Idle": SubResource("Animation_m2gbw"),
+&"RESET": SubResource("Animation_ff2q3"),
+&"Run": SubResource("Animation_ma8a3")
+}
+
+[node name="Pet" type="CharacterBody2D" unique_id=1340126458]
+collision_layer = 0
+script = ExtResource("1_m2gbw")
+metadata/_custom_type_script = "uid://bc3p1a8li8kll"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=796936938]
+texture = ExtResource("2_ma8a3")
+offset = Vector2(0, -19)
+hframes = 8
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763952742]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_4bu10")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1492477012]
+tree_root = SubResource("AnimationNodeStateMachine_4bu10")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Run/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1293310208]
+libraries/ = SubResource("AnimationLibrary_hvnc7")
+
+[node name="StateMachine" type="Node" parent="." unique_id=470762381]
+script = ExtResource("3_ma8a3")

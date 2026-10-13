@@ -16,7 +16,7 @@ func _enter() -> void:
 		target = enemy.get_target_reference()
 			
 	#逻辑写在这里是因为每次attack切换回来都要进入enter
-	if _distance_to_player() < enemy.min_retret_distance: #当前距离小于后撤距离
+	if _distance_to_target() < enemy.min_retret_distance: #当前距离小于后撤距离
 		enemy.set_character_velocity(Vector2(
 			-_direction_to_target() * enemy.retret_velocity.x,
 			- enemy.retret_velocity.y
@@ -34,7 +34,7 @@ func _physics_update(delta: float) -> void:
 		return
 	if(enemy.is_on_floor()): #在地面
 		if (enemy.target_detected() #能检测到目标
-		&& _distance_to_player() < enemy.attack_distance): #进入到攻击范围
+		&& _distance_to_target() < enemy.attack_distance): #进入到攻击范围
 			enemy.direction = 0 #停止移动
 			enemy.set_character_velocity(Vector2.ZERO)
 			state_machine.change_state(&"AttackState")
@@ -71,7 +71,7 @@ func _direction_to_target() -> float:
 	return last_direction
 		
 #根据目标位置计算距离
-func _distance_to_player() -> float:
+func _distance_to_target() -> float:
 	if target == null:
 		return INF #返回正无穷
 	else:

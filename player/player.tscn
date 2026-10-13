@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bwoqx1vpqpx48" path="res://assets/new_player/attack/DashLightAtk-sheet.png" id="2_b8hi5"]
 [ext_resource type="Texture2D" uid="uid://cr8cc2jx4818r" path="res://assets/new_player/dash/BackDash-sheet.png" id="2_jd2rm"]
 [ext_resource type="Texture2D" uid="uid://dea1d1e8c4i7j" path="res://assets/new_player/attack/AirHeavyAtk-sheet.png" id="2_knn7v"]
+[ext_resource type="Script" uid="uid://ccxcyjhdup5j" path="res://player/animation_tree_bridge.gd" id="2_q28gw"]
 [ext_resource type="Texture2D" uid="uid://c5infyw1jdblq" path="res://assets/new_player/attack/DashHeavyAtk-sheet.png" id="2_r7pn3"]
 [ext_resource type="Texture2D" uid="uid://dtnkhwvp3gqp1" path="res://assets/new_player/attack/AirAtk-sheet.png" id="2_rptt4"]
 [ext_resource type="Texture2D" uid="uid://bh4fnesv5ke5v" path="res://assets/new_player/attack/UpAtk-sheet.png" id="2_uw77l"]
@@ -1181,27 +1182,13 @@ tracks/2/keys = {
 "update": 1,
 "values": [3, 4, 5, 6]
 }
-tracks/3/type = "method"
+tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath(".")
+tracks/3/path = NodePath("Sprite2D:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": ["combo_open"],
-"method": &"on_anim_event"
-}]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:offset")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -1343,6 +1330,20 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(-32, -53)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["combo_open"],
+"method": &"on_anim_event"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7crtr"]
@@ -1552,8 +1553,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_jfgyi"]
 resource_name = "BackDash"
-length = 0.55
-step = 0.05
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1585,7 +1585,7 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.36666667, 0.43333334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -1597,7 +1597,7 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.1, 0.55),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["combo_open"],
@@ -1614,7 +1614,7 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.1, 0.4),
+"times": PackedFloat32Array(0.1, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["velocity_start"],
@@ -1631,7 +1631,7 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.4),
+"times": PackedFloat32Array(0.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["recovery"],
@@ -1698,7 +1698,7 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.3),
+"times": PackedFloat32Array(0.05, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["recovery"],
@@ -1715,7 +1715,7 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo_close"],
@@ -1782,10 +1782,13 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["velocity_start"],
+"method": &"on_anim_event"
+}, {
+"args": ["combo_open"],
 "method": &"on_anim_event"
 }]
 }
@@ -1843,27 +1846,13 @@ tracks/2/keys = {
 "update": 1,
 "values": [2, 3, 4]
 }
-tracks/3/type = "method"
+tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath(".")
+tracks/3/path = NodePath("Sprite2D:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": ["combo_open"],
-"method": &"on_anim_event"
-}]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:offset")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -2277,9 +2266,9 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_g4c7l"]
 resource_name = "Running_2"
-length = 0.9
+length = 0.53333336
 loop_mode = 1
-step = 0.1
+step = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2311,7 +2300,7 @@ tracks/2/path = NodePath("Sprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
@@ -2667,6 +2656,7 @@ script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1830027666]
 scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_b8hi5")
 centered = false
 offset = Vector2(-32, -53)
 hframes = 6
@@ -2687,10 +2677,15 @@ unique_name_in_owner = true
 position = Vector2(0, 18)
 target_position = Vector2(15, 0)
 
+[node name="AnimationTreeBridge" type="Node" parent="." unique_id=1299729025 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("2_q28gw")
+animation_tree = NodePath("../AnimationTree")
+
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1328520300]
 tree_root = ExtResource("3_2uvqg")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/can_block = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870988879]
 libraries/ = SubResource("AnimationLibrary_rkbax")
