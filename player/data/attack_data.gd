@@ -1,6 +1,7 @@
 extends CombatData
 class_name AttackData
 
+@export var keep_velocity: bool = false              # 是否保持原速度
 @export var attack_velocity: Vector2 = Vector2.ZERO  # 攻击位移速度
 @export var velocity_duration: float = 0.0           # 位移持续时间
 @export var allow_gravity: bool = false              # 位移期间是否受重力

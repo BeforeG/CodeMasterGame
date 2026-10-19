@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dtpbest8uc8ia"]
 
 [ext_resource type="Script" uid="uid://ciptx2s36hm70" path="res://pet/pet.gd" id="1_m2gbw"]
-[ext_resource type="Texture2D" uid="uid://baj6nl5a3bb8b" path="res://assets/pet/lucky.png" id="2_ma8a3"]
-[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://core/base_state_machine.gd" id="3_ma8a3"]
+[ext_resource type="Texture2D" uid="uid://baj6nl5a3bb8b" path="res://00_assets/pet/lucky.png" id="2_ma8a3"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/base_state_machine.gd" id="3_ma8a3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 

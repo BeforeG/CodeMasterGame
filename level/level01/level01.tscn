@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ccnbgyfifgegb"]
+
+[node name="Level01" type="Node2D" unique_id=408711107]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2145462982]

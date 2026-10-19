@@ -406,6 +406,7 @@ advance_expression = "velocity.y < 0"
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sd00x"]
 switch_mode = 2
 advance_mode = 2
+advance_expression = "state_machine.current_state."
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3qyyh"]
 advance_mode = 2
@@ -458,7 +459,7 @@ states/Attack_2/position = Vector2(1041.0037, 234.3075)
 states/Attack_3/node = SubResource("AnimationNodeAnimation_knn7v")
 states/Attack_3/position = Vector2(1041.0037, 298.3075)
 states/BackDash/node = SubResource("AnimationNodeAnimation_swiik")
-states/BackDash/position = Vector2(808.1098, 1)
+states/BackDash/position = Vector2(806.1098, 1)
 states/BatterAttack/node = SubResource("AnimationNodeAnimation_237xx")
 states/BatterAttack/position = Vector2(998.1098, 86.20032)
 states/Block/node = SubResource("AnimationNodeStateMachine_3qyyh")
@@ -494,6 +495,6 @@ states/WallJump/position = Vector2(487.0036, 810.1639)
 states/WallJumping/node = SubResource("AnimationNodeAnimation_pnw6m")
 states/WallJumping/position = Vector2(684.0036, 805.1639)
 states/WallSliding/node = SubResource("AnimationNodeAnimation_ge24q")
-states/WallSliding/position = Vector2(296.0036, 805.1639)
+states/WallSliding/position = Vector2(295.0036, 805.1639)
 transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_2uvqg"), "Ground", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_dx5ib"), "JumpAndFall", "WallSliding", SubResource("AnimationNodeStateMachineTransition_a2xo5"), "WallSliding", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_gswnw"), "WallSliding", "WallJump", SubResource("AnimationNodeStateMachineTransition_xcnuv"), "WallJump", "WallJumping", SubResource("AnimationNodeStateMachineTransition_j55il"), "WallJumping", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hjies"), "WallJump", "WallSliding", SubResource("AnimationNodeStateMachineTransition_mmwog"), "Dash", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_237xx"), "Attack_1", "Ground", SubResource("AnimationNodeStateMachineTransition_g4c7l"), "Attack_3", "Ground", SubResource("AnimationNodeStateMachineTransition_7pqkx"), "AirHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_knn7v"), "Attack_2", "Ground", SubResource("AnimationNodeStateMachineTransition_3dxkp"), "UpAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_6wior"), "UpAirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_rptt4"), "AirAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_pjwc4"), "DashHeavyAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_or4qq"), "DashLightAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_hggc2"), "Ground", "Crouch", SubResource("AnimationNodeStateMachineTransition_do7qw"), "BatterAttack", "Ground", SubResource("AnimationNodeStateMachineTransition_2h6tc"), "DragonRiseAttack", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_8rogd"), "JumpAndFall", "Land", SubResource("AnimationNodeStateMachineTransition_swiik"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_1e5ma"), "Land", "JumpAndFall", SubResource("AnimationNodeStateMachineTransition_klrf3"), "BackDash", "Ground", SubResource("AnimationNodeStateMachineTransition_sd00x"), "Ground", "Block", SubResource("AnimationNodeStateMachineTransition_3qyyh"), "Crouch", "OutCrouch", SubResource("AnimationNodeStateMachineTransition_5ula2"), "OutCrouch", "Ground", SubResource("AnimationNodeStateMachineTransition_5ts20"), "Land", "Crouch", SubResource("AnimationNodeStateMachineTransition_q5cay"), "WallSliding", "Land", SubResource("AnimationNodeStateMachineTransition_m4a8t"), "Block", "OutBlock", SubResource("AnimationNodeStateMachineTransition_ddx8c"), "OutBlock", "Ground", SubResource("AnimationNodeStateMachineTransition_b22p0"), "Dash", "Ground", SubResource("AnimationNodeStateMachineTransition_5216d")]
-graph_offset = Vector2(-219.89021, 292.98163)
+graph_offset = Vector2(-219.89021, 235.73787)
