@@ -6,7 +6,7 @@ class_name Player
 @export_group("控制参数")
 @export var can_turn_in_air:bool = true     #空中是否能变向
 
-@export var jump_velocity: float = -3000     # 基础起跳速度
+@export var jump_force: float = -172.0    # 基础起跳速度
 
 @export var coyote_time:float = 0.15          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
@@ -16,7 +16,7 @@ class_name Player
 
 @export var wall_slide_speed:float = 500.0   #墙上下滑速度
 @export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
-@export var wall_jump_velocity:Vector2 = Vector2(speed, jump_velocity) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
+@export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
 @export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
 
 @export_group("攻击参数") 
@@ -39,6 +39,8 @@ var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
 var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
 
 var wall_detected:bool = false
+
+var _is_lock_input:bool = false  #锁定所有输入
 
 #@onready var up_raycast: RayCast2D = %UpRayCast
 #@onready var down_raycast: RayCast2D = %DownRayCast
@@ -84,8 +86,12 @@ const ATTACK_DATA_LIST := [
 ]
 
 func _ready() -> void:
-	state_machine.register(&"IdleState", PlayerIdleState.new(), self)
-	state_machine.register(&"RunState", PlayerRunState.new(), self)
+	EventBus.dialog_start.connect(on_dialog_start)
+	EventBus.dialog_end.connect(on_dialog_end)
+	
+	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
+	#state_machine.register(&"IdleState", PlayerIdleState.new(), self)
+	#state_machine.register(&"RunState", PlayerRunState.new(), self)
 	state_machine.register(&"FallState", PlayerFallState.new(), self)
 	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
@@ -107,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	# 更新player特有的计数器
 	_update_timer(delta)
 	super(delta)
-	
+
 	
 func _update_timer(delta: float) -> void:
 	# 1. 更新土狼计时器
@@ -146,12 +152,6 @@ func can_jump() -> bool:
 func wants_to_jump() -> bool:
 	return _jump_buffer_timer > 0
 
-	
-#给攻击状态中转做的桥接，动画无法直接调用状态中的函数
-func on_anim_event(event_name: String) -> void:
-	var state:BaseState = state_machine.current_state
-	if state.has_method("on_anim_event"):
-		state.on_anim_event(event_name)	
 		
 #获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:
@@ -169,33 +169,87 @@ func _collision_detection() -> void:
 	#wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
 	wall_detected = is_on_wall()
 	
+func _lock_input() -> void:
+	_is_lock_input = true
+	direction = 0.0
+	jump_pressed = false
+	dash_pressed = false	
+	attack_pressed = false
+	block_pressed = false	
+	down_pressed = false
+	up_pressed = false	
+
+func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
+	_lock_input()
+	if (npc.global_position.x < global_position.x and facing_direction > 0) \
+	or (npc.global_position.x > global_position.x and facing_direction < 0):
+		flip()	
+	
+	
+func on_dialog_end() -> void:
+	_is_lock_input = false
+
+# Player 脚本
+func _unhandled_input(event: InputEvent) -> void:
+	if _is_lock_input: return 
+	direction = Input.get_axis(&"Left", &"Right")
+	if event.is_action_pressed(&"Jump"):
+		jump_pressed = true
+	if event.is_action_pressed(&"Dash"):
+		dash_pressed = true	
+	if event.is_action_pressed(&"Attack"):
+		attack_pressed = true
+	if event.is_action_pressed(&"Block"):
+		block_pressed = true	
+	if event.is_action_pressed(&"Down"):
+		down_pressed = true
+	if event.is_action_pressed(&"Up"):
+		up_pressed = true	
+		
+	if event.is_action_released(&"Jump"):
+		jump_pressed = false
+	if event.is_action_released(&"Dash"):
+		dash_pressed = false	
+	if event.is_action_released(&"Attack"):
+		attack_pressed = false
+	if event.is_action_released(&"Block"):
+		block_pressed = false	
+	if event.is_action_released(&"Down"):
+		down_pressed = false
+	if event.is_action_released(&"Up"):
+		up_pressed = false	
+		
+	
 #override
 func _handle_input() ->void:
-
-	direction = Input.get_axis(&"Left", &"Right")
-	jump_pressed = Input.is_action_just_pressed(&"Jump")
-	#判断当前帧
-	dash_pressed = Input.is_action_just_pressed(&"Dash") 
-	attack_pressed = Input.is_action_just_pressed(&"Attack")
-	heavy_attack_pressed = Input.is_action_just_pressed(&"HeavyAttack")  
-	#判断持续按压
-	#attack_pressed = Input.is_action_pressed(&"Attack") 
-	block_pressed = Input.is_action_pressed(&"Block") 
-	down_pressed = Input.is_action_pressed(&"Down") 
-	up_pressed = Input.is_action_pressed(&"Up") 
-
+	pass
+	#direction = Input.get_axis(&"Left", &"Right")
+	#jump_pressed = Input.is_action_just_pressed(&"Jump")
+	##判断当前帧
+	#dash_pressed = Input.is_action_just_pressed(&"Dash") 
+	#attack_pressed = Input.is_action_just_pressed(&"Attack")
+	#heavy_attack_pressed = Input.is_action_just_pressed(&"HeavyAttack")  
+	##判断持续按压
+	##attack_pressed = Input.is_action_pressed(&"Attack") 
+	#block_pressed = Input.is_action_pressed(&"Block") 
+	#down_pressed = Input.is_action_pressed(&"Down") 
+	#up_pressed = Input.is_action_pressed(&"Up") 
+	
 #override	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
 func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:
 		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
-			_sprite.scale.x *= -1
-			facing_direction *= -1
-			#up_raycast.target_position.x *= -1
-			#down_raycast.target_position.x *= -1
-			hit_box.scale.x *= -1
-			counter_box.scale.x *= -1
-			weapon_sprite.scale.x *= -1
+			flip()
+			
+func flip() -> void:
+	_sprite.scale.x *= -1
+	facing_direction *= -1
+	#up_raycast.target_position.x *= -1
+	#down_raycast.target_position.x *= -1
+	hit_box.scale.x *= -1
+	counter_box.scale.x *= -1
+	weapon_sprite.scale.x *= -1
 
 #override
 func _on_take_damaged(_hit_box:HitBox) -> void:

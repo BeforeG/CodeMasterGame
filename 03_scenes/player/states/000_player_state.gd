@@ -2,6 +2,12 @@ extends BaseState
 class_name PlayerState
 
 var player: Player
+var multiplier:float = 1.0             #水平速度 系数
+var accel_factor:float = 8.0           #内部加速系数，固定为 8
+var account_for_air_limitation = true  #是否开启空中减速
+var air_movement_multiplier = 1.0      #空中减速系数
+
+var h_speed:float = 0
 
 func _ready():
 	super()	
@@ -18,4 +24,21 @@ func _physics_update(delta: float) -> void:
 		else:
 			if SkillSystem.can_use(&"Dash"):			
 				state_machine.change_state(&"Attack/Dash")
+
+
+func _calculate_horizontal_movement(input:float, delta: float) -> void:
+	if is_zero_approx(input):
+		h_speed = 0.0
+		return
 		
+	var num:float = player.movement.speed * multiplier
+	if account_for_air_limitation and air_movement_multiplier < 1.0:
+		num *= air_movement_multiplier
+	
+	if (h_speed < 0 and input > 0) or (h_speed > 0 and input < 0):
+		h_speed = num * input
+		return
+	
+	var num2:float = num * (accel_factor / (1.0 + abs(h_speed) / 200.0)) * delta	
+	h_speed = minf(num, h_speed + num2) if input > 0 else maxf(-num, h_speed - num2)
+	return	

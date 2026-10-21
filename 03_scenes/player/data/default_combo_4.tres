@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://chsgxt07oyfri"]
 
-[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://player/data/cancel_rule.gd" id="1_rc2w2"]
-[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://player/data/attack_data.gd" id="2_gb3ya"]
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://03_scenes/player/data/cancel_rule.gd" id="1_rc2w2"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://03_scenes/player/data/attack_data.gd" id="2_gb3ya"]
 
 [resource]
 script = ExtResource("2_gb3ya")

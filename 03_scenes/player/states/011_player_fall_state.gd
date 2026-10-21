@@ -14,11 +14,12 @@ func _physics_update(delta: float) -> void:
 	if player.is_on_floor():
 		if player.wants_to_jump() && player.can_jump():
 			state_machine.change_state(&"JumpState")
-			return
-		if player.direction == 0:
-			state_machine.change_state(&"IdleState")
 		else:
-			state_machine.change_state(&"RunState")
+			state_machine.change_state(&"GroundState")
+		#if is_zero_approx(player.direction):
+			#state_machine.change_state(&"IdleState")
+		#else:
+			#state_machine.change_state(&"RunState")
 		return
 	if player.wall_detected:
 		state_machine.change_state(&"WallState")

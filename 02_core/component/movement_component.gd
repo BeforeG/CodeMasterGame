@@ -1,0 +1,173 @@
+class_name MovementComponent
+extends Node
+
+# ================= 物理参数 =================
+@export_group("基础移动参数")
+@export var speed: float = 134.0
+@export_range(0.0, 1.0) var friction: float = 0.2
+@export var gravity: float = 10.5
+
+# ================= 内部状态 =================
+var external_force: Force = Force.new(Vector2(1000.0, 1000.0))
+var gravity_force: Force = Force.new(Vector2(350.0, 350.0))
+var total_force: Vector2:
+	get: return external_force.value + gravity_force.value
+	
+var controlled_movement: Vector2 = Vector2.ZERO  #控制移动
+var _char_push_force: Vector2 = Vector2.ZERO
+
+var fall_begin_position_y: float = 0.0
+var disable_gravity_ticks: int = 0      #屏蔽重力ticks
+var affected_by_gravity: bool = true
+var time_mid_air: float = 0.0           #空中时间 
+var gravity_damping: bool = false       #生成重力时要不要按空中时间逐渐减弱重力效果
+
+
+var lock_position_x: bool = false       #锁定横向运动
+var y_drag_enabled: bool = false        #Y轴上是否衰减，给冲刺的状态标记
+var _DRAG: float = 1.0
+
+# 宿主引用
+var _character: CharacterBody2D
+
+func setup(character: CharacterBody2D) -> void:
+	_character = character
+	fall_begin_position_y = _character.global_position.y
+	
+	
+func reset() -> void:
+	affected_by_gravity = true
+	controlled_movement = Vector2.ZERO
+	external_force.stop()
+	gravity_force.stop()
+	_char_push_force = Vector2.ZERO
+
+# ================= 核心更新逻辑 =================
+func physics_update(delta: float) -> Vector2:
+	_update_forces(delta)
+	_apply_forces_and_input_movement()
+	return _character.velocity # 或者直接在这里修改 _host.velocity
+
+func _update_forces(delta: float) -> void:
+	if disable_gravity_ticks > 0: 
+		disable_gravity_ticks -= 1
+		if disable_gravity_ticks <= 0:
+			affected_by_gravity = true
+			
+	# 注意：这里需要判断宿主是否撞墙，如果是，需要宿主提供朝向方向给 Force
+	external_force.apply_collision_force(_character)
+	
+	if abs(external_force.x) > 0:
+		var b: float = external_force.value.x * _drag_multiplier()
+		if external_force.x > 0: 
+			var num: float = minf(_drag_cap(), b)
+			if external_force.x < num: external_force.value.x = 0
+			else: external_force.value.x -= num
+		else:                    
+			var num2: float = minf(-_drag_cap(), b)
+			if external_force.x > num2: external_force.value.x = 0
+			else: external_force.value.x -= num2
+		if external_force.x > 1.5: external_force.value.x -= 1.5
+		elif external_force.x < -1.5: external_force.value.x += 1.5
+		else: external_force.value.x = 0
+
+	if y_drag_enabled and abs(external_force.y) > 0:
+		var b2: float = external_force.value.y * _drag_multiplier() * _DRAG
+		if external_force.y < 0:
+			var num3: float = maxf(_drag_cap(), b2)
+			if external_force.value.y < num3: external_force.value.y = 0
+			else: external_force.value.y -= num3
+		else:
+			var num4: float = min(-_drag_cap(), b2)
+			if external_force.value.y > num4: external_force.value.y = 0
+			else: external_force.value.y -= num4
+
+	gravity_force.apply_collision_force(_character)
+	
+	if _character.is_on_floor():
+		fall_begin_position_y = _character.global_position.y
+		if external_force.y > gravity:
+			external_force.stop_y()
+	elif affected_by_gravity:
+		fall_begin_position_y = min(fall_begin_position_y, _character.global_position.y)
+		time_mid_air += delta
+		var num5: float = (time_mid_air / 15.0) if gravity_damping else 1.0 
+		var force: Vector2 = Vector2(0.0, gravity * num5)
+		if external_force.y < 0: 
+			external_force.add(force)
+		else: 
+			gravity_force.add(force)
+
+func _apply_forces_and_input_movement() -> void:
+	# 这里只计算速度，不调用 move_and_slide
+	if not lock_position_x:
+		_character.velocity.x = (controlled_movement.x + total_force.x + _char_push_force.x)
+	_character.velocity.y = (controlled_movement.y + total_force.y + _char_push_force.y) 
+	# 注意：朝向更新交由 Character 处理
+
+func _drag_multiplier() -> float:
+	if _character.is_on_floor(): return 0.04
+	else: return 0.1
+
+func _drag_cap() -> float:
+	if _character.is_on_floor(): return 8.0
+	else: return 20.0
+
+# ================= 公开 API =================
+func disable_gravity_for_ticks(frames: int) -> void:
+	affected_by_gravity = false
+	disable_gravity_ticks = frames
+
+func restore_disabled_gravity() -> void:
+	affected_by_gravity = true
+	disable_gravity_ticks = 0
+
+func stop_forces() -> void:
+	external_force.stop()
+	gravity_force.stop()
+
+func stop_forces_x() -> void:
+	external_force.stop_x()
+
+func stop_forces_y() -> void:
+	external_force.stop_y()
+	gravity_force.stop()
+	
+func add_force(force: Vector2) -> void: external_force.add(force)
+func add_force_x(x: float) -> void: external_force.add(Vector2(x, 0.0))
+func add_force_y(y: float) -> void: external_force.add(Vector2(0.0, y))
+
+func set_controlled_movement(value: Vector2) -> void: controlled_movement = value
+func set_controlled_movement_y(y: float) -> void: controlled_movement.y = y
+func set_controlled_movement_x(x: float) -> void: controlled_movement.x = x
+
+
+# ================= 内部类 =================
+class Force:
+	var value: Vector2 = Vector2.ZERO
+	var _max_absolute_value: Vector2
+	
+	func _init(max_absolute_value: Vector2) -> void:
+		_max_absolute_value = max_absolute_value
+
+	var x: float:
+		get: return value.x
+
+	var y: float:
+		get: return value.y
+
+	func stop() -> void: value = Vector2.ZERO
+	func stop_y() -> void: value.y = 0.0
+	func stop_x() -> void: value.x = 0.0
+	func add(force: Vector2) -> void: 
+		value = (value + force).clamp(-_max_absolute_value, _max_absolute_value)
+	
+	func apply_collision_force(host: CharacterBody2D) -> void:
+		if host.is_on_floor() and value.y > 0: value.y = 0
+		if host.is_on_ceiling() and value.y < 0: value.y *= 0.25
+		if host.is_on_wall():
+			# 假设宿主有 facing_direction 变量
+			var facing = host.get("facing_direction") 
+			if facing != null:
+				if ((facing == -1 and value.x < 0) or (facing == 1 and value.x > 0)):
+					value.x *= 0.95

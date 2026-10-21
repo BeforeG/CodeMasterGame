@@ -25,10 +25,11 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	
-	player.allow_gravity = false #默认先关闭重力
+	player.movement.reset()
+	player.movement.affected_by_gravity = false #默认先关闭重力
+
 	if not _combat_data.keep_velocity:
-		player.set_character_velocity(Vector2.ZERO) #默认关闭速度
+		player.movement.set_controlled_movement(Vector2.ZERO)#默认关闭速度
 	
 	_in_recovery = false
 	_combo_queued = false
@@ -86,7 +87,7 @@ func _physics_update(delta: float) -> void:
 			
 	if animation_finished:
 		if player.is_on_floor():
-			state_machine.change_state(&"IdleState")
+			state_machine.change_state(&"GroundState")
 		else:
 			state_machine.change_state(&"FallState")
 	
@@ -100,12 +101,10 @@ func _exit() -> void:
 	_velocity_duration_timer = 0
 	state_timeout = false
 	
-	player.allow_gravity = true #技能结束后默认开启重力
+	player.movement.reset()
 	if not _combat_data.cooldown_after_release:
 		#进入攻击状态时开始冷却
 		SkillSystem.start_timer(_combat_data.id)
-
-
 
 #处理取消
 func _try_cancel() -> bool:
@@ -149,14 +148,17 @@ func on_anim_event(event_name: String) -> void:
 		"velocity_start":
 			_attack_velocity_active = true
 			if _combat_data.keep_velocity:
-				player.set_character_velocity(_attack_velocity + player.velocity, _combat_data.flip_based_on_velocity)
+				#player.set_character_velocity(_attack_velocity + player.velocity, _combat_data.flip_based_on_velocity)
+				player.movement.add_force(_attack_velocity)
 			else:
-				player.set_character_velocity(_attack_velocity, _combat_data.flip_based_on_velocity)
-			player.allow_gravity = _combat_data.allow_gravity
+				#player.set_character_velocity(_attack_velocity, _combat_data.flip_based_on_velocity)
+				player.movement.set_controlled_movement(_attack_velocity)
+			player.movement.affected_by_gravity = _combat_data.allow_gravity
 		"velocity_end":
 			_attack_velocity_active = false
-			player.set_character_velocity(Vector2.ZERO)
-			player.allow_gravity = false
+			#player.set_character_velocity(Vector2.ZERO)
+			player.movement.set_controlled_movement(Vector2.ZERO)
+			player.movement.affected_by_gravity = false #关闭重力
 		"recovery":
 			_in_recovery = true
 			#player.combat_recovery.emit(data)

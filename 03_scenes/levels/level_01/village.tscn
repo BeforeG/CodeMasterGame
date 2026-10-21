@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://drss27cpc4jlq"]
+
+[ext_resource type="Texture2D" uid="uid://dec4yhiprsg7" path="res://00_assets/demo/PrologueTown.png" id="1_ypljr"]
+[ext_resource type="PackedScene" uid="uid://c2mksmoicdm7l" path="res://03_scenes/npc/npc.tscn" id="2_0vxf7"]
+[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="3_6epq2"]
+[ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="4_8k0nt"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/camera.gd" id="5_gkhex"]
+[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="6_c61a3"]
+[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="7_qtemf"]
+[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="8_0rbcf"]
+[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="9_y6g2h"]
+[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="10_v4ygg"]
+[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="11_do4am"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="12_ia6u8"]
+[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="13_ny5w8"]
+[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="14_0pe52"]
+[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="15_acbwx"]
+[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="16_p443d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(1876, 20)
+
+[node name="main" type="Node2D" unique_id=871139879]
+
+[node name="00_Background" type="Parallax2D" parent="." unique_id=1287731162]
+scroll_offset = Vector2(0, -30)
+
+[node name="PrologueTown_png" type="Sprite2D" parent="00_Background" unique_id=650107768]
+position = Vector2(-1003.00006, -2401)
+scale = Vector2(3, 3)
+texture = ExtResource("1_ypljr")
+centered = false
+
+[node name="01" type="Parallax2D" parent="." unique_id=112062422]
+scroll_offset = Vector2(0, -30)
+
+[node name="NPCVillageBrother" parent="." unique_id=423074516 node_paths=PackedStringArray("player") instance=ExtResource("2_0vxf7")]
+position = Vector2(1309, 158)
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=845597894 instance=ExtResource("3_6epq2")]
+position = Vector2(1097, 124)
+
+[node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("4_8k0nt")]
+process_mode = 4
+visible = false
+position = Vector2(93, 157)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821 node_paths=PackedStringArray("player")]
+offset = Vector2(0, -55)
+process_callback = 0
+limit_enabled = false
+position_smoothing_enabled = true
+script = ExtResource("5_gkhex")
+player = NodePath("../Player")
+
+[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
+script = ExtResource("6_c61a3")
+
+[node name="Control" type="Control" parent="PlayerHUD" unique_id=1125522187]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="Control" parent="PlayerHUD/Control" unique_id=863582891]
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 9.0
+offset_bottom = 9.0
+
+[node name="ManaProgressBar" type="TextureProgressBar" parent="PlayerHUD/Control/HealthBar" unique_id=1023052657]
+custom_minimum_size = Vector2(50, 4)
+layout_mode = 0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 71.0
+offset_bottom = 25.0
+value = 100.0
+texture_progress = ExtResource("7_qtemf")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=704986558]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_0rbcf")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=343231411]
+position = Vector2(0, 17)
+texture = ExtResource("9_y6g2h")
+centered = false
+
+[node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=1371358492]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 16.0
+theme_override_constants/h_separation = 1
+last_wrap_alignment = 2
+
+[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("10_v4ygg")]
+layout_mode = 2
+
+[node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1637755972]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 51.0
+offset_right = 41.0
+offset_bottom = 60.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/HealthButton" unique_id=1159854885]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("11_do4am")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=2022087207]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_font_sizes/font_size = 5
+text = "治疗"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="SkillButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1242972069]
+modulate = Color(1, 1, 1, 0.4)
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 9.0
+offset_top = 41.0
+offset_right = 32.0
+offset_bottom = 50.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/SkillButton" unique_id=506847791]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("13_ny5w8")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=428186114]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_font_sizes/font_size = 5
+horizontal_alignment = 1
+
+[node name="BottomButtons" type="Control" parent="PlayerHUD/Control" unique_id=1937033997]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -42.0
+offset_right = 39.0
+offset_bottom = -9.0
+grow_vertical = 0
+
+[node name="VFlowContainer" type="VFlowContainer" parent="PlayerHUD/Control/BottomButtons" unique_id=1344857890]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_constants/v_separation = 3
+last_wrap_alignment = 2
+
+[node name="AttrackButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1099783152]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=1164071650]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("14_0pe52")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=715973225]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_font_sizes/font_size = 5
+text = "攻击"
+horizontal_alignment = 1
+
+[node name="DashButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1083551655]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=2026134013]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("15_acbwx")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=1100462220]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_font_sizes/font_size = 5
+text = "冲刺"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="BlockButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1053089972]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=231978431]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("16_p443d")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=2034054551]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_font_sizes/font_size = 5
+text = "格挡"
+horizontal_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2052365948]
+position = Vector2(181, 168)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=721784934]
+position = Vector2(757, 0)
+shape = SubResource("RectangleShape2D_4bu10")

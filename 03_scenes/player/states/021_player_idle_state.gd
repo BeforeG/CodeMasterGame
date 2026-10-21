@@ -10,6 +10,7 @@ func _enter() -> void:
 	#if state_machine.pre_state_name == &"WallState": #如果是从墙上下滑，需要翻转
 		#player.set_character_velocity(Vector2(-player.facing_direction,0))
 	player.set_character_velocity(Vector2.ZERO)
+	
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -26,9 +27,9 @@ func _physics_update(delta: float) -> void:
 	if signf(player.direction) == player.facing_direction and player.wall_detected:
 		return
 	if signf(player.direction) != 0:
-		player.set_character_velocity(Vector2(
-			signf(player.direction) * player.speed,
-			player.velocity.y))
+		#player.set_character_velocity(Vector2(
+			#signf(player.direction) * player.speed,
+			#player.velocity.y))
 		state_machine.change_state(&"RunState")
 		
 

@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://ipmyuqq1rryo"]
+
+[ext_resource type="Script" uid="uid://fe8hydhef8pq" path="res://03_scenes/hud/health_point.gd" id="1_gb8x1"]
+[ext_resource type="Texture2D" uid="uid://d3h2i3yp23tr4" path="res://00_assets/HUD/health_point/HealthPoint_Frame_25.png" id="2_o3vpv"]
+[ext_resource type="Texture2D" uid="uid://c5hvruus51sj" path="res://00_assets/HUD/health_point/HealthPoint_Frame_26.png" id="3_1as2r"]
+[ext_resource type="Texture2D" uid="uid://dskh2ur7wpbhj" path="res://00_assets/HUD/health_point/HealthPoint_Frame_27.png" id="4_h4agl"]
+[ext_resource type="Texture2D" uid="uid://r4jeu7fynawm" path="res://00_assets/HUD/health_point/HealthPoint_Frame_28.png" id="5_htw8i"]
+[ext_resource type="Texture2D" uid="uid://ciplhovkxcnfi" path="res://00_assets/HUD/health_point/HealthPoint_Frame_29.png" id="6_binwc"]
+[ext_resource type="Texture2D" uid="uid://dnv8887rrpje" path="res://00_assets/HUD/health_point/HealthPoint_Frame_0.png" id="7_81mln"]
+[ext_resource type="Texture2D" uid="uid://dkal4u0uk3ar1" path="res://00_assets/HUD/health_point/HealthPoint_Frame_1.png" id="8_fib3c"]
+[ext_resource type="Texture2D" uid="uid://dikp6pbbiaue8" path="res://00_assets/HUD/health_point/HealthPoint_Frame_2.png" id="9_573oq"]
+[ext_resource type="Texture2D" uid="uid://c0dkpyfeiudos" path="res://00_assets/HUD/health_point/HealthPoint_Frame_3.png" id="10_pgfd4"]
+[ext_resource type="Texture2D" uid="uid://c2eqldyu4pv0w" path="res://00_assets/HUD/health_point/HealthPoint_Frame_4.png" id="11_f6tk3"]
+[ext_resource type="Texture2D" uid="uid://caj8xcpxynoty" path="res://00_assets/HUD/health_point/HealthPoint_Frame_5.png" id="12_cuksc"]
+[ext_resource type="Texture2D" uid="uid://ctl0ohvr0ai6g" path="res://00_assets/HUD/health_point/HealthPoint_Frame_6.png" id="13_wmq4s"]
+[ext_resource type="Texture2D" uid="uid://c42xjdvf3pwy8" path="res://00_assets/HUD/health_point/HealthPoint_Frame_7.png" id="14_lk02o"]
+[ext_resource type="Texture2D" uid="uid://c7audfh8ecg8a" path="res://00_assets/HUD/health_point/HealthPoint_Frame_8.png" id="15_m431x"]
+[ext_resource type="Texture2D" uid="uid://5e6gd2scbl06" path="res://00_assets/HUD/health_point/HealthPoint_Frame_9.png" id="16_cqk5q"]
+[ext_resource type="Texture2D" uid="uid://cm6dngdepbl1k" path="res://00_assets/HUD/health_point/HealthPoint_Frame_10.png" id="17_8qkt0"]
+[ext_resource type="Texture2D" uid="uid://blhj4m36rgopl" path="res://00_assets/HUD/health_point/HealthPoint_Frame_11.png" id="18_m35y4"]
+[ext_resource type="Texture2D" uid="uid://sdmj67go5e86" path="res://00_assets/HUD/health_point/HealthPoint_Frame_12.png" id="19_ljdck"]
+[ext_resource type="Texture2D" uid="uid://b54hm03drahl7" path="res://00_assets/HUD/health_point/HealthPoint_Frame_13.png" id="20_xm6xo"]
+[ext_resource type="Texture2D" uid="uid://cnxql7ef88gwb" path="res://00_assets/HUD/health_point/HealthPoint_Frame_14.png" id="21_48dt5"]
+[ext_resource type="Texture2D" uid="uid://dp8uqxmfanxk8" path="res://00_assets/HUD/health_point/HealthPoint_Frame_15.png" id="22_6238b"]
+[ext_resource type="Texture2D" uid="uid://bxjofbcbdfqq7" path="res://00_assets/HUD/health_point/HealthPoint_Frame_16.png" id="23_16a2h"]
+[ext_resource type="Texture2D" uid="uid://kdytjaiedr27" path="res://00_assets/HUD/health_point/HealthPoint_Frame_17.png" id="24_5lo8l"]
+[ext_resource type="Texture2D" uid="uid://j00uvh6e87wd" path="res://00_assets/HUD/health_point/HealthPoint_Frame_18.png" id="25_47uis"]
+[ext_resource type="Texture2D" uid="uid://dpdox3hd8hetr" path="res://00_assets/HUD/health_point/HealthPoint_Frame_19.png" id="26_op56j"]
+[ext_resource type="Texture2D" uid="uid://q7tm8ymt3gpv" path="res://00_assets/HUD/health_point/HealthPoint_Frame_20.png" id="27_tw40g"]
+[ext_resource type="Texture2D" uid="uid://7vrf6xobirfy" path="res://00_assets/HUD/health_point/HealthPoint_Frame_21.png" id="28_a7ave"]
+[ext_resource type="Texture2D" uid="uid://ly8i88rjc51e" path="res://00_assets/HUD/health_point/HealthPoint_Frame_22.png" id="29_8ufml"]
+[ext_resource type="Texture2D" uid="uid://1iy0yk0jbmfc" path="res://00_assets/HUD/health_point/HealthPoint_Frame_23.png" id="30_56f87"]
+[ext_resource type="Texture2D" uid="uid://c42is0y3nlusc" path="res://00_assets/HUD/health_point/HealthPoint_Frame_24.png" id="31_mehkp"]
+[ext_resource type="Texture2D" uid="uid://dqyeb336ls4cn" path="res://00_assets/HUD/health_point/HealthPoint_Frame_32.png" id="32_4ofbg"]
+[ext_resource type="Texture2D" uid="uid://d0vql7nreqh7x" path="res://00_assets/HUD/health_point/HealthPoint_Frame_33.png" id="33_ktoi6"]
+[ext_resource type="Texture2D" uid="uid://bavqtgflyqn4" path="res://00_assets/HUD/health_point/HealthPoint_Frame_34.png" id="34_utrw3"]
+[ext_resource type="Texture2D" uid="uid://cinn1epmk56sm" path="res://00_assets/HUD/health_point/HealthPoint_Frame_35.png" id="35_eg0kd"]
+[ext_resource type="Texture2D" uid="uid://di840k1r4mlxb" path="res://00_assets/HUD/health_point/HealthPoint_Frame_36.png" id="36_24mf6"]
+[ext_resource type="Texture2D" uid="uid://wm17ruq3bv4f" path="res://00_assets/HUD/health_point/HealthPoint_Frame_37.png" id="37_5f74t"]
+[ext_resource type="Texture2D" uid="uid://dytvfdgjfr7ng" path="res://00_assets/HUD/health_point/HealthPoint_Frame_38.png" id="38_8rmx6"]
+[ext_resource type="Texture2D" uid="uid://c847ql7yt47hx" path="res://00_assets/HUD/health_point/HealthPoint_Frame_39.png" id="39_rqhad"]
+[ext_resource type="Texture2D" uid="uid://dlapdj73y1r0f" path="res://00_assets/HUD/health_point/HealthPoint_Frame_40.png" id="40_2j3od"]
+[ext_resource type="Texture2D" uid="uid://blgfsb3i733lo" path="res://00_assets/HUD/health_point/HealthPoint_Frame_41.png" id="41_psbwc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4bu10"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o3vpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1as2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h4agl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_htw8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_binwc")
+}],
+"loop": 0,
+"name": &"Broken",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_81mln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fib3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_573oq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pgfd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_f6tk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_cuksc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wmq4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_lk02o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_m431x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cqk5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_8qkt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_m35y4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_ljdck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xm6xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_48dt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6238b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_16a2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_5lo8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_47uis")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_op56j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_tw40g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_a7ave")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_8ufml")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_56f87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_mehkp")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_4ofbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_ktoi6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_utrw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_eg0kd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_24mf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_5f74t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_8rmx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_rqhad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_2j3od")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_psbwc")
+}],
+"loop": 0,
+"name": &"Restoring",
+"speed": 15.0
+}]
+
+[node name="HealthPoint" type="Control" unique_id=1978048988]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gb8x1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=457246536]
+sprite_frames = SubResource("SpriteFrames_4bu10")
+animation = &"Normal"
+autoplay = "Normal"
+centered = false

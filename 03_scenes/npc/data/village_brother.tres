@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://cmqbft1tllpxq"]
+
+[ext_resource type="Script" uid="uid://bohr83u2r6wg4" path="res://03_scenes/npc/data/dialog_line.gd" id="1_lw1ip"]
+[ext_resource type="Texture2D" uid="uid://c1dymfjlxcpt6" path="res://00_assets/npc/ASE_VillageBrother.png" id="1_vio3o"]
+[ext_resource type="Script" uid="uid://ch7e58xhke8hj" path="res://03_scenes/npc/data/npc_data.gd" id="2_lw1ip"]
+
+[sub_resource type="Resource" id="Resource_2tc3s"]
+script = ExtResource("1_lw1ip")
+text = "我们这都形式如此严峻了，也不知道其他村庄还能撑多久......"
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_esuwv"]
+script = ExtResource("1_lw1ip")
+text = "刚才那些怪物...... 它们有些不对劲。"
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_lw1ip"]
+script = ExtResource("1_lw1ip")
+text = "不就是又一群不死生物吗？就像去年冬天一样？"
+speaker = 1
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_7hf5j"]
+script = ExtResource("1_lw1ip")
+text = "它们的行为很反常。就像......被什么东西操控者一样。"
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_mqk1h"]
+script = ExtResource("1_lw1ip")
+text = "召唤师？奥拉夫说他在打猎时，在东边的洞穴附近看到了奇怪的绿色火焰。"
+speaker = 1
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_kxclq"]
+script = ExtResource("1_lw1ip")
+text = "那可不妙。那里有个古老的仪式场地。菲约尔，替我守好村子。我去看看。"
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_trwfv"]
+script = ExtResource("1_lw1ip")
+text = "不，让我去！我也是守护者。无论那里潜藏着什么邪恶，我都能应付。"
+speaker = 1
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_tmrx2"]
+script = ExtResource("1_lw1ip")
+text = "还是一如既往地急切啊？......看来我也拦不住你。路上小心。"
+npc_name = "亚肯"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[resource]
+script = ExtResource("2_lw1ip")
+npc_name = "亚肯"
+npc_texture = ExtResource("1_vio3o")
+offset = Vector2(-10, -42)
+lines = Array[ExtResource("1_lw1ip")]([SubResource("Resource_esuwv"), SubResource("Resource_lw1ip"), SubResource("Resource_7hf5j"), SubResource("Resource_mqk1h"), SubResource("Resource_kxclq"), SubResource("Resource_trwfv"), SubResource("Resource_tmrx2")])
+final_lines = Array[ExtResource("1_lw1ip")]([SubResource("Resource_2tc3s")])
+metadata/_custom_type_script = "uid://ch7e58xhke8hj"

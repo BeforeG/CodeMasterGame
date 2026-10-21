@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c2mksmoicdm7l"]
+
+[ext_resource type="Texture2D" uid="uid://c1dymfjlxcpt6" path="res://00_assets/npc/ASE_VillageBrother.png" id="1_cb218"]
+[ext_resource type="Script" uid="uid://djiv0k2xghe1o" path="res://03_scenes/npc/npc.gd" id="1_m3187"]
+[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="3_3unms"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="4_fvg1g"]
+
+[sub_resource type="Animation" id="Animation_fvg1g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8d5ug"]
+_data = {
+&"RESET": SubResource("Animation_fvg1g")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(96, 51)
+
+[node name="NPC" type="Area2D" unique_id=423074516]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_m3187")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=929378288]
+texture = ExtResource("1_cb218")
+centered = false
+offset = Vector2(-10, -42)
+hframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2096584040]
+libraries/ = SubResource("AnimationLibrary_8d5ug")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1319293825]
+position = Vector2(0, -25.5)
+shape = SubResource("RectangleShape2D_4bu10")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1758761700]
+visible = false
+custom_minimum_size = Vector2(12, 0)
+custom_maximum_size = Vector2(12, 22)
+offset_left = -5.5
+offset_top = -68.0
+offset_right = 6.5
+offset_bottom = -46.0
+theme_override_constants/separation = 1
+
+[node name="Texture" type="TextureRect" parent="VBoxContainer" unique_id=1578515499]
+custom_minimum_size = Vector2(11, 12)
+custom_maximum_size = Vector2(11, 12)
+layout_mode = 2
+texture = ExtResource("3_3unms")
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1915339960]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("4_fvg1g")
+theme_override_font_sizes/font_size = 6
+text = "对话"
+horizontal_alignment = 2

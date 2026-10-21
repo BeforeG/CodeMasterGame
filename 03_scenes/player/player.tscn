@@ -42,10 +42,11 @@
 [ext_resource type="Texture2D" uid="uid://clqr6fnvdud2g" path="res://00_assets/player/attack/land_strike/SPR_Plr_LandStrikeFall_Metal.png" id="26_a0g57"]
 [ext_resource type="Texture2D" uid="uid://bn0nw2b877s4n" path="res://00_assets/player/attack/land_strike/SPR_Plr_LandStrikeInitMetal.png" id="26_o47eg"]
 [ext_resource type="Texture2D" uid="uid://cjny0is5v8v8l" path="res://00_assets/player/jump/SPR_Plr_HardLand.png" id="29_wxt84"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement_component.gd" id="38_y4nxl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
-radius = 8.0
-height = 66.0
+radius = 5.0
+height = 32.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjoer"]
 animation = &"AerialCombo/AerialCombo1"
@@ -222,7 +223,7 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mmxp0"]
-advance_mode = 2
+advance_mode = 0
 advance_expression = "velocity.y < 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lfajb"]
@@ -2519,7 +2520,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_jknjd"]
 resource_name = "Jump"
-length = 0.68421054
+length = 1.5789474
 step = 0.05263158
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3073,11 +3074,11 @@ radius = 11.0
 height = 64.0
 
 [node name="Player" type="CharacterBody2D" unique_id=845597894]
+collision_layer = 2
 script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]
-scale = Vector2(1.7, 1.7)
 texture = ExtResource("11_mmxp0")
 centered = false
 offset = Vector2(-9, -40)
@@ -3085,24 +3086,23 @@ hframes = 6
 
 [node name="WeaponSprite2D" type="Sprite2D" parent="." unique_id=968827000]
 visible = false
-scale = Vector2(1.7, 1.7)
 centered = false
 hframes = 5
 frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
-position = Vector2(0, -33)
+position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_4bu10")
 
 [node name="UpRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=563096521]
 unique_name_in_owner = true
-position = Vector2(0, -15)
-target_position = Vector2(9, 0)
+position = Vector2(0, -9)
+target_position = Vector2(4, 0)
 
 [node name="DownRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
 unique_name_in_owner = true
-position = Vector2(0, 12)
-target_position = Vector2(9, 0)
+position = Vector2(0, 8)
+target_position = Vector2(4, 0)
 
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
 
@@ -3121,15 +3121,19 @@ libraries/Jump = SubResource("AnimationLibrary_26wt6")
 libraries/LandStrike = SubResource("AnimationLibrary_qh1tj")
 libraries/Wall = SubResource("AnimationLibrary_1nmi5")
 
+[node name="MovementComponent" type="Node" parent="." unique_id=1661669698]
+script = ExtResource("38_y4nxl")
+
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=59735661]
-offset = Vector2(0, -100)
+offset = Vector2(0, -40)
+enabled = false
 process_callback = 0
 position_smoothing_enabled = true
 drag_left_margin = 0.3
-drag_right_margin = 0.3
+drag_right_margin = 0.0
 
 [node name="HealthComponent" parent="." unique_id=990915196 instance=ExtResource("7_e0my4")]
 
@@ -3168,3 +3172,10 @@ debug_color = Color(0.9838461, 0, 0.35359588, 0.41960785)
 [node name="VFX" type="Node" parent="." unique_id=656535849]
 script = ExtResource("11_w00bp")
 metadata/_custom_type_script = "uid://bkrkn0yvsrpjy"
+
+[node name="Label" type="Label" parent="." unique_id=136917099]
+visible = false
+offset_left = -20.0
+offset_top = -65.0
+offset_right = 20.0
+offset_bottom = -42.0

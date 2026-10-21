@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://f5wlrmrqwf81"]
+
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://03_scenes/player/data/cancel_rule.gd" id="1_kt7gb"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://03_scenes/player/data/attack_data.gd" id="2_gfxnm"]
+
+[resource]
+script = ExtResource("2_gfxnm")
+id = "Attack2"
+anim_name = "Attack2"
+metadata/_custom_type_script = "uid://08yt8f8p57la"

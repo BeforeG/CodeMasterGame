@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://yvocm5itb0r8"]
+
+[ext_resource type="Script" uid="uid://d013y4uycldwe" path="res://01_autoload/dialogue_ui.gd" id="1_2tc3s"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="1_8shhl"]
+[ext_resource type="StyleBox" uid="uid://b0d18wv5g81bt" path="res://00_assets/font/对话框样式.tres" id="2_jkhok"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2tc3s"]
+font = ExtResource("1_8shhl")
+font_size = 6
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=2121532737]
+layer = 2
+script = ExtResource("1_2tc3s")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1424657048]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 29.0
+offset_right = 80.0
+offset_bottom = 82.0
+grow_horizontal = 2
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=785080442]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DialogueText" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1295898898]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 40)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("2_jkhok")
+text = "不，让我去！我也是守护者。无论那里潜藏着什么邪恶，我都能应付。"
+label_settings = SubResource("LabelSettings_2tc3s")
+autowrap_mode = 1
+
+[node name="SpeakerName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=571333823]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_jkhok")
+text = "亚肯"
+label_settings = SubResource("LabelSettings_2tc3s")

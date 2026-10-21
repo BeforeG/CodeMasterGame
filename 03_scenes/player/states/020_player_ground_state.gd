@@ -1,11 +1,14 @@
 extends PlayerState
 class_name PlayerGroundState
 
+var fixed_movement:bool = false #是否强制使用正方向
+
 func _ready() -> void:
 	super()
 	
 func _enter() -> void:
 	super()
+	#player.movement.reset()
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -27,6 +30,14 @@ func _physics_update(delta: float) -> void:
 			if SkillSystem.can_use(&"DefaultCombo1"):
 				state_machine.change_state(&"Attack/DefaultCombo1")
 				return	
+				
+	if signf(player.direction) == player.facing_direction and player.wall_detected:
+		return
+	_calculate_horizontal_movement(1.0 if fixed_movement else player.direction, delta);
+
+	player.movement.set_controlled_movement_x(h_speed)
+		
+	
 	#if player.heavy_attack_pressed:
 		#if player.up_pressed:
 			#if SkillSystem.can_use(&"DragonRiseAttack"):
@@ -40,3 +51,4 @@ func _physics_update(delta: float) -> void:
 
 func _exit() -> void:
 	super()
+	
