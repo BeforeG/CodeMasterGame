@@ -14,7 +14,6 @@ config/name="CodeMaster"
 run/main_scene="uid://drss27cpc4jlq"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/show_image=false
-boot_splash/image="uid://cn2uqxqh88how"
 config/icon="uid://gs7gjppqw7k8"
 
 [autoload]

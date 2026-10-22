@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://curmr181fhn4j"
-path="res://.godot/imported/sactx-0-2048x1024-Uncompressed-ATL_EnvForest-c3272307.png-59c12b82def9554bf63804f8b391f60f.ctex"
+uid="uid://chcuqnnbh0k0a"
+path="res://.godot/imported/WhiteToAlphaGradientOneSideRotated.png-fd530589a6f6f3a622f7c37827a42547.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/02_EnvForest/sactx-0-2048x1024-Uncompressed-ATL_EnvForest-c3272307.png"
-dest_files=["res://.godot/imported/sactx-0-2048x1024-Uncompressed-ATL_EnvForest-c3272307.png-59c12b82def9554bf63804f8b391f60f.ctex"]
+source_file="res://00_assets/gradient/WhiteToAlphaGradientOneSideRotated.png"
+dest_files=["res://.godot/imported/WhiteToAlphaGradientOneSideRotated.png-fd530589a6f6f3a622f7c37827a42547.ctex"]
 
 [params]
 

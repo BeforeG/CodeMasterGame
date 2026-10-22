@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn2uqxqh88how"
-path="res://.godot/imported/LOGO_Player.png-714e55dca306b95607f495a03879fd28.ctex"
+uid="uid://dg4eba7edcjnu"
+path="res://.godot/imported/_WhiteToAlphaGradientLinear.png-6c17f0aa488dd014138f6dcfc526030c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://LOGO_Player.png"
-dest_files=["res://.godot/imported/LOGO_Player.png-714e55dca306b95607f495a03879fd28.ctex"]
+source_file="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png"
+dest_files=["res://.godot/imported/_WhiteToAlphaGradientLinear.png-6c17f0aa488dd014138f6dcfc526030c.ctex"]
 
 [params]
 
