@@ -11,6 +11,8 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if _following:
 		global_position = player.global_position
+		#global_position = player.global_position.round()
+		pass
 
 func on_dialog_start(_player:Node2D, npc:Node2D, duration:float = 0.6) -> void:
 	_following = false
