@@ -1,52 +1,52 @@
 [gd_scene format=3 uid="uid://drss27cpc4jlq"]
 
-[ext_resource type="Texture2D" uid="uid://dec4yhiprsg7" path="res://00_assets/demo/PrologueTown.png" id="1_ypljr"]
-[ext_resource type="PackedScene" uid="uid://c2mksmoicdm7l" path="res://03_scenes/npc/npc.tscn" id="2_0vxf7"]
-[ext_resource type="Texture2D" uid="uid://ktbtdxxtanc3" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_0.png" id="2_6epq2"]
-[ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="2_gkhex"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="3_6epq2"]
-[ext_resource type="Texture2D" uid="uid://bh4bfgvtnutqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_1.png" id="3_8k0nt"]
-[ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="3_c61a3"]
-[ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="4_8k0nt"]
-[ext_resource type="Texture2D" uid="uid://blmq1b6uk53s5" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_5.png" id="4_gkhex"]
-[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="4_v4ygg"]
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/camera.gd" id="5_gkhex"]
-[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="6_c61a3"]
-[ext_resource type="Texture2D" uid="uid://ccdmapb8bu64m" path="res://00_assets/02_EnvForest/SceneProps/VIL_NoticeBoard.png" id="7_0rbcf"]
-[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="7_qtemf"]
-[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="8_0rbcf"]
-[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_4.png" id="8_cwn5s"]
-[ext_resource type="Texture2D" uid="uid://fehmq7pbo0hq" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_6.png" id="8_y6g2h"]
-[ext_resource type="Texture2D" uid="uid://kvj6n6e0fn5k" path="res://00_assets/02_EnvForest/SceneProps/torch.png" id="9_osorc"]
-[ext_resource type="Texture2D" uid="uid://b1fef5rr0r2it" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_4.png" id="9_v4ygg"]
-[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="9_y6g2h"]
-[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="10_v4ygg"]
-[ext_resource type="Texture2D" uid="uid://evmohre4ukfk" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_7.png" id="10_yqdnr"]
-[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="11_do4am"]
-[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateB.png" id="11_ia6u8"]
-[ext_resource type="Texture2D" uid="uid://cl3u0h025wreg" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH1.png" id="12_acbwx"]
-[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="12_ia6u8"]
-[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="13_do4am"]
-[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="13_ny5w8"]
-[ext_resource type="Texture2D" uid="uid://cd3r8wa458kob" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH2.png" id="13_p443d"]
-[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="14_0pe52"]
-[ext_resource type="Texture2D" uid="uid://dwpdcu74q8432" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH3.png" id="14_twdyp"]
-[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="15_acbwx"]
-[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="16_p443d"]
-[ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="16_yqdnr"]
-[ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="17_osorc"]
+[ext_resource type="Script" uid="uid://0qatk6guwkmw" path="res://03_scenes/levels/level_01/prologue_town.gd" id="1_h5obe"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/camera.gd" id="2_rgnas"]
+[ext_resource type="Texture2D" uid="uid://dec4yhiprsg7" path="res://00_assets/demo/PrologueTown.png" id="3_goml4"]
+[ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="4_6s6ir"]
+[ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="5_2am4n"]
+[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="6_id46e"]
+[ext_resource type="Texture2D" uid="uid://ktbtdxxtanc3" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_0.png" id="7_dtvsn"]
+[ext_resource type="Texture2D" uid="uid://bh4bfgvtnutqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_1.png" id="8_xtyss"]
+[ext_resource type="Texture2D" uid="uid://blmq1b6uk53s5" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_5.png" id="9_da8s5"]
+[ext_resource type="Texture2D" uid="uid://kvj6n6e0fn5k" path="res://00_assets/02_EnvForest/SceneProps/torch.png" id="10_yn41v"]
+[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_4.png" id="11_7wg06"]
+[ext_resource type="Texture2D" uid="uid://ccdmapb8bu64m" path="res://00_assets/02_EnvForest/SceneProps/VIL_NoticeBoard.png" id="12_rpwjr"]
+[ext_resource type="Texture2D" uid="uid://evmohre4ukfk" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_7.png" id="13_modtv"]
+[ext_resource type="Texture2D" uid="uid://fehmq7pbo0hq" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_6.png" id="14_bbqi6"]
+[ext_resource type="Texture2D" uid="uid://b1fef5rr0r2it" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_4.png" id="15_sycie"]
+[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateB.png" id="16_tc0aw"]
+[ext_resource type="Texture2D" uid="uid://cl3u0h025wreg" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH1.png" id="17_fs121"]
+[ext_resource type="Texture2D" uid="uid://cd3r8wa458kob" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH2.png" id="18_rgoo1"]
+[ext_resource type="Texture2D" uid="uid://dwpdcu74q8432" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH3.png" id="19_gbgcg"]
+[ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="20_m7pw7"]
+[ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="21_haevq"]
+[ext_resource type="PackedScene" uid="uid://c2mksmoicdm7l" path="res://03_scenes/npc/npc.tscn" id="22_4b7wx"]
+[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="23_w8x50"]
+[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="24_tavtq"]
+[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="25_oetrj"]
+[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="26_lpdxv"]
+[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="27_ofsgk"]
+[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="28_3lwso"]
+[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="29_6qqwy"]
+[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="30_6br6v"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="31_eg14s"]
+[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="32_335vw"]
+[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="33_7p8g5"]
+[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="34_8d35a"]
+[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="35_d7lpa"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4bu10"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("12_acbwx")
+"texture": ExtResource("17_fs121")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_p443d")
+"texture": ExtResource("18_rgoo1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_twdyp")
+"texture": ExtResource("19_gbgcg")
 }],
 "loop": 1,
 "name": &"default",
@@ -57,10 +57,10 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("16_yqdnr")
+"texture": ExtResource("20_m7pw7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("17_osorc")
+"texture": ExtResource("21_haevq")
 }],
 "loop": 1,
 "name": &"default",
@@ -71,13 +71,14 @@ animations = [{
 size = Vector2(1876, 20)
 
 [node name="village" type="Node2D" unique_id=871139879]
+script = ExtResource("1_h5obe")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=419456821 node_paths=PackedStringArray("player")]
 offset = Vector2(0, -55)
 process_callback = 0
 limit_enabled = false
 position_smoothing_enabled = true
-script = ExtResource("5_gkhex")
+script = ExtResource("2_rgnas")
 player = NodePath("../Player")
 
 [node name="00_Background" type="Parallax2D" parent="." unique_id=1287731162]
@@ -86,7 +87,7 @@ scroll_offset = Vector2(0, -30)
 [node name="PrologueTown_png" type="Sprite2D" parent="00_Background" unique_id=650107768]
 position = Vector2(-1003.00006, -2401)
 scale = Vector2(3, 3)
-texture = ExtResource("1_ypljr")
+texture = ExtResource("3_goml4")
 centered = false
 
 [node name="01" type="Parallax2D" parent="." unique_id=2021999352]
@@ -94,36 +95,36 @@ scroll_offset = Vector2(0, -30)
 
 [node name="VillageHouses_2" type="Sprite2D" parent="01" unique_id=2146272180]
 position = Vector2(980, 49)
-texture = ExtResource("2_gkhex")
+texture = ExtResource("4_6s6ir")
 centered = false
 
 [node name="VillageHouses_2_1" type="Sprite2D" parent="01" unique_id=94294962]
 position = Vector2(462, 49)
-texture = ExtResource("2_gkhex")
+texture = ExtResource("4_6s6ir")
 centered = false
 flip_h = true
 
 [node name="ProloguePropsMain_0" type="Sprite2D" parent="01" unique_id=497128061]
 position = Vector2(140, -95)
-texture = ExtResource("3_c61a3")
+texture = ExtResource("5_2am4n")
 centered = false
 flip_h = true
 
 [node name="ProloguePropsMain_16" type="Sprite2D" parent="01" unique_id=157437438]
 position = Vector2(1089, -113)
-texture = ExtResource("4_v4ygg")
+texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
 [node name="ProloguePropsMain_16_1" type="Sprite2D" parent="01" unique_id=634134955]
 position = Vector2(1376, -107)
-texture = ExtResource("4_v4ygg")
+texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
 [node name="ProloguePropsMain_16_2" type="Sprite2D" parent="01" unique_id=984845207]
 position = Vector2(581, -131)
-texture = ExtResource("4_v4ygg")
+texture = ExtResource("6_id46e")
 centered = false
 
 [node name="02" type="Parallax2D" parent="." unique_id=112062422]
@@ -131,23 +132,23 @@ scroll_offset = Vector2(0, -30)
 
 [node name="VillageHouses_0" type="Sprite2D" parent="02" unique_id=2089501244]
 position = Vector2(740, 7)
-texture = ExtResource("2_6epq2")
+texture = ExtResource("7_dtvsn")
 centered = false
 
 [node name="VillageHouses_1" type="Sprite2D" parent="02" unique_id=599439754]
 position = Vector2(1022, 18)
-texture = ExtResource("3_8k0nt")
+texture = ExtResource("8_xtyss")
 centered = false
 
 [node name="VillageHouses_1_1" type="Sprite2D" parent="02" unique_id=768234957]
 position = Vector2(295, 18)
-texture = ExtResource("3_8k0nt")
+texture = ExtResource("8_xtyss")
 centered = false
 flip_h = true
 
 [node name="VillageHouses_5" type="Sprite2D" parent="02" unique_id=1252344996]
 position = Vector2(688, 62)
-texture = ExtResource("4_gkhex")
+texture = ExtResource("9_da8s5")
 centered = false
 
 [node name="03" type="Parallax2D" parent="." unique_id=1107213470]
@@ -155,56 +156,56 @@ scroll_offset = Vector2(0, -30)
 
 [node name="Torch" type="Sprite2D" parent="03" unique_id=1154608045]
 position = Vector2(969, 128)
-texture = ExtResource("9_osorc")
+texture = ExtResource("10_yn41v")
 centered = false
 
 [node name="surface_temp_exported_4" type="Sprite2D" parent="03" unique_id=314907897]
 position = Vector2(585, 165)
-texture = ExtResource("8_cwn5s")
+texture = ExtResource("11_7wg06")
 centered = false
 flip_h = true
 
 [node name="surface_temp_exported_4_1" type="Sprite2D" parent="03" unique_id=2145609758]
 position = Vector2(294, 162)
-texture = ExtResource("8_cwn5s")
+texture = ExtResource("11_7wg06")
 centered = false
 flip_h = true
 
 [node name="NoticeBoard" type="Sprite2D" parent="03" unique_id=1855306411]
 position = Vector2(574, 142)
-texture = ExtResource("7_0rbcf")
+texture = ExtResource("12_rpwjr")
 centered = false
 
 [node name="VillageHouses_7" type="Sprite2D" parent="03" unique_id=1542062352]
 position = Vector2(371, 158)
-texture = ExtResource("10_yqdnr")
+texture = ExtResource("13_modtv")
 centered = false
 flip_h = true
 
 [node name="VillageHouses_7_1" type="Sprite2D" parent="03" unique_id=1408511894]
 position = Vector2(995, 158)
-texture = ExtResource("10_yqdnr")
+texture = ExtResource("13_modtv")
 centered = false
 
 [node name="VillageHouses_7_2" type="Sprite2D" parent="03" unique_id=897761949]
 position = Vector2(1495, 158)
-texture = ExtResource("10_yqdnr")
+texture = ExtResource("13_modtv")
 centered = false
 flip_h = true
 
 [node name="VillageHouses_6" type="Sprite2D" parent="03" unique_id=1322591317]
 position = Vector2(873, 150)
-texture = ExtResource("8_y6g2h")
+texture = ExtResource("14_bbqi6")
 centered = false
 
 [node name="VillageHouses_4" type="Sprite2D" parent="03" unique_id=2072820438]
 position = Vector2(934, 164)
-texture = ExtResource("9_v4ygg")
+texture = ExtResource("15_sycie")
 centered = false
 
 [node name="WoodenGateB" type="Sprite2D" parent="03" unique_id=415096589]
 position = Vector2(1558, 110)
-texture = ExtResource("11_ia6u8")
+texture = ExtResource("16_tc0aw")
 centered = false
 
 [node name="VillageHouses_LampH" type="AnimatedSprite2D" parent="03" unique_id=1905201088]
@@ -233,11 +234,11 @@ sprite_frames = SubResource("SpriteFrames_g4y6t")
 autoplay = "default"
 centered = false
 
-[node name="NPCVillageBrother" parent="." unique_id=423074516 node_paths=PackedStringArray("player") instance=ExtResource("2_0vxf7")]
+[node name="NPCVillageBrother" parent="." unique_id=423074516 node_paths=PackedStringArray("player") instance=ExtResource("22_4b7wx")]
 position = Vector2(1309, 158)
 player = NodePath("../Player")
 
-[node name="Player" parent="." unique_id=845597894 instance=ExtResource("3_6epq2")]
+[node name="Player" parent="." unique_id=845597894 instance=ExtResource("23_w8x50")]
 position = Vector2(1097, 124)
 
 [node name="04" type="Parallax2D" parent="." unique_id=943970478]
@@ -245,16 +246,11 @@ scroll_offset = Vector2(0, -30)
 
 [node name="WoodenGateA" type="Sprite2D" parent="04" unique_id=1407882963]
 position = Vector2(1575, 108)
-texture = ExtResource("13_do4am")
+texture = ExtResource("24_tavtq")
 centered = false
 
-[node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("4_8k0nt")]
-process_mode = 4
-visible = false
-position = Vector2(93, 157)
-
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
-script = ExtResource("6_c61a3")
+script = ExtResource("25_oetrj")
 
 [node name="Control" type="Control" parent="PlayerHUD" unique_id=1125522187]
 unique_name_in_owner = true
@@ -280,19 +276,19 @@ offset_top = 21.0
 offset_right = 71.0
 offset_bottom = 25.0
 value = 100.0
-texture_progress = ExtResource("7_qtemf")
+texture_progress = ExtResource("26_lpdxv")
 
 [node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=704986558]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("8_0rbcf")
+texture = ExtResource("27_ofsgk")
 expand_mode = 4
 stretch_mode = 2
 
 [node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=343231411]
 position = Vector2(0, 17)
-texture = ExtResource("9_y6g2h")
+texture = ExtResource("28_3lwso")
 centered = false
 
 [node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=1371358492]
@@ -305,7 +301,7 @@ offset_bottom = 16.0
 theme_override_constants/h_separation = 1
 last_wrap_alignment = 2
 
-[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("10_v4ygg")]
+[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("29_6qqwy")]
 layout_mode = 2
 
 [node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1637755972]
@@ -321,14 +317,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("11_do4am")
+texture = ExtResource("30_6br6v")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=2022087207]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 text = "治疗"
 horizontal_alignment = 1
@@ -348,14 +344,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("13_ny5w8")
+texture = ExtResource("32_335vw")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=428186114]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 horizontal_alignment = 1
 
@@ -388,14 +384,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("14_0pe52")
+texture = ExtResource("33_7p8g5")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=715973225]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 text = "攻击"
 horizontal_alignment = 1
@@ -409,14 +405,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("15_acbwx")
+texture = ExtResource("34_8d35a")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=1100462220]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 text = "冲刺"
 horizontal_alignment = 1
@@ -431,14 +427,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("16_p443d")
+texture = ExtResource("35_d7lpa")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=2034054551]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("12_ia6u8")
+theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 text = "格挡"
 horizontal_alignment = 1
@@ -450,3 +446,22 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=721784934]
 position = Vector2(757, 0)
 shape = SubResource("RectangleShape2D_4bu10")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=62326623]
+
+[node name="TitleLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=951138995]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 12.0
+offset_right = 20.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("31_eg14s")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[u]炉谷"
+horizontal_alignment = 1
+vertical_alignment = 1

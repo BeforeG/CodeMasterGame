@@ -40,8 +40,6 @@ var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机�
 
 var wall_detected:bool = false
 
-var _is_lock_input:bool = false  #锁定所有输入
-
 #@onready var up_raycast: RayCast2D = %UpRayCast
 #@onready var down_raycast: RayCast2D = %DownRayCast
 @onready var weapon_sprite: Sprite2D = $WeaponSprite2D
@@ -87,7 +85,6 @@ const ATTACK_DATA_LIST := [
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
-	EventBus.dialog_end.connect(on_dialog_end)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
 	#state_machine.register(&"IdleState", PlayerIdleState.new(), self)
@@ -152,7 +149,6 @@ func can_jump() -> bool:
 func wants_to_jump() -> bool:
 	return _jump_buffer_timer > 0
 
-		
 #获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:
 
@@ -169,29 +165,12 @@ func _collision_detection() -> void:
 	#wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
 	wall_detected = is_on_wall()
 	
-func _lock_input() -> void:
-	_is_lock_input = true
-	direction = 0.0
-	jump_pressed = false
-	dash_pressed = false	
-	attack_pressed = false
-	block_pressed = false	
-	down_pressed = false
-	up_pressed = false	
-
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
-	_lock_input()
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
 		flip()	
-	
-	
-func on_dialog_end() -> void:
-	_is_lock_input = false
 
-# Player 脚本
-func _unhandled_input(event: InputEvent) -> void:
-	if _is_lock_input: return 
+func _input(event: InputEvent) -> void:
 	direction = Input.get_axis(&"Left", &"Right")
 	if event.is_action_pressed(&"Jump"):
 		jump_pressed = true

@@ -1,0 +1,30 @@
+extends Node
+
+@onready var effect: ColorRect = %Effect
+
+func _ready() -> void:
+	#隐藏鼠标
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)   #设置鼠标为隐藏模式
+	effect.mouse_filter = Control.MOUSE_FILTER_STOP #阻止鼠标响应
+
+func transition_to(scene_path:String) -> void:
+	var tween:Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) #强制忽略暂停状态
+	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
+	await tween.finished
+	get_tree().change_scene_to_file(scene_path) #转换到新场景
+	
+	get_tree().paused = false #恢复暂停状态
+	
+	tween = create_tween() #创建一个新动画，刚才的动画已经完成
+	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
+	
+func show_transition_out() -> Tween:
+	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
+	return tween
+	
+func show_transition_in() -> Tween:
+	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
+	return tween

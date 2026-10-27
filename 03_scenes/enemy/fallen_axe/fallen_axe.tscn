@@ -544,7 +544,7 @@ max_hp = 20
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
-texture = ExtResource("2_sv3m8")
+texture = ExtResource("2_c6ts7")
 centered = false
 hframes = 19
 

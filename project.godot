@@ -11,23 +11,24 @@ config_version=5
 [application]
 
 config/name="CodeMaster"
-run/main_scene="uid://drss27cpc4jlq"
+run/main_scene="uid://btpelgpwa4i3s"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/show_image=false
 config/icon="uid://gs7gjppqw7k8"
 
 [autoload]
 
+EventBus="*uid://bgodedyvyir1v"
+Transition="*uid://dep7ws0l3y2vf"
 SkillSystem="*uid://im3xmqc03mjp"
 DialogueUI="*uid://yvocm5itb0r8"
-EventBus="*uid://bgodedyvyir1v"
+PauseMenu="*uid://r1ej78ck1yak"
 
 [display]
 
 window/size/viewport_width=384
 window/size/viewport_height=216
 window/size/resizable=false
-window/size/borderless=true
 window/size/always_on_top=true
 window/size/window_width_override=1920
 window/size/window_height_override=1080
@@ -40,6 +41,20 @@ enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
 
 [input]
 
+ui_accept={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194309,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194310,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":32,"physical_keycode":0,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":1,"pressure":0.0,"pressed":true,"script":null)
+]
+}
+ui_cancel={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194305,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":4,"pressure":0.0,"pressed":true,"script":null)
+]
+}
 Left={
 "deadzone": 0.1,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)

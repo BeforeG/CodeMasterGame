@@ -20,6 +20,7 @@ var in_dialog:bool = false
 var npc_data:NPCData
 var has_talked:bool = false
 
+
 func _ready() -> void:
 	
 	npc_data = preload("res://03_scenes/npc/data/village_brother.tres")
@@ -69,7 +70,6 @@ func _add_animation() -> void:
 	for i in range(frame_count):
 		var time:float = i / fps 
 		anim.track_insert_key(t_frame, time, i)
-		print(t_frame,"==", time, "==",i)
 
 	# 4. 安全写入 AnimationPlayer
 	var lib:AnimationLibrary = anim_player.get_animation_library("")

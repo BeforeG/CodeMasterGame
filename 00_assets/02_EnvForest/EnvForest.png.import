@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rbymapy2skgx"
-path="res://.godot/imported/DEMO_Arena1.png-eb7caf4ea11b936b1403456197bb897a.ctex"
+uid="uid://dq51y07jyt8si"
+path="res://.godot/imported/EnvForest.png-8e9b34fdc0bd6125b4fc4516dc828d04.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/demo/DEMO_Arena1.png"
-dest_files=["res://.godot/imported/DEMO_Arena1.png-eb7caf4ea11b936b1403456197bb897a.ctex"]
+source_file="res://00_assets/02_EnvForest/EnvForest.png"
+dest_files=["res://.godot/imported/EnvForest.png-8e9b34fdc0bd6125b4fc4516dc828d04.ctex"]
 
 [params]
 

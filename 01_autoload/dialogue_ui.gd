@@ -15,6 +15,17 @@ var _is_player_on_left:bool = true #player对话时是否在左侧
 
 func _ready() -> void:
 	hide() # 初始状态隐藏
+	
+# 监听按键
+func _unhandled_input(event: InputEvent) -> void:
+	if not _is_dialogue_active:
+		return
+		
+	# 这里以 F 键为例，如果你有 InputMap 动作，请用 event.is_action_pressed("interact")
+	#if event is InputEventKey and event.is_action_pressed(&"Dialog") and event.pressed and not event.echo:
+	if event.is_action_pressed(&"Dialog"):
+		get_viewport().set_input_as_handled() # 消耗事件，防止穿透给 Player
+		_advance_dialogue()
 
 # 显示对话的接口（改造版）
 func show_dialogue(player: Node2D, npc: Node2D, lines: Array[DialogueLine]) -> void:
@@ -66,18 +77,7 @@ func _play_line() -> void:
 		_is_typing = false
 	)
 
-# 2. 监听按键（假设 F 键映射为 "interact" 动作，或者直接监听 KEY_F）
-func _unhandled_input(event: InputEvent) -> void:
-	if not _is_dialogue_active:
-		return
-		
-	# 这里以 F 键为例，如果你有 InputMap 动作，请用 event.is_action_pressed("interact")
-	#if event is InputEventKey and event.is_action_pressed(&"Dialog") and event.pressed and not event.echo:
-	if Input.is_action_pressed(&"Dialog"):
-		get_viewport().set_input_as_handled() # 消耗事件，防止穿透给 Player
-		_advance_dialogue()
-
-# 3. 推进对话的逻辑
+# 推进对话的逻辑
 func _advance_dialogue() -> void:
 	if _is_typing:
 		# 如果正在打字，按 F 直接瞬间显示全部文字

@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://r1ej78ck1yak"]
+
+[ext_resource type="Script" uid="uid://bn0tfw18umqhl" path="res://01_autoload/pause_menu.gd" id="1_0djy7"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="2_bw8va"]
+[ext_resource type="StyleBox" uid="uid://cgut0tkwgkvfb" path="res://03_scenes/mian_menu/主菜单按钮Normal样式.tres" id="3_tfp37"]
+[ext_resource type="StyleBox" uid="uid://pahdln6yrkv4" path="res://03_scenes/mian_menu/主菜单按钮Focus样式.tres" id="4_l5keg"]
+
+[node name="PauseMenu" type="Node2D" unique_id=683210724]
+script = ExtResource("1_0djy7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2114355264]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=205684428]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=566776003]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 47.0
+offset_right = 212.0
+offset_bottom = 87.0
+theme_override_fonts/normal_font = ExtResource("2_bw8va")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[u]暂停[/u]"
+scroll_active = false
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainButtons" type="Control" parent="CanvasLayer/ColorRect" unique_id=2139176964]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ColorRect/MainButtons" unique_id=1875953546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -10.0
+offset_right = 25.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Resume" type="Button" parent="CanvasLayer/ColorRect/MainButtons/VBoxContainer" unique_id=1988506746]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Setting")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("2_bw8va")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("3_tfp37")
+theme_override_styles/pressed = ExtResource("3_tfp37")
+theme_override_styles/focus = ExtResource("4_l5keg")
+button_mask = 0
+text = "继续游戏"
+
+[node name="Setting" type="Button" parent="CanvasLayer/ColorRect/MainButtons/VBoxContainer" unique_id=389567615]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../MainMeun")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("2_bw8va")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("3_tfp37")
+theme_override_styles/focus = ExtResource("4_l5keg")
+text = "选项"
+
+[node name="MainMeun" type="Button" parent="CanvasLayer/ColorRect/MainButtons/VBoxContainer" unique_id=1619299581]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Setting")
+focus_neighbor_bottom = NodePath("../Quit")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("2_bw8va")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("3_tfp37")
+theme_override_styles/focus = ExtResource("4_l5keg")
+text = "主菜单"
+
+[node name="Quit" type="Button" parent="CanvasLayer/ColorRect/MainButtons/VBoxContainer" unique_id=1898242173]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../MainMeun")
+focus_neighbor_bottom = NodePath("../Resume")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("2_bw8va")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("3_tfp37")
+theme_override_styles/focus = ExtResource("4_l5keg")
+text = "退出游戏"

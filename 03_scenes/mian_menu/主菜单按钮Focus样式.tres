@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://pahdln6yrkv4"]
+
+[ext_resource type="Texture2D" uid="uid://cvjtp3l80gb1r" path="res://00_assets/HUD/SPR_HUD_ButtonMask.png" id="1_whawk"]
+
+[resource]
+texture = ExtResource("1_whawk")
+texture_margin_left = 20.0
+texture_margin_top = 4.0
+texture_margin_right = 20.0
+texture_margin_bottom = 4.0

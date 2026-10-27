@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://btpelgpwa4i3s"]
 
+[ext_resource type="Script" uid="uid://c741hnmea4s6d" path="res://03_scenes/mian_menu/main_menu.gd" id="1_iqvs3"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="2_1c834"]
 [ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/main_menu/SPR_FOR_Sky.png" id="2_hx06k"]
 [ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="2_me3vr"]
@@ -7,10 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="3_1y805"]
 [ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="3_aa0po"]
 [ext_resource type="Texture2D" uid="uid://d0hquynvbnul7" path="res://00_assets/02_EnvForest/MapTiles/Grass_TL.png" id="3_kdwea"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="4_86osn"]
+[ext_resource type="StyleBox" uid="uid://cgut0tkwgkvfb" path="res://03_scenes/mian_menu/主菜单按钮Normal样式.tres" id="4_ocw62"]
 [ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="4_tjddt"]
 [ext_resource type="Texture2D" uid="uid://qfl86y0vd7wn" path="res://00_assets/02_EnvForest/SceneProps/WoodBridge1A.png" id="5_04obp"]
 [ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK3.png" id="5_hx06k"]
 [ext_resource type="Texture2D" uid="uid://iap1aeoavnx" path="res://00_assets/02_EnvForest/MapTiles/Grass_IC_R.png" id="5_iu1k0"]
+[ext_resource type="StyleBox" uid="uid://pahdln6yrkv4" path="res://03_scenes/mian_menu/主菜单按钮Focus样式.tres" id="5_nhgwm"]
 [ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/WoodBridge1B.png" id="6_fmg2u"]
 [ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/FOR_Cart.png" id="6_iu1k0"]
 [ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="7_hx06k"]
@@ -27,6 +31,53 @@
 [ext_resource type="Texture2D" uid="uid://dfca2cpbayn16" path="res://00_assets/02_EnvForest/MapTiles/Grass_L.png" id="22_dss1q"]
 [ext_resource type="Texture2D" uid="uid://dt82g6xxhm78g" path="res://00_assets/gradient/WhiteToAlphaGradientDoubled.png" id="23_xi2os"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_1.png" id="26_dss1q"]
+
+[sub_resource type="Curve" id="Curve_yth3w"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0.003703706, -245.10638), 0.0, 0.0, 0, 0, Vector2(1, 344.68085), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yth3w"]
+curve = SubResource("Curve_yth3w")
+
+[sub_resource type="Gradient" id="Gradient_yth3w"]
+offsets = PackedFloat32Array(0.203125, 0.64453125)
+colors = PackedColorArray(1, 0.89411765, 0.21568628, 1, 11.652218, 0, 0, 0.52156866)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yth3w"]
+gradient = SubResource("Gradient_yth3w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ysidu"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+angle_min = -119.99999
+angle_max = 120.000015
+angle_curve = SubResource("CurveTexture_yth3w")
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+angular_velocity_min = 179.99998
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 150, 0)
+color_ramp = SubResource("GradientTexture1D_yth3w")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yth3w"]
+load_path = "res://.godot/imported/LeafSingle.png-9aebb247a3037e739f117d5f772bb677.ctex"
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(180, 30, 1)
+direction = Vector3(-1, 0, 0)
+spread = 20.0
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+angular_velocity_min = -100.000015
+angular_velocity_max = 149.99998
+gravity = Vector3(5, 20, 0)
+scale_min = 0.29999998
+scale_max = 0.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_008uw"]
 atlas = ExtResource("17_pje7q")
@@ -403,15 +454,119 @@ animations = [{
 }]
 
 [node name="MainMenu" type="Node2D" unique_id=527152661]
+script = ExtResource("1_iqvs3")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1042374091]
 
 [node name="GameLogoDarkerOutlined" type="Sprite2D" parent="CanvasLayer" unique_id=920994170]
-visible = false
-position = Vector2(119, 1)
+position = Vector2(110, 0)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("19_des7b")
 centered = false
+
+[node name="FireParticles" type="GPUParticles2D" parent="CanvasLayer" unique_id=161332182]
+position = Vector2(105.5, 141)
+amount = 3
+lifetime = 0.5
+explosiveness = 0.3
+process_material = SubResource("ParticleProcessMaterial_ysidu")
+
+[node name="LeafParticles" type="GPUParticles2D" parent="CanvasLayer" unique_id=1073226772]
+position = Vector2(216, 57)
+amount = 10
+texture = SubResource("CompressedTexture2D_yth3w")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_4bu10")
+
+[node name="MainButtons" type="Control" parent="CanvasLayer" unique_id=1841858004]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainButtons" unique_id=673800234]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -10.0
+offset_right = 25.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="CanvasLayer/MainButtons/VBoxContainer" unique_id=1501308537]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Setting")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("4_86osn")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("4_ocw62")
+theme_override_styles/pressed = ExtResource("4_ocw62")
+theme_override_styles/focus = ExtResource("5_nhgwm")
+button_mask = 0
+text = "开始游戏"
+
+[node name="Setting" type="Button" parent="CanvasLayer/MainButtons/VBoxContainer" unique_id=1679770433]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Info")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("4_86osn")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("4_ocw62")
+theme_override_styles/focus = ExtResource("5_nhgwm")
+text = "选项"
+
+[node name="Info" type="Button" parent="CanvasLayer/MainButtons/VBoxContainer" unique_id=1646251846]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Setting")
+focus_neighbor_bottom = NodePath("../Quit")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("4_86osn")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("4_ocw62")
+theme_override_styles/focus = ExtResource("5_nhgwm")
+text = "项目介绍"
+
+[node name="Quit" type="Button" parent="CanvasLayer/MainButtons/VBoxContainer" unique_id=1692688829]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 17)
+custom_maximum_size = Vector2(90, 17)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Info")
+focus_neighbor_bottom = NodePath("../Play")
+mouse_behavior_recursive = 1
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("4_86osn")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = ExtResource("4_ocw62")
+theme_override_styles/focus = ExtResource("5_nhgwm")
+text = "退出游戏"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1111161485]
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
@@ -424,7 +579,7 @@ texture = ExtResource("23_xi2os")
 
 [node name="00" type="Parallax2D" parent="." unique_id=381046938]
 repeat_size = Vector2(800, 0)
-autoscroll = Vector2(-6, 0)
+autoscroll = Vector2(-8, 0)
 
 [node name="SprForSky" type="Sprite2D" parent="00" unique_id=1897417103]
 modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)

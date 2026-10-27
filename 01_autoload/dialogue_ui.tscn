@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d013y4uycldwe" path="res://01_autoload/dialogue_ui.gd" id="1_2tc3s"]
 [ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="1_8shhl"]
-[ext_resource type="StyleBox" uid="uid://b0d18wv5g81bt" path="res://00_assets/font/对话框样式.tres" id="2_jkhok"]
+[ext_resource type="StyleBox" uid="uid://b0d18wv5g81bt" path="res://01_autoload/对话框样式.tres" id="2_jkhok"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2tc3s"]
 font = ExtResource("1_8shhl")
