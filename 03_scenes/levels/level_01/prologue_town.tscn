@@ -91,7 +91,8 @@ visible = false
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=419456821 node_paths=PackedStringArray("player")]
-offset = Vector2(0, -55)
+offset = Vector2(-192, -138)
+anchor_mode = 0
 process_callback = 0
 limit_enabled = false
 script = ExtResource("2_rgnas")

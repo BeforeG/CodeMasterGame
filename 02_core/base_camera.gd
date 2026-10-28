@@ -4,15 +4,17 @@ extends Camera2D
 var _following: bool = true
 
 func _ready() -> void:
-	global_position = player.global_position
+	#global_position = player.global_position
 	EventBus.dialog_start.connect(on_dialog_start)
 	EventBus.dialog_end.connect(on_dialog_end)
+	global_position = player.global_position + Vector2(0, -30)
 
 func _physics_process(_delta: float) -> void:
 	if _following:
-		global_position = player.global_position
-		#global_position = player.global_position.round()
-		pass
+		global_position = Vector2(player.global_position.x, global_position.y)
+		##global_position = player.global_position.round()
+	#pass
+	
 
 func on_dialog_start(_player:Node2D, npc:Node2D, duration:float = 0.6) -> void:
 	_following = false
