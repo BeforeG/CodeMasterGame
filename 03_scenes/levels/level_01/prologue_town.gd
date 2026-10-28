@@ -28,6 +28,7 @@ func _create_npc() -> void:
 		for npc_data in npc_array:
 			var npc_instance = NPC_SCENE.instantiate() as Area2D
 			npc_instance.global_position = npc_data.position
+			npc_instance.name = npc_data.npc_name
 			if npc_node:
 				npc_node.add_child(npc_instance)
 			else:
