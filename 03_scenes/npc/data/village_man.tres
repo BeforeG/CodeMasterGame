@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dgbe8yyvwt1b6"]
+
+[ext_resource type="Script" uid="uid://bohr83u2r6wg4" path="res://03_scenes/npc/data/dialog_line.gd" id="1_f5kui"]
+[ext_resource type="Texture2D" uid="uid://bghbnq1dv3yry" path="res://00_assets/npc/ASE_VillageMan.png" id="2_3bil7"]
+[ext_resource type="Script" uid="uid://ch7e58xhke8hj" path="res://03_scenes/npc/data/npc_data.gd" id="2_li05m"]
+
+[sub_resource type="Resource" id="Resource_3bil7"]
+script = ExtResource("1_f5kui")
+text = "天明之前我会留在这里。我不是守护者，但如果需要帮忙，我也能出一份力。"
+npc_name = "比约恩"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_shlt6"]
+script = ExtResource("1_f5kui")
+text = "谢谢你，比约恩。也谢谢你打的这把剑，手艺真好！"
+speaker = 1
+npc_name = "比约恩"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_ctcl8"]
+script = ExtResource("1_f5kui")
+text = "很高兴它适合你，祝你此行顺利！"
+npc_name = "比约恩"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[resource]
+script = ExtResource("2_li05m")
+position = Vector2(950, 151)
+npc_name = "比约恩"
+npc_texture = ExtResource("2_3bil7")
+offset = Vector2(-16, -48)
+lines = Array[ExtResource("1_f5kui")]([SubResource("Resource_3bil7"), SubResource("Resource_shlt6"), SubResource("Resource_ctcl8")])
+metadata/_custom_type_script = "uid://ch7e58xhke8hj"
