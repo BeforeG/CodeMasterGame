@@ -1,31 +1,47 @@
-[gd_scene format=3 uid="uid://drss27cpc4jlq"]
+[gd_scene format=4 uid="uid://drss27cpc4jlq"]
 
 [ext_resource type="Script" uid="uid://0qatk6guwkmw" path="res://03_scenes/levels/level_01/prologue_town.gd" id="1_h5obe"]
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/camera.gd" id="2_rgnas"]
 [ext_resource type="Texture2D" uid="uid://dec4yhiprsg7" path="res://00_assets/demo/PrologueTown.png" id="3_goml4"]
 [ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="4_6s6ir"]
+[ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/main_menu/SPR_FOR_Sky.png" id="4_modtv"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="5_2am4n"]
+[ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="5_sycie"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="6_id46e"]
+[ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="6_tc0aw"]
 [ext_resource type="Texture2D" uid="uid://ktbtdxxtanc3" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_0.png" id="7_dtvsn"]
+[ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="7_fs121"]
+[ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="8_rgoo1"]
 [ext_resource type="Texture2D" uid="uid://bh4bfgvtnutqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_1.png" id="8_xtyss"]
 [ext_resource type="Texture2D" uid="uid://blmq1b6uk53s5" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_5.png" id="9_da8s5"]
+[ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="10_rpwjr"]
 [ext_resource type="Texture2D" uid="uid://kvj6n6e0fn5k" path="res://00_assets/02_EnvForest/SceneProps/torch.png" id="10_yn41v"]
 [ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_4.png" id="11_7wg06"]
+[ext_resource type="Texture2D" uid="uid://bgb1xtm46ufbt" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence.png" id="11_id46e"]
 [ext_resource type="Texture2D" uid="uid://ccdmapb8bu64m" path="res://00_assets/02_EnvForest/SceneProps/VIL_NoticeBoard.png" id="12_rpwjr"]
 [ext_resource type="Texture2D" uid="uid://evmohre4ukfk" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_7.png" id="13_modtv"]
+[ext_resource type="Texture2D" uid="uid://cv7r17kej31bk" path="res://00_assets/02_EnvForest/SceneProps/VillageStair1.png" id="14_7wg06"]
 [ext_resource type="Texture2D" uid="uid://fehmq7pbo0hq" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_6.png" id="14_bbqi6"]
 [ext_resource type="Texture2D" uid="uid://b1fef5rr0r2it" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_4.png" id="15_sycie"]
 [ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateB.png" id="16_tc0aw"]
 [ext_resource type="Texture2D" uid="uid://cl3u0h025wreg" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH1.png" id="17_fs121"]
 [ext_resource type="Texture2D" uid="uid://cd3r8wa458kob" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH2.png" id="18_rgoo1"]
+[ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/FOR_Cart.png" id="18_xtyss"]
+[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK3.png" id="19_da8s5"]
 [ext_resource type="Texture2D" uid="uid://dwpdcu74q8432" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampH3.png" id="19_gbgcg"]
+[ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/SPR_FOR_BUSH1.png" id="20_2am4n"]
 [ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="20_m7pw7"]
+[ext_resource type="Texture2D" uid="uid://cs28yd7bgswg6" path="res://00_assets/02_EnvForest/SceneProps/SPR_FOR_BUSH2.png" id="20_yn41v"]
 [ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="21_haevq"]
 [ext_resource type="PackedScene" uid="uid://c2mksmoicdm7l" path="res://03_scenes/npc/npc.tscn" id="22_4b7wx"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="23_w8x50"]
 [ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="24_tavtq"]
+[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_0.png" id="25_id46e"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="25_oetrj"]
+[ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="25_rgnas"]
+[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_1.png" id="26_dtvsn"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="26_lpdxv"]
+[ext_resource type="Texture2D" uid="uid://cw3vmcpmpk4pc" path="res://00_assets/02_EnvForest/SceneProps/VillageBackpack.png" id="26_xtyss"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="27_ofsgk"]
 [ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="28_3lwso"]
 [ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="29_6qqwy"]
@@ -67,21 +83,22 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
-size = Vector2(1876, 20)
-
-[node name="village" type="Node2D" unique_id=871139879]
+[node name="PrologueTown" type="Node2D" unique_id=871139879]
 script = ExtResource("1_h5obe")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
+visible = false
+color = Color(0.6361068, 0.8036162, 1.0025334, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=419456821 node_paths=PackedStringArray("player")]
 offset = Vector2(0, -55)
 process_callback = 0
 limit_enabled = false
-position_smoothing_enabled = true
 script = ExtResource("2_rgnas")
 player = NodePath("../Player")
 
 [node name="00_Background" type="Parallax2D" parent="." unique_id=1287731162]
+visible = false
 scroll_offset = Vector2(0, -30)
 
 [node name="PrologueTown_png" type="Sprite2D" parent="00_Background" unique_id=650107768]
@@ -90,164 +107,349 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_goml4")
 centered = false
 
-[node name="01" type="Parallax2D" parent="." unique_id=2021999352]
-scroll_offset = Vector2(0, -30)
+[node name="00天空背景" type="Parallax2D" parent="." unique_id=231018062]
+visible = false
+scroll_scale = Vector2(0.01, 1)
+repeat_size = Vector2(800, 0)
+autoscroll = Vector2(-8, 0)
+repeat_times = 3
 
-[node name="VillageHouses_2" type="Sprite2D" parent="01" unique_id=2146272180]
-position = Vector2(980, 49)
-texture = ExtResource("4_6s6ir")
+[node name="SprForSky" type="Sprite2D" parent="00天空背景" unique_id=31089690]
+modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
+position = Vector2(1, -60)
+texture = ExtResource("4_modtv")
 centered = false
 
-[node name="VillageHouses_2_1" type="Sprite2D" parent="01" unique_id=94294962]
-position = Vector2(462, 49)
-texture = ExtResource("4_6s6ir")
-centered = false
-flip_h = true
+[node name="01森林远景" type="Parallax2D" parent="." unique_id=1898434923]
+scroll_scale = Vector2(0.8, 1)
+repeat_times = 2
 
-[node name="ProloguePropsMain_0" type="Sprite2D" parent="01" unique_id=497128061]
-position = Vector2(140, -95)
+[node name="ForHills0" type="Sprite2D" parent="01森林远景" unique_id=1288520497]
+position = Vector2(396, -21)
+texture = ExtResource("5_sycie")
+centered = false
+
+[node name="ForHills1" type="Sprite2D" parent="01森林远景" unique_id=2123122934]
+position = Vector2(1083, -9)
+texture = ExtResource("5_sycie")
+centered = false
+
+[node name="ForHills2" type="Sprite2D" parent="01森林远景" unique_id=1516348730]
+position = Vector2(702, -28)
+texture = ExtResource("5_sycie")
+centered = false
+
+[node name="ForHills0Small" type="Sprite2D" parent="01森林远景" unique_id=1620001430]
+position = Vector2(111, 29)
+texture = ExtResource("6_tc0aw")
+centered = false
+
+[node name="02森林近景" type="Parallax2D" parent="." unique_id=1268880198]
+scroll_scale = Vector2(0.9, 1)
+repeat_times = 2
+
+[node name="ForHills1" type="Sprite2D" parent="02森林近景" unique_id=1772437117]
+position = Vector2(759, -34)
+texture = ExtResource("7_fs121")
+centered = false
+
+[node name="ForHills2" type="Sprite2D" parent="02森林近景" unique_id=1478095277]
+position = Vector2(155, -26)
+texture = ExtResource("8_rgoo1")
+centered = false
+
+[node name="ForHills3" type="Sprite2D" parent="02森林近景" unique_id=1928738510]
+position = Vector2(1109, -47)
+texture = ExtResource("8_rgoo1")
+centered = false
+
+[node name="01后排房屋" type="Parallax2D" parent="." unique_id=2021999352]
+scroll_scale = Vector2(0.985, 1)
+
+[node name="大松树" type="Sprite2D" parent="01后排房屋" unique_id=497128061]
+position = Vector2(141, -112)
 texture = ExtResource("5_2am4n")
 centered = false
 flip_h = true
 
-[node name="ProloguePropsMain_16" type="Sprite2D" parent="01" unique_id=157437438]
-position = Vector2(1089, -113)
+[node name="木屋1" type="Sprite2D" parent="01后排房屋" unique_id=94294962]
+position = Vector2(457, 24)
+texture = ExtResource("4_6s6ir")
+centered = false
+flip_h = true
+
+[node name="木屋2" type="Sprite2D" parent="01后排房屋" unique_id=2146272180]
+position = Vector2(980, 49)
+texture = ExtResource("4_6s6ir")
+centered = false
+
+[node name="大槐树2" type="Sprite2D" parent="01后排房屋" unique_id=157437438]
+position = Vector2(1086, -143)
 texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
-[node name="ProloguePropsMain_16_1" type="Sprite2D" parent="01" unique_id=634134955]
-position = Vector2(1376, -107)
+[node name="大槐树3" type="Sprite2D" parent="01后排房屋" unique_id=634134955]
+position = Vector2(1376, -134)
 texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
-[node name="ProloguePropsMain_16_2" type="Sprite2D" parent="01" unique_id=984845207]
+[node name="大槐树1" type="Sprite2D" parent="01后排房屋" unique_id=984845207]
 position = Vector2(581, -131)
 texture = ExtResource("6_id46e")
 centered = false
 
-[node name="02" type="Parallax2D" parent="." unique_id=112062422]
-scroll_offset = Vector2(0, -30)
-
-[node name="VillageHouses_0" type="Sprite2D" parent="02" unique_id=2089501244]
-position = Vector2(740, 7)
+[node name="大木屋" type="Sprite2D" parent="01后排房屋" unique_id=2089501244]
+position = Vector2(733, -22)
 texture = ExtResource("7_dtvsn")
 centered = false
 
-[node name="VillageHouses_1" type="Sprite2D" parent="02" unique_id=599439754]
-position = Vector2(1022, 18)
+[node name="草坡" type="Sprite2D" parent="01后排房屋" unique_id=802948219]
+position = Vector2(1424, 117)
+texture = ExtResource("10_rpwjr")
+centered = false
+flip_h = true
+
+[node name="木栅栏" type="Sprite2D" parent="01后排房屋" unique_id=1861844569]
+position = Vector2(206, 148)
+texture = ExtResource("11_id46e")
+centered = false
+
+[node name="02前排房屋" type="Parallax2D" parent="." unique_id=112062422]
+scroll_scale = Vector2(0.99, 1)
+
+[node name="大木屋1" type="Sprite2D" parent="02前排房屋" unique_id=768234957]
+position = Vector2(295, -20)
 texture = ExtResource("8_xtyss")
 centered = false
+flip_h = true
 
-[node name="VillageHouses_1_1" type="Sprite2D" parent="02" unique_id=768234957]
-position = Vector2(295, 18)
-texture = ExtResource("8_xtyss")
+[node name="屋子台阶1" type="Sprite2D" parent="02前排房屋" unique_id=225949956]
+position = Vector2(448, 141)
+texture = ExtResource("14_7wg06")
 centered = false
 flip_h = true
 
-[node name="VillageHouses_5" type="Sprite2D" parent="02" unique_id=1252344996]
-position = Vector2(688, 62)
-texture = ExtResource("9_da8s5")
+[node name="草坡1" type="Sprite2D" parent="02前排房屋" unique_id=1768380786]
+position = Vector2(496, 112)
+texture = ExtResource("10_rpwjr")
 centered = false
 
-[node name="03" type="Parallax2D" parent="." unique_id=1107213470]
-scroll_offset = Vector2(0, -30)
-
-[node name="Torch" type="Sprite2D" parent="03" unique_id=1154608045]
-position = Vector2(969, 128)
-texture = ExtResource("10_yn41v")
-centered = false
-
-[node name="surface_temp_exported_4" type="Sprite2D" parent="03" unique_id=314907897]
-position = Vector2(585, 165)
-texture = ExtResource("11_7wg06")
-centered = false
-flip_h = true
-
-[node name="surface_temp_exported_4_1" type="Sprite2D" parent="03" unique_id=2145609758]
-position = Vector2(294, 162)
-texture = ExtResource("11_7wg06")
-centered = false
-flip_h = true
-
-[node name="NoticeBoard" type="Sprite2D" parent="03" unique_id=1855306411]
-position = Vector2(574, 142)
-texture = ExtResource("12_rpwjr")
-centered = false
-
-[node name="VillageHouses_7" type="Sprite2D" parent="03" unique_id=1542062352]
-position = Vector2(371, 158)
-texture = ExtResource("13_modtv")
-centered = false
-flip_h = true
-
-[node name="VillageHouses_7_1" type="Sprite2D" parent="03" unique_id=1408511894]
-position = Vector2(995, 158)
-texture = ExtResource("13_modtv")
-centered = false
-
-[node name="VillageHouses_7_2" type="Sprite2D" parent="03" unique_id=897761949]
-position = Vector2(1495, 158)
-texture = ExtResource("13_modtv")
-centered = false
-flip_h = true
-
-[node name="VillageHouses_6" type="Sprite2D" parent="03" unique_id=1322591317]
-position = Vector2(873, 150)
-texture = ExtResource("14_bbqi6")
-centered = false
-
-[node name="VillageHouses_4" type="Sprite2D" parent="03" unique_id=2072820438]
-position = Vector2(934, 164)
-texture = ExtResource("15_sycie")
-centered = false
-
-[node name="WoodenGateB" type="Sprite2D" parent="03" unique_id=415096589]
-position = Vector2(1558, 110)
-texture = ExtResource("16_tc0aw")
-centered = false
-
-[node name="VillageHouses_LampH" type="AnimatedSprite2D" parent="03" unique_id=1905201088]
-position = Vector2(1028, 130)
-sprite_frames = SubResource("SpriteFrames_4bu10")
-autoplay = "default"
-frame_progress = 0.94889104
-centered = false
-
-[node name="VillageHouses_LampH2" type="AnimatedSprite2D" parent="03" unique_id=602408625]
-position = Vector2(503, 131)
+[node name="大木屋吊灯1" type="AnimatedSprite2D" parent="02前排房屋" unique_id=602408625]
+position = Vector2(503, 93)
 sprite_frames = SubResource("SpriteFrames_4bu10")
 autoplay = "default"
 frame_progress = 0.9723181
 centered = false
 
-[node name="VillageHouses_LampF" type="AnimatedSprite2D" parent="03" unique_id=992118050]
-position = Vector2(629, 156)
+[node name="小木屋" type="Sprite2D" parent="02前排房屋" unique_id=1252344996]
+position = Vector2(688, 30)
+texture = ExtResource("9_da8s5")
+centered = false
+
+[node name="大木屋2" type="Sprite2D" parent="02前排房屋" unique_id=599439754]
+position = Vector2(1022, -20)
+texture = ExtResource("8_xtyss")
+centered = false
+
+[node name="屋子台阶2" type="Sprite2D" parent="02前排房屋" unique_id=309502399]
+position = Vector2(1047, 141)
+texture = ExtResource("14_7wg06")
+centered = false
+
+[node name="大木屋吊灯2" type="AnimatedSprite2D" parent="02前排房屋" unique_id=1905201088]
+position = Vector2(1028, 93)
+sprite_frames = SubResource("SpriteFrames_4bu10")
+autoplay = "default"
+frame_progress = 0.94889104
+centered = false
+
+[node name="木栅栏" type="Sprite2D" parent="02前排房屋" unique_id=1560711103]
+position = Vector2(1226, 120)
+texture = ExtResource("11_id46e")
+centered = false
+
+[node name="03房屋前" type="Parallax2D" parent="." unique_id=1107213470]
+scroll_scale = Vector2(0.995, 1)
+
+[node name="大灌木丛1" type="Sprite2D" parent="03房屋前" unique_id=659304265]
+position = Vector2(223, 122)
+texture = ExtResource("20_2am4n")
+centered = false
+
+[node name="乱石堆1" type="Sprite2D" parent="03房屋前" unique_id=2145609758]
+position = Vector2(291, 127)
+texture = ExtResource("11_7wg06")
+centered = false
+flip_h = true
+
+[node name="乱石堆2" type="Sprite2D" parent="03房屋前" unique_id=314907897]
+position = Vector2(594, 128)
+texture = ExtResource("11_7wg06")
+centered = false
+flip_h = true
+
+[node name="乱石堆2上的油灯" type="AnimatedSprite2D" parent="03房屋前" unique_id=992118050]
+position = Vector2(640, 117)
 sprite_frames = SubResource("SpriteFrames_g4y6t")
 autoplay = "default"
 centered = false
 
-[node name="VillageHouses_LampF2" type="AnimatedSprite2D" parent="03" unique_id=527967753]
-position = Vector2(870, 160)
+[node name="酒桶" type="Sprite2D" parent="03房屋前" unique_id=224604465]
+position = Vector2(920, 127)
+texture = ExtResource("15_sycie")
+centered = false
+
+[node name="小石堆" type="Sprite2D" parent="03房屋前" unique_id=1250415032]
+position = Vector2(682, 133)
+texture = ExtResource("19_da8s5")
+centered = false
+
+[node name="大灌木丛2" type="Sprite2D" parent="03房屋前" unique_id=2095270524]
+position = Vector2(704, 125)
+texture = ExtResource("20_2am4n")
+centered = false
+
+[node name="小灌木从" type="Sprite2D" parent="03房屋前" unique_id=146805970]
+position = Vector2(957, 122)
+texture = ExtResource("20_yn41v")
+centered = false
+
+[node name="大灌木丛3" type="Sprite2D" parent="03房屋前" unique_id=11371792]
+position = Vector2(1216, 121)
+texture = ExtResource("20_2am4n")
+centered = false
+
+[node name="04道路及路边物品" type="Parallax2D" parent="." unique_id=943970478]
+
+[node name="手推车" type="Sprite2D" parent="04道路及路边物品" unique_id=149427008]
+position = Vector2(1166, 119)
+texture = ExtResource("18_xtyss")
+centered = false
+flip_h = true
+
+[node name="酒桶" type="Sprite2D" parent="04道路及路边物品" unique_id=2072820438]
+position = Vector2(531, 124)
+texture = ExtResource("15_sycie")
+centered = false
+
+[node name="桶堆1" type="Sprite2D" parent="04道路及路边物品" unique_id=1542062352]
+position = Vector2(360, 122)
+texture = ExtResource("13_modtv")
+centered = false
+flip_h = true
+
+[node name="桶堆2" type="Sprite2D" parent="04道路及路边物品" unique_id=1408511894]
+position = Vector2(997, 120)
+texture = ExtResource("13_modtv")
+centered = false
+
+[node name="桶堆3" type="Sprite2D" parent="04道路及路边物品" unique_id=897761949]
+position = Vector2(1494, 122)
+texture = ExtResource("13_modtv")
+centered = false
+flip_h = true
+
+[node name="公告牌" type="Sprite2D" parent="04道路及路边物品" unique_id=1855306411]
+position = Vector2(575, 107)
+texture = ExtResource("12_rpwjr")
+centered = false
+
+[node name="桌子上的油灯" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=527967753]
+position = Vector2(858, 123)
 sprite_frames = SubResource("SpriteFrames_g4y6t")
 autoplay = "default"
+centered = false
+
+[node name="桌子" type="Sprite2D" parent="04道路及路边物品" unique_id=1322591317]
+position = Vector2(859, 112)
+texture = ExtResource("14_bbqi6")
+centered = false
+
+[node name="木门内" type="Sprite2D" parent="04道路及路边物品" unique_id=415096589]
+position = Vector2(1557, 75)
+texture = ExtResource("16_tc0aw")
+centered = false
+
+[node name="木门外" type="Sprite2D" parent="04道路及路边物品" unique_id=1407882963]
+z_index = 99
+position = Vector2(1573, 73)
+texture = ExtResource("24_tavtq")
+centered = false
+
+[node name="道路" type="TileMapLayer" parent="04道路及路边物品" unique_id=746188619]
+tile_map_data = PackedByteArray("AABJAAkAAQADAAAAAABLAAkAAQAFAAAAAABNAAkAAQAHAAAAAABPAAkAAQAJAAAAAABRAAkAAQALAAAAAABTAAkAAQANAAAAAABVAAkAAQAPAAAAAABXAAkAAQARAAAAAABZAAkAAQADAAAAAABbAAkAAQAFAAAAAABdAAkAAQAHAAAAAABfAAkAAQAJAAAAAABhAAkAAQALAAAAAABjAAkAAQANAAAAAABlAAkAAQAPAAAAAABnAAkAAQARAAAAAABpAAkAAQADAAAAAABrAAkAAQAFAAAAAABtAAkAAQAHAAAAAABvAAkAAQAJAAAAAABxAAkAAQALAAAAAABzAAkAAQANAAAAAAB1AAkAAQAPAAAAAAB3AAkAAQARAAAAAAA5AAkAAQADAAAAAAA7AAkAAQAFAAAAAAA9AAkAAQAHAAAAAAA/AAkAAQAJAAAAAABBAAkAAQALAAAAAABDAAkAAQANAAAAAABFAAkAAQAPAAAAAABHAAkAAQARAAAAAAApAAkAAQADAAAAAAArAAkAAQAFAAAAAAAtAAkAAQAHAAAAAAAvAAkAAQAJAAAAAAAxAAkAAQALAAAAAAAzAAkAAQANAAAAAAA1AAkAAQAPAAAAAAA3AAkAAQARAAAAAAAZAAkAAQADAAAAAAAbAAkAAQAFAAAAAAAdAAkAAQAHAAAAAAAfAAkAAQAJAAAAAAAhAAkAAQALAAAAAAAjAAkAAQANAAAAAAAlAAkAAQAPAAAAAAAnAAkAAQARAAAAAAAJAAkAAQADAAAAAAALAAkAAQAFAAAAAAANAAkAAQAHAAAAAAAPAAkAAQAJAAAAAAARAAkAAQALAAAAAAATAAkAAQANAAAAAAAVAAkAAQAPAAAAAAAXAAkAAQARAAAAAAD5/wkAAQADAAAAAAD7/wkAAQAFAAAAAAD9/wkAAQAHAAAAAAD//wkAAQAJAAAAAAABAAkAAQALAAAAAAADAAkAAQANAAAAAAAFAAkAAQAPAAAAAAAHAAkAAQARAAAAAAD4/wwAAQABAAwAAAD6/wwAAQABAAwAAAD8/wwAAQABAAwAAAD+/wwAAQABAAwAAAAAAAwAAQABAAwAAAACAAwAAQABAAwAAAAEAAwAAQABAAwAAAAQAAwAAQABAAwAAAASAAwAAQABAAwAAAAUAAwAAQABAAwAAAAWAAwAAQABAAwAAAAYAAwAAQABAAwAAAAaAAwAAQABAAwAAAAcAAwAAQABAAwAAAAeAAwAAQABAAwAAAAgAAwAAQABAAwAAAAiAAwAAQABAAwAAAAkAAwAAQABAAwAAAAmAAwAAQABAAwAAAAoAAwAAQABAAwAAAAqAAwAAQABAAwAAAAsAAwAAQABAAwAAAAuAAwAAQABAAwAAAAwAAwAAQABAAwAAAAyAAwAAQABAAwAAAA0AAwAAQABAAwAAAA2AAwAAQABAAwAAAA4AAwAAQABAAwAAAA6AAwAAQABAAwAAAA8AAwAAQABAAwAAAA+AAwAAQABAAwAAABAAAwAAQABAAwAAABCAAwAAQABAAwAAABEAAwAAQABAAwAAABGAAwAAQABAAwAAABIAAwAAQABAAwAAABKAAwAAQABAAwAAABMAAwAAQABAAwAAABOAAwAAQABAAwAAABQAAwAAQABAAwAAABSAAwAAQABAAwAAABUAAwAAQABAAwAAABWAAwAAQABAAwAAABYAAwAAQABAAwAAABaAAwAAQABAAwAAABcAAwAAQABAAwAAABeAAwAAQABAAwAAABgAAwAAQABAAwAAABiAAwAAQABAAwAAABkAAwAAQABAAwAAABmAAwAAQABAAwAAABoAAwAAQABAAwAAABqAAwAAQABAAwAAABsAAwAAQABAAwAAABuAAwAAQABAAwAAABwAAwAAQABAAwAAAByAAwAAQABAAwAAAB0AAwAAQABAAwAAAB2AAwAAQABAAwAAAABAAwAAQABAAwAAAADAAwAAQABAAwAAAAKAAkAAQABAAwAAAAGAAwAAQABAAwAAAAIAAwAAQABAAwAAAAKAAwAAQABAAwAAAAMAAwAAQABAAwAAAAOAAwAAQABAAwAAAA=")
+tile_set = ExtResource("25_rgnas")
+
+[node name="路灯1" type="Sprite2D" parent="04道路及路边物品" unique_id=760109023]
+position = Vector2(248, 90)
+texture = ExtResource("10_yn41v")
+centered = false
+
+[node name="路灯2" type="Sprite2D" parent="04道路及路边物品" unique_id=1154608045]
+position = Vector2(959, 90)
+texture = ExtResource("10_yn41v")
+centered = false
+
+[node name="背包" type="Sprite2D" parent="04道路及路边物品" unique_id=1019283128]
+position = Vector2(867, 133)
+texture = ExtResource("26_xtyss")
+centered = false
+flip_h = true
+
+[node name="路灯3" type="Sprite2D" parent="04道路及路边物品" unique_id=2051090149]
+position = Vector2(1415, 90)
+texture = ExtResource("10_yn41v")
 centered = false
 
 [node name="NPCVillageBrother" parent="." unique_id=423074516 node_paths=PackedStringArray("player") instance=ExtResource("22_4b7wx")]
-position = Vector2(1309, 158)
+position = Vector2(1367, 152)
+monitorable = false
 player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=845597894 instance=ExtResource("23_w8x50")]
 position = Vector2(1097, 124)
 
-[node name="04" type="Parallax2D" parent="." unique_id=943970478]
-scroll_offset = Vector2(0, -30)
+[node name="05道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
+scroll_scale = Vector2(1.01, 1)
 
-[node name="WoodenGateA" type="Sprite2D" parent="04" unique_id=1407882963]
-position = Vector2(1575, 108)
-texture = ExtResource("24_tavtq")
+[node name="石片堆1" type="Sprite2D" parent="05道路下方石头" unique_id=451056727]
+position = Vector2(398, 171)
+texture = ExtResource("25_id46e")
 centered = false
+
+[node name="石片堆2" type="Sprite2D" parent="05道路下方石头" unique_id=574151100]
+position = Vector2(1231, 171)
+texture = ExtResource("25_id46e")
+centered = false
+
+[node name="石头堆1" type="Sprite2D" parent="05道路下方石头" unique_id=1287261106]
+position = Vector2(306, 191)
+texture = ExtResource("26_dtvsn")
+
+[node name="石头堆2" type="Sprite2D" parent="05道路下方石头" unique_id=876517726]
+position = Vector2(557, 221)
+texture = ExtResource("26_dtvsn")
+
+[node name="石头堆3" type="Sprite2D" parent="05道路下方石头" unique_id=1726119980]
+position = Vector2(669, 186)
+texture = ExtResource("26_dtvsn")
+flip_h = true
+
+[node name="石头堆4" type="Sprite2D" parent="05道路下方石头" unique_id=324238308]
+position = Vector2(859, 205)
+texture = ExtResource("26_dtvsn")
+
+[node name="石头堆5" type="Sprite2D" parent="05道路下方石头" unique_id=2014244163]
+position = Vector2(1164, 190)
+texture = ExtResource("26_dtvsn")
+flip_h = true
+
+[node name="石头堆6" type="Sprite2D" parent="05道路下方石头" unique_id=1579430779]
+position = Vector2(1456, 192)
+texture = ExtResource("26_dtvsn")
+flip_h = true
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
 script = ExtResource("25_oetrj")
@@ -438,14 +640,6 @@ theme_override_fonts/font = ExtResource("31_eg14s")
 theme_override_font_sizes/font_size = 5
 text = "格挡"
 horizontal_alignment = 1
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2052365948]
-position = Vector2(181, 168)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=721784934]
-position = Vector2(757, 0)
-shape = SubResource("RectangleShape2D_4bu10")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=62326623]
 
