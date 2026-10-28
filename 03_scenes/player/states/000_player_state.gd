@@ -25,7 +25,7 @@ func _physics_update(delta: float) -> void:
 			if SkillSystem.can_use(&"Dash"):			
 				state_machine.change_state(&"Attack/Dash")
 
-
+# 计算水平运动
 func _calculate_horizontal_movement(input:float, delta: float) -> void:
 	if is_zero_approx(input):
 		h_speed = 0.0

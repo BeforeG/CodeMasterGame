@@ -24,11 +24,16 @@ func _enter() -> void:
 	player.movement.stop_forces_y()
 	player.movement.disable_gravity_for_ticks(_jump_min_ticks)
 	player.movement.add_force_y(player.jump_force * _jump_multiplier * (0.9 if _is_double_jump else 1.0))
-	player.play_animation(&"Jump")
+	#player.play_animation(&"Jump")
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	
+	print("动画帧数:",player.get_current_animation_frame(&"Jump/Jump"),\
+	" 动画节点:", player._animation_state_machine.get_current_node(),\
+	" 动画路径:", player._animation_state_machine.get_travel_path(),\
+	)
+
 	#print(player.controlled_movement.y , "," ,
 		  #player.external_force.y, "," ,
 		  #player.gravity_force.y, "," ,
@@ -37,6 +42,7 @@ func _physics_update(delta: float) -> void:
 	#if player.is_on_floor():
 		#state_machine.change_state(&"IdleState")
 	if player.velocity.y >= 0:
+		print("起跳最高高度：" , player.movement.fall_begin_position_y)
 		state_machine.change_state(&"FallState")
 		return
 	

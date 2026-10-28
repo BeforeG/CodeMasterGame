@@ -2,7 +2,8 @@
 class_name NPCData
 extends Resource
 
-@export var npc_name: String = ""
+@export var position:Vector2 = Vector2(0.0, 0.0)
+@export var npc_name:String = ""
 @export var npc_texture:CompressedTexture2D
 @export var offset:Vector2 = Vector2.ZERO
 @export var hframes:int = 6

@@ -1,9 +1,15 @@
 extends Node2D
 
+@export var npc_array:Array[NPCData] = []
+
+@onready var npc_node: Node2D = $NPC
+
 var player:Player
 var player_hud:PlayerHUD
 var player_hud_control:Control
 var npc_in_dialog:bool = false
+
+const NPC_SCENE = preload("uid://c2mksmoicdm7l") #加载npc场景
 
 func _ready() -> void:
 	player = get_node_or_null("Player")
@@ -14,6 +20,20 @@ func _ready() -> void:
 	EventBus.dialog_end.connect(on_dialog_end)
 	
 	_show_level_title()
+	_create_npc()
+	
+	
+func _create_npc() -> void:
+	if not npc_array.is_empty():
+		for npc_data in npc_array:
+			var npc_instance = NPC_SCENE.instantiate() as Area2D
+			npc_instance.global_position = npc_data.position
+			if npc_node:
+				npc_node.add_child(npc_instance)
+			else:
+				add_child(npc_instance)
+			npc_instance.init(npc_data)
+		
 	
 func on_dialog_start(_player: Node2D, _npc: Node2D) -> void:
 	npc_in_dialog = true

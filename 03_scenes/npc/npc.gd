@@ -22,16 +22,19 @@ var has_talked:bool = false
 
 
 func _ready() -> void:
-	
-	npc_data = preload("res://03_scenes/npc/data/village_brother.tres")
-	_add_animation()
-	
+
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	
 	EventBus.dialog_end.connect(on_dialog_end)
 	
 	_base_y = dialog_button.position.y
+
+func init(data:NPCData) ->void:		
+	npc_data = data
+	if not player:
+		player = get_tree().get_first_node_in_group("Player")
+	_add_animation()
 
 func _add_animation() -> void:
 	# 一共 6 张图，强制设置 hframes 为 6
@@ -123,7 +126,7 @@ func _face_player() -> void:
 	
 func start_dialogue() -> void:
 	_hide_dialog_button()
-	if has_talked:
+	if has_talked and not npc_data.final_lines.is_empty():
 		DialogueUI.show_dialogue(player, self, npc_data.final_lines)
 	else:
 		DialogueUI.show_dialogue(player, self, npc_data.lines)
