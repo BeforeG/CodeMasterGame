@@ -37,7 +37,6 @@
 [ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="20_m7pw7"]
 [ext_resource type="Texture2D" uid="uid://cs28yd7bgswg6" path="res://00_assets/02_EnvForest/SceneProps/SPR_FOR_BUSH2.png" id="20_yn41v"]
 [ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="21_haevq"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="23_w8x50"]
 [ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="24_tavtq"]
 [ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_0.png" id="25_id46e"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="25_oetrj"]
@@ -89,6 +88,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(20, 394)
+
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
 script = ExtResource("1_h5obe")
 npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
@@ -96,6 +98,229 @@ npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
 visible = false
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
+
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
+position = Vector2(1329, 153)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
+z_index = 99
+offset = Vector2(0, -15)
+limit_left = 190
+limit_top = -300
+limit_right = 1630
+limit_bottom = 300
+drag_vertical_enabled = true
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("2_rgnas")
+
+[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
+script = ExtResource("25_oetrj")
+
+[node name="Control" type="Control" parent="PlayerHUD" unique_id=1125522187]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="Control" parent="PlayerHUD/Control" unique_id=863582891]
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 9.0
+offset_bottom = 9.0
+
+[node name="ManaProgressBar" type="TextureProgressBar" parent="PlayerHUD/Control/HealthBar" unique_id=1023052657]
+custom_minimum_size = Vector2(50, 4)
+layout_mode = 0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 71.0
+offset_bottom = 25.0
+value = 100.0
+texture_progress = ExtResource("26_lpdxv")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=704986558]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("27_ofsgk")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=343231411]
+position = Vector2(0, 17)
+texture = ExtResource("28_3lwso")
+centered = false
+
+[node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=1371358492]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 16.0
+theme_override_constants/h_separation = 1
+last_wrap_alignment = 2
+
+[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("29_6qqwy")]
+layout_mode = 2
+
+[node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1637755972]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 51.0
+offset_right = 41.0
+offset_bottom = 60.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/HealthButton" unique_id=1159854885]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("30_6br6v")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=2022087207]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("31_eg14s")
+theme_override_font_sizes/font_size = 5
+text = "治疗"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="SkillButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1242972069]
+modulate = Color(1, 1, 1, 0.4)
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 9.0
+offset_top = 41.0
+offset_right = 32.0
+offset_bottom = 50.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/SkillButton" unique_id=506847791]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("32_335vw")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=428186114]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("31_eg14s")
+theme_override_font_sizes/font_size = 5
+horizontal_alignment = 1
+
+[node name="BottomButtons" type="Control" parent="PlayerHUD/Control" unique_id=1937033997]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -42.0
+offset_right = 39.0
+offset_bottom = -9.0
+grow_vertical = 0
+
+[node name="VFlowContainer" type="VFlowContainer" parent="PlayerHUD/Control/BottomButtons" unique_id=1344857890]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_constants/v_separation = 3
+last_wrap_alignment = 2
+
+[node name="AttrackButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1099783152]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=1164071650]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("33_7p8g5")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=715973225]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("31_eg14s")
+theme_override_font_sizes/font_size = 5
+text = "攻击"
+horizontal_alignment = 1
+
+[node name="DashButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1083551655]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=2026134013]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("34_8d35a")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=1100462220]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("31_eg14s")
+theme_override_font_sizes/font_size = 5
+text = "冲刺"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="BlockButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1053089972]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=231978431]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("35_d7lpa")
+
+[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=2034054551]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("31_eg14s")
+theme_override_font_sizes/font_size = 5
+text = "格挡"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="RichTextLabel" parent="PlayerHUD" unique_id=951138995]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 12.0
+offset_right = 20.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("31_eg14s")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[u]炉谷"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=231018062]
 scroll_scale = Vector2(0.01, 1)
@@ -105,7 +330,7 @@ repeat_times = 3
 
 [node name="SprForSky" type="Sprite2D" parent="00天空背景" unique_id=31089690]
 modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
-position = Vector2(1, -60)
+position = Vector2(1, -110)
 texture = ExtResource("4_modtv")
 centered = false
 
@@ -424,10 +649,9 @@ position = Vector2(1415, 90)
 texture = ExtResource("10_yn41v")
 centered = false
 
-[node name="NPC" type="Node2D" parent="." unique_id=1344941409]
+[node name="NPCNode2D" type="Node2D" parent="." unique_id=1344941409]
 
-[node name="Player" parent="." unique_id=845597894 instance=ExtResource("23_w8x50")]
-position = Vector2(1097, 124)
+[node name="PlayerNode2D" type="Node2D" parent="." unique_id=801085208]
 
 [node name="07道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
 scroll_scale = Vector2(1.01, 1)
@@ -493,220 +717,18 @@ position = Vector2(799, 183)
 texture = ExtResource("26_dtvsn")
 centered = false
 
-[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
-script = ExtResource("25_oetrj")
+[node name="左侧空气墙" type="StaticBody2D" parent="." unique_id=1713351574]
+position = Vector2(6, -8)
+collision_mask = 0
 
-[node name="Control" type="Control" parent="PlayerHUD" unique_id=1125522187]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="左侧空气墙" unique_id=1653183640]
+position = Vector2(179, 73)
+shape = SubResource("RectangleShape2D_4bu10")
 
-[node name="HealthBar" type="Control" parent="PlayerHUD/Control" unique_id=863582891]
-anchors_preset = 0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 9.0
-offset_bottom = 9.0
+[node name="右侧侧空气墙" type="StaticBody2D" parent="." unique_id=1463061915]
+position = Vector2(1461, -15)
+collision_mask = 0
 
-[node name="ManaProgressBar" type="TextureProgressBar" parent="PlayerHUD/Control/HealthBar" unique_id=1023052657]
-custom_minimum_size = Vector2(50, 4)
-layout_mode = 0
-offset_left = 21.0
-offset_top = 21.0
-offset_right = 71.0
-offset_bottom = 25.0
-value = 100.0
-texture_progress = ExtResource("26_lpdxv")
-
-[node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=704986558]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("27_ofsgk")
-expand_mode = 4
-stretch_mode = 2
-
-[node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=343231411]
-position = Vector2(0, 17)
-texture = ExtResource("28_3lwso")
-centered = false
-
-[node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=1371358492]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 14.0
-offset_top = 6.0
-offset_right = 94.0
-offset_bottom = 16.0
-theme_override_constants/h_separation = 1
-last_wrap_alignment = 2
-
-[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("29_6qqwy")]
-layout_mode = 2
-
-[node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1637755972]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 0
-offset_left = 18.0
-offset_top = 51.0
-offset_right = 41.0
-offset_bottom = 60.0
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/HealthButton" unique_id=1159854885]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("30_6br6v")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=2022087207]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("31_eg14s")
-theme_override_font_sizes/font_size = 5
-text = "治疗"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="SkillButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1242972069]
-modulate = Color(1, 1, 1, 0.4)
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 0
-offset_left = 9.0
-offset_top = 41.0
-offset_right = 32.0
-offset_bottom = 50.0
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/SkillButton" unique_id=506847791]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("32_335vw")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=428186114]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("31_eg14s")
-theme_override_font_sizes/font_size = 5
-horizontal_alignment = 1
-
-[node name="BottomButtons" type="Control" parent="PlayerHUD/Control" unique_id=1937033997]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = -42.0
-offset_right = 39.0
-offset_bottom = -9.0
-grow_vertical = 0
-
-[node name="VFlowContainer" type="VFlowContainer" parent="PlayerHUD/Control/BottomButtons" unique_id=1344857890]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-mouse_behavior_recursive = 1
-theme_override_constants/v_separation = 3
-last_wrap_alignment = 2
-
-[node name="AttrackButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1099783152]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=1164071650]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("33_7p8g5")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=715973225]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("31_eg14s")
-theme_override_font_sizes/font_size = 5
-text = "攻击"
-horizontal_alignment = 1
-
-[node name="DashButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1083551655]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=2026134013]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("34_8d35a")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=1100462220]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("31_eg14s")
-theme_override_font_sizes/font_size = 5
-text = "冲刺"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="BlockButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1053089972]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=231978431]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("35_d7lpa")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=2034054551]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("31_eg14s")
-theme_override_font_sizes/font_size = 5
-text = "格挡"
-horizontal_alignment = 1
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=62326623]
-
-[node name="TitleLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=951138995]
-unique_name_in_owner = true
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_top = 12.0
-offset_right = 20.0
-offset_bottom = 52.0
-grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("31_eg14s")
-theme_override_font_sizes/normal_font_size = 14
-bbcode_enabled = true
-text = "[u]炉谷"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
-offset = Vector2(0, -130)
-process_callback = 0
-limit_enabled = false
-script = ExtResource("2_rgnas")
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=273173555]
-position = Vector2(1089, 151)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="右侧侧空气墙" unique_id=1724018268]
+position = Vector2(179, 73)
+shape = SubResource("RectangleShape2D_4bu10")

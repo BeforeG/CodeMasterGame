@@ -2,7 +2,10 @@ extends Node2D
 
 @export var npc_array:Array[NPCData] = []
 
-@onready var npc_node: Node2D = $NPC
+@onready var player_marker: Marker2D = $PlayerMarker
+@onready var player_node: Node2D = $PlayerNode2D
+@onready var npc_node: Node2D = $NPCNode2D
+@onready var camera: Camera2D = $Camera2D
 
 var player:Player
 var player_hud:PlayerHUD
@@ -10,18 +13,34 @@ var player_hud_control:Control
 var npc_in_dialog:bool = false
 
 const NPC_SCENE = preload("uid://c2mksmoicdm7l") #加载npc场景
+const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 
 func _ready() -> void:
-	player = get_node_or_null("Player")
-	player_hud = get_node_or_null("PlayerHUD")
-	player_hud_control = player_hud.get_node("Control")
-	
 	EventBus.dialog_start.connect(on_dialog_start)
 	EventBus.dialog_end.connect(on_dialog_end)
 	
 	_show_level_title()
+	_create_player()
 	_create_npc()
-	
+
+#TODO 这个函数要放到更高一层
+func _show_level_title() -> void:
+	var tween:Tween = create_tween()
+	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0 ,1.0), 1.0)
+	tween.tween_interval(1.0)
+	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)	
+
+func _create_player() -> void:
+	var player_instance = PlAYER_SCENE.instantiate() as Player
+	player_instance.global_position = player_marker.global_position
+	if player_node:
+		player_node.add_child(player_instance)
+	else:
+		add_child(player_instance)
+	player = player_instance
+	player_hud = get_node_or_null("PlayerHUD")
+	player_hud_control = player_hud.get_node("Control")
+	camera.set_target(player)
 	
 func _create_npc() -> void:
 	if not npc_array.is_empty():
@@ -34,13 +53,11 @@ func _create_npc() -> void:
 			else:
 				add_child(npc_instance)
 			npc_instance.init(npc_data)
-		
-	
+			
 func on_dialog_start(_player: Node2D, _npc: Node2D) -> void:
 	npc_in_dialog = true
 	player_hud_control.visible = false
 	player.set_process_input(false)#关闭player的控制
-
 
 func on_dialog_end() -> void:
 	npc_in_dialog = false
@@ -51,9 +68,3 @@ func _input(event: InputEvent) -> void:
 	if not npc_in_dialog and event.is_action_pressed(&"ui_cancel"):
 		PauseMenu.open_pause_menu()
 		
-#TODO 这个函数要放到更高一层
-func _show_level_title() -> void:
-	var tween:Tween = create_tween()
-	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0 ,1.0), 1.0)
-	tween.tween_interval(1.0)
-	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)
