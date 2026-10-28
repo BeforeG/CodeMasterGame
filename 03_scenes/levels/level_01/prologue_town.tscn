@@ -50,7 +50,10 @@
 [ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="32_335vw"]
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="33_7p8g5"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="34_8d35a"]
+[ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_5.png" id="34_m7pw7"]
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="35_d7lpa"]
+[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_0.png" id="41_rgoo1"]
+[ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="42_gbgcg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4bu10"]
 animations = [{
@@ -167,7 +170,7 @@ centered = false
 scroll_scale = Vector2(0.985, 1)
 
 [node name="大松树" type="Sprite2D" parent="01后排房屋" unique_id=497128061]
-position = Vector2(141, -112)
+position = Vector2(144, -112)
 texture = ExtResource("5_2am4n")
 centered = false
 flip_h = true
@@ -178,25 +181,30 @@ texture = ExtResource("4_6s6ir")
 centered = false
 flip_h = true
 
+[node name="木栅栏4" type="Sprite2D" parent="01后排房屋" unique_id=1437919167]
+position = Vector2(906, 121)
+texture = ExtResource("11_id46e")
+centered = false
+
 [node name="木屋2" type="Sprite2D" parent="01后排房屋" unique_id=2146272180]
-position = Vector2(980, 49)
+position = Vector2(986, 11)
 texture = ExtResource("4_6s6ir")
 centered = false
 
 [node name="大槐树2" type="Sprite2D" parent="01后排房屋" unique_id=157437438]
-position = Vector2(1086, -143)
+position = Vector2(1091, -143)
 texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
 [node name="大槐树3" type="Sprite2D" parent="01后排房屋" unique_id=634134955]
-position = Vector2(1376, -134)
+position = Vector2(1376, -143)
 texture = ExtResource("6_id46e")
 centered = false
 flip_h = true
 
 [node name="大槐树1" type="Sprite2D" parent="01后排房屋" unique_id=984845207]
-position = Vector2(581, -131)
+position = Vector2(580, -131)
 texture = ExtResource("6_id46e")
 centered = false
 
@@ -206,13 +214,24 @@ texture = ExtResource("7_dtvsn")
 centered = false
 
 [node name="草坡" type="Sprite2D" parent="01后排房屋" unique_id=802948219]
-position = Vector2(1424, 117)
+position = Vector2(1434, 111)
 texture = ExtResource("10_rpwjr")
 centered = false
 flip_h = true
 
 [node name="木栅栏" type="Sprite2D" parent="01后排房屋" unique_id=1861844569]
-position = Vector2(206, 148)
+position = Vector2(193, 122)
+texture = ExtResource("11_id46e")
+centered = false
+
+[node name="木栅栏2" type="Sprite2D" parent="01后排房屋" unique_id=1192796514]
+position = Vector2(287, 121)
+texture = ExtResource("11_id46e")
+centered = false
+flip_h = true
+
+[node name="木栅栏3" type="Sprite2D" parent="01后排房屋" unique_id=1176560410]
+position = Vector2(619, 123)
 texture = ExtResource("11_id46e")
 centered = false
 
@@ -225,7 +244,7 @@ texture = ExtResource("8_xtyss")
 centered = false
 flip_h = true
 
-[node name="屋子台阶1" type="Sprite2D" parent="02前排房屋" unique_id=225949956]
+[node name="屋子台阶1(未调整)" type="Sprite2D" parent="02前排房屋" unique_id=225949956]
 position = Vector2(448, 141)
 texture = ExtResource("14_7wg06")
 centered = false
@@ -253,7 +272,7 @@ position = Vector2(1022, -20)
 texture = ExtResource("8_xtyss")
 centered = false
 
-[node name="屋子台阶2" type="Sprite2D" parent="02前排房屋" unique_id=309502399]
+[node name="屋子台阶2（未调整）" type="Sprite2D" parent="02前排房屋" unique_id=309502399]
 position = Vector2(1047, 141)
 texture = ExtResource("14_7wg06")
 centered = false
@@ -263,11 +282,6 @@ position = Vector2(1028, 93)
 sprite_frames = SubResource("SpriteFrames_4bu10")
 autoplay = "default"
 frame_progress = 0.94889104
-centered = false
-
-[node name="木栅栏" type="Sprite2D" parent="02前排房屋" unique_id=1560711103]
-position = Vector2(1226, 120)
-texture = ExtResource("11_id46e")
 centered = false
 
 [node name="03房屋前" type="Parallax2D" parent="." unique_id=1107213470]
@@ -289,6 +303,17 @@ position = Vector2(594, 128)
 texture = ExtResource("11_7wg06")
 centered = false
 flip_h = true
+
+[node name="乱石堆3" type="Sprite2D" parent="03房屋前" unique_id=1685307099]
+position = Vector2(1292, 134)
+texture = ExtResource("11_7wg06")
+centered = false
+flip_h = true
+
+[node name="木栅栏" type="Sprite2D" parent="03房屋前" unique_id=1560711103]
+position = Vector2(1215, 120)
+texture = ExtResource("11_id46e")
+centered = false
 
 [node name="乱石堆2上的油灯" type="AnimatedSprite2D" parent="03房屋前" unique_id=992118050]
 position = Vector2(640, 117)
@@ -312,7 +337,7 @@ texture = ExtResource("20_2am4n")
 centered = false
 
 [node name="小灌木从" type="Sprite2D" parent="03房屋前" unique_id=146805970]
-position = Vector2(957, 122)
+position = Vector2(938, 122)
 texture = ExtResource("20_yn41v")
 centered = false
 
@@ -324,7 +349,7 @@ centered = false
 [node name="04道路及路边物品" type="Parallax2D" parent="." unique_id=943970478]
 
 [node name="手推车" type="Sprite2D" parent="04道路及路边物品" unique_id=149427008]
-position = Vector2(1166, 119)
+position = Vector2(1155, 120)
 texture = ExtResource("18_xtyss")
 centered = false
 flip_h = true
@@ -341,12 +366,12 @@ centered = false
 flip_h = true
 
 [node name="桶堆2" type="Sprite2D" parent="04道路及路边物品" unique_id=1408511894]
-position = Vector2(997, 120)
+position = Vector2(1016, 120)
 texture = ExtResource("13_modtv")
 centered = false
 
 [node name="桶堆3" type="Sprite2D" parent="04道路及路边物品" unique_id=897761949]
-position = Vector2(1494, 122)
+position = Vector2(1510, 120)
 texture = ExtResource("13_modtv")
 centered = false
 flip_h = true
@@ -368,14 +393,24 @@ texture = ExtResource("14_bbqi6")
 centered = false
 
 [node name="木门内" type="Sprite2D" parent="04道路及路边物品" unique_id=415096589]
-position = Vector2(1557, 75)
+position = Vector2(1563, 75)
 texture = ExtResource("16_tc0aw")
 centered = false
 
 [node name="木门外" type="Sprite2D" parent="04道路及路边物品" unique_id=1407882963]
 z_index = 99
-position = Vector2(1573, 73)
+position = Vector2(1577, 73)
 texture = ExtResource("24_tavtq")
+centered = false
+
+[node name="小灌木从2" type="Sprite2D" parent="04道路及路边物品" unique_id=675328236]
+position = Vector2(1355, 124)
+texture = ExtResource("20_yn41v")
+centered = false
+
+[node name="小石堆1" type="Sprite2D" parent="04道路及路边物品" unique_id=409992504]
+position = Vector2(1393, 133)
+texture = ExtResource("34_m7pw7")
 centered = false
 
 [node name="道路" type="TileMapLayer" parent="04道路及路边物品" unique_id=746188619]
@@ -383,7 +418,7 @@ tile_map_data = PackedByteArray("AABJAAkAAQADAAAAAABLAAkAAQAFAAAAAABNAAkAAQAHAAA
 tile_set = ExtResource("25_rgnas")
 
 [node name="路灯1" type="Sprite2D" parent="04道路及路边物品" unique_id=760109023]
-position = Vector2(248, 90)
+position = Vector2(244, 91)
 texture = ExtResource("10_yn41v")
 centered = false
 
@@ -433,23 +468,47 @@ position = Vector2(557, 221)
 texture = ExtResource("26_dtvsn")
 
 [node name="石头堆3" type="Sprite2D" parent="05道路下方石头" unique_id=1726119980]
-position = Vector2(669, 186)
+position = Vector2(683, 186)
 texture = ExtResource("26_dtvsn")
 flip_h = true
 
-[node name="石头堆4" type="Sprite2D" parent="05道路下方石头" unique_id=324238308]
-position = Vector2(859, 205)
-texture = ExtResource("26_dtvsn")
-
 [node name="石头堆5" type="Sprite2D" parent="05道路下方石头" unique_id=2014244163]
-position = Vector2(1164, 190)
+position = Vector2(1119, 168)
 texture = ExtResource("26_dtvsn")
+centered = false
 flip_h = true
 
 [node name="石头堆6" type="Sprite2D" parent="05道路下方石头" unique_id=1579430779]
-position = Vector2(1456, 192)
+position = Vector2(1408, 164)
 texture = ExtResource("26_dtvsn")
+centered = false
+
+[node name="V形石堆1" type="Sprite2D" parent="05道路下方石头" unique_id=1546063468]
+position = Vector2(504, 174)
+texture = ExtResource("41_rgoo1")
+centered = false
 flip_h = true
+
+[node name="V形石堆3" type="Sprite2D" parent="05道路下方石头" unique_id=85597013]
+position = Vector2(979, 170)
+texture = ExtResource("41_rgoo1")
+centered = false
+flip_h = true
+
+[node name="石头堆7" type="Sprite2D" parent="05道路下方石头" unique_id=1719077581]
+position = Vector2(943, 198)
+texture = ExtResource("26_dtvsn")
+centered = false
+
+[node name="V形石堆2" type="Sprite2D" parent="05道路下方石头" unique_id=734447963]
+position = Vector2(751, 165)
+texture = ExtResource("42_gbgcg")
+centered = false
+
+[node name="石头堆4" type="Sprite2D" parent="05道路下方石头" unique_id=324238308]
+position = Vector2(799, 183)
+texture = ExtResource("26_dtvsn")
+centered = false
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
 script = ExtResource("25_oetrj")
