@@ -3090,7 +3090,7 @@ radius = 24.020824
 radius = 11.0
 height = 64.0
 
-[node name="Player" type="CharacterBody2D" unique_id=845597894]
+[node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
