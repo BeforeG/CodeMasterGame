@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="2_rgnas"]
 [ext_resource type="Resource" uid="uid://cmqbft1tllpxq" path="res://03_scenes/npc/data/village_brother.tres" id="3_w8x50"]
 [ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="4_6s6ir"]
+[ext_resource type="Resource" uid="uid://d763v2imyh6n" path="res://03_scenes/npc/data/village_girl.tres" id="4_haevq"]
 [ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/main_menu/SPR_FOR_Sky.png" id="4_modtv"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="5_2am4n"]
+[ext_resource type="Resource" uid="uid://dgbe8yyvwt1b6" path="res://03_scenes/npc/data/village_man.tres" id="5_4b7wx"]
 [ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="5_sycie"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="6_id46e"]
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="6_tc0aw"]
@@ -87,8 +89,9 @@ animations = [{
 }]
 
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
+position = Vector2(-3, 0)
 script = ExtResource("1_h5obe")
-npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50")])
+npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx")])
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
 visible = false
@@ -704,3 +707,6 @@ offset = Vector2(0, -130)
 process_callback = 0
 limit_enabled = false
 script = ExtResource("2_rgnas")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=273173555]
+position = Vector2(936, 151)
