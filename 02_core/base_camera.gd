@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 
 func on_dialog_start(_player:Node2D, npc:Node2D, duration:float = 0.6) -> void:
 	_following = false
-	var mid := (player.global_position + npc.global_position) * 0.5
+	var mid := (player.global_position + npc.global_position) * 0.5 + Vector2(0, 75)
 	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(self, "global_position", mid, duration)
 	await t.finished

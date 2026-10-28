@@ -126,7 +126,7 @@ func _face_player() -> void:
 	
 func start_dialogue() -> void:
 	_hide_dialog_button()
-	if has_talked:
+	if has_talked and not npc_data.final_lines.is_empty():
 		DialogueUI.show_dialogue(player, self, npc_data.final_lines)
 	else:
 		DialogueUI.show_dialogue(player, self, npc_data.lines)
