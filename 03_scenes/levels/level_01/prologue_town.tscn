@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="5_sycie"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="6_id46e"]
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="6_tc0aw"]
+[ext_resource type="Resource" uid="uid://dmrgc7ihwcvd7" path="res://03_scenes/npc/data/village_lady.tres" id="6_w8x50"]
 [ext_resource type="Texture2D" uid="uid://ktbtdxxtanc3" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_0.png" id="7_dtvsn"]
 [ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="7_fs121"]
 [ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="8_rgoo1"]
@@ -90,7 +91,7 @@ animations = [{
 
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
 script = ExtResource("1_h5obe")
-npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx")])
+npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
 visible = false
@@ -708,4 +709,4 @@ limit_enabled = false
 script = ExtResource("2_rgnas")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=273173555]
-position = Vector2(936, 151)
+position = Vector2(1089, 151)

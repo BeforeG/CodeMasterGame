@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://dmrgc7ihwcvd7"]
+
+[ext_resource type="Script" uid="uid://bohr83u2r6wg4" path="res://03_scenes/npc/data/dialog_line.gd" id="1_lgdw4"]
+[ext_resource type="Texture2D" uid="uid://ga32fvt464a8" path="res://00_assets/npc/ASE_VillageLady.png" id="2_jbb85"]
+[ext_resource type="Script" uid="uid://ch7e58xhke8hj" path="res://03_scenes/npc/data/npc_data.gd" id="2_yk65o"]
+
+[sub_resource type="Resource" id="Resource_jbb85"]
+script = ExtResource("1_lgdw4")
+text = "今晚怎么会有这么多怪物？我们差点回不来了......"
+npc_name = "赫塔"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[sub_resource type="Resource" id="Resource_w4p4m"]
+script = ExtResource("1_lgdw4")
+text = "我们大概知道那些不死生物是从哪来的了。我的哥哥会守着村子，我去那地方看看情况。"
+speaker = 1
+npc_name = "赫塔"
+metadata/_custom_type_script = "uid://bohr83u2r6wg4"
+
+[resource]
+script = ExtResource("2_yk65o")
+position = Vector2(1114, 151)
+npc_name = "赫塔"
+npc_texture = ExtResource("2_jbb85")
+offset = Vector2(-8, -48)
+lines = Array[ExtResource("1_lgdw4")]([SubResource("Resource_jbb85"), SubResource("Resource_w4p4m")])
+metadata/_custom_type_script = "uid://ch7e58xhke8hj"
