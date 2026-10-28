@@ -1,10 +1,11 @@
 extends Area2D
 
-@export var player:Node2D
+var player:Node2D
 
 @onready var dialog_button: VBoxContainer = $VBoxContainer
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var dialog_collision: CollisionShape2D = $CollisionShape2D
 
 @export var amplitude: float = 3.0
 @export var period: float = 1.5      # 一次完整上下往复的秒数
@@ -34,6 +35,7 @@ func init(data:NPCData) ->void:
 	npc_data = data
 	if not player:
 		player = get_tree().get_first_node_in_group("Player")
+	dialog_collision.position += npc_data.dialog_offset
 	_add_animation()
 
 func _add_animation() -> void:
