@@ -6,6 +6,7 @@ extends Resource
 @export var npc_name:String = ""
 @export var npc_texture:CompressedTexture2D
 @export var offset:Vector2 = Vector2.ZERO
+@export var dialog_offset:Vector2 = Vector2.ZERO
 @export var hframes:int = 6
 @export var lines:Array[DialogueLine] = []
 

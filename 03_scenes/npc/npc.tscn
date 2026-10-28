@@ -26,7 +26,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
-size = Vector2(96, 51)
+size = Vector2(68, 51)
 
 [node name="NPC" type="Area2D" unique_id=423074516]
 collision_layer = 0
