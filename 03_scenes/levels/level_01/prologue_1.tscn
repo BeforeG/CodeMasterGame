@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://csl2ukm0k1ksr" path="res://00_assets/demo/Prologue1.png" id="1_uilll"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="3_72242"]
-[ext_resource type="Script" uid="uid://b1y3h6me21u04" path="res://03_scenes/levels/level_01/camera_2d.gd" id="5_1wyqi"]
+[ext_resource type="Script" uid="uid://b1y3h6me21u04" path="res://03_scenes/levels/level_01/prologue_1_camera.gd" id="5_1wyqi"]
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 
