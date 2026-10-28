@@ -29,10 +29,10 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	
-	print("动画帧数:",player.get_current_animation_frame(&"Jump/Jump"),\
-	" 动画节点:", player._animation_state_machine.get_current_node(),\
-	" 动画路径:", player._animation_state_machine.get_travel_path(),\
-	)
+	#print("动画帧数:",player.get_current_animation_frame(&"Jump/Jump"),\
+	#" 动画节点:", player._animation_state_machine.get_current_node(),\
+	#" 动画路径:", player._animation_state_machine.get_travel_path(),\
+	#)
 
 	#print(player.controlled_movement.y , "," ,
 		  #player.external_force.y, "," ,

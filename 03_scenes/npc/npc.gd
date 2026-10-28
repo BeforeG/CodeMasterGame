@@ -10,10 +10,7 @@ var player:Node2D
 @export var amplitude: float = 3.0
 @export var period: float = 1.5      # 一次完整上下往复的秒数
 
-var _base_y: float
 var _tween: Tween
-
-#var _time: float = 0.0
 
 var can_dialog:bool = false
 var in_dialog:bool = false
@@ -28,14 +25,18 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	
 	EventBus.dialog_end.connect(on_dialog_end)
-	
-	_base_y = dialog_button.position.y
+
+	dialog_button.visible = false
 
 func init(data:NPCData) ->void:		
 	npc_data = data
 	if not player:
 		player = get_tree().get_first_node_in_group("Player")
-	dialog_collision.position += npc_data.dialog_offset
+	dialog_button.position.y = -(data.npc_texture.get_height() + 25)
+	
+	dialog_collision.position += npc_data.collision_area_offset
+	dialog_collision.shape.size.x = npc_data.collision_area_width
+	
 	_add_animation()
 
 func _add_animation() -> void:
@@ -80,14 +81,14 @@ func _add_animation() -> void:
 	var lib:AnimationLibrary = anim_player.get_animation_library("")
 	if lib == null:
 		lib = AnimationLibrary.new()
-		anim_player.add_animation_library("", lib)
+		anim_player.add_animation_library("", lib)		
 	
-	if lib.has_animation("Idle"):
-		lib.remove_animation("Idle")
-	lib.add_animation("Idle", anim)
+	if lib.has_animation(npc_data.npc_name):
+		lib.remove_animation(npc_data.npc_name)
+	lib.add_animation(npc_data.npc_name, anim)
 	
 	# 5. 播放
-	anim_player.play("Idle")
+	anim_player.play(npc_data.npc_name)
 
 func _physics_process(_delta: float) -> void:
 	_face_player()
@@ -117,6 +118,7 @@ func _on_body_exited(body: Node2D) -> void:
 		_hide_dialog_button()
 		
 func on_dialog_end() -> void:
+	if not in_dialog:return
 	await get_tree().create_timer(0.5).timeout
 	in_dialog = false
 	has_talked = true

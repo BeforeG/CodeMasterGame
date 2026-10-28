@@ -34,4 +34,5 @@ func on_dialog_end(duration: float = 0.6) -> void:
 	
 func _follow_position() -> Vector2:
 	#return Vector2(player.global_position.x + offset.x, offset.y)
-	return player.global_position + Vector2(0, 75)
+	#return player.global_position + Vector2(0, 75)
+	return Vector2(player.global_position.x, 228)

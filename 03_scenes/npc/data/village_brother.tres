@@ -57,7 +57,7 @@ metadata/_custom_type_script = "uid://bohr83u2r6wg4"
 
 [resource]
 script = ExtResource("2_lw1ip")
-position = Vector2(1367, 152)
+position = Vector2(1367, 151)
 npc_name = "亚肯"
 npc_texture = ExtResource("1_vio3o")
 offset = Vector2(-10, -42)

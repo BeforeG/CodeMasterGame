@@ -19,9 +19,11 @@ metadata/_custom_type_script = "uid://bohr83u2r6wg4"
 
 [resource]
 script = ExtResource("2_yk65o")
-position = Vector2(1114, 151)
+position = Vector2(1112, 151)
 npc_name = "赫塔"
+collision_area_width = 40.0
+collision_area_offset = Vector2(11, 0)
 npc_texture = ExtResource("2_jbb85")
-offset = Vector2(-8, -48)
+offset = Vector2(-8, -41)
 lines = Array[ExtResource("1_lgdw4")]([SubResource("Resource_jbb85"), SubResource("Resource_w4p4m")])
 metadata/_custom_type_script = "uid://ch7e58xhke8hj"
