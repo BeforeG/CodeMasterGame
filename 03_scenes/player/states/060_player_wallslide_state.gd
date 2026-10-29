@@ -1,24 +1,30 @@
 extends PlayerState
 class_name PlayerWallSlideState
 
-var duration:float = 1.0
-var verticalInputEffect:float
-var _progress:float
-var _vertMulti:float
+var _duration:float = 1.0        
+var _progress:float              
+var _vert_multiplier:float       
+var _movement_y_curve:Curve      #速度曲线
 
-#var movementY:AnimationCurve ?????
 func _ready() -> void:
 	super()
+	_movement_y_curve = Curve.new()
+
+	_movement_y_curve.add_point(Vector2(0.0, 0.0))
+	_movement_y_curve.add_point(Vector2(1.0, 0.0))
+
+	_movement_y_curve.set_point_left_tangent(0, 0.0)
+	_movement_y_curve.set_point_right_tangent(0, 0.0)
+	_movement_y_curve.set_point_left_tangent(1, 0.0)
+	_movement_y_curve.set_point_right_tangent(1, 0.0)
 	
 func _enter() -> void:
 	super()
 	_progress = 0.0
-	_vertMulti = clampf(1.0, 1.0, 0.0)
-	#_vertMulti = Mathf.Clamp(InputProvider.Vertical.AnalogValue, -1f, 0f);
+	_vert_multiplier = clampf(Input.get_axis(&"Up",&"Down"), 1.0, 0.0)
 	player.movement.stop_forces()
 	player.movement.time_mid_air = 0.0
 	player.movement.gravity_damping = true
-
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -34,39 +40,17 @@ func _physics_update(delta: float) -> void:
 		#player.set_can_wall_jump(false) #等待墙上起跳动画完毕后设置为true
 		#state_machine.change_state(&"WallJumpState")
 		#return
-	var num:float = 0
-	#if _progress < duration:
-		#num = movementY.Evaluate(_progress / duration);
-		#_progress += delta
-	#else:
-		#num = movementY.Evaluate(1.0)
-		
-	#######################################################
-			#float num = 0f;
-			#if (_progress < duration)
-			#{
-				#num = movementY.Evaluate(_progress / duration);
-				#_progress += Time.deltaTime;
-			#}
-			#else
-			#{
-				#num = movementY.Evaluate(1f);
-			#}
-			#_vertMulti = Mathf.Lerp(_vertMulti, Mathf.Clamp(InputProvider.Vertical.AnalogValue, -1f, 0f), Time.deltaTime * 20f);
-			#num -= _vertMulti * verticalInputEffect;
-			#base.agent.SetControlledMovement(new Vector2(0f, num));	
-	#######################################################################
-	if player.down_pressed:
-		player.movement.set_controlled_movement_y(player.wall_slide_speed)
-		#player.set_character_velocity(Vector2(0,player.wall_slide_speed))
+	var movement_y:float = 0
+	if _progress < _duration:
+		movement_y = _movement_y_curve.sample(_progress / _duration)
+		_progress += delta
 	else:
-		player.movement.set_controlled_movement_y(player.wall_slide_speed * 0.001)
-		
-		#player.set_character_velocity(Vector2(
-			#player.direction,
-			#move_toward(player.velocity.y, 0, player.wall_friction * delta)
-		#))
-	print(player.movement.controlled_movement.y, "速度：",player.velocity)
+		movement_y = _movement_y_curve.sample(1.0)
+	_vert_multiplier = lerpf(_vert_multiplier, clampf(Input.get_axis(&"Up",&"Down"), 0, 1), delta * 20.0)
+	movement_y += _vert_multiplier * player.wall_slide_speed;
+	player.movement.set_controlled_movement(Vector2(0.0, movement_y))
+	
+	#print(Input.get_axis("Down","Up"),"=",_vert_multiplier,"=",movement_y,"=",player.movement.controlled_movement.y, " 速度：",player.velocity)
 func _exit() -> void:
 	super()
 	player.movement.gravity_damping = false

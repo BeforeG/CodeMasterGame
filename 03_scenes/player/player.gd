@@ -4,18 +4,17 @@ class_name Player
 # 角色参数设置
 # 基础移动参数
 @export_group("控制参数")
-@export var can_turn_in_air:bool = true     #空中是否能变向
+#@export var can_turn_in_air:bool = true     #空中是否能变向
 
-@export var jump_force: float = -172.0    # 基础起跳速度
+@export var jump_force: float = -172.0       # 基础起跳速度
+@export var wall_slide_speed:float = 110.0   # 墙上下滑速度
 
 @export var coyote_time:float = 0.2          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
 
-@export var air_friction:float = 150.0       #空中阻力（每秒减多少速度）
-@export var air_acceleration:float = 20000.0       #空中变向加速度
-
-@export var wall_slide_speed:float = 110.0   #墙上下滑速度
-@export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
+#@export var air_friction:float = 150.0       #空中阻力（每秒减多少速度）
+#@export var air_acceleration:float = 20000.0       #空中变向加速度
+#@export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
 @export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
 
