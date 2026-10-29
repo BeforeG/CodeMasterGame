@@ -31,7 +31,7 @@ func _physics_update(delta: float) -> void:
 				state_machine.change_state(&"Attack/DefaultCombo1")
 				return	
 				
-	if signf(player.direction) == player.facing_direction and player.wall_detected:
+	if signf(player.direction) == player.facing_direction and player.is_on_wall():
 		return
 	_calculate_horizontal_movement(1.0 if fixed_movement else player.direction, delta);
 

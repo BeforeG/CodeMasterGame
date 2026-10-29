@@ -58,13 +58,13 @@ func _update_forces(delta: float) -> void:
 	external_force.apply_collision_force(_character)
 	
 	if abs(external_force.x) > 0:
-		var b: float = external_force.value.x * _drag_multiplier()
+		var b:float = external_force.value.x * _drag_multiplier()
 		if external_force.x > 0: 
-			var num: float = minf(_drag_cap(), b)
+			var num:float = minf(_drag_cap(), b)
 			if external_force.x < num: external_force.value.x = 0
 			else: external_force.value.x -= num
 		else:                    
-			var num2: float = minf(-_drag_cap(), b)
+			var num2:float = minf(-_drag_cap(), b)
 			if external_force.x > num2: external_force.value.x = 0
 			else: external_force.value.x -= num2
 		if external_force.x > 1.5: external_force.value.x -= 1.5
@@ -72,13 +72,13 @@ func _update_forces(delta: float) -> void:
 		else: external_force.value.x = 0
 
 	if y_drag_enabled and abs(external_force.y) > 0:
-		var b2: float = external_force.value.y * _drag_multiplier() * _DRAG
+		var b2:float = external_force.value.y * _drag_multiplier() * _DRAG
 		if external_force.y < 0:
-			var num3: float = maxf(_drag_cap(), b2)
+			var num3:float = maxf(_drag_cap(), b2)
 			if external_force.value.y < num3: external_force.value.y = 0
 			else: external_force.value.y -= num3
 		else:
-			var num4: float = min(-_drag_cap(), b2)
+			var num4:float = min(-_drag_cap(), b2)
 			if external_force.value.y > num4: external_force.value.y = 0
 			else: external_force.value.y -= num4
 
@@ -91,8 +91,8 @@ func _update_forces(delta: float) -> void:
 	elif affected_by_gravity:
 		fall_begin_position_y = min(fall_begin_position_y, _character.global_position.y)
 		time_mid_air += delta
-		var num5: float = (time_mid_air / 15.0) if gravity_damping else 1.0 
-		var force: Vector2 = Vector2(0.0, gravity * num5)
+		var num5:float = (time_mid_air / 15.0) if gravity_damping else 1.0 
+		var force:Vector2 = Vector2(0.0, gravity * num5)
 		if external_force.y < 0: 
 			external_force.add(force)
 		else: 
@@ -168,6 +168,6 @@ class Force:
 		if host.is_on_wall():
 			# 假设宿主有 facing_direction 变量
 			var facing = host.get("facing_direction") 
-			if facing != null:
+			if facing:
 				if ((facing == -1 and value.x < 0) or (facing == 1 and value.x > 0)):
 					value.x *= 0.95

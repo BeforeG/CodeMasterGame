@@ -21,8 +21,8 @@ func _physics_update(delta: float) -> void:
 		#else:
 			#state_machine.change_state(&"RunState")
 		return
-	if player.wall_detected:
-		state_machine.change_state(&"WallState")
+	if player.is_on_wall():
+		state_machine.change_state(&"WallSlideState")
 		return
 
 

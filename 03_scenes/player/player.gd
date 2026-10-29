@@ -8,13 +8,13 @@ class_name Player
 
 @export var jump_force: float = -172.0    # 基础起跳速度
 
-@export var coyote_time:float = 0.15          #土狼时间窗口
+@export var coyote_time:float = 0.2          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
 
 @export var air_friction:float = 150.0       #空中阻力（每秒减多少速度）
 @export var air_acceleration:float = 20000.0       #空中变向加速度
 
-@export var wall_slide_speed:float = 500.0   #墙上下滑速度
+@export var wall_slide_speed:float = 110.0   #墙上下滑速度
 @export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
 @export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
 @export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
@@ -38,7 +38,7 @@ var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
 #var dash_cooldown_timer:float = 0.0      #冲刺冷却计时器 状态机负责重置
 var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
 
-var wall_detected:bool = false
+#var wall_detected:bool = false
 
 #@onready var up_raycast: RayCast2D = %UpRayCast
 #@onready var down_raycast: RayCast2D = %DownRayCast
@@ -92,7 +92,7 @@ func _ready() -> void:
 	state_machine.register(&"FallState", PlayerFallState.new(), self)
 	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
-	state_machine.register(&"WallState", PlayerWallState.new(), self)
+	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
 	#state_machine.register(&"WallJumpState", PlayerWallJumpState.new(), self)
 	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
 	
@@ -135,7 +135,7 @@ func can_dash() -> bool:
 	#return ((dash_cooldown_timer <= 0.0) 
 		#and (not wall_detected) 
 		#and (not state_machine.current_state.name == "DashState"))
-	return (not wall_detected 
+	return (not is_on_wall() 
 		#and (not state_machine.current_state.name == &"WallJumpState")
 		and (not state_machine.current_state.name == &"Attack/Dash")
 		and (not state_machine.current_state.name == &"Attack/Roll")
@@ -161,9 +161,9 @@ func get_current_animation_frame(anim_name:String) -> int:
 	return 0
 			
 #override
-func _collision_detection() -> void:
-	#wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
-	wall_detected = is_on_wall()
+#func _collision_detection() -> void:
+	##wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
+	#wall_detected = is_on_wall()
 	
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \

@@ -23,9 +23,9 @@ func _physics_update(delta: float) -> void:
 			state_machine.change_state(&"FallState")
 			return
 		
-		if player.wall_detected && player.velocity.x != 0:
+		if player.is_on_wall() && player.velocity.x != 0:
 			player.allow_gravity = true #恢复重力
-			state_machine.change_state(&"WallState")
+			state_machine.change_state(&"WallSlideState")
 			return
 	
 	if not is_jumping and player.can_wall_jump:
