@@ -329,7 +329,7 @@ autoscroll = Vector2(-8, 0)
 repeat_times = 3
 
 [node name="SprForSky" type="Sprite2D" parent="00天空背景" unique_id=31089690]
-modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
+modulate = Color(0.5137255, 0.5137255, 0.5137255, 1)
 position = Vector2(1, -110)
 texture = ExtResource("4_modtv")
 centered = false

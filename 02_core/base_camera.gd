@@ -13,6 +13,7 @@ func set_target(_target:Node2D) -> void:
 	if _following:
 		global_position = _follow_position()
 
+
 func _physics_process(_delta: float) -> void:
 	if _following:
 		global_position = _follow_position()
