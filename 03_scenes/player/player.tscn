@@ -45,7 +45,7 @@
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement_component.gd" id="38_y4nxl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
-radius = 4.0
+radius = 6.0
 height = 34.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjoer"]
