@@ -69,7 +69,7 @@ size = Vector2(92, 20)
 script = ExtResource("1_np307")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=6068640]
-offset = Vector2(0, -6)
+offset = Vector2(0, -25)
 limit_left = 0
 limit_top = -300
 limit_right = 6900

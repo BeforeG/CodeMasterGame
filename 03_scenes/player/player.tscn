@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cvmc6r8iveyjy" path="res://00_assets/player/attack/ground/SPR_Plr_DefaultCombo1_Metal.png" id="3_q0fqv"]
 [ext_resource type="Texture2D" uid="uid://bhfv4qy7pwtoq" path="res://00_assets/player/attack/ground/SPR_PlayerFX_DefaultCombo1.png" id="3_qh1tj"]
 [ext_resource type="Texture2D" uid="uid://71nhufja0qu4" path="res://00_assets/player/attack/ground/SPR_Plr_DefaultCombo3_Metal.png" id="4_ktahl"]
+[ext_resource type="Script" uid="uid://f86i87bvqcka" path="res://03_scenes/player/player_collision.gd" id="4_ychrw"]
 [ext_resource type="Texture2D" uid="uid://d3eix0ymsj6vv" path="res://00_assets/player/run/SPR_Plr_RunReworkBegin.png" id="6_2s68u"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/base_state_machine.gd" id="6_u4p2n"]
 [ext_resource type="Texture2D" uid="uid://busbw7beii67t" path="res://00_assets/player/attack/air/SPR_PlrFX_AerialCombo4_Metal.png" id="6_vajxb"]
@@ -46,7 +47,7 @@
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement_component.gd" id="38_y4nxl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
-radius = 6.0
+radius = 7.0
 height = 34.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjoer"]
@@ -286,7 +287,7 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7k55y"]
 advance_mode = 2
-advance_expression = "not is_on_wall()"
+advance_expression = "not player.touching_wal"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c85wp"]
 advance_mode = 2
@@ -342,11 +343,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f6llo"]
 advance_mode = 2
-advance_expression = "velocity.y > 0 and is_on_wall()"
+advance_expression = "state_machine.current_state.id == \"WallSlideState\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t371n"]
 advance_mode = 2
-advance_expression = "is_on_wall()"
+advance_expression = "state_machine.current_state.id == \"WallSlideState\""
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8afob"]
 states/AerialCombo1/node = SubResource("AnimationNodeAnimation_hjoer")
@@ -3083,6 +3084,23 @@ tracks/3/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.125, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["recovery"],
+"method": &"on_anim_event"
+}, {
+"args": ["end"],
+"method": &"on_anim_event"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_y4nxl"]
 resource_name = "ClingLoop"
@@ -3177,16 +3195,17 @@ frame = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 position = Vector2(0, -17)
 shape = SubResource("CapsuleShape2D_4bu10")
+script = ExtResource("4_ychrw")
 
-[node name="UpRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=563096521]
+[node name="NearWallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=563096521]
 unique_name_in_owner = true
-position = Vector2(0, -9)
-target_position = Vector2(4, 0)
+position = Vector2(0, 10)
+target_position = Vector2(14, 0)
 
-[node name="DownRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
+[node name="TouchingWallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
 unique_name_in_owner = true
-position = Vector2(0, 8)
-target_position = Vector2(4, 0)
+position = Vector2(0, 10)
+target_position = Vector2(10, 0)
 
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
 
@@ -3198,7 +3217,6 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1743760188]
-active = false
 libraries/ = SubResource("AnimationLibrary_gmlin")
 libraries/AerialCombo = SubResource("AnimationLibrary_055ie")
 libraries/Attack = SubResource("AnimationLibrary_o47eg")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CodeMaster"
-run/main_scene="uid://drss27cpc4jlq"
+run/main_scene="uid://bu0amhp5r06wp"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/show_image=false
 config/icon="uid://gs7gjppqw7k8"

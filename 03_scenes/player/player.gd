@@ -12,11 +12,12 @@ class_name Player
 @export var coyote_time:float = 0.2          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
 
+
 #@export var air_friction:float = 150.0       #空中阻力（每秒减多少速度）
 #@export var air_acceleration:float = 20000.0       #空中变向加速度
 #@export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
-@export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
-@export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
+#@export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
+#@export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
 
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
@@ -34,13 +35,17 @@ var block_pressed:bool = false
 
 var _coyote_timer:float = 0.0            #土狼时间计时器
 var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
-#var dash_cooldown_timer:float = 0.0      #冲刺冷却计时器 状态机负责重置
+var since_wall_cling_timer:float = 0.0  #贴墙计时器  
+#var dash_cooldown_timer:float = 0.0     #冲刺冷却计时器 状态机负责重置
 var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
 
-#var wall_detected:bool = false
+var near_wall:bool = false                      #是否靠近墙
+var touching_wall:bool = false                  #是否贴近墙
+var nearby_wall_position:Vector2 = Vector2.ZERO #贴近墙的坐标
 
-#@onready var up_raycast: RayCast2D = %UpRayCast
-#@onready var down_raycast: RayCast2D = %DownRayCast
+@onready var near_wall_ray_cast: RayCast2D = %NearWallRayCast
+@onready var touching_wall_ray_cast: RayCast2D = %TouchingWallRayCast
+
 @onready var weapon_sprite: Sprite2D = $WeaponSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -78,8 +83,7 @@ const ATTACK_DATA_LIST := [
 	preload("uid://co5u5yi57i8ik"), #AERIAL_COMBO_4
 	
 	preload("uid://dbdx2orj5n1dg"), #LAND_STRIKE
-	preload("uid://27jqpf7mc4yq"), #UPPERCUT
-		
+	preload("uid://27jqpf7mc4yq"), #UPPERCUT	
 ]
 
 func _ready() -> void:
@@ -91,6 +95,7 @@ func _ready() -> void:
 	state_machine.register(&"FallState", PlayerFallState.new(), self)
 	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
+	state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
 	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
 	#state_machine.register(&"WallJumpState", PlayerWallJumpState.new(), self)
 	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
@@ -128,6 +133,9 @@ func _update_timer(delta: float) -> void:
 		_jump_buffer_timer -= delta
 		if _jump_buffer_timer < 0:
 			_jump_buffer_timer = 0
+	
+	# 3. 更新贴墙计时器		
+	since_wall_cling_timer += delta
 			
 #是否可以冲刺
 func can_dash() -> bool:
@@ -139,6 +147,13 @@ func can_dash() -> bool:
 		and (not state_machine.current_state.name == &"Attack/Dash")
 		and (not state_machine.current_state.name == &"Attack/Roll")
 		)
+
+#贴近墙坐标
+func stick_to_nearby_wall() -> void:
+	if (facing_direction > 0 and nearby_wall_position.x < global_position.x) or \
+	   (facing_direction < 0 and nearby_wall_position.x > global_position.x):
+		flip()
+	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
 #可以跳跃	
 func can_jump() -> bool:
@@ -223,8 +238,8 @@ func _update_facing_direction() -> void:
 func flip() -> void:
 	_sprite.scale.x *= -1
 	facing_direction *= -1
-	#up_raycast.target_position.x *= -1
-	#down_raycast.target_position.x *= -1
+	near_wall_ray_cast.target_position.x *= -1
+	touching_wall_ray_cast.target_position.x *= -1
 	hit_box.scale.x *= -1
 	counter_box.scale.x *= -1
 	weapon_sprite.scale.x *= -1

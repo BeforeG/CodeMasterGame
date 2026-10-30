@@ -29,7 +29,7 @@ func _enter() -> void:
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	if not player.is_on_wall(): #TODO 这里可能要切换到JUMP状态
+	if not player.touching_wall: #TODO 这里可能要切换到JUMP状态
 		state_machine.change_state(&"FallState")
 		return
 	if player.is_on_floor():

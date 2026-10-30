@@ -19,7 +19,7 @@ var _char_push_force: Vector2 = Vector2.ZERO
 var fall_begin_position_y: float = 0.0
 var disable_gravity_ticks: int = 0      #屏蔽重力ticks
 var affected_by_gravity: bool = true
-var time_mid_air: float = 0.0           #空中时间 
+var time_mid_air: float = 0.0           #空中时间 土狼时间？？？？？？TODO 
 var gravity_damping: bool = false       #生成重力时要不要按空中时间逐渐减弱重力效果
 
 
@@ -32,7 +32,7 @@ var _character: CharacterBody2D
 
 func setup(character: CharacterBody2D) -> void:
 	_character = character
-	fall_begin_position_y = _character.global_position.y
+	reset_fall_begin_y()
 	
 	
 func reset() -> void:
@@ -141,6 +141,9 @@ func set_controlled_movement(value: Vector2) -> void: controlled_movement = valu
 func set_controlled_movement_y(y: float) -> void: controlled_movement.y = y
 func set_controlled_movement_x(x: float) -> void: controlled_movement.x = x
 
+func reset_fall_begin_y() -> void:
+	fall_begin_position_y = _character.global_position.y
+
 
 # ================= 内部类 =================
 class Force:
@@ -165,6 +168,7 @@ class Force:
 	func apply_collision_force(host: CharacterBody2D) -> void:
 		if host.is_on_floor() and value.y > 0: value.y = 0
 		if host.is_on_ceiling() and value.y < 0: value.y *= 0.25
+		#TODO TODO 这里不应该用 host.is_on_wall(): 应该是和怪物碰撞减速用的
 		if host.is_on_wall():
 			# 假设宿主有 facing_direction 变量
 			var facing = host.get("facing_direction") 
