@@ -30,6 +30,6 @@ func _show_level_title() -> void:
 	
 func on_body_entered(body:Node2D) -> void:
 	if not is_transtioning and body is Player:
-		#is_transtioning = true ????????什么候恢复
+		is_transtioning = true
 		get_tree().paused = true #暂停
 		Transition.switch_to.call_deferred(&"prologue_town") 

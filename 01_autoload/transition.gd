@@ -33,8 +33,8 @@ func switch_to(scene_name:StringName) -> void:
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) #强制忽略暂停状态
 	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
 	await tween.finished
-	
 	get_tree().root.remove_child(get_tree().current_scene)
+	scenes[scene_name].is_transtioning = false
 	get_tree().root.add_child(scenes[scene_name])
 	get_tree().current_scene = scenes[scene_name]
 
