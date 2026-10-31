@@ -3,14 +3,17 @@ extends Node2D
 @export var npc_array:Array[NPCData] = []
 
 @onready var player_marker: Marker2D = $PlayerMarker
-@onready var player_node: Node2D = $PlayerNode2D
-@onready var npc_node: Node2D = $NPCNode2D
+@onready var player_node: Node2D = $PlayerNode
+@onready var npc_node: Node2D = $NPCNode
 @onready var camera: Camera2D = $Camera2D
+@onready var transition: Area2D = %Transition
 
 var player:Player
 var player_hud:PlayerHUD
 var player_hud_control:Control
 var npc_in_dialog:bool = false
+
+var is_transtioning:bool = false
 
 const NPC_SCENE = preload("uid://c2mksmoicdm7l") #加载npc场景
 const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
@@ -18,6 +21,7 @@ const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
 	EventBus.dialog_end.connect(on_dialog_end)
+	transition.body_entered.connect(on_body_entered)
 	
 	_show_level_title()
 	_create_player()
@@ -63,6 +67,12 @@ func on_dialog_end() -> void:
 	npc_in_dialog = false
 	player_hud_control.visible = true	
 	player.set_process_input(true)#打开player的控制
+	
+func on_body_entered(body:Node2D) -> void:
+	if not is_transtioning and body is Player:
+		is_transtioning = true
+		get_tree().paused = true #暂停
+		Transition.switch_to.call_deferred(&"prologue_1")
 	
 func _input(event: InputEvent) -> void:
 	if not npc_in_dialog and event.is_action_pressed(&"ui_cancel"):

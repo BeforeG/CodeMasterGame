@@ -1,18 +1,48 @@
 extends Node
 
 @onready var effect: ColorRect = %Effect
+var scenes:Dictionary[StringName, Node2D] = {}
 
 func _ready() -> void:
 	#隐藏鼠标
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)   #设置鼠标为隐藏模式
-	effect.mouse_filter = Control.MOUSE_FILTER_STOP #阻止鼠标响应
-
+	effect.mouse_filter = Control.MOUSE_FILTER_STOP 
+	
+	scenes[&"main_menu"] = preload("uid://btpelgpwa4i3s").instantiate()
+	scenes[&"prologue_town"] = preload("uid://drss27cpc4jlq").instantiate()
+	scenes[&"prologue_1"] = preload("uid://bu0amhp5r06wp").instantiate()
+	
 func transition_to(scene_path:String) -> void:
 	var tween:Tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) #强制忽略暂停状态
 	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
 	await tween.finished
-	get_tree().change_scene_to_file(scene_path) #转换到新场景
+	
+	get_tree().change_scene_to_node(scenes[&"prologue_town"])
+	get_tree().paused = false #恢复暂停状态
+	
+	tween = create_tween() #创建一个新动画，刚才的动画已经完成
+	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
+	
+	
+func switch_to(scene_name:StringName) -> void:
+	var player = get_tree().current_scene.get_node("PlayerNode/Player")
+	player.reparent(get_tree().root)
+	
+	var tween:Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) #强制忽略暂停状态
+	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
+	await tween.finished
+	
+	get_tree().root.remove_child(get_tree().current_scene)
+	get_tree().root.add_child(scenes[scene_name])
+	get_tree().current_scene = scenes[scene_name]
+
+	player.restore() #重置player状态
+	player.global_position = get_tree().current_scene.get_node("PlayerMarker").global_position
+	player.reparent(get_tree().current_scene.get_node("PlayerNode"))
+	if get_tree().current_scene.has_method("set_camera"):
+		get_tree().current_scene.set_camera()
 	
 	get_tree().paused = false #恢复暂停状态
 	

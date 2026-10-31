@@ -8,5 +8,4 @@ script = ExtResource("2_qtfo3")
 attack_velocity = Vector2(15, 0)
 id = "AerialCombo3"
 anim_name = "AerialCombo3"
-combo_chain = Array[String](["AerialCombo4"])
 metadata/_custom_type_script = "uid://08yt8f8p57la"

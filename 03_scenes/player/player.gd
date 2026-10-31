@@ -83,7 +83,7 @@ const ATTACK_DATA_LIST := [
 	preload("uid://co5u5yi57i8ik"), #AERIAL_COMBO_4
 	
 	preload("uid://dbdx2orj5n1dg"), #LAND_STRIKE
-	preload("uid://27jqpf7mc4yq"), #UPPERCUT	
+	#preload("uid://27jqpf7mc4yq"), #UPPERCUT	
 ]
 
 func _ready() -> void:
@@ -115,6 +115,18 @@ func _physics_process(delta: float) -> void:
 	_update_timer(delta)
 	super(delta)
 
+func restore() -> void:
+	_coyote_timer = 0.0            #土狼时间计时器
+	_jump_buffer_timer = 0.0       #跳跃缓冲计时器
+	since_wall_cling_timer = 0.0  #贴墙计时器  
+
+	near_wall = false                      #是否靠近墙
+	touching_wall = false                  #是否贴近墙
+	nearby_wall_position = Vector2.ZERO    #贴近墙的坐标
+	
+	#facing_direction = 1            # 朝向
+	direction = 0                # 水平方向向量
+	movement.reset()
 	
 func _update_timer(delta: float) -> void:
 	# 1. 更新土狼计时器

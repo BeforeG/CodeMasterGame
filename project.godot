@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CodeMaster"
-run/main_scene="uid://bu0amhp5r06wp"
+run/main_scene="uid://btpelgpwa4i3s"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/show_image=false
 config/icon="uid://gs7gjppqw7k8"
@@ -29,7 +29,6 @@ PauseMenu="*uid://r1ej78ck1yak"
 window/size/viewport_width=384
 window/size/viewport_height=216
 window/size/resizable=false
-window/size/always_on_top=true
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/energy_saving/keep_screen_on=false

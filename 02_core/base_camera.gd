@@ -33,6 +33,8 @@ func on_dialog_end(duration: float = 0.6) -> void:
 	
 		
 func _follow_position() -> Vector2:	
+	if not is_inside_tree():
+		return Vector2.ZERO
 	# 获取屏幕大小（假设你的项目设置里是 viewport 大小）
 	var viewport_size:Vector2 = get_viewport_rect().size
 	var new_pos:Vector2 = target.global_position

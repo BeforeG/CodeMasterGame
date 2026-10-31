@@ -1,31 +1,34 @@
 extends Node2D
 
-
-@onready var player: Player = $Player
 var player_hud:PlayerHUD
 var player_hud_control:Control
+var player:Player
+var is_transtioning:bool = false
 
+@onready var player_node: Node2D = $PlayerNode
 @onready var camera: Camera2D = $Camera2D
+@onready var transition: Area2D = %Transition
 
 func _ready() -> void:
 	_show_level_title()
-	_create_player()
+	player_hud = get_node_or_null("PlayerHUD")
+	player_hud_control = player_hud.get_node("Control")
+	transition.body_entered.connect(on_body_entered)
+
+func set_camera() -> void:
+	player = player_node.get_node_or_null("Player")
+	if player:
+		camera.set_target(player)
 
 #TODO 这个函数要放到更高一层
 func _show_level_title() -> void:
 	var tween:Tween = create_tween()
 	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0 ,1.0), 1.0)
 	tween.tween_interval(1.0)
-	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)	
-
-func _create_player() -> void:
-	#var player_instance = PlAYER_SCENE.instantiate() as Player
-	#player_instance.global_position = player_marker.global_position
-	#if player_node:
-		#player_node.add_child(player_instance)
-	#else:
-		#add_child(player_instance)
-	#player = player_instance
-	player_hud = get_node_or_null("PlayerHUD")
-	player_hud_control = player_hud.get_node("Control")
-	camera.set_target(player)
+	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)
+	
+func on_body_entered(body:Node2D) -> void:
+	if not is_transtioning and body is Player:
+		is_transtioning = true ????????什么候恢复
+		get_tree().paused = true #暂停
+		Transition.switch_to.call_deferred(&"prologue_town") 

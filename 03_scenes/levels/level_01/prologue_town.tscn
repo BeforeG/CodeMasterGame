@@ -91,6 +91,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(20, 394)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
+size = Vector2(63, 103)
+
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
 script = ExtResource("1_h5obe")
 npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
@@ -100,7 +103,7 @@ visible = false
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
-position = Vector2(1329, 153)
+position = Vector2(1326, 16)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
 z_index = 99
@@ -323,6 +326,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=231018062]
+z_index = -1
 scroll_scale = Vector2(0.01, 1)
 repeat_size = Vector2(800, 0)
 autoscroll = Vector2(-8, 0)
@@ -335,6 +339,7 @@ texture = ExtResource("4_modtv")
 centered = false
 
 [node name="01森林远景" type="Parallax2D" parent="." unique_id=1898434923]
+z_index = -1
 scroll_scale = Vector2(0.8, 1)
 repeat_times = 2
 
@@ -359,6 +364,7 @@ texture = ExtResource("6_tc0aw")
 centered = false
 
 [node name="02森林近景" type="Parallax2D" parent="." unique_id=1268880198]
+z_index = -1
 scroll_scale = Vector2(0.9, 1)
 repeat_times = 2
 
@@ -378,6 +384,7 @@ texture = ExtResource("8_rgoo1")
 centered = false
 
 [node name="03后排房屋" type="Parallax2D" parent="." unique_id=2021999352]
+z_index = -1
 scroll_scale = Vector2(0.985, 1)
 
 [node name="大松树" type="Sprite2D" parent="03后排房屋" unique_id=497128061]
@@ -649,9 +656,9 @@ position = Vector2(1415, 90)
 texture = ExtResource("10_yn41v")
 centered = false
 
-[node name="NPCNode2D" type="Node2D" parent="." unique_id=1344941409]
+[node name="NPCNode" type="Node2D" parent="." unique_id=1344941409]
 
-[node name="PlayerNode2D" type="Node2D" parent="." unique_id=801085208]
+[node name="PlayerNode" type="Node2D" parent="." unique_id=801085208]
 
 [node name="07道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
 scroll_scale = Vector2(1.01, 1)
@@ -732,3 +739,15 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="右侧侧空气墙" unique_id=1724018268]
 position = Vector2(179, 73)
 shape = SubResource("RectangleShape2D_4bu10")
+
+[node name="Transition" type="Area2D" parent="." unique_id=994961297]
+unique_name_in_owner = true
+position = Vector2(1618, 159)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=209417216]
+position = Vector2(31, -23)
+shape = SubResource("RectangleShape2D_g4y6t")
+debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
