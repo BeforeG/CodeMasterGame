@@ -28,7 +28,6 @@ PauseMenu="*uid://r1ej78ck1yak"
 
 window/size/viewport_width=384
 window/size/viewport_height=216
-window/size/resizable=false
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/energy_saving/keep_screen_on=false

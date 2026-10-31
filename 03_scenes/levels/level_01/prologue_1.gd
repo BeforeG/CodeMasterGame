@@ -14,6 +14,7 @@ func _ready() -> void:
 	player_hud = get_node_or_null("PlayerHUD")
 	player_hud_control = player_hud.get_node("Control")
 	transition.body_entered.connect(on_body_entered)
+	set_camera()
 
 func set_camera() -> void:
 	player = player_node.get_node_or_null("Player")
