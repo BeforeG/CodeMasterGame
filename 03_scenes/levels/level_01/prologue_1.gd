@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func set_camera() -> void:
 	player = player_node.get_node_or_null("Player")
+	print(player)
 	if player:
 		camera.set_target(player)
 

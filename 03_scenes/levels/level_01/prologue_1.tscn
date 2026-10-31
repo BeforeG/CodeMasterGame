@@ -51,7 +51,6 @@
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="44_r3n5t"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks1a.png" id="50_bsspl"]
 [ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Rocks.png" id="51_61dk1"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="52_hj522"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
 animations = [{
@@ -810,8 +809,6 @@ navigation_enabled = false
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("52_hj522")]
 
 [node name="洞穴前景" type="Parallax2D" parent="." unique_id=14980339]
 
