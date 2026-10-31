@@ -310,21 +310,22 @@ scale = Vector2(3, 3)
 texture = ExtResource("1_uilll")
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
+visible = false
 z_index = -4
 scroll_scale = Vector2(0.08, 1)
-repeat_size = Vector2(800, 0)
+repeat_size = Vector2(1461, 0)
 autoscroll = Vector2(-8, 0)
 repeat_times = 3
 
 [node name="SprForSky" type="Sprite2D" parent="00天空背景" unique_id=1435967720]
 modulate = Color(0.17342104, 0.2569322, 0.33505556, 1)
-position = Vector2(573, -260)
+position = Vector2(-1, -255)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("16_yk13v")
 centered = false
 
 [node name="00天空背景_SprForSky2#SprForSky" type="Sprite2D" parent="00天空背景/SprForSky" unique_id=151251952]
-position = Vector2(-382.66666, 148.00002)
+position = Vector2(3.0517578e-05, 127.33331)
 scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("16_61dk1")
 centered = false
@@ -338,7 +339,6 @@ modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(-281, 38)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
 
 [node name="大山坡树林2" type="Sprite2D" parent="01森林远景1" unique_id=1283684599]
 modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
@@ -346,7 +346,6 @@ position = Vector2(-98, -13.999992)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
 
 [node name="小山坡树林1" type="Sprite2D" parent="01森林远景1" unique_id=623649635]
 modulate = Color(0.4803666, 0.5971659, 0.76837164, 1)
@@ -366,7 +365,6 @@ modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(425, -15)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
 
 [node name="小山坡树林3" type="Sprite2D" parent="01森林远景1" unique_id=368469642]
 modulate = Color(0.4803666, 0.5971659, 0.76837164, 1)
@@ -379,14 +377,18 @@ modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(822, -23)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
+
+[node name="大山坡树林9" type="Sprite2D" parent="01森林远景1" unique_id=771089460]
+modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
+position = Vector2(1084, -86)
+texture = ExtResource("17_s7f8i")
+centered = false
 
 [node name="大山坡树林5" type="Sprite2D" parent="01森林远景1" unique_id=1941585789]
 modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(1022, -33)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
 
 [node name="小山坡树林4" type="Sprite2D" parent="01森林远景1" unique_id=1969897130]
 modulate = Color(0.4803666, 0.5971659, 0.76837164, 1)
@@ -399,7 +401,6 @@ modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(1549, -42)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
 
 [node name="大山坡树林7" type="Sprite2D" parent="01森林远景1" unique_id=1703486719]
 modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
@@ -418,16 +419,21 @@ modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
 position = Vector2(2263, -86)
 texture = ExtResource("17_s7f8i")
 centered = false
-metadata/_edit_group_ = true
+
+[node name="大山坡树林10" type="Sprite2D" parent="01森林远景1" unique_id=1508479805]
+modulate = Color(0.2869682, 0.42573854, 0.57337886, 1)
+position = Vector2(2556, -112)
+texture = ExtResource("17_s7f8i")
+centered = false
 
 [node name="小山坡树林6" type="Sprite2D" parent="01森林远景1" unique_id=1479992890]
 modulate = Color(0.4803666, 0.5971659, 0.76837164, 1)
-position = Vector2(2645, -66)
+position = Vector2(2655, -49)
 texture = ExtResource("18_k23rm")
 centered = false
 
 [node name="02森林远景2" type="Parallax2D" parent="." unique_id=1729500217]
-z_index = -2
+z_index = -1
 scroll_scale = Vector2(0.5, 1)
 
 [node name="连体背景树1" type="Sprite2D" parent="02森林远景2" unique_id=1590050890]
