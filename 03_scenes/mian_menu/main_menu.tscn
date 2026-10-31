@@ -577,12 +577,12 @@ color = Color(0.9679803, 0.75287527, 0.37833256, 1)
 energy = 2.0
 texture = ExtResource("23_xi2os")
 
-[node name="00" type="Parallax2D" parent="." unique_id=381046938]
+[node name="天空背景" type="Parallax2D" parent="." unique_id=381046938]
 repeat_size = Vector2(800, 0)
 autoscroll = Vector2(-8, 0)
 
-[node name="SprForSky" type="Sprite2D" parent="00" unique_id=1897417103]
-modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
+[node name="SprForSky" type="Sprite2D" parent="天空背景" unique_id=1897417103]
+modulate = Color(0.17254902, 0.25882354, 0.33333334, 1)
 position = Vector2(0, -48)
 texture = ExtResource("2_hx06k")
 centered = false
@@ -590,18 +590,20 @@ centered = false
 [node name="01" type="Node2D" parent="." unique_id=1131083072]
 
 [node name="ForHills0" type="Sprite2D" parent="01" unique_id=1858159913]
-modulate = Color(1, 1, 1, 0.48235294)
+modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(-32, 2)
 texture = ExtResource("3_aa0po")
 centered = false
 
 [node name="ForHills0Small" type="Sprite2D" parent="01" unique_id=169879551]
+modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(-31, -1)
 texture = ExtResource("3_1y805")
 centered = false
 flip_h = true
 
 [node name="ForHills0Small2" type="Sprite2D" parent="01" unique_id=1663975102]
+modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(214, 17)
 texture = ExtResource("3_1y805")
 centered = false
