@@ -39,7 +39,7 @@ func switch_to(scene_name:StringName) -> void:
 	get_tree().current_scene = scenes[scene_name]
 
 	player.restore() #重置player状态
-	player.global_position = get_tree().current_scene.get_node("PlayerMarker").global_position
+	player.global_position = get_tree().current_scene.get_node("TransitionMarker").global_position
 	player.reparent(get_tree().current_scene.get_node("PlayerNode"))
 	if get_tree().current_scene.has_method("set_camera"):
 		get_tree().current_scene.set_camera()

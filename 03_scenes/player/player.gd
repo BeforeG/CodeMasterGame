@@ -35,9 +35,9 @@ var block_pressed:bool = false
 
 var _coyote_timer:float = 0.0            #土狼时间计时器
 var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
-var since_wall_cling_timer:float = 0.0  #贴墙计时器  
+var since_wall_cling_timer:float = 0.0   #贴墙计时器  
 #var dash_cooldown_timer:float = 0.0     #冲刺冷却计时器 状态机负责重置
-var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
+#var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
 
 var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
@@ -118,15 +118,25 @@ func _physics_process(delta: float) -> void:
 func restore() -> void:
 	_coyote_timer = 0.0            #土狼时间计时器
 	_jump_buffer_timer = 0.0       #跳跃缓冲计时器
-	since_wall_cling_timer = 0.0  #贴墙计时器  
+	since_wall_cling_timer = 0.0   #贴墙计时器  
 
 	near_wall = false                      #是否靠近墙
 	touching_wall = false                  #是否贴近墙
 	nearby_wall_position = Vector2.ZERO    #贴近墙的坐标
 	
+	jump_pressed = false
+	dash_pressed = false
+	down_pressed = false
+	up_pressed = false
+	attack_pressed = false
+	heavy_attack_pressed = false
+	block_pressed = false
+	
 	#facing_direction = 1            # 朝向
 	direction = 0                # 水平方向向量
 	movement.reset()
+	
+	play_animation(&"Ground")
 	
 func _update_timer(delta: float) -> void:
 	# 1. 更新土狼计时器
@@ -184,12 +194,7 @@ func get_current_animation_frame(anim_name:String) -> int:
 	if step > 0:
 		# 计算最近的一帧
 		return round(current_pos / step)
-	return 0
-			
-#override
-#func _collision_detection() -> void:
-	##wall_detected = up_raycast.is_colliding() and down_raycast.is_colliding()
-	#wall_detected = is_on_wall()
+	return 0			
 	
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
@@ -224,7 +229,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_released(&"Up"):
 		up_pressed = false	
 		
-	
 #override
 func _handle_input() ->void:
 	pass
