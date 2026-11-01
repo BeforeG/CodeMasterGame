@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq21vgwvgrsgk"
-path="res://.godot/imported/SPR_FOR_Clouds.png-16fbed264e2c6b9546d8959cfc0bbb54.ctex"
+uid="uid://dhqi7coybyi67"
+path="res://.godot/imported/SPR_FOR_Sky.png-59f89685402e9f36f68af2065185561c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/main_menu/SPR_FOR_Clouds.png"
-dest_files=["res://.godot/imported/SPR_FOR_Clouds.png-16fbed264e2c6b9546d8959cfc0bbb54.ctex"]
+source_file="res://00_assets/Texture2D/SPR_FOR_Sky.png"
+dest_files=["res://.godot/imported/SPR_FOR_Sky.png-59f89685402e9f36f68af2065185561c.ctex"]
 
 [params]
 

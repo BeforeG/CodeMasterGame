@@ -43,6 +43,7 @@ var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
 var nearby_wall_position:Vector2 = Vector2.ZERO #贴近墙的坐标
 
+@onready var collision: CollisionShape2D = %CollisionShape2D
 @onready var near_wall_ray_cast: RayCast2D = %NearWallRayCast
 @onready var touching_wall_ray_cast: RayCast2D = %TouchingWallRayCast
 
@@ -97,6 +98,8 @@ func _ready() -> void:
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
 	state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
 	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
+	state_machine.register(&"ClimbState", PlayerClimbState.new(), self)
+	
 	#state_machine.register(&"WallJumpState", PlayerWallJumpState.new(), self)
 	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
 	
@@ -176,6 +179,12 @@ func stick_to_nearby_wall() -> void:
 	   (facing_direction < 0 and nearby_wall_position.x > global_position.x):
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
+
+#检测玩家是否朝向node2D
+func is_facing_node2D(node_2d:Node2D) -> bool:
+	if global_position.x - node_2d.global_position.x < 0:
+		return not facing_direction
+	return facing_direction
 
 #可以跳跃	
 func can_jump() -> bool:

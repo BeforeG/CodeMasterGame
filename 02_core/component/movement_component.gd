@@ -34,6 +34,10 @@ func setup(character: CharacterBody2D) -> void:
 	_character = character
 	reset_fall_begin_y()
 	
+func set_position(position:Vector2) -> void:
+	_character.global_position = position
+	#_character.collision.
+	
 	
 func reset() -> void:
 	affected_by_gravity = true

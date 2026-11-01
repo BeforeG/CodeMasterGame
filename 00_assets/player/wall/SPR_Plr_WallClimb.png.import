@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0h04t7fio0u0"
-path="res://.godot/imported/SPR_SHR_Clouds.png-fbf1d4ae4874bce7526b0896617172e2.ctex"
+uid="uid://c2aonu5pm2av"
+path="res://.godot/imported/SPR_Plr_WallClimb.png-565b64fdb9a31aaea69d2faa58eccdb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/main_menu/SPR_SHR_Clouds.png"
-dest_files=["res://.godot/imported/SPR_SHR_Clouds.png-fbf1d4ae4874bce7526b0896617172e2.ctex"]
+source_file="res://00_assets/player/wall/SPR_Plr_WallClimb.png"
+dest_files=["res://.godot/imported/SPR_Plr_WallClimb.png-565b64fdb9a31aaea69d2faa58eccdb9.ctex"]
 
 [params]
 

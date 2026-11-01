@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c741hnmea4s6d" path="res://03_scenes/mian_menu/main_menu.gd" id="1_iqvs3"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="2_1c834"]
-[ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/main_menu/SPR_FOR_Sky.png" id="2_hx06k"]
+[ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/Texture2D/SPR_FOR_Sky.png" id="2_hx06k"]
 [ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="2_me3vr"]
 [ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateB.png" id="2_vkxkf"]
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="3_1y805"]

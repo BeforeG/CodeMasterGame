@@ -18,8 +18,11 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"FallState")
 		return
 	if player.can_jump() and player.wants_to_jump():
-		state_machine.change_state(&"JumpState")
-		return	
+		if player.near_wall:
+			state_machine.change_state(&"ClimbState")
+		else:	
+			state_machine.change_state(&"JumpState")
+		return
 
 	if player.attack_pressed:
 		if player.up_pressed:

@@ -33,6 +33,7 @@ window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/energy_saving/keep_screen_on=false
 window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
@@ -119,6 +120,7 @@ Dialog={
 2d_physics/layer_5="PlayerHurtBox"
 2d_physics/layer_6="EnemyHitBox"
 2d_physics/layer_7="EnemyHurtBox"
+2d_physics/stretch/scale_mode="integer"
 
 [physics]
 

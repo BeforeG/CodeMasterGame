@@ -45,6 +45,7 @@ func _exit() -> void:
 	super()
 	_in_recovery = false
 	animation_finished = false
+	
 
 # ===== 动画事件回调（由 Call Method Track 触发）=====
 func on_anim_event(event_name: String) -> void:
