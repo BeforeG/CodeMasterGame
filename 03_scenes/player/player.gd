@@ -99,7 +99,7 @@ func _ready() -> void:
 	state_machine.register(&"FallState", PlayerFallState.new(), self)
 	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
-	state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
+	#state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
 	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
 	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
 	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)

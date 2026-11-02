@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bu0amhp5r06wp"]
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_g0e1y"]
-[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue_1.gd" id="1_np307"]
+[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
 [ext_resource type="Texture2D" uid="uid://csl2ukm0k1ksr" path="res://00_assets/demo/Prologue1.png" id="1_uilll"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
@@ -95,6 +95,7 @@ limit_top = -300
 limit_right = 6900
 limit_bottom = 600
 drag_horizontal_enabled = true
+drag_vertical_enabled = true
 drag_top_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
@@ -1896,7 +1897,7 @@ centered = false
 z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(61, 121)
+position = Vector2(2893, 45)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 

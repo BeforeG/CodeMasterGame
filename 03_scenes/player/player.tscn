@@ -3047,6 +3047,7 @@ target_position = Vector2(14, 0)
 [node name="WallRaycastBack" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
 unique_name_in_owner = true
 position = Vector2(-0.5, 3.5)
+enabled = false
 target_position = Vector2(-10, 0)
 
 [node name="Center" type="Marker2D" parent="CollisionShape2D" unique_id=933765880]
