@@ -18,10 +18,7 @@ func _physics_update(delta: float) -> void:
 		state_machine.change_state(&"FallState")
 		return
 	if player.can_jump() and player.wants_to_jump():
-		if player.near_wall:
-			state_machine.change_state(&"ClimbState")
-		else:	
-			state_machine.change_state(&"JumpState")
+		state_machine.change_state(&"JumpState")
 		return
 
 	if player.attack_pressed:
@@ -34,7 +31,7 @@ func _physics_update(delta: float) -> void:
 				state_machine.change_state(&"Attack/DefaultCombo1")
 				return	
 				
-	if signf(player.direction) == player.facing_direction and player.touching_wall:
+	if signf(player.direction) == player.facing_direction and player.touching_wall and player.is_facing_wall():
 		return
 	_calculate_horizontal_movement(1.0 if fixed_movement else player.direction, delta);
 

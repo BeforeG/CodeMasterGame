@@ -38,6 +38,11 @@ func set_position(position:Vector2) -> void:
 	_character.global_position = position
 	#_character.collision.
 	
+func set_position_y(y:float) -> void:
+	_character.global_position.y = y
+	
+func set_position_x(x:float) -> void:
+	_character.global_position.x = x
 	
 func reset() -> void:
 	affected_by_gravity = true
@@ -175,7 +180,7 @@ class Force:
 		#TODO TODO 这里不应该用 host.is_on_wall(): 应该是和怪物碰撞减速用的
 		if host.is_on_wall():
 			# 假设宿主有 facing_direction 变量
-			var facing = host.get("facing_direction") 
+			var facing:int = host.get("facing_direction") 
 			if facing:
 				if ((facing == -1 and value.x < 0) or (facing == 1 and value.x > 0)):
 					value.x *= 0.95

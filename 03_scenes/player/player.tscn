@@ -61,6 +61,9 @@ animation = &"AerialCombo/AerialCombo3"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u657k"]
 animation = &"AerialCombo/AerialCombo4"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jknjd"]
+animation = &"Wall/ClimbHigh"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m1sdb"]
 animation = &"Wall/ClimbShort"
 
@@ -353,15 +356,27 @@ advance_expression = "state_machine.current_state.id == \"WallSlideState\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sfatq"]
 advance_mode = 2
-advance_expression = "state_machine.current_state.id == \"ClimbState\""
+advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4lfm"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_voxp4"]
+switch_mode = 2
 advance_mode = 2
-advance_expression = "state_machine.current_state.id == \"ClimbState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cejel"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mlrjs"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tg3e8"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8afob"]
 states/AerialCombo1/node = SubResource("AnimationNodeAnimation_hjoer")
@@ -372,12 +387,14 @@ states/AerialCombo3/node = SubResource("AnimationNodeAnimation_q32cu")
 states/AerialCombo3/position = Vector2(273.51862, 951.3414)
 states/AerialCombo4/node = SubResource("AnimationNodeAnimation_u657k")
 states/AerialCombo4/position = Vector2(273.51862, 868.3413)
+states/ClimbHigh/node = SubResource("AnimationNodeAnimation_jknjd")
+states/ClimbHigh/position = Vector2(1059.9268, 649.87317)
 states/ClimbShort/node = SubResource("AnimationNodeAnimation_m1sdb")
-states/ClimbShort/position = Vector2(1190.9268, 414.72107)
+states/ClimbShort/position = Vector2(1059.9268, 466.72107)
 states/Cling/node = SubResource("AnimationNodeAnimation_ychrw")
-states/Cling/position = Vector2(1137.9268, 723.50415)
+states/Cling/position = Vector2(738.92676, 932.5897)
 states/ClingLoop/node = SubResource("AnimationNodeAnimation_nlppo")
-states/ClingLoop/position = Vector2(993.9268, 854.5897)
+states/ClingLoop/position = Vector2(545.9268, 932.5897)
 states/DefaultCombo1/node = SubResource("AnimationNodeAnimation_q0fqv")
 states/DefaultCombo1/position = Vector2(797.6002, 242)
 states/DefaultCombo2/node = SubResource("AnimationNodeAnimation_ktahl")
@@ -392,9 +409,9 @@ states/Fall/position = Vector2(527.6002, 627)
 states/Ground/node = SubResource("AnimationNodeStateMachine_e0my4")
 states/Ground/position = Vector2(713, 378)
 states/Jump/node = SubResource("AnimationNodeAnimation_4o5oq")
-states/Jump/position = Vector2(1059.6002, 569)
+states/Jump/position = Vector2(881.6002, 790.5897)
 states/Land/node = SubResource("AnimationNodeAnimation_2s68u")
-states/Land/position = Vector2(769.6002, 486)
+states/Land/position = Vector2(702.6002, 527)
 states/LandStrike/node = SubResource("AnimationNodeStateMachine_1nmi5")
 states/LandStrike/position = Vector2(1037.6002, 178.99634)
 states/Roll/node = SubResource("AnimationNodeAnimation_7e3gi")
@@ -407,9 +424,9 @@ states/Sting/position = Vector2(576.5186, 35)
 states/SuperSting/node = SubResource("AnimationNodeAnimation_e0s0p")
 states/SuperSting/position = Vector2(587.9268, -51)
 states/Uppercut/node = SubResource("AnimationNodeAnimation_uy8to")
-states/Uppercut/position = Vector2(617.6002, 957.5897)
-transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_lc8xt"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_wxdp3"), "Ground", "Jump", SubResource("AnimationNodeStateMachineTransition_mmxp0"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_lfajb"), "Fall", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_vve1k"), "RunBeginAfterFall", "Ground", SubResource("AnimationNodeStateMachineTransition_7e3gi"), "Land", "Jump", SubResource("AnimationNodeStateMachineTransition_vcbg0"), "DefaultCombo1", "Ground", SubResource("AnimationNodeStateMachineTransition_hjoer"), "DefaultCombo2", "Ground", SubResource("AnimationNodeStateMachineTransition_nqp34"), "DefaultCombo3", "Ground", SubResource("AnimationNodeStateMachineTransition_q32cu"), "DefaultCombo4", "Ground", SubResource("AnimationNodeStateMachineTransition_u657k"), "Roll", "Ground", SubResource("AnimationNodeStateMachineTransition_0l8aq"), "Sting", "Ground", SubResource("AnimationNodeStateMachineTransition_o47eg"), "LandStrike", "Ground", SubResource("AnimationNodeStateMachineTransition_ychrw"), "Uppercut", "Fall", SubResource("AnimationNodeStateMachineTransition_jknjd"), "ClingLoop", "Fall", SubResource("AnimationNodeStateMachineTransition_7k55y"), "ClingLoop", "Land", SubResource("AnimationNodeStateMachineTransition_c85wp"), "SuperSting", "Ground", SubResource("AnimationNodeStateMachineTransition_0licn"), "AerialCombo1", "Fall", SubResource("AnimationNodeStateMachineTransition_k7045"), "AerialCombo2", "Fall", SubResource("AnimationNodeStateMachineTransition_f63i5"), "AerialCombo3", "Fall", SubResource("AnimationNodeStateMachineTransition_ndjf5"), "AerialCombo4", "Fall", SubResource("AnimationNodeStateMachineTransition_6jcl5"), "Ground", "Fall", SubResource("AnimationNodeStateMachineTransition_gn8dq"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_6qg7x"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_fidg1"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_r5tpi"), "Land", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_qdjm7"), "RunBeginAfterFall", "Jump", SubResource("AnimationNodeStateMachineTransition_7lewm"), "Cling", "ClingLoop", SubResource("AnimationNodeStateMachineTransition_d7d7e"), "Jump", "Cling", SubResource("AnimationNodeStateMachineTransition_f6llo"), "Fall", "Cling", SubResource("AnimationNodeStateMachineTransition_t371n"), "Jump", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_sfatq"), "ClimbShort", "Ground", SubResource("AnimationNodeStateMachineTransition_i4lfm"), "Ground", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_voxp4")]
-graph_offset = Vector2(-69.07319, 236.87315)
+states/Uppercut/position = Vector2(244.60022, 627)
+transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_lc8xt"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_wxdp3"), "Ground", "Jump", SubResource("AnimationNodeStateMachineTransition_mmxp0"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_lfajb"), "Fall", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_vve1k"), "RunBeginAfterFall", "Ground", SubResource("AnimationNodeStateMachineTransition_7e3gi"), "Land", "Jump", SubResource("AnimationNodeStateMachineTransition_vcbg0"), "DefaultCombo1", "Ground", SubResource("AnimationNodeStateMachineTransition_hjoer"), "DefaultCombo2", "Ground", SubResource("AnimationNodeStateMachineTransition_nqp34"), "DefaultCombo3", "Ground", SubResource("AnimationNodeStateMachineTransition_q32cu"), "DefaultCombo4", "Ground", SubResource("AnimationNodeStateMachineTransition_u657k"), "Roll", "Ground", SubResource("AnimationNodeStateMachineTransition_0l8aq"), "Sting", "Ground", SubResource("AnimationNodeStateMachineTransition_o47eg"), "LandStrike", "Ground", SubResource("AnimationNodeStateMachineTransition_ychrw"), "Uppercut", "Fall", SubResource("AnimationNodeStateMachineTransition_jknjd"), "ClingLoop", "Fall", SubResource("AnimationNodeStateMachineTransition_7k55y"), "ClingLoop", "Land", SubResource("AnimationNodeStateMachineTransition_c85wp"), "SuperSting", "Ground", SubResource("AnimationNodeStateMachineTransition_0licn"), "AerialCombo1", "Fall", SubResource("AnimationNodeStateMachineTransition_k7045"), "AerialCombo2", "Fall", SubResource("AnimationNodeStateMachineTransition_f63i5"), "AerialCombo3", "Fall", SubResource("AnimationNodeStateMachineTransition_ndjf5"), "AerialCombo4", "Fall", SubResource("AnimationNodeStateMachineTransition_6jcl5"), "Ground", "Fall", SubResource("AnimationNodeStateMachineTransition_gn8dq"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_6qg7x"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_fidg1"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_r5tpi"), "Land", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_qdjm7"), "RunBeginAfterFall", "Jump", SubResource("AnimationNodeStateMachineTransition_7lewm"), "Cling", "ClingLoop", SubResource("AnimationNodeStateMachineTransition_d7d7e"), "Jump", "Cling", SubResource("AnimationNodeStateMachineTransition_f6llo"), "Fall", "Cling", SubResource("AnimationNodeStateMachineTransition_t371n"), "Jump", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_sfatq"), "ClimbShort", "Ground", SubResource("AnimationNodeStateMachineTransition_i4lfm"), "ClimbHigh", "Ground", SubResource("AnimationNodeStateMachineTransition_voxp4"), "Jump", "ClimbHigh", SubResource("AnimationNodeStateMachineTransition_cejel"), "Fall", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_mlrjs"), "Fall", "ClimbHigh", SubResource("AnimationNodeStateMachineTransition_tg3e8")]
+graph_offset = Vector2(-69.07319, 377.5767)
 
 [sub_resource type="Animation" id="Animation_dovo2"]
 length = 0.001
@@ -2999,6 +3016,17 @@ height = 64.0
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_knhyv")
+jump_force = null
+wall_slide_speed = null
+coyote_time = null
+jump_buffer_time = null
+counter_attack_duration = null
+max_hp = null
+knock_back_power = null
+knock_back_duration = null
+heavy_damage_threshold = null
+heavy_knock_back_power = null
+heavy_knock_back_duration = null
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]
@@ -3018,7 +3046,6 @@ frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true
-visible = false
 position = Vector2(0.5, -17.5)
 shape = SubResource("RectangleShape2D_m1sdb")
 script = ExtResource("4_ychrw")

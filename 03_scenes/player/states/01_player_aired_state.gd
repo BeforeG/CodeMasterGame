@@ -1,6 +1,8 @@
 extends PlayerState
 class_name PlayerAiredState
 
+var just_jump:bool = false #是否刚刚起跳
+
 func _ready() -> void:
 	super()
 	air_movement_multiplier = 1.0     #空中减速系数
@@ -12,6 +14,17 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	
+	#print(player.climb_area, player.near_wall, player.is_facing_wall()) 
+	
+	if player.climb_area and  \
+	   player.near_wall and \
+	   player.is_facing_wall() and \
+	   signf(player.direction) == signf(player.nearby_wall_position.x - player.global_position.x):
+		if player.global_position.distance_to(player.climb_area.global_position) >= 17.0:
+			state_machine.change_state(&"ClimbHighState")
+		else:
+			state_machine.change_state(&"ClimbShortState")
+		
 	#TouchingWall == true：真的摸到墙了。
 	#Climbable == true：这面墙允许被抓（有些墙比如冰墙可能不允许）。
 	#justJumped == false：不能是刚起跳的那一帧（防止起跳瞬间判定粘在墙上）。
@@ -21,11 +34,11 @@ func _physics_update(delta: float) -> void:
 	#当前状态不是 Jumpoff（蹬墙跳弹射中）。
 	
 	if player.touching_wall and \
-	   #Climbable == true：这面墙允许被抓（有些墙比如冰墙可能不允许）。
-	   #justJumped == false：不能是刚起跳的那一帧（防止起跳瞬间判定粘在墙上）。
-			player.velocity.y > -60.0 and \
+	   not player.climb_area and \
+	   not just_jump and \
+	   player.velocity.y > -60.0 and \
 	   #当前状态不是 Jumpoff（蹬墙跳弹射中）。
-			player.since_wall_cling_timer > 0.15:
+	   player.since_wall_cling_timer > 0.15:
 		state_machine.change_state(&"WallSlideState")
 		return
 	

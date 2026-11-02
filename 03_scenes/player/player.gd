@@ -41,7 +41,7 @@ var since_wall_cling_timer:float = 0.0   #贴墙计时器
 
 var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
-var nearby_wall_position:Vector2 = Vector2.ZERO #贴近墙的坐标
+var nearby_wall_position:Vector2 = Vector2.INF #贴近墙的坐标
 
 var climb_area:ClimbArea                        #当前可攀爬区域
 
@@ -92,7 +92,6 @@ const ATTACK_DATA_LIST := [
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
-	EventBus.climb_area_entered.connect(on_climb_area_entered)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
 	#state_machine.register(&"IdleState", PlayerIdleState.new(), self)
@@ -102,7 +101,8 @@ func _ready() -> void:
 	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
 	state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
 	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
-	state_machine.register(&"ClimbState", PlayerClimbState.new(), self)
+	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
+	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
 	
 	#state_machine.register(&"WallJumpState", PlayerWallJumpState.new(), self)
 	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
@@ -184,11 +184,25 @@ func stick_to_nearby_wall() -> void:
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
+
+
 #检测玩家是否朝向node2D
 func is_facing_node2D(node_2d:Node2D) -> bool:
-	if global_position.x - node_2d.global_position.x < 0:
-		return not facing_direction
-	return facing_direction
+	return is_facing_point(node_2d.global_position)
+#检测玩家是否朝向墙	
+func is_facing_wall() -> bool:
+	if nearby_wall_position == Vector2.INF: 
+		return false
+	else:	
+		return is_facing_point(nearby_wall_position)
+#检测玩家是否朝向一个坐标点
+func is_facing_point(point:Vector2) -> bool:
+	if global_position.x < point.x and facing_direction > 0 or \
+	   global_position.x > point.x and facing_direction < 0:
+		return true
+	return false
+	
+
 
 #可以跳跃	
 func can_jump() -> bool:
@@ -282,11 +296,6 @@ func _on_take_damaged(_hit_box:HitBox) -> void:
 # =========================================================
 # 信号回调
 # =========================================================
-func on_climb_area_entered(_climb_area:ClimbArea) -> void:
-	if not climb_area:
-		climb_area = _climb_area
-
-
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
