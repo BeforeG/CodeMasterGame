@@ -806,12 +806,6 @@ texture = ExtResource("42_0utj8")
 centered = false
 flip_h = true
 
-[node name="油灯4" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=132541206]
-position = Vector2(2982, 59)
-sprite_frames = SubResource("SpriteFrames_r28ek")
-autoplay = "default"
-centered = false
-
 [node name="03网格地图" type="Parallax2D" parent="." unique_id=2013558797]
 
 [node name="TileMapLayer1" type="TileMapLayer" parent="03网格地图" unique_id=1058732181]
@@ -1481,6 +1475,12 @@ centered = false
 [node name="洞穴前景" type="Parallax2D" parent="." unique_id=14980339]
 z_index = 1
 
+[node name="油灯5" type="AnimatedSprite2D" parent="洞穴前景" unique_id=132541206]
+position = Vector2(2984, 58)
+sprite_frames = SubResource("SpriteFrames_r28ek")
+autoplay = "default"
+centered = false
+
 [node name="下滑通道倒刺2" type="Sprite2D" parent="洞穴前景" unique_id=1699787034]
 position = Vector2(3019, 91)
 rotation = 1.5707964
@@ -1895,7 +1895,7 @@ centered = false
 z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(2916, -77)
+position = Vector2(194, 57)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=504083987]
 
