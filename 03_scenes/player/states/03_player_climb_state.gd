@@ -30,7 +30,7 @@ func _exit() -> void:
 	super()
 	animation_finished = false
 	player.movement.affected_by_gravity = true
-	player._jump_buffer_timer = 0.0  #TODO 
+	player.jump_buffer_timer = 0.0  #跳跃缓冲计时器归0
 	animation_timer = animation_length
 
 func on_anim_event(event_name: String) -> void:

@@ -32,7 +32,12 @@ func _physics_update(delta: float) -> void:
 	#Velocity.y < 60：垂直速度必须小于 60（不能是正在极速上升时抓墙，至少得是抛物线顶点或下落状态）。
 	#timeSinceWallCling > 0.15：最重要的一条。距离上次贴墙必须超过 0.15 秒（防止无限连跳）。
 	#当前状态不是 Jumpoff（蹬墙跳弹射中）。
-	
+	#print(player.touching_wall,
+	   #not player.climb_area,
+	   #not just_jump,
+	   #player.velocity.y > -60.0,
+	   ##当前状态不是 Jumpoff（蹬墙跳弹射中）。
+	   #player.since_wall_cling_timer > 0.15)
 	if player.touching_wall and \
 	   not player.climb_area and \
 	   not just_jump and \

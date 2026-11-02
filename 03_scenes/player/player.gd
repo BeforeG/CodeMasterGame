@@ -9,7 +9,7 @@ class_name Player
 @export var jump_force: float = -172.0       # 基础起跳速度
 @export var wall_slide_speed:float = 110.0   # 墙上下滑速度
 
-@export var coyote_time:float = 0.2          #土狼时间窗口
+@export var coyote_time:float = 0.15          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
 
 
@@ -33,8 +33,8 @@ var heavy_attack_pressed:bool = false
 var block_pressed:bool = false
 #var counter_attack_pressed:bool = false
 
-var _coyote_timer:float = 0.0            #土狼时间计时器
-var _jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
+var coyote_timer:float = 0.0            #土狼时间计时器
+var jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0   #贴墙计时器  
 #var dash_cooldown_timer:float = 0.0     #冲刺冷却计时器 状态机负责重置
 #var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
@@ -123,8 +123,8 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func restore() -> void:
-	_coyote_timer = 0.0            #土狼时间计时器
-	_jump_buffer_timer = 0.0       #跳跃缓冲计时器
+	coyote_timer = 0.0            #土狼时间计时器
+	jump_buffer_timer = 0.0       #跳跃缓冲计时器
 	since_wall_cling_timer = 0.0   #贴墙计时器  
 
 	near_wall = false                      #是否靠近墙
@@ -148,20 +148,16 @@ func restore() -> void:
 func _update_timer(delta: float) -> void:
 	# 1. 更新土狼计时器
 	if is_on_floor():
-		_coyote_timer = coyote_time
+		coyote_timer = coyote_time
 	else:
-		_coyote_timer -= delta
-		if _coyote_timer < 0:
-			_coyote_timer = 0
+		coyote_timer = max(coyote_timer - delta, 0.0) # 离地后开始倒计时
 
 	# 2. 更新跳跃缓冲计时器
 	#if Input.is_action_just_pressed(&"Jump"): 
 	if jump_pressed:
-		_jump_buffer_timer = jump_buffer_time
+		jump_buffer_timer = jump_buffer_time
 	else:
-		_jump_buffer_timer -= delta
-		if _jump_buffer_timer < 0:
-			_jump_buffer_timer = 0
+		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0) 
 	
 	# 3. 更新贴墙计时器		
 	since_wall_cling_timer += delta
@@ -203,11 +199,11 @@ func is_facing_point(point:Vector2) -> bool:
 
 #可以跳跃	
 func can_jump() -> bool:
-	return is_on_floor() or _coyote_timer > 0
+	return is_on_floor() or coyote_timer > 0
 
 #想要跳跃
 func wants_to_jump() -> bool:
-	return _jump_buffer_timer > 0
+	return jump_buffer_timer > 0
 
 #获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:

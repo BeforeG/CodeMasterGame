@@ -31,6 +31,7 @@ func _physics_update(delta: float) -> void:
 	if not is_active: return #检查super()后是否切换了状态
 	
 	if player.direction != 0 and signf(player.direction) != player.facing_direction:
+		player.movement.add_force_x(-player.facing_direction * 40)
 		state_machine.change_state(&"FallState")
 		return
 	if player.is_on_floor():
@@ -55,4 +56,5 @@ func _physics_update(delta: float) -> void:
 func _exit() -> void:
 	super()
 	player.movement.gravity_damping = false
+	player.since_wall_cling_timer = 0.0
 	player.movement.set_controlled_movement(Vector2.ZERO)

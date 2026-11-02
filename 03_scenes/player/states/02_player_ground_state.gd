@@ -8,7 +8,6 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	#player.movement.reset()
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -17,8 +16,11 @@ func _physics_update(delta: float) -> void:
 	if not player.is_on_floor() && player.velocity.y <= 0:
 		state_machine.change_state(&"FallState")
 		return
+
 	if player.can_jump() and player.wants_to_jump():
 		state_machine.change_state(&"JumpState")
+		player.coyote_timer = 0.0
+		player.jump_buffer_timer = 0.0
 		return
 
 	if player.attack_pressed:
@@ -37,18 +39,6 @@ func _physics_update(delta: float) -> void:
 
 	player.movement.set_controlled_movement_x(h_speed)
 		
-	
-	#if player.heavy_attack_pressed:
-		#if player.up_pressed:
-			#if SkillSystem.can_use(&"DragonRiseAttack"):
-				#state_machine.change_state(&"Attack/DragonRiseAttack")
-				#return
-		#else:
-			#if SkillSystem.can_use(&"Attack_3"):
-				#state_machine.change_state(&"Attack/Attack_3")
-				#return
-
-
 func _exit() -> void:
 	super()
 	
