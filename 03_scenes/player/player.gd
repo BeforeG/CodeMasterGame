@@ -184,8 +184,6 @@ func stick_to_nearby_wall() -> void:
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
-
-
 #检测玩家是否朝向node2D
 func is_facing_node2D(node_2d:Node2D) -> bool:
 	return is_facing_point(node_2d.global_position)
@@ -202,7 +200,6 @@ func is_facing_point(point:Vector2) -> bool:
 		return true
 	return false
 	
-
 
 #可以跳跃	
 func can_jump() -> bool:
@@ -223,8 +220,6 @@ func get_current_animation_frame(anim_name:String) -> int:
 		return round(current_pos / step)
 	return 0			
 	
-
-
 func _input(event: InputEvent) -> void:
 	direction = Input.get_axis(&"Left", &"Right")
 	if event.is_action_pressed(&"Jump"):
@@ -290,7 +285,7 @@ func flip() -> void:
 func _on_take_damaged(_hit_box:HitBox) -> void:
 	var target = _hit_box.owner
 	var knock_direction = 1 if target.global_position.x < global_position.x else -1
-	_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
+	#_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
 	vfx.play_on_damage_vfx()
 	
 # =========================================================

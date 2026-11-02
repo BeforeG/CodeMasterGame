@@ -114,24 +114,24 @@ func play_animation(anim_name: StringName = &"") -> void:
 	
 
 ## 设置速度并根据条件设置翻转逻辑
-func set_character_velocity(_velocity: Vector2, _flip_based_on_velocity:bool = true) -> void:
-	#print("set_character_velocity:",_velocity)
-	set_velocity(_velocity)
-	if _flip_based_on_velocity : _update_facing_direction()
+#func set_character_velocity(_velocity: Vector2, _flip_based_on_velocity:bool = true) -> void:
+	##print("set_character_velocity:",_velocity)
+	#set_velocity(_velocity)
+	#if _flip_based_on_velocity : _update_facing_direction()
 	
 ## 设置击退	
-func _knockback(knock_back: Vector2, duration: float) -> void:
-	if is_knocked: return
-	is_knocked = true
-	velocity = knock_back
-	await get_tree().create_timer(duration).timeout
-	velocity = Vector2.ZERO
-	is_knocked = false
+#func _knockback(knock_back: Vector2, duration: float) -> void:
+	#if is_knocked: return
+	#is_knocked = true
+	#velocity = knock_back
+	#await get_tree().create_timer(duration).timeout
+	#velocity = Vector2.ZERO
+	#is_knocked = false
 	
 ## 延时到下一帧切换状态机状态	
-func change_state_delay(state_name) -> void:
-	await get_tree().physics_frame
-	state_machine.change_state(state_name)
+#func change_state_delay(state_name) -> void:
+	#await get_tree().physics_frame
+	#state_machine.change_state(state_name)
 		
 		
 #给攻击状态中转做的桥接，动画无法直接调用状态中的函数
@@ -141,8 +141,8 @@ func on_anim_event(event_name: String) -> void:
 		state.on_anim_event(event_name)	
 
 ## 碰撞检测更新状态 需要子类自行处理 
-func _collision_detection() -> void:
-	pass
+#func _collision_detection() -> void:
+	#pass
 
 ## 处理控制输入 需要子类自行处理
 #func _handle_input() ->void:

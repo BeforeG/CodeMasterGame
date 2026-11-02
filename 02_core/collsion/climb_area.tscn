@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://wsv3cgirk081" path="res://02_core/collsion/climb_area.gd" id="1_kgml3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ge6d0"]
-size = Vector2(66, 30)
+size = Vector2(20, 30)
 
 [node name="ClimbArea" type="Area2D" unique_id=93018462]
 collision_layer = 128
@@ -12,6 +12,6 @@ monitorable = false
 script = ExtResource("1_kgml3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868123179]
-position = Vector2(33, 15)
+position = Vector2(10, 15)
 shape = SubResource("RectangleShape2D_ge6d0")
 debug_color = Color(0.857284, 0.006226579, 0.8822837, 0.41960785)

@@ -18,13 +18,13 @@ func _physics_update(delta: float) -> void:
 	
 	if player.climb_area and  \
 	   player.near_wall and \
-	   player.is_facing_wall() and \
+	   player.is_facing_node2D(player.climb_area) and \
 	   signf(player.direction) == signf(player.nearby_wall_position.x - player.global_position.x):
 		if player.global_position.distance_to(player.climb_area.global_position) >= 17.0:
 			state_machine.change_state(&"ClimbHighState")
 		else:
 			state_machine.change_state(&"ClimbShortState")
-		
+		return
 	#TouchingWall == true：真的摸到墙了。
 	#Climbable == true：这面墙允许被抓（有些墙比如冰墙可能不允许）。
 	#justJumped == false：不能是刚起跳的那一帧（防止起跳瞬间判定粘在墙上）。
@@ -55,7 +55,7 @@ func _physics_update(delta: float) -> void:
 	# 空中阻力：线性减速到 0，和帧率无关
 	
 	#if (isWallClimb && !base.agent.NearWall):
-	if true:
+	if true: #TODO TODO TODO
 		_calculate_horizontal_movement(player.direction, delta)
 		#print(h_speed)
 		player.movement.set_controlled_movement_x(h_speed)
