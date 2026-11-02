@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://dq51y07jyt8si" path="res://00_assets/02_EnvForest/EnvForest.png" id="1_mkm60"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5jti3"]
+friction = 0.0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_30bx7"]
 texture = ExtResource("1_mkm60")
 0:0/size_in_atlas = Vector2i(3, 4)
@@ -190,6 +193,7 @@ texture = ExtResource("1_mkm60")
 [resource]
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_5jti3")
 terrain_set_0/mode = 2
 terrain_set_0/terrain_0/name = "背景黑"
 terrain_set_0/terrain_0/color = Color(0.5588429, 0.0020089776, 0.7807517, 1)

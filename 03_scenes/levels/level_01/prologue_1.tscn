@@ -49,6 +49,8 @@
 [ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="43_0utj8"]
 [ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_8.png" id="43_r3n5t"]
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="44_r3n5t"]
+[ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/collsion/climb_area.tscn" id="46_5jti3"]
+[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="46_hj522"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks1a.png" id="50_bsspl"]
 [ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Rocks.png" id="51_61dk1"]
 
@@ -67,7 +69,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
-size = Vector2(40, 20)
+size = Vector2(116, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61dk1"]
 size = Vector2(20, 394)
@@ -851,8 +853,15 @@ tile_map_data = PackedByteArray("AAADAAgAAQALAAAAAAABAAgAAQAJAAAAAAD//wgAAQAHAAA
 tile_set = ExtResource("2_m74fr")
 navigation_enabled = false
 
+[node name="ClimbArea" parent="03网格地图" unique_id=478095305 instance=ExtResource("46_5jti3")]
+position = Vector2(277, 106)
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
+
+[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
+position = Vector2(203, 74)
+platform_floor_layers = 4294901889
 
 [node name="洞穴前景" type="Parallax2D" parent="." unique_id=14980339]
 

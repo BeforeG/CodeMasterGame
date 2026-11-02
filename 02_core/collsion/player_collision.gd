@@ -1,7 +1,7 @@
 extends CollisionShape2D
 
-@onready var near_wall_ray_cast: RayCast2D = %NearWallRayCast           #14px
-@onready var touching_wall_ray_cast: RayCast2D = %TouchingWallRayCast   #10px
+@onready var wall_raycast_face: RayCast2D = %WallRaycastFace      #14px
+@onready var wall_raycast_back: RayCast2D = %WallRaycastBack      #10px
 
 var player:Player
 
@@ -16,9 +16,9 @@ func _physics_process(delta: float) -> void:
 	var collision_point:Vector2 = Vector2.INF
 	var distance:float = INF
 	
-	if near_wall_ray_cast.is_colliding():
-		collision_point = near_wall_ray_cast.get_collision_point()
-		distance = near_wall_ray_cast.global_position.distance_to(collision_point)
+	if wall_raycast_face.is_colliding():
+		collision_point = wall_raycast_face.get_collision_point()
+		distance = wall_raycast_face.global_position.distance_to(collision_point)
 		if distance <= 10.0:
 			player.touching_wall = true
 			_last_touch_time = _leeway
@@ -27,9 +27,9 @@ func _physics_process(delta: float) -> void:
 		_last_near_time = _leeway
 		player.nearby_wall_position = collision_point
 		player.near_wall = true
-	elif touching_wall_ray_cast.is_colliding():
-		collision_point = touching_wall_ray_cast.get_collision_point()
-		distance = near_wall_ray_cast.global_position.distance_to(collision_point)
+	elif wall_raycast_back.is_colliding():
+		collision_point = wall_raycast_back.get_collision_point()
+		distance = wall_raycast_back.global_position.distance_to(collision_point)
 		if distance <= 10.0:
 			player.touching_wall = true
 			_last_touch_time = _leeway

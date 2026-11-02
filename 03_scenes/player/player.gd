@@ -43,9 +43,12 @@ var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
 var nearby_wall_position:Vector2 = Vector2.ZERO #贴近墙的坐标
 
+var climb_area:ClimbArea                        #当前可攀爬区域
+
 @onready var collision: CollisionShape2D = %CollisionShape2D
-@onready var near_wall_ray_cast: RayCast2D = %NearWallRayCast
-@onready var touching_wall_ray_cast: RayCast2D = %TouchingWallRayCast
+
+@onready var wall_raycast_face: RayCast2D = %WallRaycastFace
+@onready var wall_raycast_back: RayCast2D = %WallRaycastBack
 
 @onready var weapon_sprite: Sprite2D = $WeaponSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -89,6 +92,7 @@ const ATTACK_DATA_LIST := [
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
+	EventBus.climb_area_entered.connect(on_climb_area_entered)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
 	#state_machine.register(&"IdleState", PlayerIdleState.new(), self)
@@ -167,7 +171,7 @@ func can_dash() -> bool:
 	#return ((dash_cooldown_timer <= 0.0) 
 		#and (not wall_detected) 
 		#and (not state_machine.current_state.name == "DashState"))
-	return (not is_on_wall() 
+	return (not touching_wall 
 		#and (not state_machine.current_state.name == &"WallJumpState")
 		and (not state_machine.current_state.name == &"Attack/Dash")
 		and (not state_machine.current_state.name == &"Attack/Roll")
@@ -205,10 +209,7 @@ func get_current_animation_frame(anim_name:String) -> int:
 		return round(current_pos / step)
 	return 0			
 	
-func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
-	if (npc.global_position.x < global_position.x and facing_direction > 0) \
-	or (npc.global_position.x > global_position.x and facing_direction < 0):
-		flip()	
+
 
 func _input(event: InputEvent) -> void:
 	direction = Input.get_axis(&"Left", &"Right")
@@ -262,9 +263,11 @@ func _update_facing_direction() -> void:
 			
 func flip() -> void:
 	_sprite.scale.x *= -1
+	_sprite.offset.x *= -1
 	facing_direction *= -1
-	near_wall_ray_cast.target_position.x *= -1
-	touching_wall_ray_cast.target_position.x *= -1
+	collision.position.x *= -1
+	wall_raycast_face.target_position.x *= -1
+	wall_raycast_back.target_position.x *= -1
 	hit_box.scale.x *= -1
 	counter_box.scale.x *= -1
 	weapon_sprite.scale.x *= -1
@@ -279,6 +282,15 @@ func _on_take_damaged(_hit_box:HitBox) -> void:
 # =========================================================
 # 信号回调
 # =========================================================
+func on_climb_area_entered(_climb_area:ClimbArea) -> void:
+	if not climb_area:
+		climb_area = _climb_area
+
+
+func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
+	if (npc.global_position.x < global_position.x and facing_direction > 0) \
+	or (npc.global_position.x > global_position.x and facing_direction < 0):
+		flip()	
 
 #攻击到目标的回调函数
 func _on_hit(_hurtbox: HurtBox) -> void:
