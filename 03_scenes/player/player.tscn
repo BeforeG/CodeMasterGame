@@ -3090,7 +3090,6 @@ position = Vector2(-0.5, -6.5)
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1650751726]
-active = false
 deterministic = false
 callback_mode_process = 0
 tree_root = SubResource("AnimationNodeStateMachine_8afob")

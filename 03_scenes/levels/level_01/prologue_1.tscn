@@ -654,7 +654,7 @@ texture = ExtResource("21_rmxpl")
 centered = false
 
 [node name="连体松树林1" type="Sprite2D" parent="02森林远景2" unique_id=1612381558]
-position = Vector2(1705, -34)
+position = Vector2(1699, -100)
 texture = ExtResource("20_1eao8")
 centered = false
 
@@ -675,7 +675,7 @@ texture = ExtResource("21_rmxpl")
 centered = false
 
 [node name="连体松树林2" type="Sprite2D" parent="02森林远景2" unique_id=1472606755]
-position = Vector2(1971, -25)
+position = Vector2(1964, -86)
 texture = ExtResource("20_1eao8")
 centered = false
 
@@ -685,12 +685,12 @@ texture = ExtResource("20_1eao8")
 centered = false
 
 [node name="连体松树林6" type="Sprite2D" parent="02森林远景2" unique_id=838091890]
-position = Vector2(2111, -58)
+position = Vector2(2133, -120)
 texture = ExtResource("20_1eao8")
 centered = false
 
 [node name="连体松树林5" type="Sprite2D" parent="02森林远景2" unique_id=1826188489]
-position = Vector2(2337, -25)
+position = Vector2(2337, -26)
 texture = ExtResource("20_1eao8")
 centered = false
 
