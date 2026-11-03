@@ -343,7 +343,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=231018062]
-z_index = -1
+z_index = -4
 scroll_scale = Vector2(0.08, 1)
 repeat_size = Vector2(800, 0)
 autoscroll = Vector2(-8, 0)
@@ -363,7 +363,7 @@ centered = false
 hframes = 2
 
 [node name="01森林远景" type="Parallax2D" parent="." unique_id=1898434923]
-z_index = -2
+z_index = -3
 scroll_scale = Vector2(0.8, 1)
 repeat_times = 2
 
@@ -392,7 +392,7 @@ texture = ExtResource("5_sycie")
 centered = false
 
 [node name="02森林近景" type="Parallax2D" parent="." unique_id=1268880198]
-z_index = -1
+z_index = -2
 scroll_scale = Vector2(0.9, 1)
 repeat_times = 2
 
