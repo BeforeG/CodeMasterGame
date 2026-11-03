@@ -23,7 +23,7 @@ func _physics_update(delta: float) -> void:
 		player.jump_buffer_timer = 0.0
 		return
 
-	if player.attack_pressed:
+	if player.has_weapon and player.attack_pressed:
 		if player.up_pressed:
 			if SkillSystem.can_use(&"Uppercut"):
 				state_machine.change_state(&"Attack/Uppercut")

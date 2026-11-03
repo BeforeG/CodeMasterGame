@@ -1,23 +1,14 @@
-extends Character #Character类继承CharacterBody2D
+extends Character
 class_name Player
 
 # 角色参数设置
 # 基础移动参数
 @export_group("控制参数")
-#@export var can_turn_in_air:bool = true     #空中是否能变向
-
-@export var jump_force: float = -172.0       # 基础起跳速度
-@export var wall_slide_speed:float = 110.0   # 墙上下滑速度
+@export var jump_force: float = -172.0        #基础起跳速度
+@export var wall_slide_speed:float = 110.0    #墙上下滑速度
 
 @export var coyote_time:float = 0.15          #土狼时间窗口
 @export var jump_buffer_time:float = 0.15     #跳跃缓冲
-
-
-#@export var air_friction:float = 150.0       #空中阻力（每秒减多少速度）
-#@export var air_acceleration:float = 20000.0       #空中变向加速度
-#@export var wall_friction:float = 1500.0      #墙面阻力（每秒减多少速度）
-#@export var wall_jump_velocity:Vector2 = Vector2(800, jump_force) * 0.8 #墙上起跳速度 TODO 暂时和地面速度一致
-#@export var wall_jump_cooldown:float = 0.4  #离墙锁定输入冷却时间
 
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
@@ -33,45 +24,28 @@ var heavy_attack_pressed:bool = false
 var block_pressed:bool = false
 #var counter_attack_pressed:bool = false
 
-var coyote_timer:float = 0.0            #土狼时间计时器
-var jump_buffer_timer:float = 0.0       #跳跃缓冲计时器
-var since_wall_cling_timer:float = 0.0   #贴墙计时器  
-#var dash_cooldown_timer:float = 0.0     #冲刺冷却计时器 状态机负责重置
-#var wall_jump_cooldown_timer:float = 0.0 #离墙锁定输入计时器 状态机负责重置
+var coyote_timer:float = 0.0                    #土狼时间计时器
+var jump_buffer_timer:float = 0.0               #跳跃缓冲计时器
+var since_wall_cling_timer:float = 0.0          #贴墙计时器  
+#var dash_cooldown_timer:float = 0.0            #冲刺冷却计时器 状态机负责重置
+#var wall_jump_cooldown_timer:float = 0.0       #离墙锁定输入计时器 状态机负责重置
 
 var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
-var nearby_wall_position:Vector2 = Vector2.INF #贴近墙的坐标
+var nearby_wall_position:Vector2 = Vector2.INF  #贴近墙的坐标
 
-var climb_area:ClimbArea                        #当前可攀爬区域
+var climb_area:ClimbArea = null                 #当前可攀爬区域
 
-@onready var collision: CollisionShape2D = %CollisionShape2D
+var has_weapon:bool = true                      #是否持有武器
 
-@onready var wall_raycast_face: RayCast2D = %WallRaycastFace
-@onready var wall_raycast_back: RayCast2D = %WallRaycastBack
+@onready var collision:CollisionShape2D = %CollisionShape2D
 
-@onready var weapon_sprite: Sprite2D = $WeaponSprite2D
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var center: Marker2D = %Center
+@onready var wall_raycast_face:RayCast2D = %WallRaycastFace
+@onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 
-#const ATTACK_DATA_LIST := [
-	#preload("uid://bku076aw318jn"),#attack_1
-	#preload("uid://dhcc2mbmalyt"),#attack_2
-	#preload("uid://cps7dhb53wxt1"),#attack_3
-	#preload("uid://d2cqjcoteiytt"), #air_attack
-	#preload("uid://cx8xybp4a053x"), # air_heavy_attack
-	#preload("uid://bfmj21y4l8ujd"), #up_attack
-	#preload("uid://cb21a7i6inr45"), #up_air_attack
-	#preload("uid://saw2l75mbj3s"), #dash
-	#preload("uid://qr7t37r2g5id"), #dash_light_attack
-	#preload("uid://ovtv830mu38f"), #dash_heavy_attack
-	#preload("uid://be8a7ktm6n5gu"), #batter_attack
-	#preload("uid://boxd58f6dv8aj"), #dragon_rise_attack
-	#preload("uid://bsqcm2qevak5c"), #back_dash
-	#preload("uid://it8idiv8hd20"), #block
-	#
-	#
-#]
+@onready var weapon_sprite:Sprite2D = $WeaponSprite2D
+@onready var animation_player:AnimationPlayer = $AnimationPlayer
+@onready var center:Marker2D = %Center
 
 const ATTACK_DATA_LIST := [
 	preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
@@ -124,9 +98,9 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func restore() -> void:
-	coyote_timer = 0.0            #土狼时间计时器
-	jump_buffer_timer = 0.0       #跳跃缓冲计时器
-	since_wall_cling_timer = 0.0   #贴墙计时器  
+	coyote_timer = 0.0                     #土狼时间计时器
+	jump_buffer_timer = 0.0                #跳跃缓冲计时器
+	since_wall_cling_timer = 0.0           #贴墙计时器  
 
 	near_wall = false                      #是否靠近墙
 	touching_wall = false                  #是否贴近墙
@@ -140,8 +114,8 @@ func restore() -> void:
 	heavy_attack_pressed = false
 	block_pressed = false
 	
-	#facing_direction = 1            # 朝向
-	direction = 0                # 水平方向向量
+	#facing_direction = 1                 # 朝向
+	direction = 0                         # 水平方向向量
 	movement.reset()
 	
 	play_animation(&"Ground")
@@ -151,10 +125,9 @@ func _update_timer(delta: float) -> void:
 	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
-		coyote_timer = max(coyote_timer - delta, 0.0) # 离地后开始倒计时
+		coyote_timer = max(coyote_timer - delta, 0.0)
 
 	# 2. 更新跳跃缓冲计时器
-	#if Input.is_action_just_pressed(&"Jump"): 
 	if jump_pressed:
 		jump_buffer_timer = jump_buffer_time
 		jump_pressed = false #消耗掉跳跃输入
@@ -175,23 +148,23 @@ func can_dash() -> bool:
 		and (not state_machine.current_state.name == &"Attack/Roll")
 		)
 
-#贴近墙坐标
+#将角色贴近墙
 func stick_to_nearby_wall() -> void:
 	if (facing_direction > 0 and nearby_wall_position.x < global_position.x) or \
 	   (facing_direction < 0 and nearby_wall_position.x > global_position.x):
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
-#检测玩家是否朝向node2D
+#检测是否朝向node2D
 func is_facing_node2D(node_2d:Node2D) -> bool:
 	return is_facing_point(node_2d.global_position)
-#检测玩家是否朝向墙	
+#检测是否朝向墙	
 func is_facing_wall() -> bool:
 	if nearby_wall_position == Vector2.INF: 
 		return false
 	else:	
 		return is_facing_point(nearby_wall_position)
-#检测玩家是否朝向一个坐标点
+#检测是否朝向一个坐标点
 func is_facing_point(point:Vector2) -> bool:
 	if global_position.x < point.x and facing_direction > 0 or \
 	   global_position.x > point.x and facing_direction < 0:
@@ -202,14 +175,12 @@ func is_facing_point(point:Vector2) -> bool:
 #可以跳跃	
 func can_jump() -> bool:
 	return is_on_floor() or coyote_timer > 0
-
 #想要跳跃
 func wants_to_jump() -> bool:
 	return jump_buffer_timer > 0
 
 #获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:
-
 	var current_pos:float = _animation_state_machine.get_current_play_position()
 	var animation:Animation = animation_player.get_animation(anim_name)
 	var step:float = animation.step  # 动画的步长（帧间隔）
@@ -245,22 +216,7 @@ func _input(event: InputEvent) -> void:
 		down_pressed = false
 	if event.is_action_released(&"Up"):
 		up_pressed = false	
-		
-#override
-func _handle_input() ->void:
-	pass
-	#direction = Input.get_axis(&"Left", &"Right")
-	#jump_pressed = Input.is_action_just_pressed(&"Jump")
-	##判断当前帧
-	#dash_pressed = Input.is_action_just_pressed(&"Dash") 
-	#attack_pressed = Input.is_action_just_pressed(&"Attack")
-	#heavy_attack_pressed = Input.is_action_just_pressed(&"HeavyAttack")  
-	##判断持续按压
-	##attack_pressed = Input.is_action_pressed(&"Attack") 
-	#block_pressed = Input.is_action_pressed(&"Block") 
-	#down_pressed = Input.is_action_pressed(&"Down") 
-	#up_pressed = Input.is_action_pressed(&"Up") 
-	
+			
 #override	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
 func _update_facing_direction() -> void:

@@ -88,9 +88,7 @@ func _init_components():
 		
 func _physics_process(delta: float) -> void:
 	# 碰撞检测更新状态
-	#_collision_detection()  
-	# 处理当前帧的输入
-	#_handle_input()
+	#_collision_detection()
 	# 处理状态机当前状态
 	state_machine.physics_update(delta)
 	# 核心：由组件计算当前应该拥有的速度
@@ -120,13 +118,13 @@ func play_animation(anim_name: StringName = &"") -> void:
 	#if _flip_based_on_velocity : _update_facing_direction()
 	
 ## 设置击退	
-#func _knockback(knock_back: Vector2, duration: float) -> void:
-	#if is_knocked: return
-	#is_knocked = true
-	#velocity = knock_back
-	#await get_tree().create_timer(duration).timeout
-	#velocity = Vector2.ZERO
-	#is_knocked = false
+func _knockback(knock_back: Vector2, duration: float) -> void:
+	if is_knocked: return
+	is_knocked = true
+	velocity = knock_back
+	await get_tree().create_timer(duration).timeout
+	velocity = Vector2.ZERO
+	is_knocked = false
 	
 ## 延时到下一帧切换状态机状态	
 #func change_state_delay(state_name) -> void:
@@ -143,10 +141,6 @@ func on_anim_event(event_name: String) -> void:
 ## 碰撞检测更新状态 需要子类自行处理 
 #func _collision_detection() -> void:
 	#pass
-
-## 处理控制输入 需要子类自行处理
-#func _handle_input() ->void:
-	#pass
 	
 ## 更新朝向 需要子类自行处理
 func _update_facing_direction() -> void:
@@ -155,7 +149,6 @@ func _update_facing_direction() -> void:
 # =========================================================
 # 信号回调
 # =========================================================
-
 #攻击到目标的回调函数
 func _on_hit(_hurtbox: HurtBox) -> void:
 	# 命中反馈
@@ -178,7 +171,6 @@ func _on_damaged(_info: DamageInfo) -> void:
 func _on_stunned(_counter_box: CounterBox) -> void:
 	pass
 	
-
 func _on_died(_info: DamageInfo) -> void:
 	pass
 	
