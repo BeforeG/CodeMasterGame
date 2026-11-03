@@ -20,7 +20,7 @@ func _physics_update(delta: float) -> void:
 	   player.near_wall and \
 	   player.is_facing_node2D(player.climb_area) and \
 	   signf(player.direction) == signf(player.nearby_wall_position.x - player.global_position.x):
-		if player.global_position.distance_to(player.climb_area.global_position) >= 17.0:
+		if player.center.global_position.distance_to(player.climb_area.global_position) >= 17.0:
 			state_machine.change_state(&"ClimbHighState")
 		else:
 			state_machine.change_state(&"ClimbShortState")

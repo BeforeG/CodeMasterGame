@@ -370,10 +370,12 @@ advance_mode = 2
 advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mlrjs"]
+break_loop_at_end = true
 advance_mode = 2
 advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tg3e8"]
+break_loop_at_end = true
 advance_mode = 2
 advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
 
@@ -418,7 +420,7 @@ states/AerialCombo4/position = Vector2(273.51862, 868.3413)
 states/ClimbHigh/node = SubResource("AnimationNodeAnimation_jknjd")
 states/ClimbHigh/position = Vector2(1059.9268, 649.87317)
 states/ClimbShort/node = SubResource("AnimationNodeAnimation_m1sdb")
-states/ClimbShort/position = Vector2(1059.9268, 466.72107)
+states/ClimbShort/position = Vector2(1075.9268, 475)
 states/Cling/node = SubResource("AnimationNodeAnimation_ychrw")
 states/Cling/position = Vector2(912.92676, 932.5897)
 states/ClingLoop/node = SubResource("AnimationNodeAnimation_nlppo")
@@ -433,7 +435,7 @@ states/DefaultCombo4/node = SubResource("AnimationNodeAnimation_wxdp3")
 states/DefaultCombo4/position = Vector2(811.6002, 20)
 states/End/position = Vector2(28, 289)
 states/Fall/node = SubResource("AnimationNodeAnimation_w00bp")
-states/Fall/position = Vector2(522.6002, 780)
+states/Fall/position = Vector2(523.6002, 780)
 states/FallBegin/node = SubResource("AnimationNodeAnimation_t371n")
 states/FallBegin/position = Vector2(505.60022, 627)
 states/Ground/node = SubResource("AnimationNodeStateMachine_e0my4")
@@ -3081,13 +3083,14 @@ enabled = false
 target_position = Vector2(-10, 0)
 
 [node name="Center" type="Marker2D" parent="CollisionShape2D" unique_id=933765880]
+unique_name_in_owner = true
 position = Vector2(-0.5, -6.5)
 
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1650751726]
 deterministic = false
-callback_mode_method = 1
+callback_mode_process = 0
 tree_root = SubResource("AnimationNodeStateMachine_8afob")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")

@@ -52,6 +52,7 @@ var climb_area:ClimbArea                        #当前可攀爬区域
 
 @onready var weapon_sprite: Sprite2D = $WeaponSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var center: Marker2D = %Center
 
 #const ATTACK_DATA_LIST := [
 	#preload("uid://bku076aw318jn"),#attack_1
@@ -156,6 +157,7 @@ func _update_timer(delta: float) -> void:
 	#if Input.is_action_just_pressed(&"Jump"): 
 	if jump_pressed:
 		jump_buffer_timer = jump_buffer_time
+		jump_pressed = false #消耗掉跳跃输入
 	else:
 		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0) 
 	
