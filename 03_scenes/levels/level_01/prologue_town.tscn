@@ -50,7 +50,9 @@
 [ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="29_6qqwy"]
 [ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="30_6br6v"]
 [ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="31_eg14s"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="31_oetrj"]
 [ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="32_335vw"]
+[ext_resource type="Texture2D" uid="uid://bm5pkgxwn8ahd" path="res://00_assets/02_EnvCaves/StaticBackground/Selected_CAV_Props_RunesBG.png" id="32_lpdxv"]
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="33_7p8g5"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="34_8d35a"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_5.png" id="34_m7pw7"]
@@ -454,6 +456,26 @@ position = Vector2(580, -131)
 texture = ExtResource("6_id46e")
 centered = false
 
+[node name="窗户内灯2" type="Sprite2D" parent="03后排房屋" unique_id=1559779595]
+modulate = Color(2.5713813, 2.5713813, 0.5114744, 1)
+position = Vector2(786, 58)
+texture = ExtResource("32_lpdxv")
+
+[node name="窗户内灯3" type="Sprite2D" parent="03后排房屋" unique_id=1767593910]
+modulate = Color(2.5713813, 2.5713813, 0.5114744, 1)
+position = Vector2(758, 112)
+texture = ExtResource("32_lpdxv")
+
+[node name="窗户内灯4" type="Sprite2D" parent="03后排房屋" unique_id=66698682]
+modulate = Color(2.5713813, 2.5713813, 0.5114744, 1)
+position = Vector2(734, 111)
+texture = ExtResource("32_lpdxv")
+
+[node name="窗户内灯5" type="Sprite2D" parent="03后排房屋" unique_id=1418644188]
+modulate = Color(2.5713813, 2.5713813, 0.5114744, 1)
+position = Vector2(1116, 108)
+texture = ExtResource("32_lpdxv")
+
 [node name="大木屋" type="Sprite2D" parent="03后排房屋" unique_id=2089501244]
 position = Vector2(733, -22)
 texture = ExtResource("7_dtvsn")
@@ -483,6 +505,67 @@ centered = false
 
 [node name="04前排房屋" type="Parallax2D" parent="." unique_id=112062422]
 scroll_scale = Vector2(0.99, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="04前排房屋" unique_id=1057686662]
+position = Vector2(479, 124)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 2.5
+
+[node name="PointLight2D2" type="PointLight2D" parent="04前排房屋" unique_id=2088405472]
+position = Vector2(762, 126)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 2.5
+
+[node name="PointLight2D4" type="PointLight2D" parent="04前排房屋" unique_id=1890277026]
+position = Vector2(1105, 127)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 2.5
+
+[node name="PointLight2D5" type="PointLight2D" parent="04前排房屋" unique_id=290338374]
+position = Vector2(1416, 142)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 2.5
+
+[node name="PointLight2D3" type="PointLight2D" parent="04前排房屋" unique_id=2116598706]
+position = Vector2(645, 123)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 0.79
+
+[node name="PointLight2D6" type="PointLight2D" parent="04前排房屋" unique_id=2020664252]
+position = Vector2(962, 135)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 0.79
+
+[node name="PointLight2D7" type="PointLight2D" parent="04前排房屋" unique_id=1385661446]
+position = Vector2(863, 129)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 8.0
+blend_mode = 2
+texture = ExtResource("31_oetrj")
+texture_scale = 0.5
+
+[node name="窗户内灯" type="Sprite2D" parent="04前排房屋" unique_id=1611445134]
+modulate = Color(2.5713813, 2.5713813, 0.5114744, 1)
+position = Vector2(422, 106)
+texture = ExtResource("32_lpdxv")
 
 [node name="大木屋1" type="Sprite2D" parent="04前排房屋" unique_id=768234957]
 position = Vector2(295, -20)
