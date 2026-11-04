@@ -53,6 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="44_r3n5t"]
 [ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_2.png" id="46_0o2al"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="46_hj522"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="47_syt5b"]
 [ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks2.png" id="50_5jti3"]
 [ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_1.png" id="50_6i7wv"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks1a.png" id="50_bsspl"]
@@ -654,12 +655,12 @@ texture = ExtResource("21_rmxpl")
 centered = false
 
 [node name="连体松树林1" type="Sprite2D" parent="02森林远景2" unique_id=1612381558]
-position = Vector2(1699, -100)
+position = Vector2(1688, -68)
 texture = ExtResource("20_1eao8")
 centered = false
 
 [node name="连体松树林8" type="Sprite2D" parent="02森林远景2" unique_id=1874741283]
-position = Vector2(1318, -82)
+position = Vector2(1319, -76)
 texture = ExtResource("20_1eao8")
 centered = false
 
@@ -675,7 +676,7 @@ texture = ExtResource("21_rmxpl")
 centered = false
 
 [node name="连体松树林2" type="Sprite2D" parent="02森林远景2" unique_id=1472606755]
-position = Vector2(1964, -86)
+position = Vector2(1975, -79)
 texture = ExtResource("20_1eao8")
 centered = false
 
@@ -685,7 +686,7 @@ texture = ExtResource("20_1eao8")
 centered = false
 
 [node name="连体松树林6" type="Sprite2D" parent="02森林远景2" unique_id=838091890]
-position = Vector2(2133, -120)
+position = Vector2(2117, -101)
 texture = ExtResource("20_1eao8")
 centered = false
 
@@ -1100,7 +1101,7 @@ centered = false
 flip_h = true
 
 [node name="油灯6" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=182636242]
-z_index = 2
+z_index = 1
 position = Vector2(3797, 59)
 sprite_frames = SubResource("SpriteFrames_r28ek")
 autoplay = "default"
@@ -1311,6 +1312,102 @@ texture = ExtResource("50_6i7wv")
 [node name="切图门口石头" type="Sprite2D" parent="04道路及路边物品" unique_id=1551467612]
 position = Vector2(6752, 10)
 texture = ExtResource("46_0o2al")
+
+[node name="PointLight2D8" type="PointLight2D" parent="04道路及路边物品" unique_id=374112792]
+position = Vector2(83, 126)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D9" type="PointLight2D" parent="04道路及路边物品" unique_id=1848117106]
+position = Vector2(355, 86)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D10" type="PointLight2D" parent="04道路及路边物品" unique_id=1916225916]
+position = Vector2(1977, 45)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D11" type="PointLight2D" parent="04道路及路边物品" unique_id=1550698868]
+position = Vector2(2987, 61)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D12" type="PointLight2D" parent="04道路及路边物品" unique_id=1681895232]
+position = Vector2(3406, 209)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D13" type="PointLight2D" parent="04道路及路边物品" unique_id=536146005]
+position = Vector2(3636, 294)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D14" type="PointLight2D" parent="04道路及路边物品" unique_id=1051423943]
+position = Vector2(3802, 65)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D16" type="PointLight2D" parent="04道路及路边物品" unique_id=1610650544]
+position = Vector2(4383, 64)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D17" type="PointLight2D" parent="04道路及路边物品" unique_id=215236909]
+position = Vector2(4804, 40)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D18" type="PointLight2D" parent="04道路及路边物品" unique_id=191033770]
+position = Vector2(6595, -12)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D19" type="PointLight2D" parent="04道路及路边物品" unique_id=1363397172]
+position = Vector2(6756, -8)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D15" type="PointLight2D" parent="04道路及路边物品" unique_id=2104321853]
+position = Vector2(2974, -119)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 6.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
 
 [node name="网格地图" type="Parallax2D" parent="." unique_id=2013558797]
 
