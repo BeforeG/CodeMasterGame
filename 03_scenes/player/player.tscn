@@ -3052,7 +3052,6 @@ script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]
-modulate = Color(1.5720325, 1.5720325, 1.5720325, 1)
 texture = ExtResource("11_mmxp0")
 centered = false
 offset = Vector2(-9, -40)
