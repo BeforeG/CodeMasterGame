@@ -29,9 +29,9 @@ func _physics_update(delta: float) -> void:
 				state_machine.change_state(&"Attack/Uppercut")
 				return
 		else:
-			if SkillSystem.can_use(&"DefaultCombo1"):
-				state_machine.change_state(&"Attack/DefaultCombo1")
-				return	
+			#if SkillSystem.can_use(&"DefaultCombo1"):
+			state_machine.change_state(&"Skill/DefaultCombo1")
+			return	
 				
 	if signf(player.direction) == player.facing_direction and player.touching_wall and player.is_facing_wall():
 		return

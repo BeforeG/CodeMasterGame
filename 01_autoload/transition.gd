@@ -12,7 +12,7 @@ func _ready() -> void:
 	scenes[&"prologue_town"] = preload("uid://drss27cpc4jlq").instantiate()
 	scenes[&"prologue_1"] = preload("uid://bu0amhp5r06wp").instantiate()
 	
-func transition_to(scene_path:String) -> void:
+func transition_to(_scene_path:String) -> void:
 	var tween:Tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) #强制忽略暂停状态
 	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)

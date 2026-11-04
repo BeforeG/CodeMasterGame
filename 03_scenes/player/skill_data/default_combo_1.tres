@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dc6x2nc5dx0tt"]
+
+[ext_resource type="Script" uid="uid://c0p5wfco05yua" path="res://02_core/data/action_task_data.gd" id="1_5ki34"]
+[ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="1_l7ru0"]
+
+[sub_resource type="Resource" id="Resource_5ki34"]
+script = ExtResource("1_5ki34")
+action_class = "StopForces"
+metadata/_custom_type_script = "uid://c0p5wfco05yua"
+
+[resource]
+script = ExtResource("1_l7ru0")
+id = &"DefaultCombo1"
+display_name = &"DefaultCombo1"
+anim_name = &"DefaultCombo1"
+action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_5ki34")])
+frame_numbers = Array[Vector2i]([Vector2i(2, 4)])
+execution_mode = 1
+allowed_exit_frame = 7
+metadata/_custom_type_script = "uid://fck8uohuemrv"

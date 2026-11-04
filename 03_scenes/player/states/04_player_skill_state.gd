@@ -1,7 +1,7 @@
 extends PlayerState
 class_name PlayerSkillState
 
-var _skill_data:SkillData                #传入的攻击数据
+var skill_data:SkillData                #传入的攻击数据
 
 ##########################################################################
 var _last_frame:int = -1           #上一次的动画帧数
@@ -10,38 +10,34 @@ var _play_times:int =  1           #动画播放次数
 var _entry_actions:ActionList
 var _action_list:FrameTimedActionList
 
-#预先定义好映射
-static var class_map:Dictionary = {
-	"ActionTask": preload("res://02_core/state/action_task.gd"),
-}
-
 ##设置攻击数据
 func setup(data: SkillData):
-	_skill_data = data
-	if _skill_data.action_list and _skill_data.action_list.size() > 0:
-		for action_data in _skill_data.action_list:
-			if class_map.has(action_data.action_class):
-				var action := class_map[action_data.action_class] as ActionTask            		
+	skill_data = data
+	_action_list = FrameTimedActionList.new()
+	if skill_data.action_list and skill_data.action_list.size() > 0:
+		for action_data in skill_data.action_list:
+			if Global.Actions.has(action_data.action_class):
+				var action := Global.Actions[action_data.action_class] as GDScript            		
 				_action_list.actions.append(action.new())
-				
-	player.state_machine_playback.state_finished.connect(_on_state_finished)
-		
+				_action_list.frame_numbers.append(action_data.frame_number)
+			
 func _ready() -> void:
 	super()
 	
 func _enter() -> void:
 	super()
 	animation_finished = false
-	
-	if _skill_data.face_input_on_execute:
+	if not player._animation_state_machine.state_finished.is_connected(_on_state_finished):
+		player._animation_state_machine.state_finished.connect(_on_state_finished)
+	if skill_data.face_input_on_execute:
 		if player.direction > 0.1 || player.direction < 0.1:
 			player.face()
 		player.movement.set_controlled_movement(Vector2.ZERO)
 		
-	player.play_animation(_skill_data.anim_name)
+	player.play_animation(skill_data.anim_name)
 	
 	_last_frame = -1
-	if not _skill_data.finish_on_anim_end:
+	if not skill_data.finish_on_anim_end:
 		_play_times = 1
 	#if (hasEntryActions && entryActions != null)
 	#{
@@ -61,7 +57,7 @@ func _physics_update(delta: float) -> void:
 	#}
 	
 	if animation_finished:
-		if _skill_data.finish_on_anim_end:
+		if skill_data.finish_on_anim_end:
 			if player.is_on_floor():
 				state_machine.change_state(&"GroundState")
 				return
@@ -74,7 +70,7 @@ func _physics_update(delta: float) -> void:
 			for i in _action_list.size():
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 	else:
-		var current_frame:int = player.get_current_animation_frame(_skill_data.anim_name)
+		var current_frame:int = player.get_current_animation_frame("DefaultCombo/" + skill_data.anim_name)
 		var flag:bool = _last_frame != current_frame
 		for i in _action_list.actions.size():
 			var flag2:bool = _is_one_frame_action(i)
@@ -92,6 +88,7 @@ func _physics_update(delta: float) -> void:
 	
 func _exit() -> void:
 	super()
+	player._animation_state_machine.state_finished.disconnect(_on_state_finished)
 	_action_list.end_action(Enums.Status.Success)
 
 func _is_one_frame_action(action_id:int) -> bool:
@@ -111,5 +108,6 @@ func _is_in_point(action_id:int, frame:int) -> bool:
 	return false
 	
 func _on_state_finished(state_name:StringName) -> void:
-	if state_name == _skill_data.anim_name:
+	print("_on_state_finished:", state_name)
+	if state_name == skill_data.anim_name:
 		animation_finished = true

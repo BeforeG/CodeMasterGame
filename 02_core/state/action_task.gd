@@ -11,7 +11,7 @@ var is_running:bool:       #是否运行
 var is_paused:bool = false #是否被暂停
 var is_user_enabled:bool = true
 
-func execute(agent:Character) -> Enums.Status:
+func execute(_agent:Character) -> Enums.Status:
 	if not is_user_enabled:
 		return Enums.Status.Optional
 	if is_paused:

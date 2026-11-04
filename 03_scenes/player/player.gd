@@ -47,23 +47,27 @@ var has_weapon:bool = true                      #是否持有武器
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 @onready var center:Marker2D = %Center
 
-const ATTACK_DATA_LIST := [
-	preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
-	preload("uid://cnys34sn7aqnu"), #DEFAULT_COMBO_2
-	preload("uid://wkx7ceojpo5w"),  #DEFAULT_COMBO_3 
-	preload("uid://chsgxt07oyfri"), #DEFAULT_COMBO_4 
-	
-	preload("uid://rej6acmxionv"),  #ROLL 
-	preload("uid://buvwuc0u55j77"), #STING
-	
-	preload("uid://c4bpjwcu1j18e"), #AERIAL_COMBO_1
-	preload("uid://uq38728nupae"),  #AERIAL_COMBO_2
-	preload("uid://da77vh5oho5ln"), #AERIAL_COMBO_3
-	preload("uid://co5u5yi57i8ik"), #AERIAL_COMBO_4
-	
-	preload("uid://dbdx2orj5n1dg"), #LAND_STRIKE
-	#preload("uid://27jqpf7mc4yq"), #UPPERCUT	
-]
+#const ATTACK_DATA_LIST := [
+	#preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
+	#preload("uid://cnys34sn7aqnu"), #DEFAULT_COMBO_2
+	#preload("uid://wkx7ceojpo5w"),  #DEFAULT_COMBO_3 
+	#preload("uid://chsgxt07oyfri"), #DEFAULT_COMBO_4 
+	#
+	#preload("uid://rej6acmxionv"),  #ROLL 
+	#preload("uid://buvwuc0u55j77"), #STING
+	#
+	#preload("uid://c4bpjwcu1j18e"), #AERIAL_COMBO_1
+	#preload("uid://uq38728nupae"),  #AERIAL_COMBO_2
+	#preload("uid://da77vh5oho5ln"), #AERIAL_COMBO_3
+	#preload("uid://co5u5yi57i8ik"), #AERIAL_COMBO_4
+	#
+	#preload("uid://dbdx2orj5n1dg"), #LAND_STRIKE
+	##preload("uid://27jqpf7mc4yq"), #UPPERCUT	
+#]
+
+const Skill_Data_List:Array = [
+	preload("uid://dc6x2nc5dx0tt"), #default_combo_1.tres
+	]
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
@@ -83,13 +87,19 @@ func _ready() -> void:
 	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
 	
 	# 注册所有攻击
-	for attack_data in ATTACK_DATA_LIST:
-		var state := PlayerCombatState.new()
-		state.setup(attack_data)   #装载技能数据
-		state_machine.register(&"Attack/" + attack_data.id, state, self)
+	#for attack_data in ATTACK_DATA_LIST:
+		#var state := PlayerCombatState.new()
+		#state.setup(attack_data)   #装载技能数据
+		#state_machine.register(&"Attack/" + attack_data.id, state, self)
+		#
+		#SkillSystem.register(attack_data)
 		
-		SkillSystem.register(attack_data)
-
+	for skill_data in  Skill_Data_List:
+		var state := PlayerSkillState.new()
+		state.setup(skill_data)
+		state_machine.register(&"Skill/" + skill_data.id, state, self)
+		#SkillSystem.register(skill_data)
+		
 	super()
 
 func _physics_process(delta: float) -> void:
@@ -245,10 +255,11 @@ func face(inverse:bool = false) -> void:
 
 #override
 func _on_take_damaged(_hit_box:HitBox) -> void:
-	var target = _hit_box.owner
-	var knock_direction = 1 if target.global_position.x < global_position.x else -1
+	pass
+	#var target = _hit_box.owner
+	#var knock_direction = 1 if target.global_position.x < global_position.x else -1
 	#_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
-	vfx.play_on_damage_vfx()
+	#vfx.play_on_damage_vfx()
 	
 # =========================================================
 # 信号回调

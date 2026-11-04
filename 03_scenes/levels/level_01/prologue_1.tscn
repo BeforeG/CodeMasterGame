@@ -2837,7 +2837,7 @@ z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
 z_index = 2
-position = Vector2(3836, 10)
+position = Vector2(4329, -39)
 collision_layer = 3
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]

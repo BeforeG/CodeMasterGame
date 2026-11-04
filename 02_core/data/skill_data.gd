@@ -19,5 +19,5 @@ var alter_anim_name:StringName = &""    #替代动画 满足条件时替换主�
 @export var save_elapsed_time:bool = false      #保存已播放时间 
 @export var enter_action_list:Array[ActionTaskData] = []        #入口动作列表	进入状态时执行一次的额外动作
 @export var action_list:Array[ActionTaskData] = []              #帧动作列表 按动画帧启动和停止的动作集合
-@export var execution_mode:Array                #执行模式 动作是并行执行还是顺序执行
+@export var execution_mode:Enums.ActionsExecutionMode                #执行模式 动作是并行执行还是顺序执行
 @export var allowed_exit_frame:int = 0          #允许离开帧 技能进行到指定帧后，其他状态才允许接管
