@@ -1,5 +1,6 @@
 extends Node
 
 static var Actions:Dictionary = {
-	"StopForces":preload("uid://cxcf4knttwosh")
+	"StopForces":preload("uid://cxcf4knttwosh"),
+	"PlayerCatchupMelee":preload("uid://c2a3p7pyg8fio")	
 }

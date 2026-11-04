@@ -21,7 +21,6 @@ func on_execute() -> void:
 	current_action_index = 0
 	finished_indeces.resize(actions.size())
 	finished_indeces.fill(false)
-	print("finished_indeces->",finished_indeces)
 
 func on_update() -> void:
 	if actions.size() == 0:

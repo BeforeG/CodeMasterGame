@@ -3046,6 +3046,8 @@ radius = 24.020824
 radius = 11.0
 height = 64.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
+
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_knhyv")
@@ -3155,3 +3157,8 @@ offset_left = -20.0
 offset_top = -65.0
 offset_right = 20.0
 offset_bottom = -42.0
+
+[node name="CatchShapeCast" type="ShapeCast2D" parent="." unique_id=868427531]
+shape = SubResource("RectangleShape2D_g4y6t")
+target_position = Vector2(30, 0)
+collision_mask = 4

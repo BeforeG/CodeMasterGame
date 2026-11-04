@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://b1oqbfq6f333k" path="res://00_assets/demo/Prologue2.png" id="13_rr8bm"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_qpp22"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
+[ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="17_vu3dx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbvkd"]
 size = Vector2(20, 319)
@@ -339,3 +340,6 @@ monitorable = false
 position = Vector2(31, -23)
 shape = SubResource("RectangleShape2D_rr8bm")
 debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
+
+[node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("17_vu3dx")]
+position = Vector2(186, 145)

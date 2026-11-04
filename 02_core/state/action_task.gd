@@ -11,7 +11,13 @@ var is_running:bool:       #是否运行
 var is_paused:bool = false #是否被暂停
 var is_user_enabled:bool = true
 
+var action_data:ActionTaskData
+
+func set_data(_data:ActionTaskData) -> void:
+	action_data = _data
+
 func execute(_agent:Character) -> Enums.Status:
+	agent = _agent
 	if not is_user_enabled:
 		return Enums.Status.Optional
 	if is_paused:

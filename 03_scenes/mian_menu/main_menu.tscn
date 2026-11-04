@@ -597,7 +597,7 @@ explosiveness = 0.3
 process_material = SubResource("ParticleProcessMaterial_ysidu")
 
 [node name="树叶飘落" type="GPUParticles2D" parent="CanvasLayer" unique_id=936020022]
-position = Vector2(216, 57)
+position = Vector2(106, 46)
 rotation = -0.08726646
 scale = Vector2(1.5, 1.5)
 amount = 10
@@ -606,7 +606,7 @@ lifetime = 10.0
 interp_to_end = 1.0
 preprocess = 5.0
 speed_scale = 0.7
-visibility_rect = Rect2(-100, -100, 1920, 1080)
+visibility_rect = Rect2(-100, -100, 400, 300)
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_4bu10")
 

@@ -1,24 +1,25 @@
 extends PlayerState
 class_name PlayerSkillState
 
-var skill_data:SkillData                #传入的攻击数据
-
-##########################################################################
-var _last_frame:int = -1           #上一次的动画帧数
-var _play_times:int =  1           #动画播放次数
-
-var _entry_actions:ActionList
-var _action_list:FrameTimedActionList
+var skill_data:SkillData                     #传入的攻击数据
+var _last_frame:int = -1                     #上一次的动画帧数
+var _play_times:int =  1                     #动画播放次数
+var allowed_exit_frame = -1                  #允许退出动画的帧数
+#var _entry_actions:ActionList               #入口执行动作
+var _action_list:FrameTimedActionList        #帧动作列表
 
 ##设置攻击数据
 func setup(data: SkillData):
 	skill_data = data
+	allowed_exit_frame = skill_data.allowed_exit_frame
 	_action_list = FrameTimedActionList.new()
 	if skill_data.action_list and skill_data.action_list.size() > 0:
 		for action_data in skill_data.action_list:
 			if Global.Actions.has(action_data.action_class):
-				var action := Global.Actions[action_data.action_class] as GDScript            		
-				_action_list.actions.append(action.new())
+				var action_script := Global.Actions[action_data.action_class] as GDScript 
+				var action:ActionTask = action_script.new()
+				action.set_data(action_data)           		
+				_action_list.actions.append(action)
 				_action_list.frame_numbers.append(action_data.frame_number)
 			
 func _ready() -> void:
@@ -71,6 +72,7 @@ func _physics_update(delta: float) -> void:
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 	else:
 		var current_frame:int = player.get_current_animation_frame("DefaultCombo/" + skill_data.anim_name)
+		print("current_frame=>",current_frame)
 		var flag:bool = _last_frame != current_frame
 		for i in _action_list.actions.size():
 			var flag2:bool = _is_one_frame_action(i)
@@ -85,7 +87,6 @@ func _physics_update(delta: float) -> void:
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 		_last_frame = current_frame
 
-	
 func _exit() -> void:
 	super()
 	player._animation_state_machine.state_finished.disconnect(_on_state_finished)

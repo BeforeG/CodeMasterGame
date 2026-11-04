@@ -37,6 +37,7 @@ var nearby_wall_position:Vector2 = Vector2.INF  #贴近墙的坐标
 var climb_area:ClimbArea = null                 #当前可攀爬区域
 
 var has_weapon:bool = true                      #是否持有武器
+var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
 @onready var collision:CollisionShape2D = %CollisionShape2D
 
@@ -46,6 +47,7 @@ var has_weapon:bool = true                      #是否持有武器
 @onready var weapon_sprite:Sprite2D = $WeaponSprite2D
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 @onready var center:Marker2D = %Center
+@onready var catch_shape_cast: ShapeCast2D = $CatchShapeCast
 
 #const ATTACK_DATA_LIST := [
 	#preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
@@ -251,6 +253,110 @@ func face(inverse:bool = false) -> void:
 					((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
+	
+func catchup(start_distance:float, end_distance:float) -> void:
+	catch_shape_cast.force_shapecast_update()
+	print(Time.get_unix_time_from_system(),"catchup:")	
+	if catch_shape_cast.is_colliding():
+		var count:int = catch_shape_cast.get_collision_count()
+		for i in count:
+			var collider = catch_shape_cast.get_collider(i)
+	
+#public void Catchup(float startDistance, float endDistance)
+#{
+	#Collider2D[] array = new Collider2D[5];
+	#_catchUpStartDistanceX = startDistance;
+	#_catchupRangeWidth = endDistance - startDistance;
+	#_catchupBoxDetectCenter = base.Center.position.PlusX((float)base.FacingDirection * endDistance / 2f);
+	#base.Center.position.PlusX((float)base.FacingDirection * (startDistance + _catchupRangeWidth / 2f));
+	#_catchupBoxDetectSize.x = endDistance;
+	#_catchupBoxDetectSize.y = 60f;
+	#DivinumDebug.DrawBox(_catchupBoxDetectCenter, _catchupBoxDetectSize, Color.yellow, 0.2f);
+	#Vector3 vector = base.Center.position.PlusX((float)base.FacingDirection * startDistance + _catchupRangeWidth / 2f);
+	#DivinumDebug.DrawBox(size: new Vector2(_catchupRangeWidth, 60f), center: vector, color: Color.green, duration: 0.2f);
+	#int num = Physics2D.OverlapBoxNonAlloc(_catchupBoxDetectCenter, _catchupBoxDetectSize, 0f, array, damageables);
+	#if (num == 0)
+	#{
+		#return;
+	#}
+	#float num2 = float.PositiveInfinity;
+	#Collider2D collider2D = null;
+	#for (int i = 0; i < num; i++)
+	#{
+		#Collider2D collider2D2 = array[i];
+		#if ((bool)collider2D2)
+		#{
+			#float num3 = (collider2D2.bounds.center.x - base.Center.position.x).Abs();
+			#if (num3 <= num2)
+			#{
+				#collider2D = collider2D2;
+				#num2 = num3;
+			#}
+		#}
+	#}
+	#if (!collider2D)
+	#{
+		#return;
+	#}
+	#Vector3 vector2 = collider2D.bounds.center.WithY(collider2D.bounds.max.y - 8f);
+	#if (base.FacingDirection >= 0)
+	#{
+		#vector2.x -= collider2D.bounds.extents.x;
+	#}
+	#else
+	#{
+		#vector2.x += collider2D.bounds.extents.x;
+	#}
+	#DivinumDebug.DrawBox(vector2, Vector2.one * 10f, Color.magenta, 0.5f);
+	#DivinumDebug.DrawBox(vector2, Vector2.one * 12f, Color.magenta, 0.5f);
+	#DivinumDebug.DrawBox(vector2, Vector2.one * 14f, Color.magenta, 0.5f);
+	#Vector3 vector3 = vector2 - base.Center.position.PlusY(6f);
+	#float num4 = _catchUpStartDistanceX - 5f;
+	#if (vector3.x > 0f)
+	#{
+		#vector3.x -= num4;
+		#if (vector3.x < 0f)
+		#{
+			#vector3.x = 0f;
+		#}
+	#}
+	#else
+	#{
+		#vector3.x += num4;
+		#if (vector3.x > 0f)
+		#{
+			#vector3.x = 0f;
+		#}
+	#}
+	#if (base.IsGrounded || NoYCatchup)
+	#{
+		#vector3.y = 0f;
+	#}
+	#else
+	#{
+		#vector3.y = ((vector3.y > 12f) ? Mathf.Max(12f, vector3.y - 15f) : Mathf.Min(12f, vector3.y + 15f));
+		#float num5 = Mathf.Lerp(1f, 0.75f, base.Movement.TimeMidAir / 10f);
+		#vector3.y *= num5;
+		#if (vector3.y < 0f)
+		#{
+			#vector3.y *= 0.2f;
+		#}
+		#else
+		#{
+			#vector3.y *= 0.6f;
+		#}
+		#if (vector3.y > 0f && vector3.y < 8f)
+		#{
+			#vector3.y = 0f;
+		#}
+		#else if (vector3.y < 0f && vector3.y > -4f)
+		#{
+			#vector3.y = 0f;
+		#}
+	#}
+	#DivinumDebug.DrawLine(base.Center.position, base.Center.position + vector3, Color.magenta, 0.5f);
+	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3;
+#}
 		
 
 #override
