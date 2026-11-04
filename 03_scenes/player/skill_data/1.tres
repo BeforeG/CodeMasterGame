@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dc6x2nc5dx0tt"]
+
+[ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="1_l7ru0"]
+
+[resource]
+script = ExtResource("1_l7ru0")
+metadata/_custom_type_script = "uid://fck8uohuemrv"

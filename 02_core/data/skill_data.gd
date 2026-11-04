@@ -1,28 +1,23 @@
 extends Resource
 class_name SkillData
 
-var id:int = 0                                 #技能 ID         
-var display_name:StringName = &""              #技能显示名称
-var description:String = ""                    #技能说明文本
-var icon:Texture2D = null                      #技能菜单、HUD 中显示的图标
+@export_group("基础数据")
+@export var id:StringName = &""                                 #技能 ID         
+@export var display_name:StringName = &""                       #技能显示名称
+@export var skill_type:Enums.SkillType = Enums.SkillType.Attack #技能类型
+@export var allocated:bool = true                               #是否解锁
 
-
-
-
-#技能 ID	ID	技能唯一标识，通常使用 GameObject 名称。
-#技能显示名称	localizedDisplayName	技能菜单中显示的本地化名称。
-#技能描述	localizedDescription	技能说明文本。
-#技能图标	icon	技能菜单、HUD 中显示的图标。
-#技能演示视频	demonstrationVideo	技能菜单中播放的演示视频。
-#是否为法术	spell	区分普通动作、武器攻击和法术技能。
-#是否已解锁	allocated	玩家当前是否已经获得该技能。
-#是否可在存档点学习	canLearnAtCheckpoint	控制技能是否能在 Checkpoint 学习。
-#是否为基础动作	viewableBasicMove	是否作为基础移动/基础动作显示。
-#武器 ID	weaponId	技能属于哪种武器或攻击体系。
-#Fury 模式效果	furyModeEffect	Fury/狂暴模式下关联的效果。
-#金币价格	price	学习技能需要的普通货币数量。
-#技能点价格	priceSkillPoints	学习技能需要消耗的技能点数量。
-#前置技能	prerequisites	学习当前技能前必须先解锁的技能。
-#排序优先级	sortPriority	技能树或菜单中的排序位置。
-#解锁条件 1	condition	技能菜单中的第一条解锁条件文本。
-#解锁条件 2	condition2	技能菜单中的第二条解锁条件文本。
+@export_group("动画数据")
+@export var anim_name:StringName = &""          #主动画 状态进入后播放的主角色动画。
+var use_alter_anim:bool = false         #替代动画开关 是否允许根据条件选择另一套动画
+var alter_anim_name:StringName = &""    #替代动画 满足条件时替换主动画的动画资源
+#替代动画条件	altCondition	决定使用主动画还是替代动画的黑板变量。
+@export var play_times:int = 1                   #动画重复播放次数，通常为 1。
+@export var finish_on_anim_end:bool = true      #动画播放完后是否自动结束当前 FSM 状态
+#结束事件	eventOnFinished	动画结束时发送的事件，例如 SETTLE。
+@export var face_input_on_execute:bool = true   #进入技能时是否按照水平输入改变角色朝向
+@export var save_elapsed_time:bool = false      #保存已播放时间 
+@export var enter_action_list:Array = []        #入口动作列表	进入状态时执行一次的额外动作
+@export var action_list:Array = []              #帧动作列表 按动画帧启动和停止的动作集合
+@export var execution_mode:Array                #执行模式 动作是并行执行还是顺序执行
+@export var allowed_exit_frame:int = 0          #允许离开帧 技能进行到指定帧后，其他状态才允许接管

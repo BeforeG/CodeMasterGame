@@ -17,12 +17,11 @@ var _attack_direction:int = 1 #攻击方向 这是个中间临时保存数据的
 var state_timeout:bool = false #提供给animationTree，用作技能持续时间结束进入到后摇的判断
 
 ##########################################################################
-var allowed_exit_frame:int = 7     #允许退出的帧数 
+var _last_frame:int = -1           #上一次的动画帧数
 
 ##设置攻击数据
 func setup(data: CombatData):
 	_combat_data = data
-	allowed_exit_frame = _combat_data.exit_frame
 	
 func _ready() -> void:
 	super()

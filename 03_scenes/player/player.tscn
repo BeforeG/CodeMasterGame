@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://71nhufja0qu4" path="res://00_assets/player/attack/ground/SPR_Plr_DefaultCombo3_Metal.png" id="4_ktahl"]
 [ext_resource type="Script" uid="uid://f86i87bvqcka" path="res://02_core/collsion/player_collision.gd" id="4_ychrw"]
 [ext_resource type="Texture2D" uid="uid://d3eix0ymsj6vv" path="res://00_assets/player/run/SPR_Plr_RunReworkBegin.png" id="6_2s68u"]
-[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/base_state_machine.gd" id="6_u4p2n"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="6_u4p2n"]
 [ext_resource type="Texture2D" uid="uid://busbw7beii67t" path="res://00_assets/player/attack/air/SPR_PlrFX_AerialCombo4_Metal.png" id="6_vajxb"]
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://02_core/component/health/health_component.tscn" id="7_e0my4"]
 [ext_resource type="Texture2D" uid="uid://ray1o6pcghiw" path="res://00_assets/player/jump/SPR_Plr_FallBeginRework.png" id="8_4o5oq"]

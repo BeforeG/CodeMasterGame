@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dgfmwvdoxgfgi" path="res://00_assets/enemy/fallen_axe/SPR_FallenAxe_SpinBegin.png" id="2_q2l1e"]
 [ext_resource type="Texture2D" uid="uid://6ah4nsv0pmpr" path="res://00_assets/enemy/fallen_axe/SPR_FallenAxe_Attack1.png" id="2_sv3m8"]
 [ext_resource type="Texture2D" uid="uid://1f7dnt6hqk8d" path="res://00_assets/enemy/fallen_axe/SPR_FallenAxe_Spin.png" id="5_d1d7u"]
-[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/base_state_machine.gd" id="7_ipfsd"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="7_ipfsd"]
 [ext_resource type="Script" uid="uid://daoaxvcbbf6bj" path="res://03_scenes/enemy/states/012_enemy_idle_state.gd" id="9_fx8gf"]
 [ext_resource type="Script" uid="uid://bvdukxmcpesgd" path="res://03_scenes/enemy/states/020_enemy_hurt_state.gd" id="10_52lek"]
 [ext_resource type="Script" uid="uid://bmit0iw3etflr" path="res://03_scenes/enemy/states/040_enemy_attack_state.gd" id="12_1xdme"]
