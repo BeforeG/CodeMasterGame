@@ -223,7 +223,8 @@ func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:
 		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
 			flip()
-			
+	
+		
 func flip() -> void:
 	_sprite.scale.x *= -1
 	_sprite.offset.x *= -1
@@ -234,6 +235,13 @@ func flip() -> void:
 	hit_box.scale.x *= -1
 	counter_box.scale.x *= -1
 	weapon_sprite.scale.x *= -1
+	
+func face(inverse:bool = false) -> void:
+	var flag:bool = not is_zero_approx(direction) and \
+					((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
+	if inverse:flag = not flag
+	if flag:flip()
+		
 
 #override
 func _on_take_damaged(_hit_box:HitBox) -> void:
