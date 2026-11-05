@@ -36,7 +36,7 @@ void fragment() {
     
     // 速度：有的极慢，有的极快（0.3倍 到 3.0倍基础速度）
     // 完全不受长度影响，彻底打破固有节奏
-    float current_speed = speed * mix(0.3, 3.0, rand_speed); 
+    float current_speed = speed * mix(1.8, 3.0, rand_speed); 
     // ==============================================================
     
     // 【关键2】时间扭曲（非线性运动）
