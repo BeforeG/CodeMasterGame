@@ -40,6 +40,17 @@ window/stretch/scale_mode="integer"
 
 enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://02_core/": "red",
+"res://03_scenes/": "green",
+"res://04_shader/": "yellow",
+"res://addons/": "gray",
+"res://build/": "gray",
+"res://export/": "gray"
+}
+
 [input]
 
 ui_accept={

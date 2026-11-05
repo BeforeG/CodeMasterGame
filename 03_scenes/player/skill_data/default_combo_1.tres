@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="1_l7ru0"]
 [ext_resource type="Script" uid="uid://dj87yev3akxai" path="res://02_core/data/action_task_data/player_catchup_melee_data.gd" id="2_n2qx4"]
 [ext_resource type="Script" uid="uid://cqaijfx5upr8q" path="res://02_core/data/action_task_data/stop_force_data.gd" id="2_ni2jw"]
+[ext_resource type="Script" uid="uid://clvoqr1wjjwiu" path="res://02_core/data/action_task_data/hit_area.gd" id="4_mptjo"]
 
 [sub_resource type="Resource" id="Resource_ychrw"]
 script = ExtResource("2_ni2jw")
@@ -18,12 +19,18 @@ action_class = "PlayerCatchupMelee"
 frame_number = Vector2i(2, 5)
 metadata/_custom_type_script = "uid://dj87yev3akxai"
 
+[sub_resource type="Resource" id="Resource_k8fk1"]
+script = ExtResource("4_mptjo")
+action_class = "HitArea"
+frame_number = Vector2i(2, 4)
+metadata/_custom_type_script = "uid://clvoqr1wjjwiu"
+
 [resource]
 script = ExtResource("1_l7ru0")
 id = &"DefaultCombo1"
 display_name = &"DefaultCombo1"
 anim_name = &"DefaultCombo1"
-action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo")])
+action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_k8fk1")])
 execution_mode = 1
 allowed_exit_frame = 7
 metadata/_custom_type_script = "uid://fck8uohuemrv"

@@ -60,7 +60,7 @@ func pause() -> void:
 		on_pause()
 
 func on_execute() -> void:
-	pass
+	print(action_data.action_class)	
 func on_update() -> void:
 	pass
 func on_stop() -> void:

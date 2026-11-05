@@ -31,6 +31,7 @@ const ATTACK_DATA_LIST := [
 
 func _ready() -> void:
 	super()
+	center = %Center
 	direction = 1 if randi() % 10 > 5 else -1
 	
 	for attack_data in ATTACK_DATA_LIST:

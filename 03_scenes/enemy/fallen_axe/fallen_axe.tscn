@@ -12,9 +12,10 @@
 [ext_resource type="Script" uid="uid://bvdukxmcpesgd" path="res://03_scenes/enemy/states/020_enemy_hurt_state.gd" id="10_52lek"]
 [ext_resource type="Script" uid="uid://bmit0iw3etflr" path="res://03_scenes/enemy/states/040_enemy_attack_state.gd" id="12_1xdme"]
 [ext_resource type="Script" uid="uid://da1wpufftqp5q" path="res://03_scenes/enemy/states/050_enemy_battle_state.gd" id="13_1ons2"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement_component.gd" id="14_8bge3"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement.gd" id="14_8bge3"]
 [ext_resource type="Script" uid="uid://3sigdik8ee40" path="res://03_scenes/enemy/states/060_enemy_stunned_state.gd" id="14_w878k"]
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://02_core/component/health/health_component.tscn" id="15_20lkf"]
+[ext_resource type="Script" uid="uid://c0em8q14vmc5w" path="res://02_core/combat/hittable.gd" id="15_d1d7u"]
 [ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://02_core/component/hitbox/hit_box_component.tscn" id="16_lj6h1"]
 [ext_resource type="PackedScene" uid="uid://dgn3mb78rct8s" path="res://02_core/component/hurtbox/hurt_box_component.tscn" id="17_ae668"]
 [ext_resource type="Script" uid="uid://bkrkn0yvsrpjy" path="res://02_core/base_vfx.gd" id="18_hwx6q"]
@@ -543,6 +544,10 @@ script = ExtResource("1_qyuup")
 max_hp = 20
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
+[node name="Center" type="Marker2D" parent="." unique_id=1493456788]
+unique_name_in_owner = true
+position = Vector2(0, -36)
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
 texture = ExtResource("2_c6ts7")
 centered = false
@@ -592,8 +597,11 @@ script = ExtResource("13_1ons2")
 [node name="StunnedState" type="Node" parent="StateMachine" unique_id=2108622667]
 script = ExtResource("14_w878k")
 
-[node name="MovementComponent" type="Node" parent="." unique_id=1649072500]
+[node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_8bge3")
+
+[node name="Hittable" type="Node" parent="." unique_id=1487389777]
+script = ExtResource("15_d1d7u")
 
 [node name="HealthComponent" parent="." unique_id=1104693461 instance=ExtResource("15_20lkf")]
 
@@ -606,6 +614,7 @@ position = Vector2(46, -33)
 shape = SubResource("CircleShape2D_4bu10")
 
 [node name="HurtBoxComponent" parent="." unique_id=245693059 instance=ExtResource("17_ae668")]
+visible = false
 position = Vector2(10, 0)
 collision_layer = 64
 collision_mask = 8

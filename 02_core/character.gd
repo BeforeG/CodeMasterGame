@@ -23,17 +23,21 @@ class_name Character
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
 # 运动组件
-var movement:MovementComponent
+var movement:Movement
+# 受击组件
+var hittable:Hittable
 # 生命组件
 var health:Health
-# 攻击组件
-var hit_box:HitBox
-# 反击组件
-var counter_box:CounterBox
-# 受击组件
-var hurt_box:HurtBox
+## 攻击组件
+#var hit_box:HitBox
+## 反击组件
+#var counter_box:CounterBox
+## 受击组件
+#var hurt_box:HurtBox
 # VFX组件
 var vfx:BaseVFX
+# 中心点
+var center:Marker2D
 
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1            # 朝向
@@ -53,11 +57,12 @@ func _ready() -> void:
 	if state_machine:
 		state_machine.initialize(self)
 
-	movement = get_node_or_null("MovementComponent")
+	movement = get_node_or_null("Movement")
+	hittable = get_node_or_null("Hittable")
 	health = get_node_or_null("HealthComponent")
-	hit_box = get_node_or_null("HitBoxComponent")
-	hurt_box = get_node_or_null("HurtBoxComponent")
-	counter_box = get_node_or_null("CounterComponent")
+	#hit_box = get_node_or_null("HitBoxComponent")
+	#hurt_box = get_node_or_null("HurtBoxComponent")
+	#counter_box = get_node_or_null("CounterComponent")
 	vfx = get_node_or_null("VFX")
 	
 	_init_components()
@@ -74,16 +79,16 @@ func _init_components():
 		health.init_health(max_hp)
 		health.damaged.connect(_on_damaged)
 		health.died.connect(_on_died)
-	# 攻击组件
-	if hit_box:
-		hit_box.hit.connect(_on_hit)
-	# 受击组件
-	if hurt_box:
-		hurt_box.hurt.connect(_on_hurt) 
-		hurt_box.stunned.connect(_on_stunned)
-	# 反击组件	
-	if counter_box:
-		counter_box.counter.connect(_on_counter)
+	## 攻击组件
+	#if hit_box:
+		#hit_box.hit.connect(_on_hit)
+	## 受击组件
+	#if hurt_box:
+		#hurt_box.hurt.connect(_on_hurt) 
+		#hurt_box.stunned.connect(_on_stunned)
+	## 反击组件	
+	#if counter_box:
+		#counter_box.counter.connect(_on_counter)
 	
 		
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://vmwtm0fkgyow"]
+
+[ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="1_k8fk1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+
+[node name="AreaOfEffect" type="Node2D" unique_id=780970484]
+script = ExtResource("1_k8fk1")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=558337456]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_4bu10")
+target_position = Vector2(50, 0)
+max_results = 20
+collision_mask = 4

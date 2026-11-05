@@ -1,4 +1,4 @@
-class_name MovementComponent
+class_name Movement
 extends Node
 
 # ================= 物理参数 =================

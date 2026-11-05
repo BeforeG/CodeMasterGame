@@ -44,7 +44,9 @@
 [ext_resource type="Texture2D" uid="uid://d1mj3xora7vgt" path="res://00_assets/player/wall/PlayerClimb.png" id="35_ychrw"]
 [ext_resource type="Texture2D" uid="uid://cjhth54uxunq5" path="res://00_assets/player/wall/SPR_Plr_ClingNew.png" id="36_1nmi5"]
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement_component.gd" id="38_y4nxl"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement.gd" id="38_y4nxl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
@@ -3046,8 +3048,6 @@ radius = 24.020824
 radius = 11.0
 height = 64.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
-
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_knhyv")
@@ -3067,6 +3067,18 @@ offset = Vector2(-47, -109)
 hframes = 5
 frame = 4
 
+[node name="CatchShapeCast" type="ShapeCast2D" parent="." unique_id=868427531]
+position = Vector2(0, -23)
+enabled = false
+shape = SubResource("RectangleShape2D_g4y6t")
+target_position = Vector2(30, 0)
+max_results = 5
+collision_mask = 4
+
+[node name="Center" type="Marker2D" parent="." unique_id=933765880]
+unique_name_in_owner = true
+position = Vector2(0, -23)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true
 position = Vector2(0.5, -17)
@@ -3083,10 +3095,6 @@ unique_name_in_owner = true
 position = Vector2(-0.5, 3.5)
 enabled = false
 target_position = Vector2(-10, 0)
-
-[node name="Center" type="Marker2D" parent="CollisionShape2D" unique_id=933765880]
-unique_name_in_owner = true
-position = Vector2(-0.5, -6.5)
 
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
 
@@ -3107,7 +3115,7 @@ libraries/Jump = SubResource("AnimationLibrary_26wt6")
 libraries/LandStrike = SubResource("AnimationLibrary_qh1tj")
 libraries/Wall = SubResource("AnimationLibrary_1nmi5")
 
-[node name="MovementComponent" type="Node" parent="." unique_id=1661669698]
+[node name="Movement" type="Node" parent="." unique_id=1661669698]
 script = ExtResource("38_y4nxl")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
@@ -3157,8 +3165,3 @@ offset_left = -20.0
 offset_top = -65.0
 offset_right = 20.0
 offset_bottom = -42.0
-
-[node name="CatchShapeCast" type="ShapeCast2D" parent="." unique_id=868427531]
-shape = SubResource("RectangleShape2D_g4y6t")
-target_position = Vector2(30, 0)
-collision_mask = 4

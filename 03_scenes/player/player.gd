@@ -46,7 +46,6 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
 @onready var weapon_sprite:Sprite2D = $WeaponSprite2D
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
-@onready var center:Marker2D = %Center
 @onready var catch_shape_cast: ShapeCast2D = $CatchShapeCast
 
 #const ATTACK_DATA_LIST := [
@@ -72,6 +71,7 @@ const Skill_Data_List:Array = [
 	]
 
 func _ready() -> void:
+	center = %Center
 	EventBus.dialog_start.connect(on_dialog_start)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
@@ -244,8 +244,6 @@ func flip() -> void:
 	collision.position.x *= -1
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
-	hit_box.scale.x *= -1
-	counter_box.scale.x *= -1
 	weapon_sprite.scale.x *= -1
 	
 func face(inverse:bool = false) -> void:
@@ -255,109 +253,46 @@ func face(inverse:bool = false) -> void:
 	if flag:flip()
 	
 func catchup(start_distance:float, end_distance:float) -> void:
+	var catchup_range_width:float = end_distance - start_distance
+	catch_shape_cast.position = center.position + facing_direction * Vector2(end_distance * 0.5, 0)
+	catch_shape_cast.shape.size = Vector2(end_distance, 60)
 	catch_shape_cast.force_shapecast_update()
-	print(Time.get_unix_time_from_system(),"catchup:")	
-	if catch_shape_cast.is_colliding():
-		var count:int = catch_shape_cast.get_collision_count()
-		for i in count:
-			var collider = catch_shape_cast.get_collider(i)
+	if not catch_shape_cast.is_colliding():
+		return
+	var num2:float = INF
+	var collider2D:Character = null
+	for i in catch_shape_cast.get_collision_count():
+		var collider:Character = catch_shape_cast.get_collider(i)
+		var num3:float = absf(collider.center.global_position.x - center.global_position.x)
+		if num3 <= num2:
+			num2 = num3
+			collider2D = collider
+	if not collider2D:
+		return
+	var vec2:Vector2 = collider2D.center.global_position + \
+					   Vector2(-facing_direction * 10, 0)
+
+	var vec3:Vector2 = vec2 - center.global_position + Vector2(0, 6)
+	var num4:float = start_distance - 5.0
+	if vec3.x > 0:
+		vec3.x -= num4
+		if vec3.x < 0: vec3.x = 0
+	else:
+		vec3.x += num4
+		if vec3.x > 0: vec3.x = 0
+	if is_on_floor() or no_y_catchup:
+		vec3.y = 0
+	else:
+		vec3.y = maxf(12.0, vec3.y - 15.0) if vec3.y > 12.0 else minf(12.0, vec3.y + 15.0)
+		var num5:float = lerpf(1, 0.75, movement.time_mid_air * 0.1)
+		vec3.y *= num5
+		if vec3.y < 0: vec3.y *= 0.2
+		else: vec3.y *= 0.6	
+		if vec3.y > 0 and vec3.y < 8.0: vec3.y = 0
+		elif vec3.y < 0	and vec3.y > -4.0: vec3.y = 0
 	
-#public void Catchup(float startDistance, float endDistance)
-#{
-	#Collider2D[] array = new Collider2D[5];
-	#_catchUpStartDistanceX = startDistance;
-	#_catchupRangeWidth = endDistance - startDistance;
-	#_catchupBoxDetectCenter = base.Center.position.PlusX((float)base.FacingDirection * endDistance / 2f);
-	#base.Center.position.PlusX((float)base.FacingDirection * (startDistance + _catchupRangeWidth / 2f));
-	#_catchupBoxDetectSize.x = endDistance;
-	#_catchupBoxDetectSize.y = 60f;
-	#DivinumDebug.DrawBox(_catchupBoxDetectCenter, _catchupBoxDetectSize, Color.yellow, 0.2f);
-	#Vector3 vector = base.Center.position.PlusX((float)base.FacingDirection * startDistance + _catchupRangeWidth / 2f);
-	#DivinumDebug.DrawBox(size: new Vector2(_catchupRangeWidth, 60f), center: vector, color: Color.green, duration: 0.2f);
-	#int num = Physics2D.OverlapBoxNonAlloc(_catchupBoxDetectCenter, _catchupBoxDetectSize, 0f, array, damageables);
-	#if (num == 0)
-	#{
-		#return;
-	#}
-	#float num2 = float.PositiveInfinity;
-	#Collider2D collider2D = null;
-	#for (int i = 0; i < num; i++)
-	#{
-		#Collider2D collider2D2 = array[i];
-		#if ((bool)collider2D2)
-		#{
-			#float num3 = (collider2D2.bounds.center.x - base.Center.position.x).Abs();
-			#if (num3 <= num2)
-			#{
-				#collider2D = collider2D2;
-				#num2 = num3;
-			#}
-		#}
-	#}
-	#if (!collider2D)
-	#{
-		#return;
-	#}
-	#Vector3 vector2 = collider2D.bounds.center.WithY(collider2D.bounds.max.y - 8f);
-	#if (base.FacingDirection >= 0)
-	#{
-		#vector2.x -= collider2D.bounds.extents.x;
-	#}
-	#else
-	#{
-		#vector2.x += collider2D.bounds.extents.x;
-	#}
-	#DivinumDebug.DrawBox(vector2, Vector2.one * 10f, Color.magenta, 0.5f);
-	#DivinumDebug.DrawBox(vector2, Vector2.one * 12f, Color.magenta, 0.5f);
-	#DivinumDebug.DrawBox(vector2, Vector2.one * 14f, Color.magenta, 0.5f);
-	#Vector3 vector3 = vector2 - base.Center.position.PlusY(6f);
-	#float num4 = _catchUpStartDistanceX - 5f;
-	#if (vector3.x > 0f)
-	#{
-		#vector3.x -= num4;
-		#if (vector3.x < 0f)
-		#{
-			#vector3.x = 0f;
-		#}
-	#}
-	#else
-	#{
-		#vector3.x += num4;
-		#if (vector3.x > 0f)
-		#{
-			#vector3.x = 0f;
-		#}
-	#}
-	#if (base.IsGrounded || NoYCatchup)
-	#{
-		#vector3.y = 0f;
-	#}
-	#else
-	#{
-		#vector3.y = ((vector3.y > 12f) ? Mathf.Max(12f, vector3.y - 15f) : Mathf.Min(12f, vector3.y + 15f));
-		#float num5 = Mathf.Lerp(1f, 0.75f, base.Movement.TimeMidAir / 10f);
-		#vector3.y *= num5;
-		#if (vector3.y < 0f)
-		#{
-			#vector3.y *= 0.2f;
-		#}
-		#else
-		#{
-			#vector3.y *= 0.6f;
-		#}
-		#if (vector3.y > 0f && vector3.y < 8f)
-		#{
-			#vector3.y = 0f;
-		#}
-		#else if (vector3.y < 0f && vector3.y > -4f)
-		#{
-			#vector3.y = 0f;
-		#}
-	#}
-	#DivinumDebug.DrawLine(base.Center.position, base.Center.position + vector3, Color.magenta, 0.5f);
-	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3;
-#}
-		
+	movement.set_position(global_position + vec3)
+	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3;		
 
 #override
 func _on_take_damaged(_hit_box:HitBox) -> void:

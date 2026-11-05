@@ -12,9 +12,12 @@ func set_data(_data:ActionTaskData) -> void:
 	ignore_y = action_data.ignore_y
 	
 func on_execute() -> void:
+	super()
 	if ignore_y:
 		agent.no_y_catchup = true
+	agent.catch_shape_cast.enabled = true
 	agent.catchup(start_distance, max_distance)
+	agent.catch_shape_cast.enabled = false
 	end_action(Enums.Status.Success)
 		
 func on_stop() -> void:		
