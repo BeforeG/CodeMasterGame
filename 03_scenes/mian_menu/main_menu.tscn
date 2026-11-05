@@ -18,6 +18,7 @@
 [ext_resource type="StyleBox" uid="uid://pahdln6yrkv4" path="res://03_scenes/mian_menu/主菜单按钮Focus样式.tres" id="5_nhgwm"]
 [ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/WoodBridge1B.png" id="6_fmg2u"]
 [ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/FOR_Cart.png" id="6_iu1k0"]
+[ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/pixel_fire.tscn" id="7_c70f4"]
 [ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="7_hx06k"]
 [ext_resource type="Texture2D" uid="uid://bgb1xtm46ufbt" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence.png" id="7_mtee3"]
 [ext_resource type="Texture2D" uid="uid://cso250q4mm7yf" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exorted_0.png" id="8_0tlor"]
@@ -623,6 +624,9 @@ amount = 10
 texture = ExtResource("33_u3i48")
 lifetime = 0.35000000000000003
 process_material = SubResource("ParticleProcessMaterial_u3i48")
+
+[node name="PixelFire" parent="CanvasLayer" unique_id=615247724 instance=ExtResource("7_c70f4")]
+position = Vector2(143, 89)
 
 [node name="MainButtons" type="Control" parent="CanvasLayer" unique_id=1841858004]
 unique_name_in_owner = true

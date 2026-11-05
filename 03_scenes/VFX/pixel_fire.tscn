@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://fde7m0151xjm"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_10xdi"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_10xdi"]
+colors = PackedColorArray(1, 0.9019608, 0.6392157, 1, 1, 0.72156864, 0.14901961, 0.8509804)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_10xdi"]
+gradient = SubResource("Gradient_10xdi")
+
+[sub_resource type="Gradient" id="Gradient_0i87e"]
+offsets = PackedFloat32Array(0, 0.52, 0.82, 1)
+colors = PackedColorArray(1, 0.9490196, 0.7490196, 1, 1, 0.12156863, 0, 0, 0.4392157, 0.25882354, 0.52156866, 0, 0.4392157, 0.25882354, 0.52156866, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3bq2x"]
+gradient = SubResource("Gradient_0i87e")
+
+[sub_resource type="Curve" id="Curve_10xdi"]
+_data = [Vector2(0, 0.9823009), 0.0, -0.5943225, 0, 0, Vector2(0.9915254, 0), -0.9906966, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_10xdi"]
+curve = SubResource("Curve_10xdi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mkm60"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 0.8
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, 10, 0)
+damping_min = 0.5
+damping_max = 0.5
+scale_curve = SubResource("CurveTexture_10xdi")
+color_ramp = SubResource("GradientTexture1D_3bq2x")
+color_initial_ramp = SubResource("GradientTexture1D_10xdi")
+turbulence_enabled = true
+turbulence_noise_strength = 3.0
+turbulence_noise_scale = 2.0
+
+[node name="PixelFire" type="GPUParticles2D" unique_id=615247724]
+material = SubResource("CanvasItemMaterial_10xdi")
+scale = Vector2(3.5, 3.5)
+amount = 30
+lifetime = 0.5
+preprocess = 0.5
+speed_scale = 0.6
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mkm60")
