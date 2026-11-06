@@ -1,25 +1,50 @@
-extends Node2D
+extends ShapeCast2D
 class_name AreaOfEffect
 
+@export var can_hit_beacons:bool = false                             #是否允许命中 Faction.CrystalBeacon
+@export var deal_attached_hit_automatically:bool = false             #自动造成附加命中
+@export var start_detecting_automatically:bool = false               #自动开始检测,是否在 Awake 后自动开始检测
+@export var extra_grace_if_perfect_blocked_recently:bool = false     #如果目标是 Fjor 且最近 1 秒完美格挡过，则跳过
+@export var delay_before_auto_detect:float = 0                       #自动检测延迟
+@export var hit_continuously:bool = false                            #是否持续命中同一目标
+@export var call_on_applied_hit_only_once:bool = false               #命中回调只调一次
+@export var hit_by_ticks:bool = false                                #按 tick 命中
+@export var tick_duration:float = 0                                  #tick 时长
+var hit_dealer:Node2D                                                #命中施加者
+@export var faction:Enums.Faction = Enums.Faction.Player             #阵营
+@export var target_layers:int = 0
+
+signal on_activated              #激活事件 BeginOverlapDetection 成功时
+signal on_deactivated    	     #失活事件 EndOverlapDetection 时
+signal on_perfect_blocked_hit    #完美格挡事件 命中结果为 PerfectBlocked 或 Ignored 时
+signal on_applied_hit            #命中生效事件 （非完美格挡/非忽略）时
+
 var _called_on_applied_hit:bool = false
-var callOnAppliedHitOnlyOnce:bool = false
-var _calledOnAppliedHit:bool = false
+var _initial_enable:bool = false
+var _area:PhysicsShapeQueryParameters2D;
+var _cached_targets:Array[Node2D] = []   #本次激活内已命中的目标，用于去重
+#private ContactFilter2D _contactFilter;
+var _legacy_has_trigger:bool = false
+var _legacy_active:bool = false
+#public Action<IHittable> overlapDetected; 在造成伤害之前调用，给外部一个“发现了目标”的钩子
+var  hit:Hit
+var active:bool = false:
+	get:
+		if not _legacy_has_trigger:
+			return _area.enable
+		return _legacy_active
+		
+	set(value):
+		if _legacy_has_trigger:
+			_legacy_active = value
+		else:
+			_area.enable = value
 
-signal on_activated      #组件被激活信号
-signal on_deactivated    #组件检测完毕信号
-signal on_perfect_blocked_hit #完美格挡
-signal on_applied_hit         #伤害应用
+func a():	
+	var query := PhysicsShapeQueryParameters2D.new()
+	ConvexPolygonShape2D.new()
 
-var active:bool = false           #组件是否被激活
-var hit_by_ticks:bool = true 
-var _cached_targets:Array[Node2D] = [] #被击中的目标
-var hit_dealer:Character 
-
-var hit:Hit
-
-var deal_attached_hit_automatically:bool = true
-
-@onready var _area: ShapeCast2D = %ShapeCast2D
+	query.collision_mask = (1 << 1) | (1 << 2) 
 
 func set_hit_dealer(c:Character) -> void:
 	if not hit:
@@ -66,9 +91,11 @@ func begin_overlap_detection() -> void:
 	if active:
 		print_debug("Area of effect is already active!")
 		return	
-	if not _area:
-		_area = get_node("%ShapeCast2D")
-		
+	#if not _area:
+		#_area = get_node("%ShapeCast2D")
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()	
+	#var results := space.intersect_shape(query, 20)
 	_called_on_applied_hit = false
 	on_activated.emit()
 	active = true
@@ -102,6 +129,6 @@ func on_detected(collision_obj:CollisionObject2D) -> void:
 					hit.no_source_apply(self, self, target)
 		if hit_result == Enums.HitResult.PerfectBlocked or hit_result == Enums.HitResult.Ignored:
 			on_perfect_blocked_hit.emit()
-		elif !callOnAppliedHitOnlyOnce || !_calledOnAppliedHit:
+		elif !call_on_applied_hit_only_once || !_called_on_applied_hit:
 			on_applied_hit.emit()
 			_called_on_applied_hit = true

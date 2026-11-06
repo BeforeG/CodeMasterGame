@@ -72,7 +72,7 @@ func _update_facing_direction() ->void:
 			wall_ray_cast.target_position.x *= -1
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
-			hit_box.scale.x *= -1
+			#hit_box.scale.x *= -1
 
 #region	信号回调
 #override
@@ -111,7 +111,7 @@ func _on_stunned(_counter_box: CounterBox) -> void:
 #override
 func _on_died(_info: DamageInfo) -> void:
 	super(_info)
-	hit_box.deactivate()
-	hurt_box.set_invincible(true)
+	#hit_box.deactivate()
+	#hurt_box.set_invincible(true)
 	state_machine.change_state(&"DieState")			
 #endregion			

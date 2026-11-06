@@ -46,7 +46,8 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
 @onready var weapon_sprite:Sprite2D = $WeaponSprite2D
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
-@onready var catch_shape_cast: ShapeCast2D = $CatchShapeCast
+@onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
+@onready var skills: Node2D = %Skills
 
 #const ATTACK_DATA_LIST := [
 	#preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
@@ -66,7 +67,7 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 	##preload("uid://27jqpf7mc4yq"), #UPPERCUT	
 #]
 
-const Skill_Data_List:Array = [
+const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"), #default_combo_1.tres
 	]
 
@@ -97,6 +98,9 @@ func _ready() -> void:
 		#SkillSystem.register(attack_data)
 		
 	for skill_data in  Skill_Data_List:
+		var skill_node2d:Node2D = Global.Skill.instantiate()
+		skill_node2d.name = skill_data.id
+		
 		var state := PlayerSkillState.new()
 		state.setup(skill_data)
 		state_machine.register(&"Skill/" + skill_data.id, state, self)
@@ -245,6 +249,7 @@ func flip() -> void:
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
 	weapon_sprite.scale.x *= -1
+	skills.scale.x *= -1
 	
 func face(inverse:bool = false) -> void:
 	var flag:bool = not is_zero_approx(direction) and \

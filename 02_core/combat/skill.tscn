@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cd5y5ehgrsvio"]
+
+[ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="1_3yhal"]
+[ext_resource type="Script" uid="uid://b2ex37mt7bj5g" path="res://02_core/combat/hit.gd" id="2_p5088"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4y6t"]
+
+[node name="Skill" type="Node2D" unique_id=839585362]
+
+[node name="AreaOfEffect" type="ShapeCast2D" parent="." unique_id=856216230]
+shape = SubResource("ConvexPolygonShape2D_g4y6t")
+script = ExtResource("1_3yhal")
+metadata/_custom_type_script = "uid://c600apic2busm"
+
+[node name="Hit" type="Node" parent="." unique_id=248575011]
+script = ExtResource("2_p5088")
+metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
