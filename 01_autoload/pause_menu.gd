@@ -23,7 +23,7 @@ func open_pause_menu() -> void:
 
 #继续游戏	
 func _on_resume_button_pressed() -> void:
-	print("_on_resume_button_pressed")
+	#print("_on_resume_button_pressed")
 	_hide_pause_menu()
 	
 #设置选项	

@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="1_l7ru0"]
 [ext_resource type="Script" uid="uid://dj87yev3akxai" path="res://02_core/data/action_task_data/player_catchup_melee_data.gd" id="2_n2qx4"]
 [ext_resource type="Script" uid="uid://cqaijfx5upr8q" path="res://02_core/data/action_task_data/stop_force_data.gd" id="2_ni2jw"]
+[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/hit_data/area_of_effect_data.gd" id="4_aro55"]
+[ext_resource type="Script" uid="uid://clvoqr1wjjwiu" path="res://02_core/data/action_task_data/hit_area_data.gd" id="4_gwsty"]
+[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data/hit_data.gd" id="6_30u2o"]
 
 [sub_resource type="Resource" id="Resource_ychrw"]
 script = ExtResource("2_ni2jw")
@@ -18,12 +21,36 @@ action_class = "PlayerCatchupMelee"
 frame_number = Vector2i(2, 5)
 metadata/_custom_type_script = "uid://dj87yev3akxai"
 
+[sub_resource type="Resource" id="Resource_br3w7"]
+script = ExtResource("4_gwsty")
+type = 1
+skill_id = "DefaultCombo1"
+action_class = "HitArea"
+frame_number = Vector2i(2, 4)
+metadata/_custom_type_script = "uid://clvoqr1wjjwiu"
+
+[sub_resource type="Resource" id="Resource_m1sdb"]
+script = ExtResource("4_aro55")
+collision_mask = 4
+points = PackedVector2Array(19.822, -44.886, 36.66, -34.418, 45.137, -24.383, 45.053, -13.029, 36.869, -3.954, 14.122, -2.376, -16.08, -6.792, -2.487, -22.812, -8.538, -49.189)
+metadata/_custom_type_script = "uid://ddj0tuo2h757g"
+
+[sub_resource type="Resource" id="Resource_gwsty"]
+script = ExtResource("6_30u2o")
+damage = 4
+knockback = Vector2(60, 22)
+knockback_proximity_multiplier = 0.0
+metadata/_custom_type_script = "uid://bueepg34fwv0x"
+
 [resource]
 script = ExtResource("1_l7ru0")
 id = &"DefaultCombo1"
 display_name = &"DefaultCombo1"
 anim_name = &"DefaultCombo1"
-action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo")])
+lib_anim_name = &"DefaultCombo/DefaultCombo1"
+action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7")])
 execution_mode = 1
 allowed_exit_frame = 7
+area_of_effect_data = SubResource("Resource_m1sdb")
+hit_data = SubResource("Resource_gwsty")
 metadata/_custom_type_script = "uid://fck8uohuemrv"

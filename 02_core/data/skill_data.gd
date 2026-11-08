@@ -9,6 +9,7 @@ class_name SkillData
 
 @export_group("动画数据")
 @export var anim_name:StringName = &""                   #主动画 状态进入后播放的主角色动画
+@export var lib_anim_name:StringName = &""                 #animationPlayer lib 中的动画名称
 #var use_alter_anim:bool = false                          #替代动画开关 是否允许根据条件选择另一套动画
 #var alter_anim_name:StringName = &""                     #替代动画 满足条件时替换主动画的动画资源
 #替代动画条件	altCondition	                             #决定使用主动画还是替代动画的黑板变量。
@@ -21,3 +22,7 @@ class_name SkillData
 @export var action_list:Array[ActionTaskData] = []       #帧动作列表 按动画帧启动和停止的动作集合
 @export var execution_mode:Enums.ActionsExecutionMode    #执行模式 动作是并行执行还是顺序执行
 @export var allowed_exit_frame:int = 0                   #允许离开帧
+
+@export_group("伤害数据")
+@export var area_of_effect_data:AreaOfEffectData
+@export var hit_data:HitData

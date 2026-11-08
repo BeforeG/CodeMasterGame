@@ -9,7 +9,7 @@ var allowed_exit_frame = -1                  #允许退出动画的帧数
 var _action_list:FrameTimedActionList        #帧动作列表
 
 ##设置攻击数据
-func setup(data: SkillData):
+func set_data(data: SkillData):
 	skill_data = data
 	allowed_exit_frame = skill_data.allowed_exit_frame
 	_action_list = FrameTimedActionList.new()
@@ -18,7 +18,7 @@ func setup(data: SkillData):
 			if Global.Actions.has(action_data.action_class):
 				var action_script := Global.Actions[action_data.action_class] as GDScript 
 				var action:ActionTask = action_script.new()
-				action.set_data(action_data)           		
+				action.set_data(player, action_data)           		
 				_action_list.actions.append(action)
 				_action_list.frame_numbers.append(action_data.frame_number)
 			
@@ -44,7 +44,9 @@ func _enter() -> void:
 	#{
 		#entryActions.Execute(animationAgent, base.graphBlackboard);
 	#}
-	_action_list.execute(player)
+	print("===============")
+	_action_list.execute()
+	print("===============")
 	#OnUpdate()
 
 func _physics_update(delta: float) -> void:
@@ -71,11 +73,11 @@ func _physics_update(delta: float) -> void:
 			for i in _action_list.size():
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 	else:
-		var current_frame:int = player.get_current_animation_frame("DefaultCombo/" + skill_data.anim_name)
+		var current_frame:int = player.get_current_animation_frame(skill_data.lib_anim_name)
 		print("current_frame=>",current_frame)
-		var flag:bool = _last_frame != current_frame
+		var flag:bool = _last_frame != current_frame #上一帧是否跟当前帧一致
 		for i in _action_list.actions.size():
-			var flag2:bool = _is_one_frame_action(i)
+			var flag2:bool = _is_one_frame_action(i) #检查是否为单帧执行
 			for j in range(_last_frame + 1, current_frame):
 				if _is_in_range(i, j) or (flag2 and _is_in_point(i, j)):
 					_action_list.actions[i].latch = false
@@ -85,6 +87,7 @@ func _physics_update(delta: float) -> void:
 				_action_list.execute_sub_action(i)
 			elif flag and not flag2:
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
+
 		_last_frame = current_frame
 
 func _exit() -> void:
@@ -107,7 +110,8 @@ func _is_in_point(action_id:int, frame:int) -> bool:
 	if 	int_vector.x == frame:
 		return int_vector.y == frame
 	return false
-	
+
+#信号绑定
 func _on_state_finished(state_name:StringName) -> void:
 	print("_on_state_finished:", state_name)
 	if state_name == skill_data.anim_name:

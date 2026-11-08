@@ -18,6 +18,7 @@ func on_init() -> void:
 	finished_indeces.resize(actions.size())
 	
 func on_execute() -> void:
+	print("ActionList on_execute() ")
 	current_action_index = 0
 	finished_indeces.resize(actions.size())
 	finished_indeces.fill(false)
@@ -34,7 +35,7 @@ func on_update() -> void:
 				if not actions[i].is_user_enabled:
 					finished_indeces[i] = true
 					continue
-				match actions[i].execute(agent):
+				match actions[i].execute():
 					Enums.Status.Failure:
 						end_action(Enums.Status.Failure)
 					Enums.Status.Success:
@@ -48,7 +49,7 @@ func on_update() -> void:
 		Enums.ActionsExecutionMode.Sequence:		
 			for i in range(current_action_index, actions.size()):
 				if actions[i].is_user_enabled:
-					match actions[i].execute(agent):
+					match actions[i].execute():
 						Enums.Status.Failure:
 							end_action(Enums.Status.Failure)
 							return
@@ -56,3 +57,6 @@ func on_update() -> void:
 							current_action_index = i
 							return
 			end_action(Enums.Status.Success)
+			
+func on_stop() -> void:			
+	print("ActionList on_stop() ")

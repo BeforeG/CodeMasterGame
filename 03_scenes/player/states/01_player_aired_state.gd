@@ -65,12 +65,12 @@ func _physics_update(delta: float) -> void:
 		#print(h_speed)
 		player.movement.set_controlled_movement_x(h_speed)
 	
-	if player.has_weapon and player.attack_pressed:
-		if player.down_pressed:
-			state_machine.change_state(&"Attack/LandStrike")
-		elif SkillSystem.can_use(&"AerialCombo1"):
-			state_machine.change_state(&"Attack/AerialCombo1")
-		return
+	#if player.has_weapon and player.attack_pressed:
+		#if player.down_pressed:
+			#state_machine.change_state(&"Attack/LandStrike")
+		#elif SkillSystem.can_use(&"AerialCombo1"):
+			#state_machine.change_state(&"Attack/AerialCombo1")
+		#return
 		
 
 func _exit() -> void:

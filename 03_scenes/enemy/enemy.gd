@@ -23,6 +23,8 @@ var target_name:StringName = &"Player"    #用来判断目标实体对象
 @export var stunned_velocity:Vector2 = Vector2(50,300) #击晕速度向量
 var can_be_stunned:bool = false   #可以被击晕
 
+var faction:Enums.Faction = Enums.Faction.Enemy
+
 const ATTACK_DATA_LIST := [
 	preload("uid://bt3cds2ixxm3e"),#ATTACK_1
 	preload("uid://f5wlrmrqwf81"), #ATTACK_2
@@ -73,45 +75,4 @@ func _update_facing_direction() ->void:
 			ground_ray_cast.position.x *= -1
 			target_ray_cast.target_position.x *= -1
 			#hit_box.scale.x *= -1
-
-#region	信号回调
-#override
-func _on_hit(_hurtbox: HurtBox) -> void:
-	# 命中反馈
-	# 比如 hitstop、音效
-	super(_hurtbox)
-
-func _on_counter(_hurtbox: HurtBox) -> void:
-	super(_hurtbox)
-
-#override
-func _on_hurt(_info: DamageInfo) -> void:
-	super(_info)
-	# 1. 无敌检查
-	if is_invincible: return
-	# 2. 扣血
-	health.take_damage(_info)
-
-#override
-func _on_damaged(_info: DamageInfo) -> void:
-	super(_info)
-	#被攻击后设置目标对象
-	if target_name == _info.attacker.name:
-		target = _info.attacker
-	var knock_direction = 1 if target.global_position.x < global_position.x else -1
-	_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
-	vfx.play_on_damage_vfx()
-	state_machine.change_state(&"BattleState")
-
-#override
-func _on_stunned(_counter_box: CounterBox) -> void:
-	super(_counter_box)
-	state_machine.change_state(&"StunnedState")
-
-#override
-func _on_died(_info: DamageInfo) -> void:
-	super(_info)
-	#hit_box.deactivate()
-	#hurt_box.set_invincible(true)
-	state_machine.change_state(&"DieState")			
-#endregion			
+			

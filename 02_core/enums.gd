@@ -8,52 +8,62 @@ enum Speaker { NPC, PLAYER }
 enum SkillType {Attack, Spell}
 
 #ActionList中任务是顺序还是并行
-enum ActionsExecutionMode{Sequence, Parallel}
+enum ActionsExecutionMode {Sequence, Parallel}
 
-#ActionTask中的任务状态
-#Optional   可选
-#Resting	未启动
-#Running	运行中
-#Failure	失败
-#Success	成功
-enum Status{
-	Failure,
-	Success,
-	Running,
-	Resting,
+##ActionTask中的任务状态	
+enum Status {
+	Failure,   #失败
+	Success,   #成功
+	Running,   #运行中
+	Resting,   #未启动
 	Error,
-	Optional
+	Optional   #可选
 }
 
-#攻击类型
-#类型	                OnExecute()	是否立即结束动作	OnStop() 自动关闭
-#Once	                单帧检测	     是	             不需要
-#Continuous	            开始持续检测	 否	             是
-#ContinuousDontAutoEnd	开始持续检测	 否	             否
-#ManualEnd	            关闭检测	     是	             不需要
-enum HitType{
-	Once = 0,
-	Continuous = 1,
-	ContinuousDontAutoEnd = 2,
-	ManualEnd = 3
+##攻击类型
+enum HitType {
+	Once = 0,                  #单帧检测
+	Continuous = 1,            #持续检测
+	ContinuousDontAutoEnd = 2, #持续检测同时不自动关闭
+	ManualEnd = 3              #手动关闭
 }
 
-#击中结果        
+##击中结果        
 #Success 成功, Parried 被格挡, Blocked 格挡, PerfectBlocked 完美格挡, Ignored 忽略            
-enum HitResult	{
+enum HitResult {
 	Success = 0,
 	Parried = 1,
 	Blocked = 2,
 	PerfectBlocked = 3,
 	Ignored = 4
 }
-
-#阵营
-enum Faction{
+##阵营
+enum Faction {
 	Player = 0,
 	Enemy = 1,
 	Neutral = 2,
 	Hazards = 3,
 	Destructibles = 4,
 	CrystalBeacon = 5
+}
+##伤害来源
+enum HitSourceType {
+	Default = 0,        # 默认（普通伤害来源）
+	BypassBlock = 1,    # 无视格挡/穿透格挡
+	Hazard = 4          # 环境伤害（陷阱、地刺、熔岩这类 hazard 伤害源）
+}
+
+##击退类型
+enum KnockbackType {
+	Default = 0,        #默认击退
+	Light = 1,          #轻击退
+	Uppercut = 2,       #上挑击飞
+	BringDown = 3,      #坠击下压 / 砸落（空中强制落地）
+	Parry = 4           #弹反击退
+}
+
+##击晕类型
+enum StunType {
+	Default = 0,        #默认
+	Heavy = 1           #重晕
 }

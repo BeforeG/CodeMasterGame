@@ -5,9 +5,9 @@ extends Node
 ## 血量组件。只管数值、扣血、判死。
 ## 不碰状态机、无敌、VFX，只发信号让别人响应。
 
-signal damaged(info: DamageInfo)           # 受到伤害
+#signal damaged(info: DamageInfo)           # 受到伤害
 signal healed(current: int, amount: int)   # 被治疗
-signal died(info: DamageInfo)              # 死亡
+#signal died(info: DamageInfo)              # 死亡
 signal health_changed(current: int, max_value: int)   # 血量变化（UI 用）
 
 var max_health: int = 0
@@ -18,18 +18,18 @@ func init_health(value:int) -> void:
 	current_health = value
 
 # ===== 扣血 =====
-func take_damage(info: DamageInfo) -> void:
-	if current_health <= 0:
-		return                              # 已死，不再处理
-
-	var final_damage := info.get_final_damage()
-	current_health = max(0, current_health - final_damage)
-
-	damaged.emit(info)
-	health_changed.emit(current_health, max_health)
-
-	if current_health <= 0:
-		died.emit(info)
+#func take_damage(info: DamageInfo) -> void:
+	#if current_health <= 0:
+		#return                              # 已死，不再处理
+#
+	#var final_damage := info.get_final_damage()
+	#current_health = max(0, current_health - final_damage)
+#
+	#damaged.emit(info)
+	#health_changed.emit(current_health, max_health)
+#
+	#if current_health <= 0:
+		#died.emit(info)
 
 # ===== 治疗 =====
 func heal(amount: int) -> void:

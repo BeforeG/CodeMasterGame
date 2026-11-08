@@ -27,6 +27,9 @@ var block_pressed:bool = false
 var coyote_timer:float = 0.0                    #土狼时间计时器
 var jump_buffer_timer:float = 0.0               #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0          #贴墙计时器  
+var last_hit_dealt_timer:int = 0                #处理伤害计时器 
+var last_perfect_block_timer:float = 0.0        #完美格挡计时器
+
 #var dash_cooldown_timer:float = 0.0            #冲刺冷却计时器 状态机负责重置
 #var wall_jump_cooldown_timer:float = 0.0       #离墙锁定输入计时器 状态机负责重置
 
@@ -39,12 +42,13 @@ var climb_area:ClimbArea = null                 #当前可攀爬区域
 var has_weapon:bool = true                      #是否持有武器
 var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
+var faction:Enums.Faction = Enums.Faction.Player
+
 @onready var collision:CollisionShape2D = %CollisionShape2D
 
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 
-@onready var weapon_sprite:Sprite2D = $WeaponSprite2D
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
@@ -76,34 +80,23 @@ func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
-	#state_machine.register(&"IdleState", PlayerIdleState.new(), self)
-	#state_machine.register(&"RunState", PlayerRunState.new(), self)
 	state_machine.register(&"FallState", PlayerFallState.new(), self)
 	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
-	#state_machine.register(&"DashState", PlayerDashState.new(), self) #Dash状态用技能取代了
-	#state_machine.register(&"WallClingState", PlayerWallClingState.new(), self)
 	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
 	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
 	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
-	
-	#state_machine.register(&"WallJumpState", PlayerWallJumpState.new(), self)
-	#state_machine.register(&"CrouchState", PlayerCrouchState.new(), self)
-	
-	# 注册所有攻击
-	#for attack_data in ATTACK_DATA_LIST:
-		#var state := PlayerCombatState.new()
-		#state.setup(attack_data)   #装载技能数据
-		#state_machine.register(&"Attack/" + attack_data.id, state, self)
-		#
-		#SkillSystem.register(attack_data)
 		
 	for skill_data in  Skill_Data_List:
 		var skill_node2d:Node2D = Global.Skill.instantiate()
 		skill_node2d.name = skill_data.id
+		var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
+		area_of_effect.set_data(skill_data.area_of_effect_data)
+		area_of_effect.set_hit_dealer(self)
+		skills.add_child(skill_node2d)
 		
-		var state := PlayerSkillState.new()
-		state.setup(skill_data)
+		var state := PlayerSkillState.new()	
 		state_machine.register(&"Skill/" + skill_data.id, state, self)
+		state.set_data(skill_data)
 		#SkillSystem.register(skill_data)
 		
 	super()
@@ -117,6 +110,7 @@ func restore() -> void:
 	coyote_timer = 0.0                     #土狼时间计时器
 	jump_buffer_timer = 0.0                #跳跃缓冲计时器
 	since_wall_cling_timer = 0.0           #贴墙计时器  
+	last_hit_dealt_timer = 0               #上一次处理伤害计时器
 
 	near_wall = false                      #是否靠近墙
 	touching_wall = false                  #是否贴近墙
@@ -152,6 +146,10 @@ func _update_timer(delta: float) -> void:
 	
 	# 3. 更新贴墙计时器		
 	since_wall_cling_timer += delta
+	# 4. 更新伤害处理计时器
+	last_hit_dealt_timer += 1
+	# 5. 完美格挡计时器
+	last_perfect_block_timer += delta
 			
 #是否可以冲刺
 func can_dash() -> bool:
@@ -239,7 +237,6 @@ func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:
 		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
 			flip()
-	
 		
 func flip() -> void:
 	_sprite.scale.x *= -1
@@ -248,7 +245,6 @@ func flip() -> void:
 	collision.position.x *= -1
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
-	weapon_sprite.scale.x *= -1
 	skills.scale.x *= -1
 	
 func face(inverse:bool = false) -> void:
@@ -258,11 +254,14 @@ func face(inverse:bool = false) -> void:
 	if flag:flip()
 	
 func catchup(start_distance:float, end_distance:float) -> void:
-	var catchup_range_width:float = end_distance - start_distance
+	catch_shape_cast.enabled = true
+	catch_shape_cast.visible = true
 	catch_shape_cast.position = center.position + facing_direction * Vector2(end_distance * 0.5, 0)
 	catch_shape_cast.shape.size = Vector2(end_distance, 60)
 	catch_shape_cast.force_shapecast_update()
 	if not catch_shape_cast.is_colliding():
+		catch_shape_cast.enabled = false
+		catch_shape_cast.visible = false
 		return
 	var num2:float = INF
 	var collider2D:Character = null
@@ -273,6 +272,8 @@ func catchup(start_distance:float, end_distance:float) -> void:
 			num2 = num3
 			collider2D = collider
 	if not collider2D:
+		catch_shape_cast.enabled = false
+		catch_shape_cast.visible = false
 		return
 	var vec2:Vector2 = collider2D.center.global_position + \
 					   Vector2(-facing_direction * 10, 0)
@@ -297,16 +298,70 @@ func catchup(start_distance:float, end_distance:float) -> void:
 		elif vec3.y < 0	and vec3.y > -4.0: vec3.y = 0
 	
 	movement.set_position(global_position + vec3)
-	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3;		
-
-#override
-func _on_take_damaged(_hit_box:HitBox) -> void:
-	pass
-	#var target = _hit_box.owner
-	#var knock_direction = 1 if target.global_position.x < global_position.x else -1
-	#_knockback(Vector2(knock_back_power.x * knock_direction, -knock_back_power.y), knock_back_duration)
-	#vfx.play_on_damage_vfx()
+	catch_shape_cast.enabled = false
+	catch_shape_cast.visible = false
+	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3; #TODO
 	
+func deal_hit(hit:Hit, target:Node2D) -> Enums.HitResult:
+	#print_debug(hit, target)
+	#if (LevelManager.DBG_OverrideDamage > 0) #TODO
+	#{
+		#hit.damage = LevelManager.DBG_OverrideDamage;
+	#}
+	
+	var hit_result:Enums.HitResult = super(hit, target)
+	if hit_result != Enums.HitResult.Success: return hit_result
+	#print_debug("last_hit_dealt_timer:",last_hit_dealt_timer)
+	var num:bool = (last_hit_dealt_timer < 1)
+	var flag:bool = (last_hit_dealt_timer < 4)
+	if not num and (not hit.is_projectile and hit.damage >= 2):
+		TimeManager.freeze_ticks((clampf(hit.damage, 5.0, 20.0) + 5.0) * 0.1)
+		last_hit_dealt_timer = 0
+	##TODO TODO 
+	if hit.damage >= 3:
+		if hit.damage < 7:
+			pass
+			#_screenShakeOnHitLow.Play();
+		else:
+			pass
+			#_screenShakeOnHitMedium.Play()
+	return hit_result
+	#
+
+	#if (!hit.IsProjectile || !hit.GetComponent<ProjectileReflectableMod>())
+	#{
+		#int num2 = (hit.isSpell ? 6 : 3);
+		#num2 += (int)((float)hit.damage * 4.68f * (UsePrologueSword ? 1.05f : 1f) * ((!hit.isSpell) ? 1f : (ArtifactInventory.IsActive<ArtifactManaOnSkill>() ? 1.11f : 0.33f)));
+		#if (ArtifactInventory.IsActive<ArtifactManaGainIncrease>())
+		#{
+			#num2 *= 2;
+		#}
+		#if (flag)
+		#{
+			#num2 = Mathf.RoundToInt((float)num2 * (hit.isSpell ? 0.22f : 0.33f));
+		#}
+		#if (!hit.isSpell && ArtifactInventory.IsActive<ArtifactRampingSpellDamage>())
+		#{
+			#num2 /= 2;
+		#}
+		#_rage.Restore(num2);
+	#}
+	#int damage = hit.damage;
+	#if (damage >= 3)
+	#{
+		#if (damage < 7)
+		#{
+			#_screenShakeOnHitLow.Play();
+		#}
+		#else
+		#{
+			#_screenShakeOnHitMedium.Play();
+		#}
+	#}
+	#EventCenter.Invoke(new PlayerDealtDamageEvent(hit.damage, target.CountAsCharacter, hit));
+	#return hitResult;
+#}		
+
 # =========================================================
 # 信号回调
 # =========================================================
@@ -314,50 +369,3 @@ func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
 		flip()	
-
-#攻击到目标的回调函数
-func _on_hit(_hurtbox: HurtBox) -> void:
-	super(_hurtbox)
-	#print("player_on_hit:", _hurtbox)
-	# 命中反馈
-	# 比如 hitstop、音效
-	pass
-	
-func _on_counter(_hurtbox: HurtBox) -> void:
-
-	
-	#缓动  TODO
-	#var tween = create_tween()
-	#var _default_scale := 1.0
-	#var duration: float = 1
-	#var target_scale: float = 0.3
-	#var ease_time: float = 0.1
-	#tween.tween_method(_set_time_scale, Engine.time_scale, target_scale, ease_time)
-	#tween.tween_interval(duration)
-	#tween.tween_method(_set_time_scale, target_scale, _default_scale, ease_time)
-	
-	if state_machine.current_state.name == "CounterAttackState":
-		state_machine.current_state.counter_successed = true
-
-func _set_time_scale(v: float):
-	Engine.time_scale = v		
-	
-#被攻击到，伤害还未生效
-func _on_hurt(_info: DamageInfo) -> void:
-	#逻辑决策受伤逻辑
-	super(_info)
-
-#伤害已经生效
-func _on_damaged(_info: DamageInfo) -> void:
-	#视觉/音效反馈
-	super(_info)
-
-func _on_stunned(_counter_box: CounterBox) -> void:
-	pass
-
-func _on_died(_info: DamageInfo) -> void:
-	pass
-	
-
-	
-	

@@ -13,11 +13,13 @@ var is_user_enabled:bool = true
 
 var action_data:ActionTaskData
 
-func set_data(_data:ActionTaskData) -> void:
+var is_debug:bool = false
+
+func set_data(_agent:Character, _data:ActionTaskData) -> void:
+	agent = _agent
 	action_data = _data
 
-func execute(_agent:Character) -> Enums.Status:
-	agent = _agent
+func execute() -> Enums.Status:	
 	if not is_user_enabled:
 		return Enums.Status.Optional
 	if is_paused:
@@ -60,12 +62,17 @@ func pause() -> void:
 		on_pause()
 
 func on_execute() -> void:
-	print(action_data.action_class)	
+	if is_debug :print(action_data.action_class, ":on_execute()")
+	pass	
 func on_update() -> void:
+	if is_debug :print(action_data.action_class, ":on_update()")
 	pass
 func on_stop() -> void:
+	if is_debug and action_data:print(action_data.action_class, ":on_stop()")
 	pass
 func on_pause() ->void:
+	if is_debug :print(action_data.action_class, ":on_pause()")
 	pass
 func on_resume() ->void:
+	if is_debug :print(action_data.action_class, ":on_resume()")
 	pass

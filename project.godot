@@ -24,12 +24,12 @@ Transition="*uid://dep7ws0l3y2vf"
 SkillSystem="*uid://im3xmqc03mjp"
 DialogueUI="*uid://yvocm5itb0r8"
 PauseMenu="*uid://r1ej78ck1yak"
+TimeManager="*uid://crdhnhgc02ipw"
 
 [display]
 
 window/size/viewport_width=384
 window/size/viewport_height=216
-window/size/mode=4
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/energy_saving/keep_screen_on=false
@@ -134,6 +134,7 @@ Dialog={
 2d_physics/layer_6="EnemyHitBox"
 2d_physics/layer_7="EnemyHurtBox"
 2d_physics/layer_8="ClimbArea"
+2d_physics/layer_9="Projectile"
 2d_physics/stretch/scale_mode="integer"
 
 [physics]

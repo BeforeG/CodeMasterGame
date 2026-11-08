@@ -15,10 +15,6 @@
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement.gd" id="14_8bge3"]
 [ext_resource type="Script" uid="uid://3sigdik8ee40" path="res://03_scenes/enemy/states/060_enemy_stunned_state.gd" id="14_w878k"]
 [ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://02_core/component/health/health_component.tscn" id="15_20lkf"]
-[ext_resource type="Script" uid="uid://c0em8q14vmc5w" path="res://02_core/combat/hittable.gd" id="15_d1d7u"]
-[ext_resource type="PackedScene" uid="uid://qst4fixmjmwj" path="res://02_core/component/hitbox/hit_box_component.tscn" id="16_lj6h1"]
-[ext_resource type="PackedScene" uid="uid://dgn3mb78rct8s" path="res://02_core/component/hurtbox/hurt_box_component.tscn" id="17_ae668"]
-[ext_resource type="Script" uid="uid://bkrkn0yvsrpjy" path="res://02_core/base_vfx.gd" id="18_hwx6q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 8.0
@@ -286,46 +282,34 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HurtBoxComponent:monitoring")
+tracks/0/path = NodePath("Sprite2D:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/path = NodePath("Sprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
+"update": 1,
+"values": [0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/path = NodePath("Sprite2D:hframes")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:hframes")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -531,13 +515,6 @@ _data = {
 &"SpinEnd": SubResource("Animation_d1d7u")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4bu10"]
-radius = 33.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4y6t"]
-radius = 13.0
-height = 48.0
-
 [node name="FallenAxe" type="CharacterBody2D" unique_id=459143825]
 collision_layer = 4
 script = ExtResource("1_qyuup")
@@ -600,33 +577,7 @@ script = ExtResource("14_w878k")
 [node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_8bge3")
 
-[node name="Hittable" type="Node" parent="." unique_id=1487389777]
-script = ExtResource("15_d1d7u")
-
 [node name="HealthComponent" parent="." unique_id=1104693461 instance=ExtResource("15_20lkf")]
-
-[node name="HitBoxComponent" parent="." unique_id=2049188521 instance=ExtResource("16_lj6h1")]
-collision_layer = 32
-collision_mask = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent" unique_id=94143074]
-position = Vector2(46, -33)
-shape = SubResource("CircleShape2D_4bu10")
-
-[node name="HurtBoxComponent" parent="." unique_id=245693059 instance=ExtResource("17_ae668")]
-visible = false
-position = Vector2(10, 0)
-collision_layer = 64
-collision_mask = 8
-monitoring = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=586226368]
-position = Vector2(-10, -24)
-shape = SubResource("CapsuleShape2D_g4y6t")
-debug_color = Color(0.9916528, 0, 0.26881176, 0.41960785)
-
-[node name="VFX" type="Node" parent="." unique_id=19971115]
-script = ExtResource("18_hwx6q")
 
 [node name="Label" type="Label" parent="." unique_id=335491409]
 visible = false

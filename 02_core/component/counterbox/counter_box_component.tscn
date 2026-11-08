@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bkv58tscq6u35"]
-
-[ext_resource type="Script" uid="uid://bs657q6s3ke8s" path="res://02_core/component/counterbox/counter_box.gd" id="1_heggb"]
-
-[node name="CounterComponent" type="Area2D" unique_id=436504902]
-script = ExtResource("1_heggb")
