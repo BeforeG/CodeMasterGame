@@ -10,7 +10,7 @@ enum SkillType {Attack, Spell}
 #ActionList中任务是顺序还是并行
 enum ActionsExecutionMode {Sequence, Parallel}
 
-##ActionTask中的任务状态	
+## ActionTask中的任务状态	
 enum Status {
 	Failure,   #失败
 	Success,   #成功
@@ -20,7 +20,7 @@ enum Status {
 	Optional   #可选
 }
 
-##攻击类型
+## 攻击类型
 enum HitType {
 	Once = 0,                  #单帧检测
 	Continuous = 1,            #持续检测
@@ -28,7 +28,7 @@ enum HitType {
 	ManualEnd = 3              #手动关闭
 }
 
-##击中结果        
+## 击中结果        
 #Success 成功, Parried 被格挡, Blocked 格挡, PerfectBlocked 完美格挡, Ignored 忽略            
 enum HitResult {
 	Success = 0,
@@ -37,7 +37,7 @@ enum HitResult {
 	PerfectBlocked = 3,
 	Ignored = 4
 }
-##阵营
+## 阵营
 enum Faction {
 	Player = 0,
 	Enemy = 1,
@@ -46,14 +46,15 @@ enum Faction {
 	Destructibles = 4,
 	CrystalBeacon = 5
 }
-##伤害来源
+## 伤害来源
 enum HitSourceType {
 	Default = 0,        # 默认（普通伤害来源）
-	BypassBlock = 1,    # 无视格挡/穿透格挡
+	## 无视格挡/穿透格挡
+	BypassBlock = 1,    
 	Hazard = 4          # 环境伤害（陷阱、地刺、熔岩这类 hazard 伤害源）
 }
 
-##击退类型
+## 击退类型
 enum KnockbackType {
 	Default = 0,        #默认击退
 	Light = 1,          #轻击退

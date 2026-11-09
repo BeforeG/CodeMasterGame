@@ -3017,5 +3017,4 @@ scale = Vector2(-1, 1)
 position = Vector2(5037, 73)
 
 [node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("63_mjdsn")]
-position = Vector2(4445, 26)
-max_hp = 100
+position = Vector2(4359, 41)

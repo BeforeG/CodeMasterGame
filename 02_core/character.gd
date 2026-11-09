@@ -2,28 +2,41 @@
 extends CharacterBody2D
 class_name Character
 
-#角色参数
+# 角色参数
 @export var max_hp:int = 100
 
-#节点初始化
-#精灵图
+# 节点初始化
+# 精灵图
 @warning_ignore("unused_private_class_variable")
 @onready var _sprite:Node2D = $Sprite2D
-#动画
+# 动画
 @onready var _animation_tree:AnimationTree = $AnimationTree
 @onready var _animation_state_machine:AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/playback")
-#状态机
+# 状态机
 @onready var state_machine: StateMachine = $StateMachine
-#运动组件
+# 运动组件
 var movement:Movement
-#生命组件
+# 生命组件
 var health:Health
-# 中心点
-var center:Marker2D
 
+var faction:Enums.Faction = Enums.Faction.Enemy
+
+var center:Marker2D                     # 中心点
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1            # 朝向
 var direction: float = 0                # 水平方向向量
+
+var is_dead:bool = false                # 角色是否死亡
+var immune:bool  = false                # 角色免疫
+var in_grace_period:bool = false        # 是否处于被命中的保护时间
+var grace_period:float = 0.1            # 保护时间
+var grace_duration_timer:float = 0      # 保护时间Timer
+var is_phasing:bool = false             # 处于灵体状态
+
+var hit_by_hazard_timer:float = 0       #被陷阱伤害计时器
+
+var _last_hit_received:Hit              #最近一次受击
+var stun_duration:float = 1.2           #眩晕事件
 
 @onready var label: Label = $Label
 func _process(_delta: float) -> void:
@@ -53,6 +66,7 @@ func _init_components():
 		#health.died.connect(_on_died)
 		
 func _physics_process(delta: float) -> void:
+	_update_timer(delta)
 	#处理状态机当前状态
 	state_machine.physics_update(delta)
 	#由组件计算当前应该拥有的速度
@@ -62,88 +76,250 @@ func _physics_process(delta: float) -> void:
 	#应用最终移动
 	move_and_slide()
 	
+func _update_timer(delta) -> void:
+	#1、更新保护时间计时器
+	if grace_duration_timer > 0:
+		grace_duration_timer -= delta
+	else:
+		stop_grace_period()
+	
 ## 播放动画	
 func play_animation(anim_name: StringName = &"") -> void:
 	#if current_animation != anim_name:
 		#current_animation = anim_name
 	_animation_state_machine.travel(anim_name)
 	
+	
+func stun(override_duration:float) -> void:
+	pass #TODO
+	
+func start_grace_period(override_duration:float) -> void:
+	var num:float = override_duration if override_duration > 0 else grace_period
+	if num > grace_duration_timer:
+		grace_duration_timer = num
+		in_grace_period = true
+
+func stop_grace_period() -> void:
+	grace_duration_timer = 0
+	in_grace_period = false
+
 ## 受击	
 func receive_hit(hit:Hit) -> Enums.HitResult:	
 	print_debug(hit)
-	return Enums.HitResult.Success
-	
-#public virtual HitResult ReceiveHit(Hit hit)
-#{
-	#if (IsDead)
-	#{
-		#return HitResult.Ignored;
-	#}
-	#if (immune)
-	#{
-		#return HitResult.Ignored;
-	#}
-	#_lastHitReceived = hit;
+	if is_dead or immune: return Enums.HitResult.Ignored
+	_last_hit_received = hit
 	#if (_resetLastHitReceivedCor != null)
 	#{
 		#StopCoroutine(_resetLastHitReceivedCor);
 	#}
 	#_resetLastHitReceivedCor = StartCoroutine(ResetLastHitReceived());
-	#if (hit.stunType == StunType.Heavy && this is Fjor && (!ArtifactInventory.IsActive<ArtifactStunImmune>() || !((ArtifactShieldOnce)ArtifactInventory.GetArtifactByID("ShieldOnce")).IsReady))
+	if hit.stun_type == Enums.StunType.Heavy and self is Player :
+		stun(stun_duration * 1.8)
+	if (in_grace_period && not hit.bypass_grace_period) or is_phasing:
+		if hit.hit_source_type == Enums.HitSourceType.Default or \
+		   hit.hit_source_type == Enums.HitSourceType.BypassBlock:
+			return Enums.HitResult.Ignored
+	if (not hit.is_projectile or self is not Player) \
+		and hit.hit_source_type == Enums.HitSourceType.Default \
+		and hit.source:
+		start_grace_period(grace_period / 3.0)
+		return Enums.HitResult.Parried
+	if hit.hit_source_type == Enums.HitSourceType.Hazard:
+		if hit_by_hazard_timer > 0:
+			return Enums.HitResult.Ignored
+		hit_by_hazard_timer = 0.2
+	var dmg_added:float = 0
+	if hit.spear_hit:
+		pass
+	if hit.is_blink:
+		pass
+	take_damage(hit, dmg_added)
+	return Enums.HitResult.Success
+
+func take_damage(hit:Hit, dmg_added:int = 0) -> void:
+	var num:int = hit.damage + dmg_added
+	if self is not Player and hit.faction == Enums.Faction.Hazards and hit.damage < 4:
+		num *= 10
+	????	
+#protected void TakeDamage(Hit hit, int dmgAdded = 0)
+#{
+	#int num = hit.damage + dmgAdded;
+	#if (!(this is Fjor) && hit.Faction == Faction.Hazards && hit.damage < 4)
 	#{
-		#Stun(stunDuration * 1.8f);
+		#num *= 10;
 	#}
-	#if (inGracePeriod && !hit.bypassGracePeriod)
+	#Faction faction;
+	#if (!(this is Fjor) && !(hit.Dealer is Fjor))
 	#{
-		#HitSourceType type = hit.type;
-		#if (type == HitSourceType.Default || type == HitSourceType.BypassBlock)
+		#faction = hit.Faction;
+		#if (faction == Faction.Enemy || faction == Faction.Neutral)
 		#{
-			#return HitResult.Ignored;
+			#num *= 6;
 		#}
 	#}
-	#if (IsPhasing)
+	#if (!(this is Fjor))
 	#{
-		#HitSourceType type = hit.type;
-		#if (type == HitSourceType.Default || type == HitSourceType.BypassBlock)
+		#float num2 = 1f;
+		#if (hit.isSpell)
 		#{
-			#return HitResult.Ignored;
+			#if (ArtifactInventory.IsActive<ArtifactStunOnce>() && !PlayerProfile.Current.skillSlots.Contains("Heal"))
+			#{
+				#num2 += 0.2f;
+			#}
+			#if (ArtifactInventory.IsActive<ArtifactRampingSpellDamage>())
+			#{
+				#num2 += ArtifactRampingSpellDamage.increase;
+			#}
+			#if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.IncreaseDamageSpells))
+			#{
+				#num2 += 0.501f;
+			#}
+		#}
+		#else if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.IncreaseDamageAttacks))
+		#{
+			#num2 += 0.501f;
+		#}
+		#if (num2 > 1f)
+		#{
+			#num = Mathf.RoundToInt((float)num * num2);
 		#}
 	#}
-	#if ((!hit.IsProjectile || !(this is Fjor)) && hit.type == HitSourceType.Default && (bool)hit.Source.GetComponent<Combatant>() && _anticipatingParry && (!parryOnlyIfFacingTarget || Flippable.IsFacingTransform(hit.SourceCenter)))
+	#if (this is Fjor && ArtifactInventory.IsActive<ArtifactFuryGainTradeoff>() && num != 0)
 	#{
-		#StartGracePeriod(gracePeriod / 3f);
-		#return HitResult.Parried;
+		#num++;
 	#}
-	#if (hit.type == HitSourceType.Hazard)
+	#if (!Stunned)
 	#{
-		#if (Time.time - _lastTimeHitByHazard <= 0.2f)
+		#num = Mathf.RoundToInt((float)num * damageTakenMultiUnstunned);
+	#}
+	#if (!(this is Fjor))
+	#{
+		#if (hit.isSpell)
 		#{
-			#return HitResult.Ignored;
+			#if (ArtifactInventory.IsActive<ArtifactManaOnSkill>())
+			#{
+				#num = Mathf.RoundToInt((float)num * 0.801f);
+			#}
 		#}
-		#_lastTimeHitByHazard = Time.time;
+		#else
+		#{
+			#if (ArtifactInventory.IsActive<ArtifactManaRegen>() && LevelManager.ActiveSceneID != "prologuedream" && num > 3)
+			#{
+				#num = ((num > 8) ? Mathf.RoundToInt((float)num * 0.8f) : (num - 1));
+			#}
+			#if ((Stunned || AtDeathsDoor) && ArtifactInventory.IsActive<ArtifactDamageVsLowLife>() && num > 2)
+			#{
+				#num = ((num > 5) ? Mathf.RoundToInt((float)num * 1.201f) : (num + 1));
+			#}
+		#}
 	#}
-	#int num = 0;
-	#if (hit.SpearHit)
+	#int num3 = num;
+	#if (this is Fjor)
 	#{
-		#num += Mathf.RoundToInt(Mathf.Lerp(0f, (float)SystemRandom.Range(1, 3) + (float)hit.damage * 0.2f, SqrDistanceToPlayer / 6900f));
+		#num3 = Mathf.Max(0, num - Ward.CurrentValue);
+		#Ward.Reduce(num);
 	#}
-	#if (this is Fjor && hit.type != HitSourceType.Hazard && ArtifactInventory.IsActive<ArtifactShieldOnce>())
+	#else if ((bool)Ward && (int)Ward > 0)
+	#{
+		#float num4 = num;
+		#if (hit.isSpell)
+		#{
+			#num4 *= 0.66f;
+		#}
+		#else if (hit.IsProjectile)
+		#{
+			#num4 = ((!(hit.Source == base.transform)) ? (num4 * 0.75f) : (num4 * 0.33f));
+		#}
+		#int num5 = Mathf.FloorToInt(num4);
+		#if (num5 == 0)
+		#{
+			#num5 = 1;
+		#}
+		#num3 = Mathf.Max(0, num5 - Ward.CurrentValue);
+		#Ward.Reduce(num5);
+		#DivinumDebug.SpawnFallingText(Center.position.PlusY(55f), num5.ToString(), hit.knockback * 0.1f);
+	#}
+	#bool atDeathsDoor = AtDeathsDoor;
+	#if (this is Fjor && hit.type == HitSourceType.Hazard && ArtifactInventory.IsActive<ArtifactShieldOnce>())
 	#{
 		#ArtifactShieldOnce artifactShieldOnce = (ArtifactShieldOnce)ArtifactInventory.GetArtifactByID("ShieldOnce");
 		#if (artifactShieldOnce.IsReady)
 		#{
 			#artifactShieldOnce.Trigger();
 			#StartGracePeriod(gracePeriod / 2f);
-			#return HitResult.Blocked;
+		#}
+		#else
+		#{
+			#Health.Reduce(num3);
 		#}
 	#}
-	#if (hit.isBlink)
+	#else
 	#{
-		#num += _hitsTakenFromBlink * 2;
-		#_hitsTakenFromBlink++;
+		#Health.Reduce(num3);
 	#}
-	#TakeDamage(hit, num);
-	#return HitResult.Success;
+	#DivinumDebug.SpawnFallingText(Center.position.PlusY(35f), num3.ToString(), hit.knockback * 0.1f);
+	#if (Health.CurrentValue <= 0)
+	#{
+		#Die(hit);
+		#if (IsDead)
+		#{
+			#if (Mathf.Abs(hit.knockback.x) > 40f || hit.knockback.y > 40f || hit.knockback.y < 40f)
+			#{
+				#_flippable.Face(-hit.XDirection);
+			#}
+			#ReceiveKnockbackFrom(hit, num3);
+			#return;
+		#}
+	#}
+	#if (!atDeathsDoor && AtDeathsDoor)
+	#{
+		#if ((bool)deathsDoorIndicator)
+		#{
+			#deathsDoorIndicator.SetActive(value: true);
+		#}
+	#}
+	#else if (atDeathsDoor && !AtDeathsDoor && (bool)deathsDoorIndicator)
+	#{
+		#deathsDoorIndicator.SetActive(value: false);
+	#}
+	#if (hit != LevelManager.PoisonHit)
+	#{
+		#ReceivePoiseDamage((hit.type == HitSourceType.Hazard) ? ((int)(100f * hit.poiseDamageMultiplier)) : ((int)((float)num3 * hit.poiseDamageMultiplier)));
+		#if (Stunned && (Mathf.Abs(hit.knockback.x) > 40f || hit.knockback.y > 40f || hit.knockback.y < 40f))
+		#{
+			#_flippable.Face(-hit.XDirection);
+		#}
+		#ReceiveKnockbackFrom(hit, (hit.type == HitSourceType.Hazard) ? 1 : num3);
+	#}
+	#faction = this.faction;
+	#if ((faction == Faction.Enemy || faction == Faction.Neutral) && !Target && !isBoss && (bool)hit.Source)
+	#{
+		#GameObject gameObject = hit.Source.gameObject;
+		#if (gameObject.CompareTag("Player") && ScreenUtility.ScreenRectWorldSpace.Contains(gameObject.transform.position))
+		#{
+			#Target = gameObject;
+		#}
+		#else if ((bool)gameObject.GetComponent<Combatant>())
+		#{
+			#Target = gameObject;
+		#}
+	#}
+	#onHitReceived.Invoke(hit);
+	#float num6 = ((hit.type == HitSourceType.BypassBlock) ? (gracePeriod / 2f) : gracePeriod);
+	#num6 *= hit.gracePeriodMulti;
+	#if (num3 > 0)
+	#{
+		#onDamageReceived.Invoke();
+		#onDamageReceivedAmount?.Invoke(num3);
+		#if (!hit.doesntCauseGracePeriod)
+		#{
+			#StartGracePeriod(num6);
+		#}
+	#}
+	#else if (!hit.doesntCauseGracePeriod)
+	#{
+		#StartGracePeriod(num6 / 2.4f);
+	#}
 #}
 
 ## 攻击	

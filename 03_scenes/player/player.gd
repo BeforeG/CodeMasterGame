@@ -42,8 +42,6 @@ var climb_area:ClimbArea = null                 #当前可攀爬区域
 var has_weapon:bool = true                      #是否持有武器
 var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
-var faction:Enums.Faction = Enums.Faction.Player
-
 @onready var collision:CollisionShape2D = %CollisionShape2D
 
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
@@ -77,6 +75,7 @@ const Skill_Data_List:Array[SkillData] = [
 
 func _ready() -> void:
 	center = %Center
+	faction = Enums.Faction.Player
 	EventBus.dialog_start.connect(on_dialog_start)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
@@ -103,7 +102,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# 更新player特有的计数器
-	_update_timer(delta)
+	#_update_timer(delta)
 	super(delta)
 
 func restore() -> void:
@@ -131,6 +130,7 @@ func restore() -> void:
 	play_animation(&"Ground")
 	
 func _update_timer(delta: float) -> void:
+	super(delta)
 	# 1. 更新土狼计时器
 	if is_on_floor():
 		coyote_timer = coyote_time

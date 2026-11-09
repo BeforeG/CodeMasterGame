@@ -23,8 +23,6 @@ var target_name:StringName = &"Player"    #用来判断目标实体对象
 @export var stunned_velocity:Vector2 = Vector2(50,300) #击晕速度向量
 var can_be_stunned:bool = false   #可以被击晕
 
-var faction:Enums.Faction = Enums.Faction.Enemy
-
 const ATTACK_DATA_LIST := [
 	preload("uid://bt3cds2ixxm3e"),#ATTACK_1
 	preload("uid://f5wlrmrqwf81"), #ATTACK_2
@@ -33,6 +31,7 @@ const ATTACK_DATA_LIST := [
 
 func _ready() -> void:
 	super()
+	faction = Enums.Faction.Enemy
 	center = %Center
 	direction = 1 if randi() % 10 > 5 else -1
 	
