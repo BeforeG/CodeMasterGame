@@ -45,6 +45,7 @@ enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
 folder_colors={
 "res://02_core/": "red",
 "res://03_scenes/": "green",
+"res://03_scenes/levels/level_01/": "orange",
 "res://03_scenes/player/": "purple",
 "res://04_shader/": "yellow",
 "res://addons/": "gray",
