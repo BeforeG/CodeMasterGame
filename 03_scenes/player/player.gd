@@ -88,8 +88,10 @@ func _ready() -> void:
 	for skill_data in  Skill_Data_List:
 		var skill_node2d:Node2D = Global.Skill.instantiate()
 		skill_node2d.name = skill_data.id
+		
 		var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
 		area_of_effect.set_data(skill_data.area_of_effect_data)
+		area_of_effect.hit.set_data(skill_data.hit_data)
 		area_of_effect.set_hit_dealer(self)
 		skills.add_child(skill_node2d)
 		
@@ -169,23 +171,13 @@ func stick_to_nearby_wall() -> void:
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
-#检测是否朝向node2D
-func is_facing_node2D(node_2d:Node2D) -> bool:
-	return is_facing_point(node_2d.global_position)
 #检测是否朝向墙	
 func is_facing_wall() -> bool:
 	if nearby_wall_position == Vector2.INF: 
 		return false
 	else:	
 		return is_facing_point(nearby_wall_position)
-#检测是否朝向一个坐标点
-func is_facing_point(point:Vector2) -> bool:
-	if global_position.x < point.x and facing_direction > 0 \
-	   or global_position.x > point.x and facing_direction < 0:
-		return true
-	return false
 	
-
 #可以跳跃	
 func can_jump() -> bool:
 	return is_on_floor() or coyote_timer > 0

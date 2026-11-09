@@ -18,9 +18,9 @@ class_name Character
 var movement:Movement
 
 # 属性组件
-# 护盾属性
+## 护盾属性组件
 var ward:Ward
-# 生命属性
+## 生命属性组件
 var health:Health
 
 var faction:Enums.Faction = Enums.Faction.Enemy
@@ -29,25 +29,53 @@ var center:Marker2D                     # 中心点
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1            # 朝向
 var direction: float = 0                # 水平方向向量
+## 角色是否死亡
+var is_dead:bool = false                
+## 角色免疫
+var immune:bool  = false
+## 角色被击晕                
+var stunned:bool = false                
+## 未被击晕时的伤害倍数
+var damage_taken_multi_unstunned:float = 1.0 
+## 是否处于被命中的保护时间
+var in_grace_period:bool = false        
+## 保护时间
+var grace_period:float = 0.1            
+# 保护时间Timer
+var grace_duration_timer:float = 0      
+## 处于灵体状态
+var is_phasing:bool = false   
 
-var is_dead:bool = false                # 角色是否死亡
-var immune:bool  = false                # 角色免疫
-var stunned:bool = false                # 角色被击晕
-var damage_taken_multi_unstunned:float = 1.0 #未被击晕时的伤害倍数
-var in_grace_period:bool = false        # 是否处于被命中的保护时间
-var grace_period:float = 0.1            # 保护时间
-var grace_duration_timer:float = 0      # 保护时间Timer
-var is_phasing:bool = false             # 处于灵体状态
+## 仅朝向目标时才可弹反 
+var _parry_only_if_facing_target:bool = true  
+## 格挡伤害
+var parry_hit:Hit 
+## 是否处于预格挡  
+var _anticipating_parry:bool = false 
+## 预格挡计数器
+var _parry_generation:int = 0  
 
-var hit_by_hazard_timer:float = 0       #被陷阱伤害计时器
+var _last_time_hit_by_hazard:float = 0       #最近一次被陷阱伤害时间 毫秒
 
-var _last_hit_received:Hit              #最近一次受击
+var _last_hit_received:Hit = null           #最近一次受击
+var last_hit_received_timer:float = 0   #最近一次受击清理计时器
 var stun_duration:float = 1.2           #眩晕时间
-
+# 被blink攻击次数
+var _hits_taken_from_blink:int = 0
 var at_deaths_door:bool:
 	get:
-		return health.percentage_full < 0.333
+		if health:
+			return health.percentage_full < 0.333
+		else:
+			return false
 var deaths_door_indicator:Object
+
+var sqr_distance_to_player:float = 0:
+	get:
+		var player = get_tree().get_first_node_in_group("Player")
+		if player:
+			return (player.global_position - global_position).length_squared()
+		return 0
 
 var target:Node2D = null
 var is_boss:bool = false
@@ -56,15 +84,28 @@ func _ready() -> void:
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)
-	movement = get_node_or_null("Movement")
-
 	_init_components()
 		
 ## 初始化组件	
 func _init_components():
 	# 运动组件
+	movement = get_node_or_null("Movement")
 	if movement:	
 		movement.setup(self) # 注入宿主节点
+		
+	if not ward:
+		ward = Ward.new()
+		ward.name = &"Ward"
+		ward.max_value = 0
+		ward.start()
+		add_child(ward)
+		
+	if not health:
+		health = Health.new()
+		health.name = &"Health"
+		health.max_value = 100
+		health.start()
+		add_child(health)
 		
 func _physics_process(delta: float) -> void:
 	_update_timer(delta)
@@ -84,11 +125,50 @@ func _update_timer(delta) -> void:
 	else:
 		stop_grace_period()
 	
+	#2、受击清理计时器
+	if last_hit_received_timer > 0:
+		last_hit_received_timer -= delta
+	else:
+		last_hit_received_timer = 0
+		_last_hit_received = null
+		
 ## 播放动画	
 func play_animation(anim_name: StringName = &"") -> void:
 	#if current_animation != anim_name:
 		#current_animation = anim_name
 	_animation_state_machine.travel(anim_name)
+
+
+#region	格挡相关函数
+## 开启快速预格挡	
+func anticipate_parry_quick(hit_override:Hit = null) -> void:
+	if hit_override:
+		parry_hit = hit_override	
+	_anticipating_parry = true
+	_parry_generation += 1
+	var gen:int = _parry_generation
+	_reset_parry_anticipation(gen)
+	
+func _reset_parry_anticipation(gen:int) -> void:
+	# 等2帧
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(self) or not is_inside_tree():
+		return
+	if gen != _parry_generation:
+		return   #被新的预判覆盖了
+
+	_anticipating_parry = false 
+
+## 开启预格挡
+func anticipate_parry_continious_begin() -> void:
+	_anticipating_parry = true
+	_parry_generation += 1
+
+## 关闭预格挡
+func anticipate_parry_continious_end() -> void:
+	_anticipating_parry = false
+#endregion
 	
 #region	受击相关函数
 ## 被击晕	
@@ -109,34 +189,51 @@ func stop_grace_period() -> void:
 
 ## 受击的主体函数，根据攻击Hit和自身状态来判断此次受击是否生效
 func receive_hit(hit:Hit) -> Enums.HitResult:	
-	print_debug(self, "<=",hit)
-	if is_dead or immune: return Enums.HitResult.Ignored
+	if is_dead or immune: 
+		return Enums.HitResult.Ignored
+		
 	_last_hit_received = hit
-	#if (_resetLastHitReceivedCor != null)
-	#{
-		#StopCoroutine(_resetLastHitReceivedCor);
-	#}
-	#_resetLastHitReceivedCor = StartCoroutine(ResetLastHitReceived());
-	if hit.stun_type == Enums.StunType.Heavy and self is Player :
+	last_hit_received_timer = 0.1 #计时器归0时会自动清理_last_hit_received = null
+
+	if hit.stun_type == Enums.StunType.Heavy and self is Player \
+	and (not ArtifactInventory.is_active("ArtifactStunImmune") \
+		 or not ArtifactInventory.get_artifact_by_id("ShieldOnce").is_ready):
 		stun(stun_duration * 1.8)
+		
 	if (in_grace_period && not hit.bypass_grace_period) or is_phasing:
 		if hit.hit_source_type == Enums.HitSourceType.Default or \
 		   hit.hit_source_type == Enums.HitSourceType.BypassBlock:
 			return Enums.HitResult.Ignored
+			
 	if (not hit.is_projectile or self is not Player) \
 		and hit.hit_source_type == Enums.HitSourceType.Default \
-		and hit.source:
+		and hit.source \
+		and _anticipating_parry \
+		and (not _parry_only_if_facing_target or is_facing_node2D(hit.source_center)):
 		start_grace_period(grace_period / 3.0)
 		return Enums.HitResult.Parried
+		
 	if hit.hit_source_type == Enums.HitSourceType.Hazard:
-		if hit_by_hazard_timer > 0:
+		if Time.get_ticks_msec() - _last_time_hit_by_hazard <= 200:
 			return Enums.HitResult.Ignored
-		hit_by_hazard_timer = 0.2
+		_last_time_hit_by_hazard = Time.get_ticks_msec()
+	
+	if self is Player and hit.hit_source_type != Enums.HitSourceType.Hazard \
+	and ArtifactInventory.is_active("ArtifactShieldOnce"):
+		var artifact_shield_once:ArtifactShieldOnce = ArtifactInventory.get_artifact_by_id("ShieldOnce")
+		if artifact_shield_once.is_ready:
+			artifact_shield_once.trigger()
+			start_grace_period(grace_period * 0.5)
+			return Enums.HitResult.Blocked
+		
+	#计算附加害
 	var dmg_added:int = 0
 	if hit.spear_hit:
-		pass
+		dmg_added += roundi(lerpf(0.0, randf_range(1.0, 3.0) + float(hit.damage) * 0.2, sqr_distance_to_player / 6900.0))
 	if hit.is_blink:
-		pass
+		dmg_added += _hits_taken_from_blink * 2
+		_hits_taken_from_blink += 1
+
 	take_damage(hit, dmg_added)
 	return Enums.HitResult.Success
 
@@ -267,6 +364,7 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 			start_grace_period(num6)
 	elif not hit.doesnt_cause_grace_period:
 		start_grace_period(num6 / 2.4)
+	print(self.name, ":hit_damage=", hit.damage, " apply_damage=", num3, " health:", health.current_value)
 
 func die(hit:Hit) -> void:
 	pass
@@ -351,7 +449,7 @@ func deal_hit(hit:Hit, target:Node2D) -> Enums.HitResult:
 	hit.dealer = self
 	if hit.source_facing_direction_is_hit_direction:
 		hit.override_hit_direction(facing_direction)
-	var hit_result:Enums.HitResult = hit.apply(self, center, target)
+	var hit_result:Enums.HitResult = hit.apply(target, self, center)
 	match hit_result:
 		Enums.HitResult.Success:
 			#onHitDealt.Invoke(hit);
@@ -400,6 +498,17 @@ func deal_hit(hit:Hit, target:Node2D) -> Enums.HitResult:
 			pass
 	return hit_result
 #endregion	
+
+#检测是否朝向node2D
+func is_facing_node2D(node_2d:Node2D) -> bool:
+	return is_facing_point(node_2d.global_position)
+
+#检测是否朝向一个坐标点
+func is_facing_point(point:Vector2) -> bool:
+	if global_position.x < point.x and facing_direction > 0 \
+	   or global_position.x > point.x and facing_direction < 0:
+		return true
+	return false
 
 ## 设置速度并根据条件设置翻转逻辑
 #func set_character_velocity(_velocity: Vector2, _flip_based_on_velocity:bool = true) -> void:

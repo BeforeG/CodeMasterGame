@@ -89,6 +89,7 @@ func resume_time() -> void:
 
 # ---- 冻结帧 ----
 func freeze_ticks(ticks: float) -> void:
+	#print_debug(ticks)
 	if dbg_time_scale_locked or ticks <= 0.0:
 		return
 	_freeze_time_left += ticks * 0.016  # 沿用原逻辑，1 tick ≈ 16ms

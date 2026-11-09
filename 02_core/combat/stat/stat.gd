@@ -14,9 +14,9 @@ signal restored
 signal become_full                             
 
 ## 初始化是否为满
-@export var start_with_full: bool = true
+var start_with_full: bool = true
 ## 属性最大值
-@export var max_value: int = 100:
+var max_value: int = 100:
 	set(value):
 		var new_max = maxi(1, value) # 最大不能小于1
 		if new_max != max_value:
@@ -100,7 +100,7 @@ func restore_up_to(amount: int) -> void:
 
 
 func _check_restore() -> bool:
-	var parent:Node2D = get_parent().get_parent()
+	var parent:Node2D = get_parent()
 	return parent is not Player or self is not Health or not parent.has_node("/ArtifactLifeRegen")
 
 

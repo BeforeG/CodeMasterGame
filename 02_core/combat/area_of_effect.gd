@@ -64,6 +64,9 @@ func set_data(data:AreaOfEffectData) -> void:
 	collision_layer = 0
 	collision_mask = data.collision_mask
 	
+	if not hit:
+		hit = get_parent().get_node_or_null("Hit")
+		
 	active = false
 	
 ## 设置伤害源
@@ -110,15 +113,12 @@ func begin_overlap_detection() -> void:
 func on_detected(target:Node2D) -> void:
 	if not target or not active: return
 	var hit_result: = Enums.HitResult.Ignored
-
-	if target.has_method("receive_hit") \
-	   and target.faction != faction  \
+	if target.has_method("receive_hit") and target.faction != faction  \
 	   and (target.faction != Enums.Faction.CrystalBeacon or can_hit_beacons) \
 	   and (hit_continuously or _cached_targets.add(target)) \
 	   and (not extra_grace_if_perfect_blocked_recently  \
 		or not target is Player \
 		or not target.last_perfect_block_timer < 1.0):
-		print("on_detected=>",target)
 		if deal_attached_hit_automatically:
 			if hit_dealer:
 				hit_result = hit_dealer.deal_hit(hit, target)
@@ -126,12 +126,13 @@ func on_detected(target:Node2D) -> void:
 				if hit.source:
 					hit_result = hit.apply(target)
 				else:
-					hit_result = hit._apply(target, self, self)
+					hit_result = hit.apply(target, self, self)
 		if hit_result == Enums.HitResult.PerfectBlocked or hit_result == Enums.HitResult.Ignored:
 			on_perfect_blocked_hit.emit()
 		elif not call_on_applied_hit_only_once || not _called_on_applied_hit:
 			on_applied_hit.emit()
 			_called_on_applied_hit = true
+		print("on_detected=>",target.name, " hit_result:",hit_result)
 			
 			
 class HashSet:

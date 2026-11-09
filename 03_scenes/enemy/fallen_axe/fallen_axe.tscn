@@ -575,10 +575,3 @@ script = ExtResource("14_w878k")
 
 [node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_8bge3")
-
-[node name="Label" type="Label" parent="." unique_id=335491409]
-visible = false
-offset_left = -16.0
-offset_top = -91.0
-offset_right = 24.0
-offset_bottom = -68.0

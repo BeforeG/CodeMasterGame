@@ -49,7 +49,7 @@ func _physics_update(delta: float) -> void:
 	else:
 		movement_y = _movement_y_curve.sample(1.0)
 	_vert_multiplier = lerpf(_vert_multiplier, clampf(Input.get_axis(&"Up",&"Down"), 0, 1), delta * 20.0)
-	movement_y += _vert_multiplier * player.wall_slide_speed;
+	movement_y += _vert_multiplier * player.wall_slide_speed
 	player.movement.set_controlled_movement(Vector2(0.0, movement_y))
 	
 	#print(Input.get_axis("Down","Up"),"=",_vert_multiplier,"=",movement_y,"=",player.movement.controlled_movement.y, " 速度：",player.velocity)

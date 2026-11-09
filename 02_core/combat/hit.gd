@@ -14,7 +14,7 @@ var knockback_proximity_multiplier:float = 1.0
 ##击退距离上限, 近距离击退修正的最大计算距离
 var knockback_proximity_max_distance:float = 50.0
 ##击退距离下限
-const  knock_back_proximity_min_distance:float = 25.0
+const knock_back_proximity_min_distance:float = 25.0
 ##伤害类型, 区分普通攻击、法术、投射物等来源 
 var hit_source_type:Enums.HitSourceType
 ##击退类型, 决定击退计算方式	
@@ -61,9 +61,29 @@ var x_direction:int:
 		if target and source_center:
 			return signi(target.center.global_position.x - source_center.global_position.x)
 		return 1
-var  faction:Enums.Faction
+var faction:Enums.Faction
 var dealer:Character
 
+func set_data(data:HitData) -> void:
+	weapon_id = data.weapon_id
+	damage = data.damage
+	poise_damage_multiplier = data.poise_damage_multiplier
+	knockback = data.knockback
+	knockback_proximity_multiplier = data.knockback_proximity_multiplier
+	knockback_proximity_max_distance = data.knockback_proximity_max_distance
+	hit_source_type = data.hit_source_type
+	knockback_type = data.knockback_type
+	stun_type = data.stun_type
+	doesnt_cause_grace_period = data.doesnt_cause_grace_period
+	is_shockwave = data.is_shockwave
+	spear_hit = data.spear_hit
+	source_facing_direction_is_hit_direction = data.source_facing_direction_is_hit_direction
+	grace_period_multi = data.grace_period_multi
+	bypass_grace_period = data.bypass_grace_period
+	is_spell = data.is_spell
+	poisonous = data.poisonous
+	poison_chance = data.poison_chance
+	is_blink = data.is_blink
 
 func override_hit_direction(dir:int) -> void:
 	_do_override_hit_direction = true

@@ -1,6 +1,10 @@
 extends RefCounted
 class_name ActionTask
 
+#########################
+var is_debug:bool = true
+#########################
+
 var agent:Character
 var status:Enums.Status = Enums.Status.Resting
 var time_started:float = 0
@@ -12,8 +16,6 @@ var is_paused:bool = false #是否被暂停
 var is_user_enabled:bool = true
 
 var action_data:ActionTaskData
-
-var is_debug:bool = false
 
 func set_data(_agent:Character, _data:ActionTaskData) -> void:
 	agent = _agent
@@ -39,7 +41,7 @@ func execute() -> Enums.Status:
 		#return Status.Failure;
 	#}
 	#timeStarted = base.ownerSystem.elapsedTime;
-	status = Enums.Status.Running;
+	status = Enums.Status.Running
 	on_execute()
 	if status == Enums.Status.Running:
 		on_update()

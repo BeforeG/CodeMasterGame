@@ -25,7 +25,7 @@ func on_execute() -> void:
 
 func on_update() -> void:
 	if actions.size() == 0:
-		#EndAction();
+		end_action(Enums.Status.Success)
 		return
 	match execution_mode:
 		#并行任务

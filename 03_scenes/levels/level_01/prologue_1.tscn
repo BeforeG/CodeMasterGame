@@ -3016,11 +3016,3 @@ position = Vector2(5037, 73)
 
 [node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("63_mjdsn")]
 position = Vector2(4445, 17)
-idle_time = null
-battle_move_speed = null
-attack_distance = null
-battle_time_duration = null
-min_retret_distance = null
-retret_velocity = null
-stunned_duration = null
-stunned_velocity = null

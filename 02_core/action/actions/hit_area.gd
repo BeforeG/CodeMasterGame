@@ -18,13 +18,13 @@ func on_execute() -> void:
 			if not area_of_effect.active:
 				area_of_effect.begin_overlap_detection()
 		Enums.HitType.Once:
-			area_of_effect.detect_overlaps_one_frame();
+			area_of_effect.detect_overlaps_one_frame()
 			end_action(Enums.Status.Success)
 		Enums.HitType.ManualEnd:
-			area_of_effect.end_overlap_detection();
+			area_of_effect.end_overlap_detection()
 			end_action(Enums.Status.Success)
 			
 func on_stop() -> void:
 	super()
 	if type == Enums.HitType.Continuous:
-		area_of_effect.end_overlap_detection();
+		area_of_effect.end_overlap_detection()
