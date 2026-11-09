@@ -12,9 +12,8 @@
 [ext_resource type="Script" uid="uid://bvdukxmcpesgd" path="res://03_scenes/enemy/states/020_enemy_hurt_state.gd" id="10_52lek"]
 [ext_resource type="Script" uid="uid://bmit0iw3etflr" path="res://03_scenes/enemy/states/040_enemy_attack_state.gd" id="12_1xdme"]
 [ext_resource type="Script" uid="uid://da1wpufftqp5q" path="res://03_scenes/enemy/states/050_enemy_battle_state.gd" id="13_1ons2"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement.gd" id="14_8bge3"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="14_8bge3"]
 [ext_resource type="Script" uid="uid://3sigdik8ee40" path="res://03_scenes/enemy/states/060_enemy_stunned_state.gd" id="14_w878k"]
-[ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://02_core/component/health/health_component.tscn" id="15_20lkf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
 radius = 8.0
@@ -576,8 +575,6 @@ script = ExtResource("14_w878k")
 
 [node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_8bge3")
-
-[node name="HealthComponent" parent="." unique_id=1104693461 instance=ExtResource("15_20lkf")]
 
 [node name="Label" type="Label" parent="." unique_id=335491409]
 visible = false

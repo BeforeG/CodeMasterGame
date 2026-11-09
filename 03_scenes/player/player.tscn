@@ -17,10 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://dop1syx058tjh" path="res://00_assets/player/attack/air/SPR_Plr_AerialCombo2_Metal.png" id="3_hjoer"]
 [ext_resource type="Texture2D" uid="uid://cvmc6r8iveyjy" path="res://00_assets/player/attack/ground/SPR_Plr_DefaultCombo1_Metal.png" id="3_q0fqv"]
 [ext_resource type="Texture2D" uid="uid://71nhufja0qu4" path="res://00_assets/player/attack/ground/SPR_Plr_DefaultCombo3_Metal.png" id="4_ktahl"]
-[ext_resource type="Script" uid="uid://f86i87bvqcka" path="res://02_core/collsion/player_collision.gd" id="4_ychrw"]
+[ext_resource type="Script" uid="uid://f86i87bvqcka" path="res://02_core/physics/player_collision.gd" id="4_ychrw"]
 [ext_resource type="Texture2D" uid="uid://d3eix0ymsj6vv" path="res://00_assets/player/run/SPR_Plr_RunReworkBegin.png" id="6_2s68u"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="6_u4p2n"]
-[ext_resource type="PackedScene" uid="uid://shlvllf7fypb" path="res://02_core/component/health/health_component.tscn" id="7_e0my4"]
 [ext_resource type="Texture2D" uid="uid://ray1o6pcghiw" path="res://00_assets/player/jump/SPR_Plr_FallBeginRework.png" id="8_4o5oq"]
 [ext_resource type="Texture2D" uid="uid://ci7sglsori1t2" path="res://00_assets/player/run/SPR_Plr_RunRework.png" id="8_lfajb"]
 [ext_resource type="Texture2D" uid="uid://cj1ebarwqd72q" path="res://00_assets/player/attack/ground/SPR_Plr_Sting_Metal.png" id="8_nlppo"]
@@ -39,7 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://d1mj3xora7vgt" path="res://00_assets/player/wall/PlayerClimb.png" id="35_ychrw"]
 [ext_resource type="Texture2D" uid="uid://cjhth54uxunq5" path="res://00_assets/player/wall/SPR_Plr_ClingNew.png" id="36_1nmi5"]
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/component/movement.gd" id="38_y4nxl"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="38_y4nxl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -3238,15 +3237,6 @@ script = ExtResource("38_y4nxl")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
-
-[node name="HealthComponent" parent="." unique_id=990915196 instance=ExtResource("7_e0my4")]
-
-[node name="Label" type="Label" parent="." unique_id=136917099]
-visible = false
-offset_left = -20.0
-offset_top = -65.0
-offset_right = 20.0
-offset_bottom = -42.0
 
 [node name="Skills" type="Node2D" parent="." unique_id=523803173]
 unique_name_in_owner = true

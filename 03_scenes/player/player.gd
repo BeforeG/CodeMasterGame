@@ -164,8 +164,8 @@ func can_dash() -> bool:
 
 #将角色贴近墙
 func stick_to_nearby_wall() -> void:
-	if (facing_direction > 0 and nearby_wall_position.x < global_position.x) or \
-	   (facing_direction < 0 and nearby_wall_position.x > global_position.x):
+	if (facing_direction > 0 and nearby_wall_position.x < global_position.x) \
+	   or (facing_direction < 0 and nearby_wall_position.x > global_position.x):
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
@@ -180,8 +180,8 @@ func is_facing_wall() -> bool:
 		return is_facing_point(nearby_wall_position)
 #检测是否朝向一个坐标点
 func is_facing_point(point:Vector2) -> bool:
-	if global_position.x < point.x and facing_direction > 0 or \
-	   global_position.x > point.x and facing_direction < 0:
+	if global_position.x < point.x and facing_direction > 0 \
+	   or global_position.x > point.x and facing_direction < 0:
 		return true
 	return false
 	
@@ -248,8 +248,8 @@ func flip() -> void:
 	skills.scale.x *= -1
 	
 func face(inverse:bool = false) -> void:
-	var flag:bool = not is_zero_approx(direction) and \
-					((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
+	var flag:bool = not is_zero_approx(direction) \
+					and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
 	
@@ -275,9 +275,8 @@ func catchup(start_distance:float, end_distance:float) -> void:
 		catch_shape_cast.enabled = false
 		catch_shape_cast.visible = false
 		return
-	var vec2:Vector2 = collider2D.center.global_position + \
-					   Vector2(-facing_direction * 10, 0)
-
+	var vec2:Vector2 = collider2D.center.global_position + Vector2(-facing_direction * 10, 0)
+					   
 	var vec3:Vector2 = vec2 - center.global_position + Vector2(0, 6)
 	var num4:float = start_distance - 5.0
 	if vec3.x > 0:

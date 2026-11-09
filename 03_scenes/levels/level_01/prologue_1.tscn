@@ -61,7 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Rocks.png" id="51_61dk1"]
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Roots1.png" id="52_wbqhx"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
-[ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/collsion/climb_area.tscn" id="57_f1dpv"]
+[ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="63_mjdsn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
@@ -2837,9 +2837,7 @@ centered = false
 z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-z_index = 2
-position = Vector2(4266, 3)
-collision_layer = 3
+position = Vector2(4336, 6)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
@@ -3017,4 +3015,12 @@ scale = Vector2(-1, 1)
 position = Vector2(5037, 73)
 
 [node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("63_mjdsn")]
-position = Vector2(4359, 41)
+position = Vector2(4445, 17)
+idle_time = null
+battle_move_speed = null
+attack_distance = null
+battle_time_duration = null
+min_retret_distance = null
+retret_velocity = null
+stunned_duration = null
+stunned_velocity = null

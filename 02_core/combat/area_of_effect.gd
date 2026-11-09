@@ -111,13 +111,13 @@ func on_detected(target:Node2D) -> void:
 	if not target or not active: return
 	var hit_result: = Enums.HitResult.Ignored
 
-	if target.has_method("receive_hit") and\
-	   target.faction != faction and \
-	   (target.faction != Enums.Faction.CrystalBeacon or can_hit_beacons) and \
-	   (hit_continuously or _cached_targets.add(target)) and \
-	   (not extra_grace_if_perfect_blocked_recently or \
-		not target is Player or \
-		not target.last_perfect_block_timer < 1.0):
+	if target.has_method("receive_hit") \
+	   and target.faction != faction  \
+	   and (target.faction != Enums.Faction.CrystalBeacon or can_hit_beacons) \
+	   and (hit_continuously or _cached_targets.add(target)) \
+	   and (not extra_grace_if_perfect_blocked_recently  \
+		or not target is Player \
+		or not target.last_perfect_block_timer < 1.0):
 		print("on_detected=>",target)
 		if deal_attached_hit_automatically:
 			if hit_dealer:

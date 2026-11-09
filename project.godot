@@ -25,6 +25,7 @@ SkillSystem="*uid://im3xmqc03mjp"
 DialogueUI="*uid://yvocm5itb0r8"
 PauseMenu="*uid://r1ej78ck1yak"
 TimeManager="*uid://crdhnhgc02ipw"
+ArtifactInventory="*uid://c2hfj5l4gpt3b"
 
 [display]
 

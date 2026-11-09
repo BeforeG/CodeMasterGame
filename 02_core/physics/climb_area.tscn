@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buyhtvs3cv2x1"]
 
-[ext_resource type="Script" uid="uid://wsv3cgirk081" path="res://02_core/collsion/climb_area.gd" id="1_kgml3"]
+[ext_resource type="Script" uid="uid://wsv3cgirk081" path="res://02_core/physics/climb_area.gd" id="1_kgml3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ge6d0"]
 size = Vector2(20, 30)

@@ -92,9 +92,7 @@ func _add_animation() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_face_player()
-	if not in_dialog \
-		and can_dialog \
-		and Input.is_action_pressed(&"Dialog")\
+	if not in_dialog and can_dialog and Input.is_action_pressed(&"Dialog")\
 		and player.state_machine.current_state.id == &"GroundState":
 		dialog_button.visible = false
 		in_dialog = true

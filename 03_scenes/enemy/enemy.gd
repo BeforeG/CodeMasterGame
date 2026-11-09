@@ -10,7 +10,6 @@ class_name Enemy
 var wall_detected: = false         #墙体检测
 var ground_detected: = false       #地面边缘检测
 
-var target:Object = null                  #攻击目标引用对象
 var target_name:StringName = &"Player"    #用来判断目标实体对象
 
 @export var battle_move_speed:float = 100      #追击时移动速度
@@ -54,10 +53,6 @@ func get_target_reference() -> Object:
 		target = target_ray_cast.get_collider() as Player	
 	return target	
 	
-#可以被反击的窗口控制
-func enable_counter_window(enable:bool) -> void:
-	can_be_stunned = enable
-	label.text = "1" if can_be_stunned else "0"
 
 #override
 func _collision_detection() -> void:

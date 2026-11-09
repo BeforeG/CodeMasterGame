@@ -16,10 +16,9 @@ func _physics_update(delta: float) -> void:
 	
 	#print(player.climb_area, player.near_wall, player.is_facing_wall()) 
 	
-	if player.climb_area and  \
-	   player.near_wall and \
-	   player.is_facing_node2D(player.climb_area) and \
-	   signf(player.direction) == signf(player.nearby_wall_position.x - player.global_position.x):
+	if player.climb_area and player.near_wall \
+	   and player.is_facing_node2D(player.climb_area) \
+	   and signf(player.direction) == signf(player.nearby_wall_position.x - player.global_position.x):
 		if player.center.global_position.distance_to(player.climb_area.global_position) >= 17.0:
 			state_machine.change_state(&"ClimbHighState")
 		else:
@@ -38,12 +37,10 @@ func _physics_update(delta: float) -> void:
 	   #player.velocity.y > -60.0,
 	   ##当前状态不是 Jumpoff（蹬墙跳弹射中）。
 	   #player.since_wall_cling_timer > 0.15)
-	if player.touching_wall and \
-	   not player.climb_area and \
-	   not just_jump and \
-	   player.velocity.y > -60.0 and \
+	if player.touching_wall and not player.climb_area \
+		and not just_jump and player.velocity.y > -60.0 \
 	   #当前状态不是 Jumpoff（蹬墙跳弹射中）。
-	   player.since_wall_cling_timer > 0.15:
+		and player.since_wall_cling_timer > 0.15:
 		state_machine.change_state(&"WallSlideState")
 		return
 	
