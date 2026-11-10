@@ -53,7 +53,8 @@ func _physics_update(delta: float) -> void:
 	#print(player.velocity)
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	
+	var _var:float = player.get("direction")
+	print(_var)
 	#if (saveElapsedTime.isDefined)
 	#{
 		#saveElapsedTime.value = base.elapsedTime;
@@ -94,6 +95,8 @@ func _exit() -> void:
 	super()
 	player._animation_state_machine.state_finished.disconnect(_on_state_finished)
 	_action_list.end_action(Enums.Status.Success)
+	
+	
 
 func _is_one_frame_action(action_id:int) -> bool:
 	var int_vector:Vector2i = _action_list.frame_numbers[action_id]

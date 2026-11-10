@@ -68,3 +68,9 @@ enum StunType {
 	Default = 0,        #默认
 	Heavy = 1           #重晕
 }
+
+##条件检测类型
+enum ConditionsCheckMode {
+	AllTrueRequired,
+	AnyTrueSuffice
+}

@@ -1,0 +1,122 @@
+extends RefCounted
+class_name ConditionTask
+
+## 条件翻转
+var invert:bool = false
+## 异步结果：null 表示"无待消费结果"，true/false 表示有结果
+var _pending_result: Variant = null
+## 是否已经 Enable（生命周期守卫）
+var _is_runtime_enabled: bool = false
+## 代际计数：每次 Enable / Disable 递增，让所有挂起的 await 失效
+var _generation: int = 0
+## 弱类型上下文，泛型版本由子类自行强类型化
+var agent: Node = null
+var blackboard: Variant = null
+
+# ------------------------------------------------------------
+# 生命周期函数
+# ------------------------------------------------------------
+func enable(agent_ref: Node, bb: Variant) -> void:
+	if _is_runtime_enabled:
+		return
+	if not set_context(agent_ref, bb):
+		return
+
+	agent = agent_ref
+	blackboard = bb
+	_generation += 1
+	_is_runtime_enabled = true
+	_on_enable()
+
+
+func disable() -> void:
+	if not _is_runtime_enabled:
+		return
+
+	_is_runtime_enabled = false
+	_generation += 1          # 让挂起的 await 全部失效
+	_pending_result = null    # 丢弃未消费的异步结果
+	_on_disable()
+
+
+func _exit_tree() -> void:
+	disable()
+
+
+# ------------------------------------------------------------
+# 同步 Check
+# ------------------------------------------------------------
+func check(agent_ref: Node, bb: Variant) -> bool:
+	if not is_user_enabled():
+		return false
+	if not set_context(agent_ref, bb):
+		return false
+	if not _is_runtime_enabled:
+		return false
+
+	# 优先消费异步结果
+	if _pending_result != null:
+		var result: bool = _pending_result
+		_pending_result = null
+		return not result if invert else result
+
+	# 同步判断
+	var sync_result: bool = _on_check()
+	return not sync_result if invert else sync_result
+
+
+func check_once(agent_ref: Node, bb: Variant) -> bool:
+	enable(agent_ref, bb)
+	var result := check(agent_ref, bb)
+	disable()
+	return result
+
+# ------------------------------------------------------------
+# 异步执行入口
+# coro_callable 必须是一个返回 bool 的协程函数（内部至少有一个 await）。
+# 完成后结果会自动 yield_return，下一次 Check 消费。
+# ------------------------------------------------------------
+func run_async(coro_callable: Callable) -> void:
+	if not _is_runtime_enabled:
+		return
+	var gen := _generation
+	_run_async_internal(coro_callable, gen)   # 不 await，fire-and-forget
+
+
+func _run_async_internal(coro_callable: Callable, gen: int) -> void:
+	# 若 callable 是协程，这里会挂起等待其结束；若是同步函数则立即返回。
+	var result = await coro_callable.call()
+
+	# 恢复后的双重校验：节点有效、gen 未变、仍处于 enabled
+	if not is_instance_valid(self):
+		return
+	if gen != _generation or not _is_runtime_enabled:
+		return
+
+	if result is bool:
+		yield_return(result)
+	else:
+		push_warning("ConditionTask.run_async: coroutine did not return bool")
+
+func yield_return(value: bool) -> void:
+	if not _is_runtime_enabled:
+		return
+	_pending_result = value
+
+# ------------------------------------------------------------
+# 子类可重写的虚方法
+# ------------------------------------------------------------
+func is_user_enabled() -> bool:
+	return true
+
+func set_context(_agent_ref: Node, _bb: Variant) -> bool:
+	return true
+
+func _on_enable() -> void:
+	pass
+
+func _on_disable() -> void:
+	pass
+
+func _on_check() -> bool:
+	return true
