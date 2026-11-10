@@ -1,140 +1,39 @@
 extends ConditionTask
-class_name CheckProperty
+class_name CheckInt
 
-#
-#
-#
-#namespace NodeCanvas.Tasks.Conditions
-#{
-	#[Name("Check Property", 9)]
-	#[Category("✫ Reflected")]
-	#[Description("Check a property on a script and return if it's equal or not to the check value")]
-	#public class CheckProperty_Multiplatform : ConditionTask, IReflectedWrapper
-	#{
-		#[SerializeField]
-		#protected SerializedMethodInfo method;
-#
-		#[SerializeField]
-		#protected BBObjectParameter checkValue;
-#
-		#[SerializeField]
-		#protected CompareMethod comparison;
-#
-		#private MethodInfo targetMethod => method;
-#
-		#public override Type agentType
-		#{
-			#get
-			#{
-				#if (targetMethod == null)
-				#{
-					#return typeof(Transform);
-				#}
-#
-				#if (!targetMethod.IsStatic)
-				#{
-					#return targetMethod.RTReflectedOrDeclaredType();
-				#}
-#
-				#return null;
-			#}
-		#}
-#
-		#protected override string info
-		#{
-			#get
-			#{
-				#if (method == null)
-				#{
-					#return "No Property Selected";
-				#}
-#
-				#if (targetMethod == null)
-				#{
-					#return method.AsString().FormatError();
-				#}
-#
-				#string arg = targetMethod.IsStatic
-					#? targetMethod.RTReflectedOrDeclaredType().FriendlyName()
-					#: base.agentInfo;
-#
-				#return $"{arg}.{targetMethod.Name}" +
-					#OperationTools.GetCompareString(comparison) +
-					#checkValue.ToString();
-			#}
-		#}
-#
-		#ISerializedReflectedInfo IReflectedWrapper.GetSerializedInfo()
-		#{
-			#return method;
-		#}
-#
-		#public override void OnValidate(ITaskSystem ownerSystem)
-		#{
-			#if (method != null && method.HasChanged())
-			#{
-				#SetMethod(method);
-			#}
-		#}
-#
-		#protected override string OnInit()
-		#{
-			#if (method == null)
-			#{
-				#return "No Property Selected";
-			#}
-#
-			#if (targetMethod == null)
-			#{
-				#return method.AsString();
-			#}
-#
-			#return null;
-		#}
-#
-		#protected override bool OnCheck()
-		#{
-			#Component obj = targetMethod.IsStatic ? null : base.agent;
-#
-			#if (checkValue.varType == typeof(float))
-			#{
-				#return OperationTools.Compare(
-					#(float)targetMethod.Invoke(obj, null),
-					#(float)checkValue.value,
-					#comparison,
-					#0.05f
-				#);
-			#}
-#
-			#if (checkValue.varType == typeof(int))
-			#{
-				#return OperationTools.Compare(
-					#(int)targetMethod.Invoke(obj, null),
-					#(int)checkValue.value,
-					#comparison
-				#);
-			#}
-#
-			#return ObjectUtils.AnyEquals(
-				#targetMethod.Invoke(obj, null),
-				#checkValue.value
-			#);
-		#}
-#
-		#private void SetMethod(MethodInfo method)
-		#{
-			#if (method != null)
-			#{
-				#this.method = new SerializedMethodInfo(method);
-				#checkValue.SetType(method.ReturnType);
-#
-				#if (method.ReturnType == typeof(bool))
-				#{
-					#checkValue.value = true;
-				#}
-#
-				#comparison = CompareMethod.EqualTo;
-			#}
-		#}
-	#}
-#}
+## 属性路径
+var property_path:String
+var property_owner:Enums.PropertyOwner
+var compare_method:Enums.CompareMethod
+## 比较值
+var value:int
+
+func set_context(agent_ref: Node2D, state_ref: BaseState, data:ConditionData) -> bool:
+	if not super(agent_ref, state_ref, data): return false
+	property_path = data.property_path
+	property_owner = data.property_owner
+	compare_method = data.compare_method
+	value = data.value
+	return true
+
+func on_check() -> bool:
+	if not super(): return false
+	var property_value:int
+	if property_owner == Enums.PropertyOwner.Agent:
+		property_value = agent.get(property_path)
+	elif property_owner == Enums.PropertyOwner.State:
+		property_value = state.get(property_path)
+	match compare_method:
+		Enums.CompareMethod.EQUAL_TO:              # 等于
+			return property_value == value
+		Enums.CompareMethod.NOT_EQUAL_TO:          # 不等于
+			return property_value != value
+		Enums.CompareMethod.GREATER_THAN:          # 大于
+			return property_value > value
+		Enums.CompareMethod.LESS_THAN:	           # 小于
+			return property_value < value
+		Enums.CompareMethod.GREATER_THAN_OR_EQUAL: # 大于等于
+			return property_value >= value
+		Enums.CompareMethod.LESS_THAN_OR_EQUAL:    # 小于等于
+			return property_value <= value
+	return false

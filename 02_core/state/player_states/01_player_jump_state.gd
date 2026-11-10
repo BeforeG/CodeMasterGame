@@ -42,7 +42,7 @@ func _physics_update(delta: float) -> void:
 	#if player.is_on_floor():
 		#state_machine.change_state(&"IdleState")
 	if player.velocity.y >= 0:
-		print("起跳最高高度：" , player.movement.fall_begin_position_y)
+		#print("起跳最高高度：" , player.movement.fall_begin_position_y)
 		state_machine.change_state(&"FallState")
 		return
 	
@@ -52,7 +52,7 @@ func _physics_update(delta: float) -> void:
 	player.movement.set_controlled_movement_y(-num3)
 	_jump_damping += delta * (20.0 if _is_double_jump else 19.0)
 	if (not _jump_state_pushing_down and player.movement.disable_gravity_ticks <=0 and not Input.is_action_pressed(&"Jump")):
-		print("---------------------------------------")
+		#print("---------------------------------------")
 		var num4:float = 0.22 if _is_double_jump else 0.16
 		if num3 > 20: player.movement.stop_forces_y()
 		player.movement.add_force_y(player.jump_force * num4)

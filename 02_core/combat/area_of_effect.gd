@@ -132,7 +132,7 @@ func on_detected(target:Node2D) -> void:
 		elif not call_on_applied_hit_only_once || not _called_on_applied_hit:
 			on_applied_hit.emit()
 			_called_on_applied_hit = true
-		print("on_detected=>",target.name, " hit_result:",hit_result)
+		#print("on_detected=>",target.name, " hit_result:",hit_result)
 			
 			
 class HashSet:

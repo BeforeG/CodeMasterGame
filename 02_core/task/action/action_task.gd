@@ -2,7 +2,7 @@ extends RefCounted
 class_name ActionTask
 
 #########################
-var is_debug:bool = true
+var is_debug:bool = false
 #########################
 
 var agent:Character

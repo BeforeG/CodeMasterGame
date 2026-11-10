@@ -26,3 +26,6 @@ class_name SkillData
 @export_group("伤害数据")
 @export var area_of_effect_data:AreaOfEffectData
 @export var hit_data:HitData
+
+@export_group("切换判断条件")
+@export var conditionlist_list:Array[ConditionListData] = []

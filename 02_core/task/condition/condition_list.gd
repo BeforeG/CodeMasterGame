@@ -11,29 +11,14 @@ var conditions:Array[ConditionTask] = []
 var _all_true_required:bool:
 	get:
 		return check_mode == Enums.ConditionsCheckMode.AllTrueRequired
-
-func is_user_enabled() -> bool:
-	return true
-
-func set_context(_agent_ref: Node, _bb: Variant) -> bool:
-	agent = _agent_ref
-	return true
-
-func _on_enable() -> void:
-	pass
-
-func _on_disable() -> void:
-	for condition in conditions:
-		condition.disable()
-
-func _on_check() -> bool:
+	
+func check() -> bool:
 	var num:int = 0
 	for condition in conditions:
 		if not condition.is_user_enabled():
 			num += 1
 			continue
-		condition.enable(agent, blackboard)
-		if condition.check(agent, blackboard):
+		if condition.check():
 			if not _all_true_required:
 				return true
 			num += 1	

@@ -1,11 +1,16 @@
 extends Node
 
-# 预加载res://02_core/actions/
+# 预加载res://02_core/task/action/actions/
 const Actions:Dictionary = {
 	"StopForces":preload("uid://cxcf4knttwosh"),
 	"PlayerCatchupMelee":preload("uid://c2a3p7pyg8fio"),
 	"HitArea":preload("uid://cfj7oa05j32c3"),
 	"AnticipateBlock":preload("uid://b7qws0w7ix6na")	
+}
+
+#res://02_core/task/condition/conditions/ 
+const Conditions:Dictionary = {
+	"CheckInt":preload("uid://baaek7l16j8y6")
 }
 
 # 预加载技能 res://02_core/combat/skill.tscn

@@ -49,7 +49,7 @@ func _exit() -> void:
 
 # ===== 动画事件回调（由 Call Method Track 触发）=====
 func on_anim_event(event_name: String) -> void:
-	print("PlayerWallClingState => on_anim_event:",event_name)
+	#print("PlayerWallClingState => on_anim_event:",event_name)
 	match event_name:
 		"recovery":
 			_in_recovery = true

@@ -1,17 +1,19 @@
 extends PlayerState
 class_name PlayerSkillState
 
-var skill_data:SkillData                     #传入的攻击数据
-var _last_frame:int = -1                     #上一次的动画帧数
-var _play_times:int =  1                     #动画播放次数
-var allowed_exit_frame = -1                  #允许退出动画的帧数
-#var _entry_actions:ActionList               #入口执行动作
-var _action_list:FrameTimedActionList        #帧动作列表
+var skill_data:SkillData                         #传入的攻击数据
+var last_frame:int = -1                          #上一次的动画帧数
+var _play_times:int =  1                         #动画播放次数
+var allowed_exit_frame = -1                      #允许退出动画的帧数
+#var _entry_actions:ActionList                   #入口执行动作
+var _action_list:FrameTimedActionList            #帧动作列表
+var _conditionlist_list:Array[ConditionList] = []#条件转换列表
 
 ##设置攻击数据
 func set_data(data: SkillData):
 	skill_data = data
 	allowed_exit_frame = skill_data.allowed_exit_frame
+	# 初始化action_list
 	_action_list = FrameTimedActionList.new()
 	if skill_data.action_list and skill_data.action_list.size() > 0:
 		for action_data in skill_data.action_list:
@@ -21,6 +23,18 @@ func set_data(data: SkillData):
 				action.set_data(player, action_data)           		
 				_action_list.actions.append(action)
 				_action_list.frame_numbers.append(action_data.frame_number)
+	# 初始化conditionlist_list
+	if skill_data.conditionlist_list and skill_data.conditionlist_list.size() > 0:
+		for condition_list_data in skill_data.conditionlist_list:
+			var condition_list = ConditionList.new()
+			condition_list.next_state = condition_list_data.next_state
+			condition_list.check_mode = condition_list_data.check_mode
+			for condition_data in condition_list_data.conditions_data:
+				var condition_script: = Global.Conditions[condition_data.condition_class] as GDScript  
+				var condition:ConditionTask = condition_script.new()
+				condition.enable(player, self, condition_data)
+				condition_list.add_condition(condition)
+			_conditionlist_list.append(condition_list)
 			
 func _ready() -> void:
 	super()
@@ -37,7 +51,7 @@ func _enter() -> void:
 		
 	player.play_animation(skill_data.anim_name)
 	
-	_last_frame = -1
+	last_frame = -1
 	if not skill_data.finish_on_anim_end:
 		_play_times = 1
 	#if (hasEntryActions && entryActions != null)
@@ -49,17 +63,20 @@ func _enter() -> void:
 	print("===============")
 	#OnUpdate()
 
+
 func _physics_update(delta: float) -> void:
 	#print(player.velocity)
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	var _var:float = player.get("direction")
-	print(_var)
 	#if (saveElapsedTime.isDefined)
 	#{
 		#saveElapsedTime.value = base.elapsedTime;
 	#}
-	
+	for conditionlist in _conditionlist_list:	
+		if conditionlist.check():
+			state_machine.change_state(conditionlist.next_state)
+			return
+			
 	if animation_finished:
 		if skill_data.finish_on_anim_end:
 			if player.is_on_floor():
@@ -76,10 +93,10 @@ func _physics_update(delta: float) -> void:
 	else:
 		var current_frame:int = player.get_current_animation_frame(skill_data.lib_anim_name)
 		print("current_frame=>",current_frame)
-		var flag:bool = _last_frame != current_frame #上一帧是否跟当前帧一致
+		var flag:bool = last_frame != current_frame #上一帧是否跟当前帧一致
 		for i in _action_list.actions.size():
 			var flag2:bool = _is_one_frame_action(i) #检查是否为单帧执行
-			for j in range(_last_frame + 1, current_frame):
+			for j in range(last_frame + 1, current_frame):
 				if _is_in_range(i, j) or (flag2 and _is_in_point(i, j)):
 					_action_list.actions[i].latch = false
 					_action_list.execute_sub_action(i)
@@ -89,7 +106,7 @@ func _physics_update(delta: float) -> void:
 			elif flag and not flag2:
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 
-		_last_frame = current_frame
+		last_frame = current_frame
 
 func _exit() -> void:
 	super()
@@ -116,6 +133,6 @@ func _is_in_point(action_id:int, frame:int) -> bool:
 
 #信号绑定
 func _on_state_finished(state_name:StringName) -> void:
-	print("_on_state_finished:", state_name)
+	#print("_on_state_finished:", state_name)
 	if state_name == skill_data.anim_name:
 		animation_finished = true

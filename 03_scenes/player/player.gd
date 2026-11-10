@@ -96,11 +96,12 @@ func _ready() -> void:
 		skills.add_child(skill_node2d)
 		
 		var state := PlayerSkillState.new()	
-		state_machine.register(&"Skill/" + skill_data.id, state, self)
+		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
 		#SkillSystem.register(skill_data)
 		
 	super()
+
 
 func _physics_process(delta: float) -> void:
 	# 更新player特有的计数器
