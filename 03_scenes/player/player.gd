@@ -294,18 +294,18 @@ func catchup(start_distance:float, end_distance:float) -> void:
 	catch_shape_cast.visible = false
 	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3; #TODO
 	
-func deal_hit(hit:Hit, target:Node2D) -> Enums.HitResult:
+func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	#print_debug(hit, target)
 	#if (LevelManager.DBG_OverrideDamage > 0) #TODO
 	#{
 		#hit.damage = LevelManager.DBG_OverrideDamage;
 	#}
 	
-	var hit_result:Enums.HitResult = super(hit, target)
+	var hit_result:Enums.HitResult = super(hit, _target)
 	if hit_result != Enums.HitResult.Success: return hit_result
 	#print_debug("last_hit_dealt_timer:",last_hit_dealt_timer)
 	var num:bool = (last_hit_dealt_timer < 1)
-	var flag:bool = (last_hit_dealt_timer < 4)
+	var _flag:bool = (last_hit_dealt_timer < 4)
 	if not num and (not hit.is_projectile and hit.damage >= 2):
 		TimeManager.freeze_ticks((clampf(hit.damage, 5.0, 20.0) + 5.0) * 0.1)
 		last_hit_dealt_timer = 0

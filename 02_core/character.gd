@@ -79,13 +79,15 @@ var sqr_distance_to_player:float = 0:
 
 var target:Node2D = null
 var is_boss:bool = false
-	
+
 func _ready() -> void:
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)
 	_init_components()
-		
+	
+	_animation_tree.active = true
+
 ## 初始化组件	
 func _init_components():
 	# 运动组件
@@ -172,7 +174,7 @@ func anticipate_parry_continious_end() -> void:
 	
 #region	受击相关函数
 ## 被击晕	
-func stun(override_duration:float) -> void:
+func stun(_override_duration:float) -> void:
 	pass #TODO
 	
 ## 开启受保护状态
@@ -248,7 +250,7 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		if 	_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral:
 			num *= 6
 	if self is not Player:
-		var num2:float = 1.0
+		var _num2:float = 1.0
 		if hit.is_spell:
 			pass
 			#if (ArtifactInventory.IsActive<ArtifactStunOnce>() && !PlayerProfile.Current.skillSlots.Contains("Heal"))
@@ -366,7 +368,7 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		start_grace_period(num6 / 2.4)
 	print(self.name, ":hit_damage=", hit.damage, " apply_damage=", num3, " health:", health.current_value)
 
-func die(hit:Hit) -> void:
+func die(_hit:Hit) -> void:
 	pass
 #
 #public virtual void Die(Hit hit)
@@ -438,18 +440,18 @@ func die(hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
-func receive_knockback_from(hit:Hit , dmgAfterAbsorption:float) -> void:
+func receive_knockback_from(_hit:Hit , _dmgAfterAbsorption:float) -> void:
 	pass
 #endregion	
 
 #region	攻击相关函数
 ## 攻击	
-func deal_hit(hit:Hit, target:Node2D) -> Enums.HitResult:
+func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	#print_debug(hit, target)
 	hit.dealer = self
 	if hit.source_facing_direction_is_hit_direction:
 		hit.override_hit_direction(facing_direction)
-	var hit_result:Enums.HitResult = hit.apply(target, self, center)
+	var hit_result:Enums.HitResult = hit.apply(_target, self, center)
 	match hit_result:
 		Enums.HitResult.Success:
 			#onHitDealt.Invoke(hit);
@@ -531,7 +533,7 @@ func on_anim_event(event_name: String) -> void:
 func _update_facing_direction() -> void:
 	pass
 	
-func face(inverse:bool = false) -> void:
+func face(_inverse:bool = false) -> void:
 	pass
 # =========================================================
 # 信号回调

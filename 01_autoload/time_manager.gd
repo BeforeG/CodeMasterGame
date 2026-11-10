@@ -20,7 +20,7 @@ var _time_scale_before_paused: float = 1.0
 var global_time_since_startup: float = 0.0
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# 用真实时间累加，不受 Engine.time_scale 影响
 	global_time_since_startup += _get_unscaled_delta()
 	

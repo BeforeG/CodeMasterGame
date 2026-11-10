@@ -72,11 +72,14 @@ func _physics_update(delta: float) -> void:
 	#{
 		#saveElapsedTime.value = base.elapsedTime;
 	#}
-	for conditionlist in _conditionlist_list:	
-		if conditionlist.check():
-			state_machine.change_state(conditionlist.next_state)
-			return
-			
+	
+	###################################################################
+	## 先注释 有BUG
+	#for conditionlist in _conditionlist_list:	
+		#if conditionlist.check():
+			#state_machine.change_state(conditionlist.next_state)
+			#return
+	###################################################################		
 	if animation_finished:
 		if skill_data.finish_on_anim_end:
 			if player.is_on_floor():
