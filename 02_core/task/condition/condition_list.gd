@@ -4,13 +4,13 @@ class_name ConditionList
 ## 条件验证通过切换的下一个状态
 var next_state:StringName
 ## 条件检测模式
-var check_mode:Enums.ConditionsCheckMode
+var check_mode:ConditionTask.ConditionsCheckMode
 
 var conditions:Array[ConditionTask] = []
 
 var _all_true_required:bool:
 	get:
-		return check_mode == Enums.ConditionsCheckMode.AllTrueRequired
+		return check_mode == ConditionTask.ConditionsCheckMode.AllTrueRequired
 	
 func check() -> bool:
 	var num:int = 0

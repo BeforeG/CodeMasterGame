@@ -9,5 +9,5 @@
 script = ExtResource("2_p5088")
 metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 
-[node name="AreaOfEffect" type="Area2D" parent="." unique_id=1268189188]
+[node name="AreaOfEffect" type="Node2D" parent="." unique_id=1089379540]
 script = ExtResource("1_3yhal")

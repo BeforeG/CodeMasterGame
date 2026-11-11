@@ -5,13 +5,16 @@ const Actions:Dictionary = {
 	"StopForces":preload("uid://cxcf4knttwosh"),
 	"PlayerCatchupMelee":preload("uid://c2a3p7pyg8fio"),
 	"HitArea":preload("uid://cfj7oa05j32c3"),
-	"AnticipateBlock":preload("uid://b7qws0w7ix6na")	
+	"AnticipateBlock":preload("uid://b7qws0w7ix6na"),	
 }
 
 #res://02_core/task/condition/conditions/ 
 const Conditions:Dictionary = {
-	"CheckInt":preload("uid://baaek7l16j8y6")
+	"CheckInt":preload("uid://baaek7l16j8y6"),
+	"CheckExpression":preload("uid://c6w4ad7qagil8"),
+	"ConsumeReleasedIfPressed":preload("uid://dqrgajygm4lq6"),
+	
 }
 
-# 预加载技能 res://02_core/combat/skill.tscn
+# 预加载技能场景 res://02_core/combat/skill.tscn
 const Skill = preload("uid://cd5y5ehgrsvio")

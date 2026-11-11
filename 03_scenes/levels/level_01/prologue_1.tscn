@@ -2837,7 +2837,7 @@ centered = false
 z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(4336, 6)
+position = Vector2(4328, 33)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 

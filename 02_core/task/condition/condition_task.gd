@@ -2,8 +2,37 @@ extends RefCounted
 class_name ConditionTask
 
 #########################
-var is_debug:bool = false
+var is_debug:bool = true
 #########################
+
+## 条件检测类型
+enum ConditionsCheckMode {
+	AllTrueRequired,
+	AnyTrueSuffice
+}
+
+## 比较方式 
+enum CompareMethod {
+	## 等于
+	EQUAL_TO, 
+	## 不等于                
+	NOT_EQUAL_TO,
+	## 大于           
+	GREATER_THAN,
+	## 小于             
+	LESS_THAN, 
+	## 大于等于              
+	GREATER_THAN_OR_EQUAL,
+	## 小于等于    
+	LESS_THAN_OR_EQUAL,
+}
+
+## 属性归属
+enum CheckObject {
+	Agent,
+	State
+}
+
 
 ## 条件翻转
 var invert:bool = false

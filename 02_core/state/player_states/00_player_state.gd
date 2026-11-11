@@ -17,14 +17,14 @@ func _ready():
 func _physics_update(delta: float) -> void:
 	super(delta)
 	
-	##TODO 从墙上起跳感觉不应该允许冲刺
-	if player.dash_pressed && player.can_dash():
-		if player.is_on_floor():
-			if SkillSystem.can_use(&"Roll"):
-				state_machine.change_state(&"Attack/Roll")
-		else:
-			if SkillSystem.can_use(&"Dash"):			
-				state_machine.change_state(&"Attack/Dash")
+	###TODO 从墙上起跳感觉不应该允许冲刺
+	#if player.dash_pressed && player.can_dash():
+		#if player.is_on_floor():
+			#if SkillSystem.can_use(&"Roll"):
+				#state_machine.change_state(&"Attack/Roll")
+		#else:
+			#if SkillSystem.can_use(&"Dash"):			
+				#state_machine.change_state(&"Attack/Dash")
 
 # 计算水平运动
 func _calculate_horizontal_movement(input:float, delta: float) -> void:

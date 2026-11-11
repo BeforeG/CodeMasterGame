@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dc6x2nc5dx0tt"]
 
-[ext_resource type="Script" uid="uid://c0p5wfco05yua" path="res://02_core/data/action_task_data/action_task_data.gd" id="1_5ki34"]
+[ext_resource type="Script" uid="uid://c0p5wfco05yua" path="res://02_core/data/action_task_data/00_action_task_data.gd" id="1_jp81g"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="1_l7ru0"]
 [ext_resource type="Script" uid="uid://dj87yev3akxai" path="res://02_core/data/action_task_data/player_catchup_melee_data.gd" id="2_n2qx4"]
 [ext_resource type="Script" uid="uid://cqaijfx5upr8q" path="res://02_core/data/action_task_data/stop_force_data.gd" id="2_ni2jw"]
@@ -8,9 +8,11 @@
 [ext_resource type="Script" uid="uid://clvoqr1wjjwiu" path="res://02_core/data/action_task_data/hit_area_data.gd" id="4_gwsty"]
 [ext_resource type="Script" uid="uid://cm201pycor37d" path="res://02_core/data/action_task_data/anticipate_block_data.gd" id="5_xgp0o"]
 [ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data/hit_data.gd" id="6_30u2o"]
-[ext_resource type="Script" uid="uid://coe8gsvyjd7cc" path="res://02_core/data/condition_data/condition_list_data.gd" id="7_3rooe"]
-[ext_resource type="Script" uid="uid://dqjtfeqhmt18i" path="res://02_core/data/condition_data/condition_data.gd" id="8_rihl7"]
+[ext_resource type="Script" uid="uid://coe8gsvyjd7cc" path="res://02_core/data/condition_data/00_condition_list_data.gd" id="7_cin0b"]
+[ext_resource type="Script" uid="uid://dqjtfeqhmt18i" path="res://02_core/data/condition_data/00_condition_data.gd" id="8_e1gyg"]
 [ext_resource type="Script" uid="uid://baxhceiwq7dky" path="res://02_core/data/condition_data/check_int_data.gd" id="9_rihl7"]
+[ext_resource type="Script" uid="uid://bjx3bt3jlh8k" path="res://02_core/data/condition_data/check_expression_data.gd" id="10_jp81g"]
+[ext_resource type="Script" uid="uid://d1j1vbhcjkxhu" path="res://02_core/data/condition_data/consume_released_if_pressed_data.gd" id="11_cin0b"]
 
 [sub_resource type="Resource" id="Resource_ychrw"]
 script = ExtResource("2_ni2jw")
@@ -45,19 +47,52 @@ collision_mask = 4
 points = PackedVector2Array(19.822, -44.886, 36.66, -34.418, 45.137, -24.383, 45.053, -13.029, 36.869, -3.954, 14.122, -2.376, -16.08, -6.792, -2.487, -22.812, -8.538, -49.189)
 metadata/_custom_type_script = "uid://ddj0tuo2h757g"
 
+[sub_resource type="Resource" id="Resource_e0s0p"]
+script = ExtResource("9_rihl7")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 6
+condition_class = "CheckInt"
+user_enabled = false
+metadata/_custom_type_script = "uid://baxhceiwq7dky"
+
+[sub_resource type="Resource" id="Resource_wxt84"]
+script = ExtResource("10_jp81g")
+expression_string = "is_on_floor()"
+condition_class = "CheckExpression"
+metadata/_custom_type_script = "uid://bjx3bt3jlh8k"
+
+[sub_resource type="Resource" id="Resource_7ep6u"]
+script = ExtResource("11_cin0b")
+condition_class = "ConsumeReleasedIfPressed"
+metadata/_custom_type_script = "uid://d1j1vbhcjkxhu"
+
+[sub_resource type="Resource" id="Resource_nlppo"]
+script = ExtResource("7_cin0b")
+next_state = &"DefaultCombo2"
+conditions_data = Array[ExtResource("8_e1gyg")]([SubResource("Resource_e0s0p"), SubResource("Resource_wxt84"), SubResource("Resource_7ep6u")])
+metadata/_custom_type_script = "uid://coe8gsvyjd7cc"
+
 [sub_resource type="Resource" id="Resource_3rooe"]
 script = ExtResource("9_rihl7")
 property_path = "last_frame"
-property_owner = 1
+check_object = 1
 compare_method = 4
 value = 7
 condition_class = "CheckInt"
 metadata/_custom_type_script = "uid://baxhceiwq7dky"
 
+[sub_resource type="Resource" id="Resource_cin0b"]
+script = ExtResource("10_jp81g")
+expression_string = " is_on_floor() and direction != 0"
+condition_class = "CheckExpression"
+metadata/_custom_type_script = "uid://bjx3bt3jlh8k"
+
 [sub_resource type="Resource" id="Resource_16qdn"]
-script = ExtResource("7_3rooe")
+script = ExtResource("7_cin0b")
 next_state = &"GroundState"
-conditions_data = Array[ExtResource("8_rihl7")]([SubResource("Resource_3rooe")])
+conditions_data = Array[ExtResource("8_e1gyg")]([SubResource("Resource_3rooe"), SubResource("Resource_cin0b")])
 metadata/_custom_type_script = "uid://coe8gsvyjd7cc"
 
 [sub_resource type="Resource" id="Resource_gwsty"]
@@ -73,10 +108,10 @@ id = &"DefaultCombo1"
 display_name = &"DefaultCombo1"
 anim_name = &"DefaultCombo1"
 lib_anim_name = &"DefaultCombo/DefaultCombo1"
-action_list = Array[ExtResource("1_5ki34")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn")])
+action_list = Array[ExtResource("1_jp81g")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn")])
 execution_mode = 1
 allowed_exit_frame = 7
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
-conditionlist_list = Array[ExtResource("7_3rooe")]([SubResource("Resource_16qdn")])
+conditionlist_list = Array[ExtResource("7_cin0b")]([SubResource("Resource_nlppo"), SubResource("Resource_16qdn")])
 metadata/_custom_type_script = "uid://fck8uohuemrv"

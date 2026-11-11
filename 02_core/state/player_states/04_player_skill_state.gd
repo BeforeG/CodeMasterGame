@@ -9,10 +9,14 @@ var allowed_exit_frame = -1                      #允许退出动画的帧数
 var _action_list:FrameTimedActionList            #帧动作列表
 var _conditionlist_list:Array[ConditionList] = []#条件转换列表
 
+var combo:bool = false
+var animation_end_timer:float = 0
+
 ##设置攻击数据
 func set_data(data: SkillData):
 	skill_data = data
 	allowed_exit_frame = skill_data.allowed_exit_frame
+	
 	# 初始化action_list
 	_action_list = FrameTimedActionList.new()
 	if skill_data.action_list and skill_data.action_list.size() > 0:
@@ -23,6 +27,7 @@ func set_data(data: SkillData):
 				action.set_data(player, action_data)           		
 				_action_list.actions.append(action)
 				_action_list.frame_numbers.append(action_data.frame_number)
+				
 	# 初始化conditionlist_list
 	if skill_data.conditionlist_list and skill_data.conditionlist_list.size() > 0:
 		for condition_list_data in skill_data.conditionlist_list:
@@ -48,9 +53,7 @@ func _enter() -> void:
 		if player.direction > 0.1 || player.direction < 0.1:
 			player.face()
 		player.movement.set_controlled_movement(Vector2.ZERO)
-		
-	player.play_animation(skill_data.anim_name)
-	
+
 	last_frame = -1
 	if not skill_data.finish_on_anim_end:
 		_play_times = 1
@@ -62,8 +65,9 @@ func _enter() -> void:
 	_action_list.execute()
 	print("===============")
 	#OnUpdate()
-
-
+	animation_end_timer = player.get_animation_length(skill_data.lib_anim_name)
+	player.play_animation(skill_data.anim_name)
+	
 func _physics_update(delta: float) -> void:
 	#print(player.velocity)
 	super(delta)
@@ -72,15 +76,14 @@ func _physics_update(delta: float) -> void:
 	#{
 		#saveElapsedTime.value = base.elapsedTime;
 	#}
-	
 	###################################################################
-	## 先注释 有BUG
-	#for conditionlist in _conditionlist_list:	
-		#if conditionlist.check():
-			#state_machine.change_state(conditionlist.next_state)
-			#return
-	###################################################################		
-	if animation_finished:
+	for conditionlist in _conditionlist_list:	
+		if conditionlist.check():
+			state_machine.change_state(conditionlist.next_state)
+			return
+	###################################################################	
+	
+	if animation_finished or animation_end_timer <= 0:
 		if skill_data.finish_on_anim_end:
 			if player.is_on_floor():
 				state_machine.change_state(&"GroundState")
@@ -110,14 +113,14 @@ func _physics_update(delta: float) -> void:
 				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
 
 		last_frame = current_frame
+		animation_end_timer = max(0, animation_end_timer - delta)
 
 func _exit() -> void:
 	super()
+	animation_end_timer = 0
 	player._animation_state_machine.state_finished.disconnect(_on_state_finished)
 	_action_list.end_action(Enums.Status.Success)
 	
-	
-
 func _is_one_frame_action(action_id:int) -> bool:
 	var int_vector:Vector2i = _action_list.frame_numbers[action_id]
 	return 	int_vector.x == int_vector.y	
@@ -136,6 +139,6 @@ func _is_in_point(action_id:int, frame:int) -> bool:
 
 #信号绑定
 func _on_state_finished(state_name:StringName) -> void:
-	#print("_on_state_finished:", state_name)
+	print("_on_state_finished:", state_name)
 	if state_name == skill_data.anim_name:
 		animation_finished = true

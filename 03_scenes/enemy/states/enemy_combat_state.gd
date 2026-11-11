@@ -67,13 +67,13 @@ func _physics_update(delta: float) -> void:
 	if not is_active: return #检查super()后是否切换了状态
 	
 	if not state_timeout:
-		_total_duration_timer -= delta
+		_total_duration_timer = max(0, _total_duration_timer - delta)
 		#print(_total_duration_timer)
 		if _total_duration_timer <= 0: 
 			state_timeout = true #设置状态位 让animationTree自己判断跳转动画
 	
 	if _attack_velocity_active and _combat_data.velocity_duration > 0:
-		_velocity_duration_timer -= delta
+		_velocity_duration_timer = max(0,_velocity_duration_timer - delta)
 		if _velocity_duration_timer <= 0:
 			on_anim_event("velocity_end")
 			enemy._animation_state_machine.next()

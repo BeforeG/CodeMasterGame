@@ -21,7 +21,7 @@ func _ready() -> void:
 func _enter() -> void:
 	super()
 	_progress = 0.0
-	_vert_multiplier = clampf(Input.get_axis(&"Up",&"Down"), 1.0, 0.0)
+	_vert_multiplier = clampf(InputProvider.vertical.analog_value, 1.0, 0.0)
 	player.movement.stop_forces()
 	player.movement.time_mid_air = 0.0
 	player.movement.gravity_damping = true
@@ -48,11 +48,11 @@ func _physics_update(delta: float) -> void:
 		_progress += delta
 	else:
 		movement_y = _movement_y_curve.sample(1.0)
-	_vert_multiplier = lerpf(_vert_multiplier, clampf(Input.get_axis(&"Up",&"Down"), 0, 1), delta * 20.0)
+	_vert_multiplier = lerpf(_vert_multiplier, clampf(InputProvider.vertical.analog_value, 0, 1), delta * 20.0)
 	movement_y += _vert_multiplier * player.wall_slide_speed
 	player.movement.set_controlled_movement(Vector2(0.0, movement_y))
 	
-	#print(Input.get_axis("Down","Up"),"=",_vert_multiplier,"=",movement_y,"=",player.movement.controlled_movement.y, " 速度：",player.velocity)
+
 func _exit() -> void:
 	super()
 	player.movement.gravity_damping = false

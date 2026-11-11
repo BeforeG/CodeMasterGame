@@ -1,5 +1,9 @@
-extends Area2D
+extends Node2D
 class_name AreaOfEffect
+
+#################################
+var is_debug:bool = true
+##################################
 
 var can_hit_beacons:bool = false                             #是否允许命中 Faction.CrystalBeacon
 var deal_attached_hit_automatically:bool = true              #自动造成附加命中
@@ -21,27 +25,24 @@ var _called_on_applied_hit:bool = false
 var _initial_enable:bool = false
 
 var _cached_targets:HashSet = HashSet.new()      #本次激活内已命中的目标，用于去重
-#private ContactFilter2D _contactFilter;
-var _legacy_has_trigger:bool = false
-var _legacy_active:bool = false
 #public Action<IHittable> overlapDetected; 在造成伤害之前调用，给外部一个“发现了目标”的钩子
 
-var collsion_polygon:CollisionPolygon2D
+# —— 替换 Area2D 的物理属性 ——
+var query_collision_mask:int = 1
+var convex_shapes:Array[ConvexPolygonShape2D] = []
 
 var hit:Hit
 var hit_dealer:Character          #命中施加者
-var active:bool = false:
+
+var _active:bool = false
+var active:bool:
 	get:
-		if not _legacy_has_trigger:
-			return monitoring
-		return _legacy_active
-		
+		return _active	
 	set(value):
-		if _legacy_has_trigger:
-			_legacy_active = value
-		else:
-			monitoring = value
-			visible = value
+		_active = value
+		visible = value
+		
+var debug_shapes:Array[Polygon2D] = []
 
 func set_data(data:AreaOfEffectData) -> void:
 	can_hit_beacons = data.can_hit_beacons
@@ -55,20 +56,27 @@ func set_data(data:AreaOfEffectData) -> void:
 	tick_duration = data.tick_duration
 	faction = data.faction
 	
-	if not collsion_polygon:
-		collsion_polygon = CollisionPolygon2D.new()
-		collsion_polygon.build_mode = CollisionPolygon2D.BUILD_SOLIDS
-		collsion_polygon.polygon = data.points
-		add_child(collsion_polygon)
-				
-	collision_layer = 0
-	collision_mask = data.collision_mask
-	
+	query_collision_mask = data.collision_mask
+
+	# 凸分解一次，缓存形状，避免每次查询重复分解
+	convex_shapes.clear()
+	var decomposed:Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(data.points)
+	for points in decomposed:
+		var shape := ConvexPolygonShape2D.new()
+		shape.points = points
+		convex_shapes.append(shape)
+		
+		if is_debug:
+			var polygon_2D: = Polygon2D.new()
+			polygon_2D.polygon = points
+			polygon_2D.color = Color(0.851, 0.0, 0.008, 0.412)
+			add_child(polygon_2D)
+
 	if not hit:
 		hit = get_parent().get_node_or_null("Hit")
 		
 	active = false
-	
+
 ## 设置伤害源
 func set_hit_dealer(c:Character) -> void:
 	if not hit:
@@ -86,29 +94,43 @@ func detect_overlaps_one_frame() -> void:
 
 ## one_frame检测结束		
 func finish_after_one_frame() -> void:
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	end_overlap_detection()
 
 ## 关闭检测
 func end_overlap_detection() -> void:
-	if active:
+	if is_debug: print("end_overlap_detection()")
+	if _active:
 		on_deactivated.emit()
 		_cached_targets.clear_all()
 		active = false
 		
+		
 ## 开始检测
 func begin_overlap_detection() -> void:
-	if active:
-		print_debug("Area of effect is already active!")
+	if is_debug: print("begin_overlap_detection()")
+	if _active:
 		return
 	_called_on_applied_hit = false
+	_cached_targets.clear_all()
 	on_activated.emit()
 	active = true
-	await get_tree().physics_frame
-	if not has_overlapping_bodies():
-		return
-	for target in get_overlapping_bodies():
-		on_detected(target)	
+	
+	var space:PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var seen:Dictionary = {}
+	for shape in convex_shapes:
+		var query: = PhysicsShapeQueryParameters2D.new()
+		query.shape = shape
+		query.transform = global_transform
+		query.collision_mask = query_collision_mask
+		query.collide_with_bodies = true
+		query.collide_with_areas = false
+		var hits := space.intersect_shape(query, 32)
+		for h in hits:
+			if not seen.has(h.collider):
+				seen[h.collider] = true
+				on_detected(h.collider)
+
 
 func on_detected(target:Node2D) -> void:
 	if not target or not active: return

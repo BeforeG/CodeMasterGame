@@ -13,19 +13,8 @@ class_name Player
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
 
-# 角色状态
-#var can_double_jump:bool = true #TODO 连跳
-var jump_pressed:bool = false
-var dash_pressed:bool = false
-var down_pressed:bool = false
-var up_pressed:bool = false
-var attack_pressed:bool = false
-var heavy_attack_pressed:bool = false
-var block_pressed:bool = false
-#var counter_attack_pressed:bool = false
-
 var coyote_timer:float = 0.0                    #土狼时间计时器
-var jump_buffer_timer:float = 0.0               #跳跃缓冲计时器
+var jump_buffer_timer: float = 0.0              #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0          #贴墙计时器  
 var last_hit_dealt_timer:int = 0                #处理伤害计时器 
 var last_perfect_block_timer:float = 0.0        #完美格挡计时器
@@ -47,7 +36,6 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 
-@onready var animation_player:AnimationPlayer = $AnimationPlayer
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
 
@@ -71,9 +59,10 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
 const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"), #default_combo_1.tres
+	preload("uid://046tixsa2iy5"),  #default_combo_2.tres	
 	]
 
-func _ready() -> void:
+func _ready() -> void:	
 	center = %Center
 	faction = Enums.Faction.Player
 	EventBus.dialog_start.connect(on_dialog_start)
@@ -101,36 +90,30 @@ func _ready() -> void:
 		#SkillSystem.register(skill_data)
 		
 	super()
-
+	#测试状态机所有transition的函数()
 
 func _physics_process(delta: float) -> void:
 	# 更新player特有的计数器
 	#_update_timer(delta)
+	direction = InputProvider.horizontal.analog_value
 	super(delta)
 
 func restore() -> void:
 	coyote_timer = 0.0                     #土狼时间计时器
-	jump_buffer_timer = 0.0                #跳跃缓冲计时器
 	since_wall_cling_timer = 0.0           #贴墙计时器  
 	last_hit_dealt_timer = 0               #上一次处理伤害计时器
 
 	near_wall = false                      #是否靠近墙
 	touching_wall = false                  #是否贴近墙
 	nearby_wall_position = Vector2.ZERO    #贴近墙的坐标
-	
-	jump_pressed = false
-	dash_pressed = false
-	down_pressed = false
-	up_pressed = false
-	attack_pressed = false
-	heavy_attack_pressed = false
-	block_pressed = false
-	
+
 	#facing_direction = 1                 # 朝向
 	direction = 0                         # 水平方向向量
 	movement.reset()
 	
 	play_animation(&"Ground")
+	
+	InputProvider.reset_axes()
 	
 func _update_timer(delta: float) -> void:
 	super(delta)
@@ -139,13 +122,12 @@ func _update_timer(delta: float) -> void:
 		coyote_timer = coyote_time
 	else:
 		coyote_timer = max(coyote_timer - delta, 0.0)
-
-	# 2. 更新跳跃缓冲计时器
-	if jump_pressed:
+		
+	# 2. 跳跃缓冲：输入源改为 just_became_pressed()
+	if InputProvider.jump.just_became_pressed():
 		jump_buffer_timer = jump_buffer_time
-		jump_pressed = false #消耗掉跳跃输入
 	else:
-		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0) 
+		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0)
 	
 	# 3. 更新贴墙计时器		
 	since_wall_cling_timer += delta
@@ -195,35 +177,14 @@ func get_current_animation_frame(anim_name:String) -> int:
 		# 计算最近的一帧
 		return round(current_pos / step)
 	return 0			
-	
-func _input(event: InputEvent) -> void:
-	direction = Input.get_axis(&"Left", &"Right")
-	if event.is_action_pressed(&"Jump"):
-		jump_pressed = true
-	if event.is_action_pressed(&"Dash"):
-		dash_pressed = true	
-	if event.is_action_pressed(&"Attack"):
-		attack_pressed = true
-	if event.is_action_pressed(&"Block"):
-		block_pressed = true	
-	if event.is_action_pressed(&"Down"):
-		down_pressed = true
-	if event.is_action_pressed(&"Up"):
-		up_pressed = true	
-		
-	if event.is_action_released(&"Jump"):
-		jump_pressed = false
-	if event.is_action_released(&"Dash"):
-		dash_pressed = false	
-	if event.is_action_released(&"Attack"):
-		attack_pressed = false
-	if event.is_action_released(&"Block"):
-		block_pressed = false	
-	if event.is_action_released(&"Down"):
-		down_pressed = false
-	if event.is_action_released(&"Up"):
-		up_pressed = false	
-			
+
+func get_animation_length(anim_name:String) -> float:
+	var animation:Animation = animation_player.get_animation(anim_name)
+	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
+		return animation.length
+	else:
+		return 0
+					
 #override	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
 func _update_facing_direction() -> void:
@@ -361,3 +322,36 @@ func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
 		flip()	
+		
+		
+func 测试状态机所有transition的函数():
+	var root = _animation_tree.tree_root
+	# 1. 确认根节点是状态机
+	if root is AnimationNodeStateMachine:
+		var animation_state_machine = root as AnimationNodeStateMachine
+		
+		# 2. 获取过渡的总数
+		var transition_count: int = animation_state_machine.get_transition_count()
+		print("找到 %d 个过渡。" % transition_count)
+		
+		# 3. 遍历所有索引，获取每个过渡资源
+		for i in transition_count:
+			var transition: AnimationNodeStateMachineTransition = animation_state_machine.get_transition(i)
+			var from_state: String = animation_state_machine.get_transition_from(i)
+			var to_state: String = animation_state_machine.get_transition_to(i)
+			print("过渡 %d: %s -> %s [%s]" % [i, from_state, to_state, transition.advance_expression])
+			var	_expression = Expression.new()
+			var error: int = _expression.parse(transition.advance_expression)
+			if error != OK:		
+				#print("error:",_expression.get_error_text())
+				pass	
+			else:				
+				var result = _expression.execute([], self)
+				print("result：",result)
+			
+			
+			# 此时 transition 变量就是你要找的 AnimationNodeStateMachineTransition 对象
+			# 你可以读取或修改它的属性，例如：
+			# print("  高级表达式: ", transition.advance_expression)
+	else:
+		print("当前 AnimationTree 的根节点不是 AnimationNodeStateMachine。")

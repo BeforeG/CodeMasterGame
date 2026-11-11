@@ -49,7 +49,7 @@ var _overriden_hit_direction:int
 var _effects:Array[Node2D] = []
 var is_projectile:bool:
 	get:
-		return get_parent().get_node("AreaOfEffect").collision_layer == 9 #"Projectile"
+		return get_parent().get_node("AreaOfEffect").query_collision_mask == 9 #"Projectile"
 var source:Node2D
 var original_source:String
 var source_center:Node2D

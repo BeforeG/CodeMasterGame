@@ -8,11 +8,12 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
+	player.play_animation(&"Ground")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
-	
+
 	if not player.is_on_floor() && player.velocity.y <= 0:
 		state_machine.change_state(&"FallState")
 		return
@@ -23,15 +24,14 @@ func _physics_update(delta: float) -> void:
 		player.jump_buffer_timer = 0.0
 		return
 
-	if player.has_weapon and player.attack_pressed:
-		if player.up_pressed:
-			#if SkillSystem.can_use(&"Uppercut"):
-			#state_machine.change_state(&"Attack/Uppercut")
-			return
-		else:
-			#if SkillSystem.can_use(&"DefaultCombo1"):
-			state_machine.change_state(&"DefaultCombo1")
-			return	
+	if player.has_weapon \
+	and InputProvider.consume_released_if_pressed(
+			Axis.PRIMARY_ATTACK,
+			VirtualAxis.VerticalModifier.NONE,
+			VirtualAxis.Mode.PRESS,
+			true):
+		state_machine.change_state(&"DefaultCombo1")
+		return	
 				
 	if signf(player.direction) == player.facing_direction and player.touching_wall and player.is_facing_wall():
 		return

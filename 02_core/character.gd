@@ -9,9 +9,11 @@ class_name Character
 # 精灵图
 @warning_ignore("unused_private_class_variable")
 @onready var _sprite:Node2D = $Sprite2D
+
 # 动画
 @onready var _animation_tree:AnimationTree = $AnimationTree
 @onready var _animation_state_machine:AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/playback")
+@onready var animation_player:AnimationPlayer = $AnimationPlayer
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
 # 运动组件
@@ -87,6 +89,7 @@ func _ready() -> void:
 	_init_components()
 	
 	_animation_tree.active = true
+	animation_player.active = false
 
 ## 初始化组件	
 func _init_components():
@@ -123,13 +126,13 @@ func _physics_process(delta: float) -> void:
 func _update_timer(delta) -> void:
 	#1、更新保护时间计时器
 	if grace_duration_timer > 0:
-		grace_duration_timer -= delta
+		grace_duration_timer = max(0, grace_duration_timer - delta)
 	else:
 		stop_grace_period()
 	
 	#2、受击清理计时器
 	if last_hit_received_timer > 0:
-		last_hit_received_timer -= delta
+		last_hit_received_timer = max(0, last_hit_received_timer - delta)
 	else:
 		last_hit_received_timer = 0
 		_last_hit_received = null

@@ -22,8 +22,8 @@ func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 
-	animation_timer -= delta
-	if animation_finished or animation_timer < 0:
+	animation_timer = max(0, animation_timer - delta)
+	if animation_finished or animation_timer <= 0:
 		state_machine.change_state(&"GroundState")
 
 func _exit() -> void:
