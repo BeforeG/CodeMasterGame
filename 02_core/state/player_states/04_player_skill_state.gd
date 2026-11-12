@@ -4,7 +4,8 @@ class_name PlayerSkillState
 var skill_data:SkillData                         #传入的攻击数据
 var last_frame:int = -1                          #上一次的动画帧数
 var _play_times:int =  1                         #动画播放次数
-var allowed_exit_frame = -1                      #允许退出动画的帧数
+var allowed_exit_frame:int = -1                  #允许退出动画的帧数
+
 #var _entry_actions:ActionList                   #入口执行动作
 var _action_list:FrameTimedActionList            #帧动作列表
 var _conditionlist_list:Array[ConditionList] = []#条件转换列表
@@ -12,10 +13,13 @@ var _conditionlist_list:Array[ConditionList] = []#条件转换列表
 var combo:bool = false
 var animation_end_timer:float = 0
 
+var interruptable_until_frame:int = 0            #可打断帧数 TODO 
+
 ##设置攻击数据
 func set_data(data: SkillData):
 	skill_data = data
 	allowed_exit_frame = skill_data.allowed_exit_frame
+	interruptable_until_frame = skill_data.interruptable_until_frame
 	
 	# 初始化action_list
 	_action_list = FrameTimedActionList.new()
@@ -35,6 +39,7 @@ func set_data(data: SkillData):
 			condition_list.next_state = condition_list_data.next_state
 			condition_list.check_mode = condition_list_data.check_mode
 			for condition_data in condition_list_data.conditions_data:
+				print("id=%s condition_class=%s"%[skill_data.id, condition_data.condition_class])
 				var condition_script: = Global.Conditions[condition_data.condition_class] as GDScript  
 				var condition:ConditionTask = condition_script.new()
 				condition.enable(player, self, condition_data)
@@ -61,10 +66,8 @@ func _enter() -> void:
 	#{
 		#entryActions.Execute(animationAgent, base.graphBlackboard);
 	#}
-	print("===============")
 	_action_list.execute()
-	print("===============")
-	#OnUpdate()
+	
 	animation_end_timer = player.get_animation_length(skill_data.lib_anim_name)
 	player.play_animation(skill_data.anim_name)
 	

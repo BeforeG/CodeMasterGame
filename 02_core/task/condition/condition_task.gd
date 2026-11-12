@@ -2,7 +2,7 @@ extends RefCounted
 class_name ConditionTask
 
 #########################
-var is_debug:bool = true
+var is_debug:bool = Global.Condition_Debug
 #########################
 
 ## 条件检测类型

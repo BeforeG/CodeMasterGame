@@ -82,6 +82,8 @@ var sqr_distance_to_player:float = 0:
 var target:Node2D = null
 var is_boss:bool = false
 
+var isActiveAndEnabled:bool = true #????AnticipateBlock里面用到进行的判断
+
 func _ready() -> void:
 	# 状态机初始化
 	if state_machine:

@@ -9,17 +9,28 @@ var is_transtioning:bool = false
 @onready var camera: Camera2D = $Camera2D
 @onready var transition: Area2D = %Transition
 
+@onready var shadow: NinePatchRect = %Shadow
+
+var shadow_raycast: RayCast2D
+
 func _ready() -> void:
 	_show_level_title()
 	player_hud = get_node_or_null("PlayerHUD")
 	player_hud_control = player_hud.get_node("Control")
 	transition.body_entered.connect(on_body_entered)
-	set_camera()
-
-func set_camera() -> void:
+	
+	set_camera_target()	
+	set_player_shadow()
+	
+func set_camera_target() -> void:
 	player = player_node.get_node_or_null("Player")
 	if player:
 		camera.set_target(player)
+		
+func set_player_shadow() -> void:
+	player.shadow = shadow
+	player.original_shadow_position = shadow.position
+	player.original_shadow_size = shadow.size
 
 #TODO 这个函数要放到更高一层
 func _show_level_title() -> void:

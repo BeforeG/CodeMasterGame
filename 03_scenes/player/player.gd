@@ -31,36 +31,26 @@ var climb_area:ClimbArea = null                 #当前可攀爬区域
 var has_weapon:bool = true                      #是否持有武器
 var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
+var shadow: NinePatchRect
+var original_shadow_position:Vector2
+var original_shadow_size:Vector2
+
 @onready var collision:CollisionShape2D = %CollisionShape2D
 
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
+@onready var shadow_raycast: RayCast2D = %ShadowRaycast
 
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
 
-#const ATTACK_DATA_LIST := [
-	#preload("uid://dis5b0t141cas"), #DEFAULT_COMBO_1
-	#preload("uid://cnys34sn7aqnu"), #DEFAULT_COMBO_2
-	#preload("uid://wkx7ceojpo5w"),  #DEFAULT_COMBO_3 
-	#preload("uid://chsgxt07oyfri"), #DEFAULT_COMBO_4 
-	#
-	#preload("uid://rej6acmxionv"),  #ROLL 
-	#preload("uid://buvwuc0u55j77"), #STING
-	#
-	#preload("uid://c4bpjwcu1j18e"), #AERIAL_COMBO_1
-	#preload("uid://uq38728nupae"),  #AERIAL_COMBO_2
-	#preload("uid://da77vh5oho5ln"), #AERIAL_COMBO_3
-	#preload("uid://co5u5yi57i8ik"), #AERIAL_COMBO_4
-	#
-	#preload("uid://dbdx2orj5n1dg"), #LAND_STRIKE
-	##preload("uid://27jqpf7mc4yq"), #UPPERCUT	
-#]
-
 const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"), #default_combo_1.tres
 	preload("uid://046tixsa2iy5"),  #default_combo_2.tres	
-	]
+	preload("uid://dbaxvbr4i6bmj"), #default_combo_3.tres
+	preload("uid://d2lcdxji72orl"), #default_combo_4.tres
+		
+]
 
 func _ready() -> void:	
 	center = %Center
@@ -74,7 +64,7 @@ func _ready() -> void:
 	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
 	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
 		
-	for skill_data in  Skill_Data_List:
+	for skill_data in Skill_Data_List:
 		var skill_node2d:Node2D = Global.Skill.instantiate()
 		skill_node2d.name = skill_data.id
 		
@@ -93,9 +83,8 @@ func _ready() -> void:
 	#测试状态机所有transition的函数()
 
 func _physics_process(delta: float) -> void:
-	# 更新player特有的计数器
-	#_update_timer(delta)
 	direction = InputProvider.horizontal.analog_value
+	_update_shadow()
 	super(delta)
 
 func restore() -> void:
@@ -147,28 +136,43 @@ func can_dash() -> bool:
 		and (not state_machine.current_state.name == &"Attack/Roll")
 		)
 
-#将角色贴近墙
+## 将角色贴近墙
 func stick_to_nearby_wall() -> void:
 	if (facing_direction > 0 and nearby_wall_position.x < global_position.x) \
 	   or (facing_direction < 0 and nearby_wall_position.x > global_position.x):
 		flip()
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
-#检测是否朝向墙	
+## 更新shadow
+func _update_shadow() -> void:
+
+	if not is_on_floor() and shadow_raycast.is_colliding():
+		var hit_point = shadow_raycast.get_collision_point()
+		shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
+		shadow.global_position.y = floor(hit_point.y) + original_shadow_position.y
+		shadow.visible = true
+	elif is_on_floor():
+		shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
+		shadow.global_position.y = floor(global_position.y) + original_shadow_position.y
+		shadow.visible = true
+	else:
+		shadow.visible = false
+
+## 检测是否朝向墙	
 func is_facing_wall() -> bool:
 	if nearby_wall_position == Vector2.INF: 
 		return false
 	else:	
 		return is_facing_point(nearby_wall_position)
 	
-#可以跳跃	
+## 可以跳跃	
 func can_jump() -> bool:
 	return is_on_floor() or coyote_timer > 0
-#想要跳跃
+## 想要跳跃
 func wants_to_jump() -> bool:
 	return jump_buffer_timer > 0
 
-#获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
+## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:
 	var current_pos:float = _animation_state_machine.get_current_play_position()
 	var animation:Animation = animation_player.get_animation(anim_name)
@@ -178,6 +182,7 @@ func get_current_animation_frame(anim_name:String) -> int:
 		return round(current_pos / step)
 	return 0			
 
+## 获取动画的总长度
 func get_animation_length(anim_name:String) -> float:
 	var animation:Animation = animation_player.get_animation(anim_name)
 	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
@@ -200,6 +205,7 @@ func flip() -> void:
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
+	shadow.scale.x *= -1
 	
 func face(inverse:bool = false) -> void:
 	var flag:bool = not is_zero_approx(direction) \
@@ -231,7 +237,7 @@ func catchup(start_distance:float, end_distance:float) -> void:
 		return
 	var vec2:Vector2 = collider2D.center.global_position + Vector2(-facing_direction * 10, 0)
 					   
-	var vec3:Vector2 = vec2 - center.global_position + Vector2(0, 6)
+	var vec3:Vector2 = vec2 - center.global_position + Vector2(0, -6)
 	var num4:float = start_distance - 5.0
 	if vec3.x > 0:
 		vec3.x -= num4
@@ -245,14 +251,36 @@ func catchup(start_distance:float, end_distance:float) -> void:
 		vec3.y = maxf(12.0, vec3.y - 15.0) if vec3.y > 12.0 else minf(12.0, vec3.y + 15.0)
 		var num5:float = lerpf(1, 0.75, movement.time_mid_air * 0.1)
 		vec3.y *= num5
-		if vec3.y < 0: vec3.y *= 0.2
-		else: vec3.y *= 0.6	
-		if vec3.y > 0 and vec3.y < 8.0: vec3.y = 0
-		elif vec3.y < 0	and vec3.y > -4.0: vec3.y = 0
+		# 原代码
+		# if vec3.y < 0: vec3.y *= 0.2
+		# else: vec3.y *= 0.6	
+		# 修改为：
+		if vec3.y < 0: vec3.y *= 0.6  # Godot 中 < 0 代表目标在上方，对应原 Unity 的向上 0.6 倍
+		else: vec3.y *= 0.2  # Godot 中 > 0 代表目标在下方，对应原 Unity 的向下 0.2 倍
+		# 原代码
+		# if vec3.y > 0 and vec3.y < 8.0: vec3.y = 0
+		# elif vec3.y < 0 and vec3.y > -4.0: vec3.y = 0
+		# 修改为：
+		if vec3.y < 0 and vec3.y > -8.0: 
+			vec3.y = 0  # 目标在正上方且差距小于 8 像素时清零
+		elif vec3.y > 0 and vec3.y < 4.0: 
+			vec3.y = 0  # 目标在正下方且差距小于 4 像素时清零
 	
 	movement.set_position(global_position + vec3)
 	catch_shape_cast.enabled = false
 	catch_shape_cast.visible = false
+	
+	if Global.AreaOfEffect_Debug:
+		var debug_line := Line2D.new()
+		debug_line.add_point(center.global_position)             # 起点
+		debug_line.add_point(center.global_position + vec3)      # 终点
+		debug_line.default_color = Color.MAGENTA                 # 品红色
+		debug_line.width = 2.0                                   # 线宽，可根据需要调整
+		# 把线添加到场景中（挂载到当前场景的根节点，确保它不会被角色的移动带跑）
+		get_tree().current_scene.add_child(debug_line)
+		# 创建一个 0.5 秒的定时器，时间到了就自动销毁这条线
+		get_tree().create_timer(0.5).timeout.connect(debug_line.queue_free)
+	
 	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3; #TODO
 	
 func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:

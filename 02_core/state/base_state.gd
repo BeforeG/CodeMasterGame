@@ -2,11 +2,13 @@
 extends Node
 class_name BaseState
 
+############################################
+var is_debug: bool = Global.State_Debug  #是否打印调试信息
+############################################
+
 var state_machine:StateMachine
 var character:Character
 var id:StringName
-
-var is_debug: bool = true  #是否打印调试信息
 
 ## 当前状态是否活跃
 var is_active: bool = false

@@ -3156,6 +3156,10 @@ collision_mask = 4
 unique_name_in_owner = true
 position = Vector2(0, -23)
 
+[node name="ShadowRaycast" type="RayCast2D" parent="." unique_id=349408187]
+unique_name_in_owner = true
+target_position = Vector2(0, 500)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true
 position = Vector2(0.5, -17)

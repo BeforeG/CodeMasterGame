@@ -17,13 +17,16 @@ func on_init() -> void:
 		initial_active_actions = actions.filter(func(a): return a.is_user_enabled)
 	finished_indeces.resize(actions.size())
 	
-func on_execute() -> void:
-	print("ActionList on_execute() ")
+func execute() -> Enums.Status:
+	if is_debug:print("================ActionList on_execute()================")
 	current_action_index = 0
 	finished_indeces.resize(actions.size())
 	finished_indeces.fill(false)
+	status = Enums.Status.Running
+	return status
 
 func on_update() -> void:
+	if is_debug:print("================ActionList on_update()================")
 	if actions.size() == 0:
 		end_action(Enums.Status.Success)
 		return
@@ -38,6 +41,7 @@ func on_update() -> void:
 				match actions[i].execute():
 					Enums.Status.Failure:
 						end_action(Enums.Status.Failure)
+						return
 					Enums.Status.Success:
 						finished_indeces[i] = true
 			var flag:bool = true
@@ -59,4 +63,7 @@ func on_update() -> void:
 			end_action(Enums.Status.Success)
 			
 func on_stop() -> void:			
-	print("ActionList on_stop() ")
+	if is_debug:print("================ActionList on_stop()================")
+	for action in actions:
+		if action.is_user_enabled:
+			action.end_action(Enums.Status.Success)

@@ -46,7 +46,7 @@ func switch_to(scene_name:StringName) -> void:
 		player_node.queue_free()
 	player.reparent(get_tree().current_scene.get_node("PlayerNode"))
 	if get_tree().current_scene.has_method("set_camera"):
-		get_tree().current_scene.set_camera()
+		get_tree().current_scene.set_camera_target()
 	
 	get_tree().paused = false #恢复暂停状态
 	

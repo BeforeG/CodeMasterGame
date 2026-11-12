@@ -23,6 +23,8 @@ class_name SkillData
 @export var execution_mode:Enums.ActionsExecutionMode    #执行模式 动作是并行执行还是顺序执行
 @export var allowed_exit_frame:int = 0                   #允许离开帧
 
+@export var interruptable_until_frame:int = 0            #可打断帧
+
 @export_group("伤害数据")
 @export var area_of_effect_data:AreaOfEffectData
 @export var hit_data:HitData

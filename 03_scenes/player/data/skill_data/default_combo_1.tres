@@ -17,6 +17,7 @@
 [sub_resource type="Resource" id="Resource_ychrw"]
 script = ExtResource("2_ni2jw")
 action_class = "StopForces"
+frame_number = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://cqaijfx5upr8q"
 
 [sub_resource type="Resource" id="Resource_mptjo"]
@@ -37,6 +38,7 @@ metadata/_custom_type_script = "uid://clvoqr1wjjwiu"
 
 [sub_resource type="Resource" id="Resource_mjdsn"]
 script = ExtResource("5_xgp0o")
+continuous = true
 action_class = "AnticipateBlock"
 frame_number = Vector2i(1, 2)
 metadata/_custom_type_script = "uid://cm201pycor37d"
@@ -65,6 +67,7 @@ metadata/_custom_type_script = "uid://bjx3bt3jlh8k"
 
 [sub_resource type="Resource" id="Resource_7ep6u"]
 script = ExtResource("11_cin0b")
+axis = &"primary_attack"
 condition_class = "ConsumeReleasedIfPressed"
 metadata/_custom_type_script = "uid://d1j1vbhcjkxhu"
 
@@ -111,6 +114,7 @@ lib_anim_name = &"DefaultCombo/DefaultCombo1"
 action_list = Array[ExtResource("1_jp81g")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn")])
 execution_mode = 1
 allowed_exit_frame = 7
+interruptable_until_frame = 2
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 conditionlist_list = Array[ExtResource("7_cin0b")]([SubResource("Resource_nlppo"), SubResource("Resource_16qdn")])

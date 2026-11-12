@@ -2,7 +2,7 @@ extends RefCounted
 class_name ActionTask
 
 #########################
-var is_debug:bool = false
+var is_debug:bool = Global.Action_Debug
 #########################
 
 var agent:Character
@@ -50,10 +50,10 @@ func execute() -> Enums.Status:
 
 func end_action(_status:Enums.Status) -> void:
 	if status != Enums.Status.Running:
-		if not status: 
+		if not _status: 
 			latch = false 
 	else:
-		latch = true if status else false
+		latch = true if _status else false
 		is_paused = false
 		status = Enums.Status.Resting if not _status else _status
 		on_stop()

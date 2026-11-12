@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_g0e1y"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
-[ext_resource type="Texture2D" uid="uid://csl2ukm0k1ksr" path="res://00_assets/demo/Prologue1.png" id="1_uilll"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
@@ -62,6 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Roots1.png" id="52_wbqhx"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
+[ext_resource type="Texture2D" uid="uid://dgngnrm653i07" path="res://00_assets/Texture2D/CharacterShadow_20x3.png" id="61_mjdsn"]
 [ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="63_mjdsn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
@@ -329,13 +329,6 @@ scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="参考图" type="Sprite2D" parent="." unique_id=1887172172]
-visible = false
-z_index = -99
-position = Vector2(3455, 339)
-scale = Vector2(3, 3)
-texture = ExtResource("1_uilll")
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
 z_index = -5
@@ -2835,6 +2828,28 @@ centered = false
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
+
+[node name="Shadow" type="NinePatchRect" parent="PlayerNode" unique_id=1913560980]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.5882353)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -1.5
+offset_right = 9.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 1.5)
+texture = ExtResource("61_mjdsn")
+patch_margin_left = 3
+patch_margin_top = 1
+patch_margin_right = 3
+patch_margin_bottom = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
 position = Vector2(4328, 33)

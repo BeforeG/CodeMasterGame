@@ -2,7 +2,7 @@ extends Node2D
 class_name AreaOfEffect
 
 #################################
-var is_debug:bool = true
+var is_debug:bool = Global.AreaOfEffect_Debug
 ##################################
 
 var can_hit_beacons:bool = false                             #是否允许命中 Faction.CrystalBeacon
@@ -15,6 +15,7 @@ var call_on_applied_hit_only_once:bool = false               #命中回调只调
 var hit_by_ticks:bool = false                                #按 tick 命中
 var tick_duration:float = 0                                  #tick 时长
 var faction:Enums.Faction = Enums.Faction.Player             #阵营
+var max_results:int = 20                                     #最大攻击目标数
 
 signal on_activated              #激活事件 BeginOverlapDetection 成功时
 signal on_deactivated    	     #失活事件 EndOverlapDetection 时
@@ -55,6 +56,7 @@ func set_data(data:AreaOfEffectData) -> void:
 	hit_by_ticks = data.hit_by_ticks
 	tick_duration = data.tick_duration
 	faction = data.faction
+	max_results = data.max_results
 	
 	query_collision_mask = data.collision_mask
 
@@ -106,7 +108,7 @@ func end_overlap_detection() -> void:
 		active = false
 		
 		
-## 开始检测
+## 开始检测 TODO 需要修改成持续的
 func begin_overlap_detection() -> void:
 	if is_debug: print("begin_overlap_detection()")
 	if _active:
@@ -125,7 +127,7 @@ func begin_overlap_detection() -> void:
 		query.collision_mask = query_collision_mask
 		query.collide_with_bodies = true
 		query.collide_with_areas = false
-		var hits := space.intersect_shape(query, 32)
+		var hits := space.intersect_shape(query, max_results)
 		for h in hits:
 			if not seen.has(h.collider):
 				seen[h.collider] = true

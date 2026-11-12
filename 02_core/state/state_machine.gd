@@ -50,10 +50,10 @@ func physics_update(delta: float) -> void:
 	
 func change_state(target_state_name:StringName) -> void:
 	if not can_change_state: return #保护状态保证状态不会切换
-	var target_state:BaseState = states[target_state_name]
-	if not target_state:
+	if not states.has(target_state_name):
 		push_warning("状态不存在: %s" % target_state_name)
 		return
+	var target_state:BaseState = states.get(target_state_name)
 	if target_state == current_state:
 		return
 	current_state.exit()

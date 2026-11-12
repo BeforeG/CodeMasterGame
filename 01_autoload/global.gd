@@ -1,11 +1,19 @@
 extends Node
 
+const State_Debug:bool = false
+const Action_Debug:bool = true
+const Condition_Debug:bool = false
+const AreaOfEffect_Debug:bool = true
+
 # 预加载res://02_core/task/action/actions/
 const Actions:Dictionary = {
 	"StopForces":preload("uid://cxcf4knttwosh"),
 	"PlayerCatchupMelee":preload("uid://c2a3p7pyg8fio"),
 	"HitArea":preload("uid://cfj7oa05j32c3"),
-	"AnticipateBlock":preload("uid://b7qws0w7ix6na"),	
+	"AnticipateBlock":preload("uid://b7qws0w7ix6na"),
+	"PlayerDirInputPush":preload("uid://ba1tu6bct0v3l"),
+	"ModifyCharacterShadow":preload("uid://dv4v7nhdfnldk"),
+		
 }
 
 #res://02_core/task/condition/conditions/ 
