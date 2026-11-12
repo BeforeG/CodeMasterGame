@@ -1307,12 +1307,14 @@ texture = ExtResource("27_bpkhn")
 centered = false
 
 [node name="切图大树" type="Sprite2D" parent="04道路及路边物品" unique_id=1385597063]
-position = Vector2(6777, -117)
+position = Vector2(6653, -259)
 texture = ExtResource("50_6i7wv")
+centered = false
 
 [node name="切图门口石头" type="Sprite2D" parent="04道路及路边物品" unique_id=1551467612]
-position = Vector2(6752, 10)
+position = Vector2(6722, -15)
 texture = ExtResource("46_0o2al")
+centered = false
 
 [node name="PointLight2D8" type="PointLight2D" parent="04道路及路边物品" unique_id=374112792]
 position = Vector2(83, 126)
@@ -2840,6 +2842,7 @@ z_index = 1
 position = Vector2(4336, 6)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
+visible = false
 
 [node name="左侧空气墙" type="StaticBody2D" parent="空气墙" unique_id=889009111]
 position = Vector2(-59, 43)

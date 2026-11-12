@@ -50,7 +50,6 @@
 [ext_resource type="Texture2D" uid="uid://cxv8bvtx0kpdd" path="res://00_assets/02_EnvForest/SceneProps/CheckpointObelisk_0.png" id="40_1waj3"]
 [ext_resource type="Texture2D" uid="uid://dpkkv8ajhib2b" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Roots2.png" id="41_d7d4j"]
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="45_fus3e"]
-[ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="48_1l3aq"]
 [ext_resource type="Texture2D" uid="uid://bbl7ib8f0ygbu" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_2.png" id="48_c1jwo"]
 [ext_resource type="Texture2D" uid="uid://ckummlev74pra" path="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_11.png" id="49_sixp7"]
 [ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_0.png" id="53_uui8c"]
@@ -98,71 +97,6 @@ scale_max = 1.6999999
 color = Color(0.20285092, 0.26244184, 0.2784093, 0.52900004)
 color_ramp = SubResource("GradientTexture1D_4cfyu")
 color_initial_ramp = SubResource("GradientTexture1D_odtnh")
-
-[sub_resource type="Shader" id="Shader_agqso"]
-code = "shader_type canvas_item;
-
-// 1. 这是一个屏幕纹理，Godot 4 自动获取
-uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
-
-// 2. 这是你的噪声图，必须自己拖一张进去，用来做水波扭曲和断裂感
-uniform sampler2D noise_texture : repeat_enable, filter_nearest;
-
-// 3. 颜色和效果参数
-uniform vec4 water_color : source_color = vec4(0.2, 0.8, 1.0, 1.0); // 水颜色
-uniform float water_alpha = 0.6; // 水的整体透明度
-uniform float flow_speed = 0.2; // 流动速度
-uniform float wave_strength = 0.02; // 水波扭曲强度
-uniform float gap_threshold = 0.4; // 像素断裂强度（值越大，缝隙越多）
-
-void fragment() {
-    // ==========================================
-    // 第一步：实现镜像倒影
-    // ==========================================
-    // 获取当前屏幕 UV
-    vec2 mirrored_uv = SCREEN_UV;
-    // 利用水面自身的 UV.y 减去两倍，实现垂直翻转拉伸（这就是你之前连半天线想做的）
-    mirrored_uv.y = SCREEN_UV.y - (UV.y * 2.0);
-
-    // ==========================================
-    // 第二步：添加水波扭曲
-    // ==========================================
-    // 让噪声图随着时间垂直滚动，模拟水流
-    vec2 noise_uv = UV + vec2(0.0, TIME * flow_speed);
-    // 采样噪声的红色通道
-    float noise_val = texture(noise_texture, noise_uv).r;
-    
-    // 用噪声值对镜像UV的X轴进行偏移，产生水波扭曲感
-    mirrored_uv.x += (noise_val - 0.5) * wave_strength;
-
-    // ==========================================
-    // 第三步：采样屏幕画面
-    // ==========================================
-    vec4 screen_color = texture(screen_texture, mirrored_uv);
-
-    // ==========================================
-    // 第四步：像素风水流断裂遮罩
-    // ==========================================
-    // 用噪声图生成断断续续的遮罩（类似第一张图里水柱的颗粒感）
-    float mask = step(gap_threshold, noise_val); 
-
-    // ==========================================
-    // 第五步：混合输出
-    // ==========================================
-    // 将倒影颜色和水本身的颜色混合
-    vec3 final_rgb = mix(screen_color.rgb, water_color.rgb, 0.5); 
-    
-    // 输出最终颜色，透明度受遮罩和设定的透明度控制
-    COLOR = vec4(final_rgb, mask * water_alpha);
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
-shader = SubResource("Shader_agqso")
-shader_parameter/water_color = Color(0.2, 0.8, 1, 1)
-shader_parameter/water_alpha = 0.6
-shader_parameter/flow_speed = 0.2
-shader_parameter/wave_strength = 0.02
-shader_parameter/gap_threshold = 0.4
 
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
 script = ExtResource("1_qpp22")
@@ -2157,16 +2091,6 @@ amount_ratio = 0.5
 lifetime = 2.5
 process_material = SubResource("ParticleProcessMaterial_1eyr2")
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="03洞穴前景" unique_id=227462008]
-visible = false
-copy_mode = 2
-
-[node name="水面" type="Sprite2D" parent="03洞穴前景" unique_id=1462310979]
-material = SubResource("ShaderMaterial_hkify")
-position = Vector2(1679.0001, 493.00003)
-scale = Vector2(1.371319, 0.93865025)
-texture = ExtResource("48_1l3aq")
-
 [node name="04道路下方" type="Parallax2D" parent="." unique_id=890078464]
 z_index = 1
 scroll_offset = Vector2(-38, -24)
@@ -2406,8 +2330,9 @@ centered = false
 flip_h = true
 
 [node name="长形石头堆" type="Sprite2D" parent="04道路下方" unique_id=1948659805]
-position = Vector2(1170, 268)
+position = Vector2(1094, 247)
 texture = ExtResource("48_c1jwo")
+centered = false
 
 [node name="-45度斜角石堆" type="Sprite2D" parent="04道路下方" unique_id=2892111]
 position = Vector2(1121, 309)
