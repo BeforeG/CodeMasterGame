@@ -6,7 +6,6 @@ func _ready() -> void:
 	
 func _enter() -> void:
 	super()
-	#player.play_animation(&"Fall")
 
 func _physics_update(delta: float) -> void:
 	super(delta)
@@ -14,7 +13,6 @@ func _physics_update(delta: float) -> void:
 	
 	if player.can_jump() and player.wants_to_jump():
 		state_machine.change_state(&"JumpState")
-		player.coyote_timer = 0.0
 		player.jump_buffer_timer = 0.0
 		return
 	if player.is_on_floor():

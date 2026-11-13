@@ -9,7 +9,7 @@ var is_transtioning:bool = false
 @onready var camera: Camera2D = $Camera2D
 @onready var transition: Area2D = %Transition
 
-@onready var shadow: NinePatchRect = %Shadow
+@onready var shadow: NinePatchRect
 
 var shadow_raycast: RayCast2D
 
@@ -18,7 +18,8 @@ func _ready() -> void:
 	player_hud = get_node_or_null("PlayerHUD")
 	player_hud_control = player_hud.get_node("Control")
 	transition.body_entered.connect(on_body_entered)
-	
+	if not shadow:
+		shadow = get_node_or_null("PlayerNode/Shadow")
 	set_camera_target()	
 	set_player_shadow()
 	

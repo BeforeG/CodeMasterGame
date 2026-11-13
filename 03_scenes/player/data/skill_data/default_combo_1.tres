@@ -108,13 +108,12 @@ metadata/_custom_type_script = "uid://bueepg34fwv0x"
 [resource]
 script = ExtResource("1_l7ru0")
 id = &"DefaultCombo1"
-display_name = &"DefaultCombo1"
+display_name = &"地面连击第一段"
 anim_name = &"DefaultCombo1"
 lib_anim_name = &"DefaultCombo/DefaultCombo1"
-action_list = Array[ExtResource("1_jp81g")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn")])
-execution_mode = 1
-allowed_exit_frame = 7
 interruptable_until_frame = 2
+allowed_exit_frame = 7
+action_list = Array[ExtResource("1_jp81g")]([SubResource("Resource_ychrw"), SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 conditionlist_list = Array[ExtResource("7_cin0b")]([SubResource("Resource_nlppo"), SubResource("Resource_16qdn")])

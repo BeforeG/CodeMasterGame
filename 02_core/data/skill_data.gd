@@ -17,13 +17,20 @@ class_name SkillData
 @export var finish_on_anim_end:bool = true               #动画播放完后是否自动结束当前 FSM 状态
 #结束事件	eventOnFinished	动画结束时发送的事件，例如 SETTLE。
 @export var face_input_on_execute:bool = true            #进入技能时是否按照水平输入改变角色朝向
-@export var save_elapsed_time:bool = false               #是否保存已播放时间 
-#@export var enter_action_list:Array[ActionTaskData] = [] #入口动作列表	进入状态时执行一次的额外动作
-@export var action_list:Array[ActionTaskData] = []       #帧动作列表 按动画帧启动和停止的动作集合
-@export var execution_mode:Enums.ActionsExecutionMode    #执行模式 动作是并行执行还是顺序执行
-@export var allowed_exit_frame:int = 0                   #允许离开帧
+@export var save_elapsed_time:bool = false               #是否保存已播放时间
 
-@export var interruptable_until_frame:int = 0            #可打断帧
+@export_group("动画帧动作")
+# 执行模式 动作是并行执行还是顺序执行
+@export var execution_mode:Enums.ActionsExecutionMode = Enums.ActionsExecutionMode.Parallel    
+# 可打断帧
+@export var interruptable_until_frame:int = 0  
+# 允许离开帧          
+@export var allowed_exit_frame:int = 0                   
+#@export var enter_action_list:Array[ActionTaskData] = [] #入口动作列表	进入状态时执行一次的额外动作
+# 帧动作列表 按动画帧启动和停止的动作集合
+@export var action_list:Array[ActionTaskData] = []       
+
+
 
 @export_group("伤害数据")
 @export var area_of_effect_data:AreaOfEffectData

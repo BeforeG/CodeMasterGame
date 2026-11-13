@@ -47,3 +47,42 @@ func _physics_process(delta: float) -> void:
 	_last_touch_time -= delta
 	_last_near_time -= delta
 	
+## 检测左下角
+func is_bottom_left_on_floor() -> bool:
+	if not shape is RectangleShape2D:
+		return true # 若不是矩形，默认返回安全（不触发防坠落）
+		
+	var rect_size = shape.size * global_scale
+	var inset = 1.0 # 向内收缩 1 像素防抖
+	
+	# 左下角偏移 (X为负，Y为正)
+	var x_offset = -(rect_size.x / 2.0) + inset
+	var y_offset = (rect_size.y / 2.0) - inset
+	
+	var check_pos = global_position + Vector2(x_offset, y_offset)
+	return _is_point_on_floor(check_pos)
+
+## 检测右下角
+func is_bottom_right_on_floor() -> bool:
+	if not shape is RectangleShape2D:
+		return true	
+	var rect_size = shape.size * global_scale
+	var inset = 1.0
+	
+	# 右下角偏移 (X为正，Y为正)
+	var x_offset = (rect_size.x / 2.0) - inset
+	var y_offset = (rect_size.y / 2.0) - inset
+	
+	var check_pos = global_position + Vector2(x_offset, y_offset)
+	return _is_point_on_floor(check_pos)
+
+# 内部私有函数：执行物理点查询
+func _is_point_on_floor(check_pos: Vector2) -> bool:
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsPointQueryParameters2D.new()
+	query.position = check_pos
+	
+	query.collision_mask = player.collision_mask 
+	
+	var result = space_state.intersect_point(query)
+	return not result.is_empty()

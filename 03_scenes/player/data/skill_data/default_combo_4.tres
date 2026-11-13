@@ -59,13 +59,12 @@ metadata/_custom_type_script = "uid://bueepg34fwv0x"
 [resource]
 script = ExtResource("13_tqu4c")
 id = &"DefaultCombo4"
-display_name = &"DefaultCombo4"
+display_name = &"地面连击第四段"
 anim_name = &"DefaultCombo4"
 lib_anim_name = &"DefaultCombo/DefaultCombo4"
-action_list = Array[ExtResource("1_phr0m")]([SubResource("Resource_f14nv"), SubResource("Resource_hktxi"), SubResource("Resource_vexwv"), SubResource("Resource_mjdsn")])
-execution_mode = 1
-allowed_exit_frame = 11
 interruptable_until_frame = 2
+allowed_exit_frame = 11
+action_list = Array[ExtResource("1_phr0m")]([SubResource("Resource_f14nv"), SubResource("Resource_hktxi"), SubResource("Resource_vexwv"), SubResource("Resource_mjdsn")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 metadata/_custom_type_script = "uid://fck8uohuemrv"

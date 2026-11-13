@@ -140,10 +140,10 @@ func _update_timer(delta) -> void:
 		_last_hit_received = null
 		
 ## 播放动画	
-func play_animation(anim_name: StringName = &"") -> void:
+func play_animation(anim_name: StringName = &"", reset_on_teleport: bool = true) -> void:
 	#if current_animation != anim_name:
 		#current_animation = anim_name
-	_animation_state_machine.travel(anim_name)
+	_animation_state_machine.travel(anim_name, reset_on_teleport)
 
 
 #region	格挡相关函数

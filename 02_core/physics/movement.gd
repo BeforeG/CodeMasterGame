@@ -19,13 +19,19 @@ var _char_push_force: Vector2 = Vector2.ZERO
 var fall_begin_position_y: float = 0.0
 var disable_gravity_ticks: int = 0      #屏蔽重力ticks
 var affected_by_gravity: bool = true
-var time_mid_air: float = 0.0           #空中时间 土狼时间？？？？？？TODO 
-var gravity_damping: bool = false       #生成重力时要不要按空中时间逐渐减弱重力效果
+var time_mid_air: float = 0.0           #空中时间 应用重力阻尼系数的时候使用
+var gravity_damping: bool = false       #重力阻尼开关
 
-
-var lock_position_x: bool = false       #锁定横向运动
-var y_drag_enabled: bool = false        #Y轴上是否衰减，给冲刺的状态标记
+## 锁定横向运动
+var lock_position_x: bool = false
+## Y轴上是否衰减，给冲刺的状态标记       
+var y_drag_enabled: bool = false       
 var _DRAG: float = 1.0
+
+## catchup距离
+var catchup_remaining:Vector2 = Vector2.ZERO
+# catchup每秒最大移动量
+const _max_catchup_per_second:Vector2 = Vector2(1900, 1300)
 
 # 宿主引用
 var _character: CharacterBody2D
@@ -55,6 +61,10 @@ func reset() -> void:
 func physics_update(delta: float) -> Vector2:
 	_update_forces(delta)
 	_apply_forces_and_input_movement()
+	if catchup_remaining != Vector2.ZERO:
+		var delta_catchup:Vector2 = get_catchup(delta)
+		if Global.AreaOfEffect_Debug: print(">>>>>>>>>>delta_catchup:",delta_catchup)
+		set_position(_character.global_position + delta_catchup)
 	return _character.velocity # 或者直接在这里修改 _host.velocity
 
 func _update_forces(delta: float) -> void:
@@ -94,6 +104,7 @@ func _update_forces(delta: float) -> void:
 	gravity_force.apply_collision_force(_character)
 	
 	if _character.is_on_floor():
+		time_mid_air = 0
 		fall_begin_position_y = _character.global_position.y
 		if external_force.y > gravity:
 			external_force.stop_y()
@@ -121,6 +132,37 @@ func _drag_multiplier() -> float:
 func _drag_cap() -> float:
 	if _character.is_on_floor(): return 8.0
 	else: return 20.0
+
+func get_catchup(delta:float) -> Vector2:
+	if abs(catchup_remaining.x) < 0.1: catchup_remaining.x = 0.0
+	if abs(catchup_remaining.y) < 0.1: catchup_remaining.y = 0.0
+	if catchup_remaining == Vector2.ZERO:
+		return Vector2.ZERO
+
+	var move_x:float = _max_catchup_per_second.x * delta
+	var move_y:float = _max_catchup_per_second.y * delta
+	move_x = lerpf(move_x * 0.5, move_x, catchup_remaining.x / 45.0)
+	move_y = lerpf(move_y * 0.5, move_y, catchup_remaining.y / 20.0)
+	var catchup_delta:Vector2 = Vector2(clampf(catchup_remaining.x, -move_x, move_x),
+								   clampf(catchup_remaining.y, -move_y, move_y))
+
+	# 悬崖判定 TODO
+	#if _character.is_on_floor() \
+	#and ((move_vec.x < 0 and not _character.collision.is_bottom_left_on_floor()) \
+	#or (move_vec.x > 0 and not _character.collision.is_bottom_right_on_floor())):
+		#move_vec.x = 0
+		#catchup_remaining.x = 0 # 直接清零，放弃吸附
+	if lock_position_x:
+		catchup_delta.x = 0
+		catchup_remaining.x = 0 # 直接清零，放弃吸附
+	catchup_remaining -= catchup_delta
+	
+	var collision: = KinematicCollision2D.new()
+	# 如果 catchup_delta 很大，直接移动会穿模
+	if _character.test_move(_character.global_transform, catchup_delta, collision):
+		# 截断位移，只移动到碰撞点前
+		catchup_delta = collision.get_travel()
+	return catchup_delta
 
 # ================= 公开 API =================
 func disable_gravity_for_ticks(frames: int) -> void:

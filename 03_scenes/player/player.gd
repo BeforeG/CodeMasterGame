@@ -13,7 +13,6 @@ class_name Player
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
 
-var coyote_timer:float = 0.0                    #土狼时间计时器
 var jump_buffer_timer: float = 0.0              #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0          #贴墙计时器  
 var last_hit_dealt_timer:int = 0                #处理伤害计时器 
@@ -49,7 +48,8 @@ const Skill_Data_List:Array[SkillData] = [
 	preload("uid://046tixsa2iy5"),  #default_combo_2.tres	
 	preload("uid://dbaxvbr4i6bmj"), #default_combo_3.tres
 	preload("uid://d2lcdxji72orl"), #default_combo_4.tres
-		
+	preload("uid://d15p3p3matdur"),	#aerial_combo_1.tres
+	preload("uid://dgu6do3xkytx6"), #aerial_combo_2.tres		
 ]
 
 func _ready() -> void:	
@@ -77,7 +77,6 @@ func _ready() -> void:
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
-		#SkillSystem.register(skill_data)
 		
 	super()
 	#测试状态机所有transition的函数()
@@ -88,7 +87,6 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func restore() -> void:
-	coyote_timer = 0.0                     #土狼时间计时器
 	since_wall_cling_timer = 0.0           #贴墙计时器  
 	last_hit_dealt_timer = 0               #上一次处理伤害计时器
 
@@ -96,33 +94,26 @@ func restore() -> void:
 	touching_wall = false                  #是否贴近墙
 	nearby_wall_position = Vector2.ZERO    #贴近墙的坐标
 
-	#facing_direction = 1                 # 朝向
 	direction = 0                         # 水平方向向量
 	movement.reset()
+	InputProvider.reset_axes()
 	
 	play_animation(&"Ground")
 	
-	InputProvider.reset_axes()
-	
 func _update_timer(delta: float) -> void:
 	super(delta)
-	# 1. 更新土狼计时器
-	if is_on_floor():
-		coyote_timer = coyote_time
-	else:
-		coyote_timer = max(coyote_timer - delta, 0.0)
 		
-	# 2. 跳跃缓冲：输入源改为 just_became_pressed()
+	# 1. 跳跃缓冲：输入源改为 just_became_pressed()
 	if InputProvider.jump.just_became_pressed():
 		jump_buffer_timer = jump_buffer_time
 	else:
 		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0)
 	
-	# 3. 更新贴墙计时器		
+	# 2. 更新贴墙计时器		
 	since_wall_cling_timer += delta
-	# 4. 更新伤害处理计时器
+	# 3. 更新伤害处理计时器
 	last_hit_dealt_timer += 1
-	# 5. 完美格挡计时器
+	# 4. 完美格挡计时器
 	last_perfect_block_timer += delta
 			
 #是否可以冲刺
@@ -145,7 +136,6 @@ func stick_to_nearby_wall() -> void:
 
 ## 更新shadow
 func _update_shadow() -> void:
-
 	if not is_on_floor() and shadow_raycast.is_colliding():
 		var hit_point = shadow_raycast.get_collision_point()
 		shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
@@ -167,7 +157,7 @@ func is_facing_wall() -> bool:
 	
 ## 可以跳跃	
 func can_jump() -> bool:
-	return is_on_floor() or coyote_timer > 0
+	return is_on_floor() or movement.time_mid_air <= coyote_time
 ## 想要跳跃
 func wants_to_jump() -> bool:
 	return jump_buffer_timer > 0
@@ -212,7 +202,8 @@ func face(inverse:bool = false) -> void:
 					and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
-	
+
+#region	攻击相关函数	
 func catchup(start_distance:float, end_distance:float) -> void:
 	catch_shape_cast.enabled = true
 	catch_shape_cast.visible = true
@@ -264,24 +255,12 @@ func catchup(start_distance:float, end_distance:float) -> void:
 		if vec3.y < 0 and vec3.y > -8.0: 
 			vec3.y = 0  # 目标在正上方且差距小于 8 像素时清零
 		elif vec3.y > 0 and vec3.y < 4.0: 
-			vec3.y = 0  # 目标在正下方且差距小于 4 像素时清零
-	
-	movement.set_position(global_position + vec3)
+			vec3.y = 0  # 目标在正下方且差距小于 4 像素时清零	
+				
 	catch_shape_cast.enabled = false
 	catch_shape_cast.visible = false
-	
-	if Global.AreaOfEffect_Debug:
-		var debug_line := Line2D.new()
-		debug_line.add_point(center.global_position)             # 起点
-		debug_line.add_point(center.global_position + vec3)      # 终点
-		debug_line.default_color = Color.MAGENTA                 # 品红色
-		debug_line.width = 2.0                                   # 线宽，可根据需要调整
-		# 把线添加到场景中（挂载到当前场景的根节点，确保它不会被角色的移动带跑）
-		get_tree().current_scene.add_child(debug_line)
-		# 创建一个 0.5 秒的定时器，时间到了就自动销毁这条线
-		get_tree().create_timer(0.5).timeout.connect(debug_line.queue_free)
-	
-	#((CharacterMovementCustom)base.Movement).CatchupRemaining = vector3; #TODO
+	movement.catchup_remaining = vec3
+
 	
 func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	#print_debug(hit, target)
@@ -342,16 +321,17 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	#EventCenter.Invoke(new PlayerDealtDamageEvent(hit.damage, target.CountAsCharacter, hit));
 	#return hitResult;
 #}		
+#endregion
 
-# =========================================================
-# 信号回调
-# =========================================================
+#region	信号回调函数
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
 		flip()	
 		
-		
+#endregion
+
+#region	debug函数	
 func 测试状态机所有transition的函数():
 	var root = _animation_tree.tree_root
 	# 1. 确认根节点是状态机
@@ -383,3 +363,4 @@ func 测试状态机所有transition的函数():
 			# print("  高级表达式: ", transition.advance_expression)
 	else:
 		print("当前 AnimationTree 的根节点不是 AnimationNodeStateMachine。")
+#endregion

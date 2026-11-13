@@ -13,7 +13,10 @@ const Actions:Dictionary = {
 	"AnticipateBlock":preload("uid://b7qws0w7ix6na"),
 	"PlayerDirInputPush":preload("uid://ba1tu6bct0v3l"),
 	"ModifyCharacterShadow":preload("uid://dv4v7nhdfnldk"),
-		
+	"PlayerMove":preload("uid://ddbgtbapc73mc"),
+	"CharacterDampGravity":preload("uid://c5fhq0mf1w1a"),
+	"ResetInputTriggers":preload("uid://cak04f3n407tm"),
+			
 }
 
 #res://02_core/task/condition/conditions/ 

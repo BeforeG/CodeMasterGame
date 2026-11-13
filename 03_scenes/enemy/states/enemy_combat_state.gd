@@ -48,16 +48,6 @@ func _enter() -> void:
 		_velocity_duration_timer = _combat_data.velocity_duration
 		on_anim_event("velocity_end")
 		
-	
-	if _combat_data.cooldown_after_release:
-		#进入攻击状态时开始冷却
-		#TODO 2个冲刺特殊处理
-		if(_combat_data.id == &"Dash" or _combat_data.id == &"BackDash"):
-			SkillSystem.start_timer(&"Dash")
-			SkillSystem.start_timer(&"BackDash")
-		else:
-			SkillSystem.start_timer(_combat_data.id)	
-	
 	enemy.play_animation(_combat_data.anim_name)
 	#player.combat_started.emit(data)
 

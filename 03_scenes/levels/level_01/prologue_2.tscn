@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="12_ywd7v"]
 [ext_resource type="Texture2D" uid="uid://b1oqbfq6f333k" path="res://00_assets/demo/Prologue2.png" id="13_rr8bm"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_qpp22"]
+[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="15_1l3aq"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
 [ext_resource type="Script" uid="uid://dkuvesqcch0kt" path="res://03_scenes/levels/level_01/light.gd" id="16_de85h"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_5.png" id="17_5otdt"]
@@ -345,6 +346,8 @@ texture = ExtResource("13_rr8bm")
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1293459946]
 z_index = 1
+
+[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_1l3aq")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
 position = Vector2(67, 68)

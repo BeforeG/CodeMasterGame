@@ -1,0 +1,380 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://c1wq77jpu502"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjoer"]
+animation = &"AerialCombo/AerialCombo1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nqp34"]
+animation = &"AerialCombo/AerialCombo2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q32cu"]
+animation = &"AerialCombo/AerialCombo3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u657k"]
+animation = &"AerialCombo/AerialCombo4"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jknjd"]
+animation = &"Wall/ClimbHigh"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m1sdb"]
+animation = &"Wall/ClimbShort"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ychrw"]
+animation = &"Wall/Cling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nlppo"]
+animation = &"Wall/ClingLoop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q0fqv"]
+animation = &"DefaultCombo/DefaultCombo1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ktahl"]
+animation = &"DefaultCombo/DefaultCombo2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vve1k"]
+animation = &"DefaultCombo/DefaultCombo3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wxdp3"]
+animation = &"DefaultCombo/DefaultCombo4"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w00bp"]
+animation = &"Jump/Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t371n"]
+animation = &"Jump/FallBegin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g47w5"]
+animation = &"Ground/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u4p2n"]
+animation = &"Ground/Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ym5ei"]
+animation = &"Ground/RunBegin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p0mrt"]
+animation = &"Ground/RunEnd"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2evxa"]
+advance_mode = 2
+advance_expression = "direction == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tnm7p"]
+advance_mode = 2
+advance_expression = "is_on_floor() and direction != 0 and not is_on_wall()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g47w5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u4p2n"]
+advance_mode = 2
+advance_expression = "direction != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ym5ei"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p0mrt"]
+advance_mode = 2
+advance_expression = "is_on_floor() and velocity.x == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e0my4"]
+advance_mode = 2
+advance_expression = "is_on_floor() and velocity.x != 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_e0my4"]
+states/End/position = Vector2(1063, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_g47w5")
+states/Idle/position = Vector2(552, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_u4p2n")
+states/Run/position = Vector2(552, 562)
+states/RunBegin/node = SubResource("AnimationNodeAnimation_ym5ei")
+states/RunBegin/position = Vector2(817, 325)
+states/RunEnd/node = SubResource("AnimationNodeAnimation_p0mrt")
+states/RunEnd/position = Vector2(552, 325)
+states/Start/position = Vector2(249, 325)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_2evxa"), "Idle", "RunBegin", SubResource("AnimationNodeStateMachineTransition_tnm7p"), "RunBegin", "Run", SubResource("AnimationNodeStateMachineTransition_g47w5"), "Start", "Run", SubResource("AnimationNodeStateMachineTransition_u4p2n"), "RunEnd", "Idle", SubResource("AnimationNodeStateMachineTransition_ym5ei"), "Run", "RunEnd", SubResource("AnimationNodeStateMachineTransition_p0mrt"), "RunEnd", "Run", SubResource("AnimationNodeStateMachineTransition_e0my4")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4o5oq"]
+animation = &"Jump/Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2s68u"]
+animation = &"Jump/Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_055ie"]
+animation = &"LandStrike/Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a0g57"]
+animation = &"LandStrike/FallBegin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_akl50"]
+animation = &"LandStrike/Impact"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vajxb"]
+animation = &"LandStrike/Init"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qh1tj"]
+animation = &"LandStrike/OnGround"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qh1tj"]
+advance_mode = 2
+advance_expression = "velocity.y > 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nlppo"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "velocity.y <= 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e0s0p"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wxt84"]
+advance_mode = 0
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4nxl"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uy8to"]
+advance_mode = 2
+advance_expression = "velocity.y <= 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1nmi5"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m1sdb"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1nmi5"]
+states/End/position = Vector2(1317, 248)
+states/Fall/node = SubResource("AnimationNodeAnimation_055ie")
+states/Fall/position = Vector2(605, 369)
+states/FallBegin/node = SubResource("AnimationNodeAnimation_a0g57")
+states/FallBegin/position = Vector2(861, 111)
+states/Impact/node = SubResource("AnimationNodeAnimation_akl50")
+states/Impact/position = Vector2(1095, 451)
+states/Init/node = SubResource("AnimationNodeAnimation_vajxb")
+states/Init/position = Vector2(667, 111)
+states/OnGround/node = SubResource("AnimationNodeAnimation_qh1tj")
+states/OnGround/position = Vector2(1043, 306)
+states/Start/position = Vector2(354, 199)
+transitions = ["Start", "Init", SubResource("AnimationNodeStateMachineTransition_qh1tj"), "Init", "FallBegin", SubResource("AnimationNodeStateMachineTransition_nlppo"), "FallBegin", "Fall", SubResource("AnimationNodeStateMachineTransition_e0s0p"), "Fall", "Impact", SubResource("AnimationNodeStateMachineTransition_wxt84"), "Impact", "End", SubResource("AnimationNodeStateMachineTransition_y4nxl"), "Start", "FallBegin", SubResource("AnimationNodeStateMachineTransition_uy8to"), "Fall", "OnGround", SubResource("AnimationNodeStateMachineTransition_1nmi5"), "OnGround", "End", SubResource("AnimationNodeStateMachineTransition_m1sdb")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7e3gi"]
+animation = &"Ground/Roll"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lfajb"]
+animation = &"Ground/RunBeginAfterFall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vcbg0"]
+animation = &"Attack/Sting"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e0s0p"]
+animation = &"Attack/SuperSting"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uy8to"]
+animation = &"Attack/Uppercut"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lc8xt"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wxdp3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mmxp0"]
+advance_mode = 2
+advance_expression = "velocity.y < 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lfajb"]
+priority = 5
+advance_mode = 2
+advance_expression = "is_on_floor() 
+and not is_on_wall()
+and direction == 0 
+and not (can_jump() and wants_to_jump())
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vve1k"]
+priority = 2
+advance_mode = 2
+advance_expression = "is_on_floor() and direction != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7e3gi"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vcbg0"]
+advance_mode = 2
+advance_expression = "velocity.y < 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0l8aq"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o47eg"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ychrw"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jknjd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7k55y"]
+advance_mode = 2
+advance_expression = "not touching_wall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c85wp"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0licn"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6qg7x"]
+advance_mode = 2
+advance_expression = "get_current_animation_frame(\"Jump/Jump\") > 11"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fidg1"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r5tpi"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"JumpState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qdjm7"]
+advance_mode = 2
+advance_expression = "direction != 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7lewm"]
+advance_mode = 2
+advance_expression = "velocity.y < 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d7d7e"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f6llo"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"WallSlideState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t371n"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"WallSlideState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sfatq"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4lfm"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_voxp4"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cejel"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mlrjs"]
+break_loop_at_end = true
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tg3e8"]
+break_loop_at_end = true
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yuupb"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"FallState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_chlv6"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gn8dq"]
+advance_mode = 2
+advance_expression = "velocity.y > 0
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ylu2e"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"FallState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4d5h"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"JumpState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wd0pg"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbShortState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_brqxc"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.id == \"ClimbHighState\""
+
+[resource]
+states/AerialCombo1/node = SubResource("AnimationNodeAnimation_hjoer")
+states/AerialCombo1/position = Vector2(1642.6819, 48.58972)
+states/AerialCombo2/node = SubResource("AnimationNodeAnimation_nqp34")
+states/AerialCombo2/position = Vector2(1642.6819, 115.58972)
+states/AerialCombo3/node = SubResource("AnimationNodeAnimation_q32cu")
+states/AerialCombo3/position = Vector2(1642.6819, 197)
+states/AerialCombo4/node = SubResource("AnimationNodeAnimation_u657k")
+states/AerialCombo4/position = Vector2(1649.6819, 284)
+states/ClimbHigh/node = SubResource("AnimationNodeAnimation_jknjd")
+states/ClimbHigh/position = Vector2(1105.9268, 696.87317)
+states/ClimbShort/node = SubResource("AnimationNodeAnimation_m1sdb")
+states/ClimbShort/position = Vector2(1100.9268, 603)
+states/Cling/node = SubResource("AnimationNodeAnimation_ychrw")
+states/Cling/position = Vector2(912.92676, 932.5897)
+states/ClingLoop/node = SubResource("AnimationNodeAnimation_nlppo")
+states/ClingLoop/position = Vector2(719.9268, 932.5897)
+states/DefaultCombo1/node = SubResource("AnimationNodeAnimation_q0fqv")
+states/DefaultCombo1/position = Vector2(1408.6002, 284)
+states/DefaultCombo2/node = SubResource("AnimationNodeAnimation_ktahl")
+states/DefaultCombo2/position = Vector2(1403.6002, 197)
+states/DefaultCombo3/node = SubResource("AnimationNodeAnimation_vve1k")
+states/DefaultCombo3/position = Vector2(1397.6002, 115)
+states/DefaultCombo4/node = SubResource("AnimationNodeAnimation_wxdp3")
+states/DefaultCombo4/position = Vector2(1397.6002, 35)
+states/End/position = Vector2(28, 289)
+states/Fall/node = SubResource("AnimationNodeAnimation_w00bp")
+states/Fall/position = Vector2(523.6002, 780)
+states/FallBegin/node = SubResource("AnimationNodeAnimation_t371n")
+states/FallBegin/position = Vector2(504.60022, 627)
+states/Ground/node = SubResource("AnimationNodeStateMachine_e0my4")
+states/Ground/position = Vector2(713, 378)
+states/Jump/node = SubResource("AnimationNodeAnimation_4o5oq")
+states/Jump/position = Vector2(1041.6002, 830.5897)
+states/Land/node = SubResource("AnimationNodeAnimation_2s68u")
+states/Land/position = Vector2(751.6002, 571)
+states/LandStrike/node = SubResource("AnimationNodeStateMachine_1nmi5")
+states/LandStrike/position = Vector2(791.6002, 218.99634)
+states/Roll/node = SubResource("AnimationNodeAnimation_7e3gi")
+states/Roll/position = Vector2(576.5186, 125)
+states/RunBeginAfterFall/node = SubResource("AnimationNodeAnimation_lfajb")
+states/RunBeginAfterFall/position = Vector2(301.60025, 475)
+states/Start/position = Vector2(28, 378)
+states/Sting/node = SubResource("AnimationNodeAnimation_vcbg0")
+states/Sting/position = Vector2(576.5186, 35)
+states/SuperSting/node = SubResource("AnimationNodeAnimation_e0s0p")
+states/SuperSting/position = Vector2(587.9268, -51)
+states/Uppercut/node = SubResource("AnimationNodeAnimation_uy8to")
+states/Uppercut/position = Vector2(244.60022, 627)
+transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransition_lc8xt"), "Land", "Ground", SubResource("AnimationNodeStateMachineTransition_wxdp3"), "Ground", "Jump", SubResource("AnimationNodeStateMachineTransition_mmxp0"), "Fall", "Land", SubResource("AnimationNodeStateMachineTransition_lfajb"), "Fall", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_vve1k"), "RunBeginAfterFall", "Ground", SubResource("AnimationNodeStateMachineTransition_7e3gi"), "Land", "Jump", SubResource("AnimationNodeStateMachineTransition_vcbg0"), "Roll", "Ground", SubResource("AnimationNodeStateMachineTransition_0l8aq"), "Sting", "Ground", SubResource("AnimationNodeStateMachineTransition_o47eg"), "LandStrike", "Ground", SubResource("AnimationNodeStateMachineTransition_ychrw"), "Uppercut", "Fall", SubResource("AnimationNodeStateMachineTransition_jknjd"), "ClingLoop", "Fall", SubResource("AnimationNodeStateMachineTransition_7k55y"), "ClingLoop", "Land", SubResource("AnimationNodeStateMachineTransition_c85wp"), "SuperSting", "Ground", SubResource("AnimationNodeStateMachineTransition_0licn"), "Jump", "Fall", SubResource("AnimationNodeStateMachineTransition_6qg7x"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_fidg1"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_r5tpi"), "Land", "RunBeginAfterFall", SubResource("AnimationNodeStateMachineTransition_qdjm7"), "RunBeginAfterFall", "Jump", SubResource("AnimationNodeStateMachineTransition_7lewm"), "Cling", "ClingLoop", SubResource("AnimationNodeStateMachineTransition_d7d7e"), "Jump", "Cling", SubResource("AnimationNodeStateMachineTransition_f6llo"), "Fall", "Cling", SubResource("AnimationNodeStateMachineTransition_t371n"), "Jump", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_sfatq"), "ClimbShort", "Ground", SubResource("AnimationNodeStateMachineTransition_i4lfm"), "ClimbHigh", "Ground", SubResource("AnimationNodeStateMachineTransition_voxp4"), "Jump", "ClimbHigh", SubResource("AnimationNodeStateMachineTransition_cejel"), "Fall", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_mlrjs"), "Fall", "ClimbHigh", SubResource("AnimationNodeStateMachineTransition_tg3e8"), "ClingLoop", "FallBegin", SubResource("AnimationNodeStateMachineTransition_yuupb"), "FallBegin", "Fall", SubResource("AnimationNodeStateMachineTransition_chlv6"), "Ground", "FallBegin", SubResource("AnimationNodeStateMachineTransition_gn8dq"), "Cling", "FallBegin", SubResource("AnimationNodeStateMachineTransition_ylu2e"), "FallBegin", "Jump", SubResource("AnimationNodeStateMachineTransition_i4d5h"), "FallBegin", "ClimbShort", SubResource("AnimationNodeStateMachineTransition_wd0pg"), "FallBegin", "ClimbHigh", SubResource("AnimationNodeStateMachineTransition_brqxc")]
+graph_offset = Vector2(182.91235, 423.58173)

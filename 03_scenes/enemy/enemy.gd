@@ -10,8 +10,6 @@ class_name Enemy
 var wall_detected: = false         #墙体检测
 var ground_detected: = false       #地面边缘检测
 
-var target_name:StringName = &"Player"    #用来判断目标实体对象
-
 @export var battle_move_speed:float = 100      #追击时移动速度
 @export var attack_distance:float = 50         #距离目标多远开始攻击
 @export var battle_time_duration:float = 5     #攻击状态保持的持续时间，每次攻击后会刷新重新计时
@@ -44,8 +42,8 @@ func _physics_process(delta: float) -> void:
 	
 #目标检测	
 func target_detected() -> bool:	
-	#get_collider()返回射线相交的第一个物体 ## TODO 这里用名称做校验，不确定有没有更好的方案
-	return target_ray_cast.is_colliding() && target_ray_cast.get_collider().name == target_name
+	#get_collider()返回射线相交的第一个物体
+	return target_ray_cast.is_colliding() and target_ray_cast.get_collider() is Player
 
 #如果检测到目标返回目标对象	
 func get_target_reference() -> Object:

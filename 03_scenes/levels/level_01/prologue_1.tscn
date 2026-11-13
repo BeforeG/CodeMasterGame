@@ -61,7 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Roots1.png" id="52_wbqhx"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
-[ext_resource type="Texture2D" uid="uid://dgngnrm653i07" path="res://00_assets/Texture2D/CharacterShadow_20x3.png" id="61_mjdsn"]
+[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
 [ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="63_mjdsn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
@@ -2828,33 +2828,21 @@ centered = false
 
 [node name="洞穴下方" type="Parallax2D" parent="." unique_id=299398220]
 
+[node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
+z_index = 1
+
+[node name="FallenAxe" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_mjdsn")]
+position = Vector2(4445, 17)
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
 
-[node name="Shadow" type="NinePatchRect" parent="PlayerNode" unique_id=1913560980]
+[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("60_mjdsn")]
 unique_name_in_owner = true
-visible = false
-modulate = Color(1, 1, 1, 0.5882353)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -11.0
-offset_top = -1.5
-offset_right = 9.0
-offset_bottom = 1.5
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(11, 1.5)
-texture = ExtResource("61_mjdsn")
-patch_margin_left = 3
-patch_margin_top = 1
-patch_margin_right = 3
-patch_margin_bottom = 1
+visible = true
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(4328, 33)
+position = Vector2(4280, -8)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 visible = false
@@ -3031,6 +3019,3 @@ scale = Vector2(-1, 1)
 
 [node name="ClimbArea26" parent="ClimbArea" unique_id=771131148 instance=ExtResource("57_f1dpv")]
 position = Vector2(5037, 73)
-
-[node name="FallenAxe" parent="." unique_id=459143825 instance=ExtResource("63_mjdsn")]
-position = Vector2(4445, 17)

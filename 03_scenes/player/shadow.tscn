@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dr1yc553fkhb8"]
+
+[ext_resource type="Texture2D" uid="uid://dgngnrm653i07" path="res://00_assets/Texture2D/CharacterShadow_20x3.png" id="1_wlcwc"]
+
+[node name="Shadow" type="NinePatchRect" unique_id=1967606770]
+visible = false
+modulate = Color(1, 1, 1, 0.5882353)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -1.5
+offset_right = 9.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 1.5)
+texture = ExtResource("1_wlcwc")
+patch_margin_left = 3
+patch_margin_top = 1
+patch_margin_right = 3
+patch_margin_bottom = 1

@@ -13,6 +13,15 @@ func _enter() -> void:
 func _physics_update(delta: float) -> void:
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
+	
+	if player.has_weapon \
+	and InputProvider.consume_released_if_pressed(
+			Axis.PRIMARY_ATTACK,
+			VirtualAxis.VerticalModifier.NOT_DOWN,
+			VirtualAxis.Mode.PRESS,
+			true):
+		state_machine.change_state(&"AerialCombo1")
+		return	
 
 	if player.climb_area and player.near_wall \
 	   and player.is_facing_node2D(player.climb_area) \

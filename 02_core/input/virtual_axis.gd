@@ -7,8 +7,27 @@ const TRIGGER_LINGER_WINDOW := 0.3
 const MODIFIER_VERTICAL_THRESHOLD := 0.52
 const MODIFIER_SECONDARY_THRESHOLD := 0.5
 
-enum VerticalModifier { ANY, UP, DOWN, NONE, NOT_DOWN, NOT_UP, SECONDARY_WEAPON }
-enum Mode { RELEASE_IF_PRESSED, PRESS }
+enum VerticalModifier { 
+	## 任意垂直输入
+	ANY = 0, 
+	## 仅允许向上
+	UP = 1, 
+	## 仅允许向下
+	DOWN = 2, 
+	## 禁止垂直移动
+	NONE = 3, 
+	## 禁止向下，允许向上
+	NOT_DOWN = 4, 
+	## 禁止向上，允许向下
+	NOT_UP = 5, 
+	## 副武器模式下的垂直限制
+	SECONDARY_WEAPON = 6
+}
+
+enum Mode { 
+	RELEASE_IF_PRESSED = 0, 
+	PRESS = 1 
+}
 
 
 # 配置
