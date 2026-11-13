@@ -2428,6 +2428,7 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
+platform_floor_layers = 4294901761
 script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 

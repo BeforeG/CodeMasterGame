@@ -34,6 +34,10 @@ var _target:Node2D = null
 
 func set_data(_agent:Character, _data:ActionTaskData) -> void:
 	super(_agent, _data)
+	force_x = action_data.force_x
+	force_y = action_data.force_y
+	once = action_data.once
+	
 	type = action_data.type
 	relative_to_faced_direction = action_data.relative_to_faced_direction
 	only_if_aerial = action_data.only_if_aerial

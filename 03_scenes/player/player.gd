@@ -186,8 +186,12 @@ func get_animation_length(anim_name:String) -> float:
 #override	
 #根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
 func _update_facing_direction() -> void:
-	if signf(velocity.x) != 0:
-		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
+	#if signf(velocity.x) != 0:
+		#if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
+			#flip()
+			
+	if signf(direction) != 0:
+		if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
 			flip()
 		
 func flip() -> void:

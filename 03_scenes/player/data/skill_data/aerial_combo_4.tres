@@ -28,7 +28,7 @@ script = ExtResource("3_dlb8v")
 type = 1
 skill_id = "AerialCombo4"
 action_class = "HitArea"
-frame_number = Vector2i(2, 8)
+frame_number = Vector2i(2, 5)
 metadata/_custom_type_script = "uid://clvoqr1wjjwiu"
 
 [sub_resource type="Resource" id="Resource_mjdsn"]
@@ -73,7 +73,7 @@ script = ExtResource("10_2hnuc")
 property_path = "last_frame"
 check_object = 1
 compare_method = 4
-value = 7
+value = 8
 condition_class = "CheckInt"
 user_enabled = false
 metadata/_custom_type_script = "uid://baxhceiwq7dky"
@@ -93,7 +93,7 @@ metadata/_custom_type_script = "uid://d1j1vbhcjkxhu"
 
 [sub_resource type="Resource" id="Resource_dlb8v"]
 script = ExtResource("8_af8tu")
-next_state = &"AerialCombo4"
+next_state = &"AerialCombo1"
 conditions_data = Array[ExtResource("9_n4spc")]([SubResource("Resource_e0s0p"), SubResource("Resource_wxt84"), SubResource("Resource_7ep6u")])
 metadata/_custom_type_script = "uid://coe8gsvyjd7cc"
 
