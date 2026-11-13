@@ -101,7 +101,7 @@ metadata/_custom_type_script = "uid://coe8gsvyjd7cc"
 [sub_resource type="Resource" id="Resource_gwsty"]
 script = ExtResource("6_30u2o")
 damage = 4
-knockback = Vector2(60, 22)
+knockback = Vector2(60, -22)
 knockback_proximity_multiplier = 0.0
 metadata/_custom_type_script = "uid://bueepg34fwv0x"
 

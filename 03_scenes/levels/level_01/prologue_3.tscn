@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_47k1v"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="15_47k1v"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_286nf"]
+[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="15_rkucv"]
 [ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_1.png" id="16_qp31b"]
 [ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_2.png" id="16_w2ig5"]
 [ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="17_a0mii"]
@@ -66,6 +67,8 @@ limit_left = 0
 limit_top = -300
 limit_right = 3500
 limit_bottom = 600
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 drag_top_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
@@ -305,6 +308,8 @@ centered = false
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1060737946]
 z_index = 1
+
+[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_rkucv")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_47k1v")]
 z_index = 2

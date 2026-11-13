@@ -445,8 +445,73 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
-func receive_knockback_from(_hit:Hit , _dmgAfterAbsorption:float) -> void:
-	pass
+func receive_knockback_from(hit:Hit , dmg_after_absorption:float) -> void:
+	if not hit or not hit.source_center:
+		return
+	#
+	#
+	#
+#protected void ReceiveKnockbackFrom(Hit hit, float dmgAfterAbsorption)
+#{
+	#if (!hit || !hit.SourceCenter)
+	#{
+		#return;
+	#}
+	#Vector2 vector = Vector2.zero;
+	#float f = Center.position.x - hit.SourceCenter.position.x;
+	#if (flying)
+	#{
+		#if (hit.knockback.x < 40f)
+		#{
+			#vector.x = 0f;
+		#}
+		#else
+		#{
+			#vector = vector.WithX(hit.CalcKnockbackXRelToDmg() * (float)hit.XDirection);
+		#}
+		#if (vector.y > 200f)
+		#{
+			#vector.y *= 0.33f;
+		#}
+		#else if (vector.y > 0f)
+		#{
+			#vector.y *= 0.66f;
+		#}
+		#if (vector.y > 0f && vector.y < 50f)
+		#{
+			#vector.y *= 0.33f;
+		#}
+		#vector.y = hit.knockback.y;
+		#ApplyKnockback(vector, hit.knockbackType);
+		#return;
+	#}
+	#float x = ((hit.knockback.x > 0f) ? Mathf.Max(minimumKnockback.x, hit.knockback.x) : hit.knockback.x);
+	#float y = hit.knockback.y;
+	#float num = ((y < 20f && y >= 0f) ? Mathf.Max(minimumKnockback.y, hit.knockback.y) : hit.knockback.y);
+	#if (hit.knockbackType == KnockbackType.Uppercut && !IsGrounded && !flying)
+	#{
+		#num = Mathf.Lerp(num, num * 0.33f, Movement.TimeMidAir / 3.2f);
+		#RaycastHit2D raycastHit2D = Physics2DUtility.RaycastForDefault(base.transform.position, Vector2.down, 300f);
+		#if ((bool)raycastHit2D)
+		#{
+			#vector.y = Mathf.Lerp(vector.y, 0.33f, raycastHit2D.distance / 300f);
+		#}
+	#}
+	#vector = new Vector2(x, num);
+	#if (Health.CurrentValue <= 0 && this is Fjor)
+	#{
+		#vector.x = Mathf.Max(350f, Mathf.Abs(vector.x * 1.5f));
+		#vector.y = Mathf.Max(125f, vector.y * 1.2f);
+	#}
+	#if (dmgAfterAbsorption == 0f && hit.stunType == StunType.Default)
+	#{
+		#vector.x *= 0.5f;
+		#vector.y *= 0.25f;
+	#}
+	#vector.x *= Mathf.Sign(f);
+	#vector.x *= hit.CalcKbPenalizedMulti();
+	#ApplyKnockback(vector, hit.knockbackType);
+#}
 #endregion	
 
 #region	攻击相关函数

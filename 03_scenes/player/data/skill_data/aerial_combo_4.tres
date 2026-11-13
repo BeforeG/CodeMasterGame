@@ -65,7 +65,7 @@ metadata/_custom_type_script = "uid://cctvgbli4i8d4"
 [sub_resource type="Resource" id="Resource_m1sdb"]
 script = ExtResource("7_q58bs")
 collision_mask = 4
-points = PackedVector2Array(0.109, -43.175, 11.68, -41.957, 26.66, -37.205, 39.597, -26.487, 46.418, -10.042, 46.295, -4.977, 44.625, -2.093, 20.462, -1.813, -3.622, -10.477, -4.797, -36.602)
+points = PackedVector2Array(-7.417, -38.212, 3.216, -48.401, 13.701, -49.544, 30.06, -48.005, 42.092, -41.643, 47.754, -33.024, 47.955, -15.502, 39.574, -4.823, 21.623, -0.258, 9.141, -0.995, 0.385, -3.858, -7.536, -11.822, -10.854, -25.433)
 metadata/_custom_type_script = "uid://ddj0tuo2h757g"
 
 [sub_resource type="Resource" id="Resource_e0s0p"]
@@ -99,9 +99,9 @@ metadata/_custom_type_script = "uid://coe8gsvyjd7cc"
 
 [sub_resource type="Resource" id="Resource_gwsty"]
 script = ExtResource("13_b1mxo")
-damage = 5
-knockback = Vector2(50, 20)
-knockback_proximity_multiplier = 0.0
+damage = 7
+knockback = Vector2(350, 52)
+knockback_proximity_multiplier = 0.75
 metadata/_custom_type_script = "uid://bueepg34fwv0x"
 
 [resource]
