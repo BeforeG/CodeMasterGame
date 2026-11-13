@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_g0e1y"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
+[ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="3_plojj"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="5_s7f8i"]
@@ -63,6 +64,121 @@
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
 [ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="63_mjdsn"]
+[ext_resource type="Texture2D" uid="uid://ddijhxlwubeto" path="res://00_assets/main_menu/FogRound512.png" id="64_mx407"]
+
+[sub_resource type="Shader" id="Shader_nhgwm"]
+code = "shader_type canvas_item;
+
+uniform vec4 rain_color : source_color = vec4(0.7, 0.85, 1.0, 0.4);
+uniform float rain_amount = 80.0; 
+uniform float slant = 0.35; // 基础倾斜度
+uniform float speed = 1.2; 
+
+float temporal_noise(float lane, float time_value) {
+    float segment = floor(time_value);
+    float blend = fract(time_value);
+    blend = blend * blend * (3.0 - 2.0 * blend);
+    float seed = lane * 12.9898;
+    float value_a = fract(sin(seed + segment * 78.233) * 43758.5453);
+    float value_b = fract(sin(seed + (segment + 1.0) * 78.233) * 43758.5453);
+    return mix(value_a, value_b, blend);
+}
+
+void fragment() {
+    vec2 uv = UV;
+    
+    // 强制像素化，掩盖因为角度微调产生的细小断裂
+    uv = floor(uv * vec2(960.0, 540.0)) / vec2(960.0, 540.0);
+    
+    // 1. 先用基础倾斜度划分轨道（保证每根线有自己固定的 ID）
+    float base_line = uv.x - uv.y * slant;
+    float base_remainder = mod(base_line, 1.0 / rain_amount);
+    float base_ruv_x = base_line - base_remainder;
+    
+    // 2. 生成三个完全独立的随机数（控制：角度、长短、粗细、明暗）
+    float rand_angle = fract(sin(base_ruv_x * 12.9898) * 43758.5453);
+    float rand_length = fract(sin(base_ruv_x * 78.233) * 43758.5453);
+    float rand_width = fract(sin(base_ruv_x * 45.789) * 43758.5453);
+    float rand_bright = fract(sin(base_ruv_x * 91.234) * 43758.5453);
+    float rand_speed = fract(sin(base_ruv_x * 23.456) * 43758.5453);
+    
+    // ================= 核心修改：角度随机 =================
+    // 在基础倾斜度上，加上一个 -0.05 到 +0.05 的随机偏移
+    // 如果觉得雨丝太乱，可以把 0.1 改小（比如 0.05）；如果想更狂野，改大（比如 0.2）
+    float current_slant = slant + (rand_angle - 0.5) * 0.1; 
+    
+    // 用当前的随机角度，重新计算这条雨丝的位置
+    float current_line = uv.x - uv.y * current_slant;
+    float current_remainder = mod(current_line, 1.0 / rain_amount);
+    float current_ruv_x = current_line - current_remainder;
+    // ======================================================
+    
+    // 3. 使用重新计算后的轨道ID来生成下落位置，避免错位
+    float current_speed = speed * mix(0.3, 3.0, rand_speed);
+    float time_warp = TIME * current_speed
+        + (temporal_noise(base_ruv_x, TIME * 0.35) - 0.5) * 0.8;
+    float tail = fract(uv.y + rand_angle - time_warp);
+    
+    // 4. 长度随机（两端齐平硬切）
+    float min_len = 0.02; 
+    float max_len = 0.08; 
+    float rain_length = mix(min_len, max_len, rand_length);
+    float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
+    
+    // 5. 粗细随机
+    float min_width = 0.04; 
+    float max_width = 0.12; 
+    float current_width = mix(min_width, max_width, rand_width);
+    float width_mask = step(current_remainder * rain_amount, current_width); 
+    
+    // 6. 亮度/透明度随机
+    float current_bright = mix(0.2, 1.0, rand_bright);
+    
+    // 最终输出
+    float alpha = width_mask * trail_mask * current_bright;
+    COLOR = vec4(rain_color.rgb, rain_color.a * alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plojj"]
+shader = SubResource("Shader_nhgwm")
+shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
+shader_parameter/rain_amount = 30.0
+shader_parameter/slant = -0.15
+shader_parameter/speed = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_plojj"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_05q1x"]
+offsets = PackedFloat32Array(0, 0.51008064, 0.9939516)
+colors = PackedColorArray(0.38109186, 0.38109186, 0.38109186, 0.2, 0.9018106, 0.9018106, 0.9804042, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgki8"]
+gradient = SubResource("Gradient_05q1x")
+
+[sub_resource type="Curve" id="Curve_a6p4q"]
+_data = [Vector2(0, 0.6607143), 0.0, 1.4, 0, 0, Vector2(0.51245546, 0.88392854), 0.0, 0.0, 0, 0, Vector2(1, 0.5289855), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cet1n"]
+curve = SubResource("Curve_a6p4q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3qxf3"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(-0.5, 1, 0)
+spread = 50.0
+initial_velocity_min = 70.0
+initial_velocity_max = 70.0
+gravity = Vector3(0, 10, 0)
+linear_accel_curve = SubResource("CurveTexture_cet1n")
+scale_min = 0.39999998
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_xgki8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyr2"]
+size = Vector2(865, 594.5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
 animations = [{
@@ -89,6 +205,49 @@ size = Vector2(63, 103)
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
+
+[node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=991815764]
+
+[node name="雨" type="ColorRect" parent="WeatherCanvas" unique_id=1536778222]
+material = SubResource("ShaderMaterial_plojj")
+custom_minimum_size = Vector2(384, 216)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="烟雾团2" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1709951367]
+modulate = Color(0.9063318, 0.95468724, 1, 0.3)
+material = SubResource("CanvasItemMaterial_plojj")
+position = Vector2(359, -1)
+amount = 10
+texture = ExtResource("64_mx407")
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_3qxf3")
+
+[node name="烟雾团3" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1931092641]
+modulate = Color(0.9058309, 0.95281494, 1, 0.3)
+top_level = true
+position = Vector2(149, -3)
+amount = 16
+texture = ExtResource("64_mx407")
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_3qxf3")
+
+[node name="CaveZone" type="Area2D" parent="." unique_id=2108292565 node_paths=PackedStringArray("player", "rain_effect")]
+collision_mask = 2
+script = ExtResource("3_plojj")
+player = NodePath("../PlayerNode/Player")
+rain_effect = NodePath("../WeatherCanvas/雨")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CaveZone" unique_id=1369627226]
+position = Vector2(3351.5, 318.25)
+shape = SubResource("RectangleShape2D_1eyr2")
 
 [node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
 position = Vector2(62, 107)
