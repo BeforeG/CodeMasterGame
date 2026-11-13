@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://cm201pycor37d" path="res://02_core/data/action_task_data/anticipate_block_data.gd" id="4_6gvlj"]
 [ext_resource type="Script" uid="uid://cnxy4c67pjn12" path="res://02_core/data/action_task_data/player_move_data.gd" id="5_h58xs"]
 [ext_resource type="Script" uid="uid://d0ysv62rsytsj" path="res://02_core/data/action_task_data/character_damp_gravity_data.gd" id="6_tp6ie"]
-[ext_resource type="Script" uid="uid://dyote70lxlxiv" path="res://02_core/data/action_task_data/reset_input_triggers_data.gd" id="7_1okx5"]
 [ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/hit_data/area_of_effect_data.gd" id="8_8ktd1"]
 [ext_resource type="Script" uid="uid://coe8gsvyjd7cc" path="res://02_core/data/condition_data/00_condition_list_data.gd" id="9_p2xui"]
 [ext_resource type="Script" uid="uid://dqjtfeqhmt18i" path="res://02_core/data/condition_data/00_condition_data.gd" id="10_x76av"]
@@ -49,13 +48,6 @@ script = ExtResource("6_tp6ie")
 action_class = "CharacterDampGravity"
 frame_number = Vector2i(1, 1)
 metadata/_custom_type_script = "uid://d0ysv62rsytsj"
-
-[sub_resource type="Resource" id="Resource_h0nfp"]
-script = ExtResource("7_1okx5")
-axis_name = &"jump"
-action_class = "ResetInputTriggers"
-frame_number = Vector2i(4, 4)
-metadata/_custom_type_script = "uid://dyote70lxlxiv"
 
 [sub_resource type="Resource" id="Resource_m1sdb"]
 script = ExtResource("8_8ktd1")
@@ -107,7 +99,7 @@ anim_name = &"AerialCombo2"
 lib_anim_name = &"AerialCombo/AerialCombo2"
 interruptable_until_frame = -1
 allowed_exit_frame = 7
-action_list = Array[ExtResource("1_5y6mp")]([SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn"), SubResource("Resource_whgqj"), SubResource("Resource_yealp"), SubResource("Resource_h0nfp")])
+action_list = Array[ExtResource("1_5y6mp")]([SubResource("Resource_mptjo"), SubResource("Resource_br3w7"), SubResource("Resource_mjdsn"), SubResource("Resource_whgqj"), SubResource("Resource_yealp")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 conditionlist_list = Array[ExtResource("9_p2xui")]([SubResource("Resource_nlppo")])

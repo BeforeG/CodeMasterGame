@@ -16,6 +16,7 @@ const Actions:Dictionary = {
 	"PlayerMove":preload("uid://ddbgtbapc73mc"),
 	"CharacterDampGravity":preload("uid://c5fhq0mf1w1a"),
 	"ResetInputTriggers":preload("uid://cak04f3n407tm"),
+	"AddForce":preload("uid://ccj0jdk0wngb1"),
 			
 }
 

@@ -49,7 +49,10 @@ const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dbaxvbr4i6bmj"), #default_combo_3.tres
 	preload("uid://d2lcdxji72orl"), #default_combo_4.tres
 	preload("uid://d15p3p3matdur"),	#aerial_combo_1.tres
-	preload("uid://dgu6do3xkytx6"), #aerial_combo_2.tres		
+	preload("uid://dgu6do3xkytx6"), #aerial_combo_2.tres
+	preload("uid://dvkvv4ut1ww6a"), #aerial_combo_3.tres
+	preload("uid://8fydkguq76dn"),  #aerial_combo_4.tres
+				
 ]
 
 func _ready() -> void:	
