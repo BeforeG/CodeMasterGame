@@ -15,6 +15,8 @@ var npc_in_dialog:bool = false
 
 var is_transtioning:bool = false
 
+@onready var shadow: NinePatchRect
+
 const NPC_SCENE = preload("uid://c2mksmoicdm7l") #加载npc场景
 const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 
@@ -23,9 +25,13 @@ func _ready() -> void:
 	EventBus.dialog_end.connect(on_dialog_end)
 	transition.body_entered.connect(on_body_entered)
 	
+	if not shadow:
+		shadow = get_node_or_null("PlayerNode/Shadow")
+	
 	_show_level_title()
 	_create_player()
 	_create_npc()
+	set_player_shadow()
 
 #TODO 这个函数要放到更高一层
 func _show_level_title() -> void:
@@ -33,6 +39,11 @@ func _show_level_title() -> void:
 	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0 ,1.0), 1.0)
 	tween.tween_interval(1.0)
 	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)	
+
+func set_player_shadow() -> void:
+	player.shadow = shadow
+	player.original_shadow_position = shadow.position
+	player.original_shadow_size = shadow.size
 
 func _create_player() -> void:
 	var player_instance = PlAYER_SCENE.instantiate() as Player

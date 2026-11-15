@@ -37,7 +37,7 @@ metadata/_custom_type_script = "uid://clvoqr1wjjwiu"
 script = ExtResource("5_1i32b")
 size_change = Vector2(6, 0)
 action_class = "ModifyCharacterShadow"
-frame_number = Vector2i(2, 18)
+frame_number = Vector2i(0, 2)
 metadata/_custom_type_script = "uid://boqw6irmwg8m4"
 
 [sub_resource type="Resource" id="Resource_m1sdb"]

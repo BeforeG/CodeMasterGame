@@ -61,6 +61,7 @@
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="42_gbgcg"]
 [ext_resource type="Texture2D" uid="uid://blmqmyugv0mka" path="res://00_assets/Texture2D/缩小烟团.png" id="55_6qqwy"]
 [ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/point_light_2d.gd" id="57_6br6v"]
+[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="58_eg14s"]
 [ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/pixel_fire.tscn" id="60_lpdxv"]
 [ext_resource type="Texture2D" uid="uid://ctd0bu27p7a2c" path="res://00_assets/main_menu/LeafSingle.png" id="62_3lwso"]
 [ext_resource type="Texture2D" uid="uid://ddijhxlwubeto" path="res://00_assets/main_menu/FogRound512.png" id="63_6br6v"]
@@ -936,6 +937,8 @@ centered = false
 [node name="NPCNode" type="Node2D" parent="." unique_id=1344941409]
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=801085208]
+
+[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("58_eg14s")]
 
 [node name="07道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
 scroll_scale = Vector2(1.01, 1)
