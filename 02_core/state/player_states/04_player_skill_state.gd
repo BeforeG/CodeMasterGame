@@ -24,28 +24,18 @@ func set_data(data: SkillData):
 	# 初始化action_list
 	_action_list = FrameTimedActionList.new()
 	if skill_data.action_list and skill_data.action_list.size() > 0:
-		for action_data in skill_data.action_list:
-			if Global.Actions.has(action_data.action_class):
-				var action_script := Global.Actions[action_data.action_class] as GDScript 
-				var action:ActionTask = action_script.new()
-				action.set_data(player, action_data)           		
-				_action_list.actions.append(action)
-				_action_list.frame_numbers.append(action_data.frame_number)
+		_action_list.actions = skill_data.action_list
+		for action in _action_list.actions:
+			action.set_data(character)           		
+			_action_list.frame_numbers.append(action.frame_number)
 				
 	# 初始化conditionlist_list
 	if skill_data.conditionlist_list and skill_data.conditionlist_list.size() > 0:
-		for condition_list_data in skill_data.conditionlist_list:
-			var condition_list = ConditionList.new()
-			condition_list.next_state = condition_list_data.next_state
-			condition_list.check_mode = condition_list_data.check_mode
-			for condition_data in condition_list_data.conditions_data:
-				print("id=%s condition_class=%s"%[skill_data.id, condition_data.condition_class])
-				var condition_script: = Global.Conditions[condition_data.condition_class] as GDScript  
-				var condition:ConditionTask = condition_script.new()
-				condition.enable(player, self, condition_data)
-				condition_list.add_condition(condition)
-			_conditionlist_list.append(condition_list)
-			
+		_conditionlist_list = skill_data.conditionlist_list
+		for condition_list in _conditionlist_list:
+			for condition in condition_list.conditions:
+				condition.enable(character, self)
+
 func _ready() -> void:
 	super()
 	
@@ -98,7 +88,7 @@ func _physics_update(delta: float) -> void:
 			#这里暂时没有实现多次执行动画。是不是要再play一次？？TODO
 			_play_times += 1
 			for i in _action_list.size():
-				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
+				_action_list.end_sub_action_if_running(i, ActionList.Status.Success)
 	else:
 		var current_frame:int = player.get_current_animation_frame(skill_data.lib_anim_name)
 		print("current_frame=>",current_frame)
@@ -113,7 +103,7 @@ func _physics_update(delta: float) -> void:
 				_action_list.actions[i].latch = false
 				_action_list.execute_sub_action(i)
 			elif flag and not flag2:
-				_action_list.end_sub_action_if_running(i, Enums.Status.Success)
+				_action_list.end_sub_action_if_running(i, ActionList.Status.Success)
 
 		last_frame = current_frame
 		animation_end_timer = max(0, animation_end_timer - delta)
@@ -122,7 +112,7 @@ func _exit() -> void:
 	super()
 	animation_end_timer = 0
 	player._animation_state_machine.state_finished.disconnect(_on_state_finished)
-	_action_list.end_action(Enums.Status.Success)
+	_action_list.end_action(ActionList.Status.Success)
 	
 func _is_one_frame_action(action_id:int) -> bool:
 	var int_vector:Vector2i = _action_list.frame_numbers[action_id]

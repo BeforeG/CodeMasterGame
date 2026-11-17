@@ -6,51 +6,34 @@ enum ForceType {
 	AtDirection = 1
 }
 
-var force_x:float = 0
-var force_y:float = 0
-var once:bool
+@export var force_x:float = 0
+@export var force_y:float = 0
+@export var once:bool
 
 @export_group("ForceType")
-var type:AddForce.ForceType
+@export var type:AddForce.ForceType
 @export_subgroup("type=Manual")
-var relative_to_faced_direction:bool 
-var only_if_aerial:bool 
-var only_if_grounded:bool 
+@export var relative_to_faced_direction:bool 
+@export var only_if_aerial:bool 
+@export var only_if_grounded:bool 
 @export_subgroup("type=AtDirection")
-var target_vector:Vector2
-var x_only:bool 
-var offset:Vector2
-var force:float = 10.0
+@export var target_vector:Vector2
+@export var x_only:bool 
+@export var offset:Vector2
+@export var force:float = 10.0
 
 @export_group("Random")
-var random:bool = false
+@export var random:bool = false
 @export_subgroup("random=true")
-var random_spread_x:float = 10.0
-var random_spread_y:float = 10.0
+@export var random_spread_x:float = 10.0
+@export var random_spread_y:float = 10.0
 
 var _random_force_vector:Vector2 = Vector2.ZERO
 
 var _target:Node2D = null
 
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	force_x = action_data.force_x
-	force_y = action_data.force_y
-	once = action_data.once
-	
-	type = action_data.type
-	relative_to_faced_direction = action_data.relative_to_faced_direction
-	only_if_aerial = action_data.only_if_aerial
-	only_if_grounded = action_data.only_if_grounded
-
-	target_vector = action_data.target_vector
-	x_only = action_data.x_only
-	offset = action_data.offset
-	force = action_data.force
-
-	random = action_data.random
-	random_spread_x = action_data.random_spread_x
-	random_spread_y = action_data.random_spread_y
+func set_data(_agent:Character) -> void:
+	super(_agent)
 
 func on_execute() -> void:
 	super()	
@@ -59,7 +42,7 @@ func on_execute() -> void:
 									  randf_range(-random_spread_y, random_spread_y))
 	_do()
 	if once:
-		end_action(Enums.Status.Success)
+		end_action(Status.Success)
 
 func on_update() -> void:
 	super()	

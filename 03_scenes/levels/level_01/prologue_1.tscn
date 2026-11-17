@@ -63,7 +63,7 @@
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
-[ext_resource type="PackedScene" uid="uid://dj8u1tu06arbi" path="res://03_scenes/enemy/fallen_axe/fallen_axe.tscn" id="63_mjdsn"]
+[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="63_05q1x"]
 [ext_resource type="Texture2D" uid="uid://ddijhxlwubeto" path="res://00_assets/main_menu/FogRound512.png" id="64_mx407"]
 
 [sub_resource type="Shader" id="Shader_nhgwm"]
@@ -2992,8 +2992,8 @@ centered = false
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
 z_index = 1
 
-[node name="FallenAxe" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_mjdsn")]
-position = Vector2(4445, 17)
+[node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
+position = Vector2(4364, 5)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
@@ -3006,7 +3006,6 @@ visible = true
 position = Vector2(4280, -8)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
-visible = false
 
 [node name="左侧空气墙" type="StaticBody2D" parent="空气墙" unique_id=889009111]
 position = Vector2(-59, 43)

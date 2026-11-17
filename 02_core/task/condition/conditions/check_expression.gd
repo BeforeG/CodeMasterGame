@@ -1,14 +1,13 @@
 extends ConditionTask
 class_name CheckExpression
 
-var expression_string: String = ""
-var check_object:ConditionTask.CheckObject
+@export var check_object:ConditionTask.CheckObject
+@export_multiline() var expression_string: String = ""
 ## 缓存 Expression 实例，避免每次检查都重新创建
 var _expression: Expression 
 
-func set_context(agent_ref: Node2D, state_ref: BaseState, data:ConditionData) -> bool:
-	if not super(agent_ref, state_ref, data): return false
-	expression_string = data.expression_string
+func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+	if not super(agent_ref, state_ref): return false
 	_expression = Expression.new()
 	var error: int =_expression.parse(expression_string)
 	if error != OK:

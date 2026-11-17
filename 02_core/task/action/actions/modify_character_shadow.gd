@@ -1,15 +1,12 @@
 extends ActionTask
 class_name ModifyCharacterShadow
 
-var pos_offset:Vector2
-var size_change:Vector2
-var restore_on_stop:bool
+@export var pos_offset:Vector2
+@export var size_change:Vector2
+@export var restore_on_stop:bool = true
 	
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	pos_offset = action_data.pos_offset
-	size_change = action_data.size_change
-	restore_on_stop = action_data.restore_on_stop
+func set_data(_agent:Character) -> void:
+	super(_agent)
 
 func on_execute() -> void:
 	super()

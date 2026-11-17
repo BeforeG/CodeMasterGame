@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://bbi5tfo7gb57q"]
+
+[ext_resource type="Script" uid="uid://bemyw2o0t34v5" path="res://03_scenes/enemy/enemy.gd" id="1_o3drm"]
+[ext_resource type="Script" uid="uid://d4fh8j6qx7iff" path="res://02_core/data/animation_state_data.gd" id="2_uwwfy"]
+[ext_resource type="Animation" uid="uid://xhswvq4ajv1y" path="res://05_animation/Fallen/Fallen_Attack.res" id="3_2v5o4"]
+[ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="3_fjxbq"]
+[ext_resource type="Animation" uid="uid://4g66wtj2li1w" path="res://05_animation/Fallen/Fallen_Fall.res" id="4_6tiqw"]
+[ext_resource type="Animation" uid="uid://7u4dkuyab3vk" path="res://05_animation/Fallen/Fallen_Hit.res" id="4_ncqb3"]
+[ext_resource type="Animation" uid="uid://b80gsf3vo7xi8" path="res://05_animation/Fallen/Fallen_Idle.res" id="5_6tiqw"]
+[ext_resource type="Script" uid="uid://dwoxhwsaaiga3" path="res://02_core/data/enemy_skill_data.gd" id="5_6yk2q"]
+[ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="5_m4d3q"]
+[ext_resource type="Script" uid="uid://bsrouvo6b6jma" path="res://02_core/task/condition/conditions/check_property.gd" id="6_3ba3m"]
+[ext_resource type="Animation" uid="uid://0hsue18dr1yk" path="res://05_animation/Fallen/Fallen_Move.res" id="6_ct2rn"]
+[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_jo155"]
+[ext_resource type="Script" uid="uid://cvw4coyjch1x7" path="res://02_core/task/condition/conditions/check_signal.gd" id="6_rs2a6"]
+[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="7_mkap3"]
+[ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="7_rs2a6"]
+[ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="7_vl2v3"]
+[ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="8_3ba3m"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="8_c4f7i"]
+[ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="11_l5l5n"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="14_2nxiy"]
+[ext_resource type="Texture2D" uid="uid://d3oqldsvcawi0" path="res://00_assets/enemy/fallen/SPR_FallenWalk.png" id="14_vl2v3"]
+[ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
+
+[sub_resource type="Resource" id="Resource_wxt84"]
+script = ExtResource("6_rs2a6")
+signal_name = &"target_changed"
+metadata/_custom_type_script = "uid://cvw4coyjch1x7"
+
+[sub_resource type="Resource" id="Resource_e0s0p"]
+script = ExtResource("11_l5l5n")
+next_state = &"Move"
+conditions = Array[ExtResource("5_m4d3q")]([SubResource("Resource_wxt84")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_uwwfy"]
+script = ExtResource("2_uwwfy")
+id = &"Idle"
+anim_name = &"Fallen_Idle"
+lib_anim_name = &"Fallen_Idle"
+finish_on_anim_end = false
+conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_e0s0p")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_rs2a6"]
+script = ExtResource("7_vl2v3")
+mode = 1
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_h0nfp"]
+script = ExtResource("6_3ba3m")
+compare_method = 2
+target_path = NodePath("Triggers/AttackDetectorAdaptive")
+method_name = &"target_inside_time"
+check_value = 0.15
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
+
+[sub_resource type="Resource" id="Resource_eonw7"]
+script = ExtResource("6_3ba3m")
+compare_method = 2
+target_path = NodePath("Triggers/AttackDetectorFixed")
+method_name = &"target_inside_time"
+check_value = 0.4
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
+
+[sub_resource type="Resource" id="Resource_yealp"]
+script = ExtResource("11_l5l5n")
+next_state = &"Attack"
+conditions = Array[ExtResource("5_m4d3q")]([SubResource("Resource_h0nfp"), SubResource("Resource_eonw7")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_mkap3"]
+script = ExtResource("2_uwwfy")
+id = &"Move"
+anim_name = &"Fallen_Move"
+lib_anim_name = &"Fallen_Move"
+finish_on_anim_end = false
+action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_rs2a6")])
+conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_yealp")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_r135l"]
+script = ExtResource("7_rs2a6")
+skill_id = "MainHit"
+frame_number = Vector2i(15, 15)
+metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_l5l5n"]
+script = ExtResource("8_3ba3m")
+force_x = 170.0
+once = true
+relative_to_faced_direction = true
+frame_number = Vector2i(13, 13)
+metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
+
+[sub_resource type="Resource" id="Resource_vl2v3"]
+script = ExtResource("11_l5l5n")
+next_state = &"Move"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_fjxbq"]
+script = ExtResource("2_uwwfy")
+id = &"Attack"
+anim_name = &"Fallen_Attack"
+lib_anim_name = &"Fallen_Attack"
+action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_r135l"), SubResource("Resource_l5l5n")])
+conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_vl2v3")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_rehiv"]
+script = ExtResource("6_jo155")
+faction = 1
+collision_mask = 2
+points = PackedVector2Array(53.955, -27.047, 46.33, -34.798, 19.477, -36.972, -7.053, -33.302, -25.584, -23.111, -29.286, -14.01, -27.777, -7.98, -0.23, -15.995, 22.877, -7.704, 46.247, -16.937)
+max_results = 1
+metadata/_custom_type_script = "uid://ddj0tuo2h757g"
+
+[sub_resource type="Resource" id="Resource_pbpu5"]
+script = ExtResource("7_mkap3")
+knockback = Vector2(250, -80)
+knockback_proximity_multiplier = 0.5
+metadata/_custom_type_script = "uid://bueepg34fwv0x"
+
+[sub_resource type="Resource" id="Resource_1lid7"]
+script = ExtResource("5_6yk2q")
+skill_name = &"MainHit"
+area_of_effect_data = SubResource("Resource_rehiv")
+hit_data = SubResource("Resource_pbpu5")
+metadata/_custom_type_script = "uid://dwoxhwsaaiga3"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
+radius = 8.0
+height = 40.0
+
+[sub_resource type="Animation" id="Animation_pudqa"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iwk34"]
+_data = {
+&"Fallen_Attack": ExtResource("3_2v5o4"),
+&"Fallen_Fall": ExtResource("4_6tiqw"),
+&"Fallen_Hit": ExtResource("4_ncqb3"),
+&"Fallen_Idle": ExtResource("5_6tiqw"),
+&"Fallen_Move": ExtResource("6_ct2rn"),
+&"RESET": SubResource("Animation_pudqa")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(81, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
+size = Vector2(53, 38)
+
+[node name="Fallen" type="CharacterBody2D" unique_id=459143825]
+collision_layer = 4
+script = ExtResource("1_o3drm")
+speed = 50
+state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq")])
+skill_data_list = Array[ExtResource("5_6yk2q")]([SubResource("Resource_1lid7")])
+max_hp = 20
+metadata/_custom_type_script = "uid://bc3p1a8li8kll"
+
+[node name="Center" type="Marker2D" parent="." unique_id=1493456788]
+unique_name_in_owner = true
+position = Vector2(0, -31)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
+texture = ExtResource("14_vl2v3")
+centered = false
+offset = Vector2(-29, -47)
+hframes = 4
+
+[node name="TargetRayCast" type="RayCast2D" parent="." unique_id=1333488776]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -19)
+target_position = Vector2(300, 0)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
+position = Vector2(0, -20)
+shape = SubResource("CapsuleShape2D_4bu10")
+debug_color = Color(0, 0.6, 0.69803923, 0.14901961)
+
+[node name="WallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1283706038]
+unique_name_in_owner = true
+visible = false
+target_position = Vector2(40, 0)
+
+[node name="GroundRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1986127186]
+unique_name_in_owner = true
+visible = false
+position = Vector2(28, 24)
+target_position = Vector2(0, 33)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
+libraries/ = SubResource("AnimationLibrary_iwk34")
+
+[node name="StateMachine" type="Node" parent="." unique_id=697872083]
+script = ExtResource("8_c4f7i")
+
+[node name="Movement" type="Node" parent="." unique_id=1649072500]
+script = ExtResource("14_2nxiy")
+
+[node name="Skills" type="Node2D" parent="." unique_id=1006723576]
+unique_name_in_owner = true
+
+[node name="Triggers" type="Node2D" parent="." unique_id=387193552]
+unique_name_in_owner = true
+
+[node name="AttackDetectorAdaptive" parent="Triggers" unique_id=924842039 instance=ExtResource("19_m4d3q")]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorAdaptive" unique_id=733212641]
+position = Vector2(41, -19)
+shape = SubResource("RectangleShape2D_4bu10")
+debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.11372549)
+
+[node name="AttackDetectorFixed" parent="Triggers" unique_id=1441187590 instance=ExtResource("19_m4d3q")]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorFixed" unique_id=538291145]
+position = Vector2(27, -19)
+shape = SubResource("RectangleShape2D_g4y6t")
+debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.09411765)

@@ -1,14 +1,15 @@
 extends ActionTask
 class_name HitArea
 
-var area_of_effect:AreaOfEffect
-var type:Enums.HitType
+@export var type:Enums.HitType
+@export var skill_id:String
 
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	type = action_data.type
+var area_of_effect:AreaOfEffect
+
+func set_data(_agent:Character) -> void:
+	super(_agent)
 	if agent.skills:
-		var skill_node:Node2D = agent.skills.get_node_or_null(action_data.skill_id)
+		var skill_node:Node2D = agent.skills.get_node_or_null(skill_id)
 		if skill_node:
 			area_of_effect = skill_node.get_node_or_null("AreaOfEffect")
 func on_execute() -> void:
@@ -19,10 +20,10 @@ func on_execute() -> void:
 				area_of_effect.begin_overlap_detection()
 		Enums.HitType.Once:
 			area_of_effect.detect_overlaps_one_frame()
-			end_action(Enums.Status.Success)
+			end_action(Status.Success)
 		Enums.HitType.ManualEnd:
 			area_of_effect.end_overlap_detection()
-			end_action(Enums.Status.Success)
+			end_action(Status.Success)
 			
 func on_stop() -> void:
 	super()

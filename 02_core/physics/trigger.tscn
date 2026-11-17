@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://mgk1w7r8ael2"]
+
+[ext_resource type="Script" uid="uid://bvjjnxgjgmhwm" path="res://02_core/physics/trigger.gd" id="1_gxprh"]
+
+[node name="Trigger" type="Area2D" unique_id=924842039]
+monitorable = false
+script = ExtResource("1_gxprh")

@@ -7,19 +7,6 @@ enum Speaker { NPC, PLAYER }
 #技能类型
 enum SkillType {Attack, Spell}
 
-#ActionList中任务是顺序还是并行
-enum ActionsExecutionMode {Sequence, Parallel}
-
-## ActionTask中的任务状态	
-enum Status {
-	Failure,   #失败
-	Success,   #成功
-	Running,   #运行中
-	Resting,   #未启动
-	Error,
-	Optional   #可选
-}
-
 ## 攻击类型
 enum HitType {
 	Once = 0,                  #单帧检测

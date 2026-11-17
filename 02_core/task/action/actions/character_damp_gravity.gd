@@ -1,13 +1,11 @@
 extends ActionTask
 class_name CharacterDampGravity
 
-var only_if_aerial:bool
-var stop_y_forces:bool = true
+@export var only_if_aerial:bool = false
+@export var stop_y_forces:bool = true
 
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	only_if_aerial = action_data.only_if_aerial
-	stop_y_forces = action_data.stop_y_forces
+func set_data(_agent:Character) -> void:
+	super(_agent)
 	
 func on_execute() -> void:
 	super()

@@ -44,14 +44,14 @@ var original_shadow_size:Vector2
 @onready var skills: Node2D = %Skills
 
 const Skill_Data_List:Array[SkillData] = [
-	preload("uid://dc6x2nc5dx0tt"), #default_combo_1.tres
-	preload("uid://046tixsa2iy5"),  #default_combo_2.tres	
-	preload("uid://dbaxvbr4i6bmj"), #default_combo_3.tres
-	preload("uid://d2lcdxji72orl"), #default_combo_4.tres
-	preload("uid://d15p3p3matdur"),	#aerial_combo_1.tres
-	preload("uid://dgu6do3xkytx6"), #aerial_combo_2.tres
-	preload("uid://dvkvv4ut1ww6a"), #aerial_combo_3.tres
-	preload("uid://8fydkguq76dn"),  #aerial_combo_4.tres
+	preload("uid://dc6x2nc5dx0tt"),  #default_combo_1.tres
+	preload("uid://046tixsa2iy5"),   #default_combo_2.tres	
+	preload("uid://dbaxvbr4i6bmj"),  #default_combo_3.tres
+	preload("uid://d2lcdxji72orl"),  #default_combo_4.tres
+	#preload("uid://d15p3p3matdur"), #aerial_combo_1.tres
+	#preload("uid://dgu6do3xkytx6"), #aerial_combo_2.tres
+	#preload("uid://dvkvv4ut1ww6a"), #aerial_combo_3.tres
+	#preload("uid://8fydkguq76dn"),  #aerial_combo_4.tres
 				
 ]
 
@@ -86,7 +86,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	direction = InputProvider.horizontal.analog_value
-	_update_shadow()
+	if shadow: _update_shadow()
 	super(delta)
 
 func restore() -> void:
@@ -165,50 +165,19 @@ func can_jump() -> bool:
 func wants_to_jump() -> bool:
 	return jump_buffer_timer > 0
 
-## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
-func get_current_animation_frame(anim_name:String) -> int:
-	var current_pos:float = _animation_state_machine.get_current_play_position()
-	var animation:Animation = animation_player.get_animation(anim_name)
-	var step:float = animation.step  # 动画的步长（帧间隔）
-	if step > 0:
-		# 计算最近的一帧
-		return round(current_pos / step)
-	return 0			
-
-## 获取动画的总长度
-func get_animation_length(anim_name:String) -> float:
-	var animation:Animation = animation_player.get_animation(anim_name)
-	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
-		return animation.length
-	else:
-		return 0
 					
-#override	
-#根据速度方向和sprite朝向更新人物方向，在调用之前必须先更新速度
-func _update_facing_direction() -> void:
-	#if signf(velocity.x) != 0:
-		#if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
-			#flip()
-			
-	if signf(direction) != 0:
-		if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
-			flip()
-		
+#override		
 func flip() -> void:
 	_sprite.scale.x *= -1
-	_sprite.offset.x *= -1
+	_sprite.offset.x *= -1 ### TODO ????? enemy不能翻转，为什么player可以翻转
 	facing_direction *= -1
 	collision.position.x *= -1
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
-	shadow.scale.x *= -1
+	if shadow: shadow.scale.x *= -1
 	
-func face(inverse:bool = false) -> void:
-	var flag:bool = not is_zero_approx(direction) \
-					and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
-	if inverse:flag = not flag
-	if flag:flip()
+
 
 #region	攻击相关函数	
 func catchup(start_distance:float, end_distance:float) -> void:

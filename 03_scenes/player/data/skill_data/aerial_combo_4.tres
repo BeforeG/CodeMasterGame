@@ -1,19 +1,19 @@
 [gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://8fydkguq76dn"]
 
-[ext_resource type="Script" uid="uid://c0p5wfco05yua" path="res://02_core/data/action_task_data/00_action_task_data.gd" id="1_w8fcd"]
-[ext_resource type="Script" uid="uid://dj87yev3akxai" path="res://02_core/data/action_task_data/player_catchup_melee_data.gd" id="2_xhvp4"]
-[ext_resource type="Script" uid="uid://clvoqr1wjjwiu" path="res://02_core/data/action_task_data/hit_area_data.gd" id="3_dlb8v"]
-[ext_resource type="Script" uid="uid://cm201pycor37d" path="res://02_core/data/action_task_data/anticipate_block_data.gd" id="4_jix6y"]
-[ext_resource type="Script" uid="uid://cnxy4c67pjn12" path="res://02_core/data/action_task_data/player_move_data.gd" id="5_ydvif"]
-[ext_resource type="Script" uid="uid://d0ysv62rsytsj" path="res://02_core/data/action_task_data/character_damp_gravity_data.gd" id="6_w1tpd"]
-[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/hit_data/area_of_effect_data.gd" id="7_q58bs"]
-[ext_resource type="Script" uid="uid://cctvgbli4i8d4" path="res://02_core/data/action_task_data/add_force_data.gd" id="7_xhvp4"]
-[ext_resource type="Script" uid="uid://coe8gsvyjd7cc" path="res://02_core/data/condition_data/00_condition_list_data.gd" id="8_af8tu"]
-[ext_resource type="Script" uid="uid://dqjtfeqhmt18i" path="res://02_core/data/condition_data/00_condition_data.gd" id="9_n4spc"]
-[ext_resource type="Script" uid="uid://baxhceiwq7dky" path="res://02_core/data/condition_data/check_int_data.gd" id="10_2hnuc"]
-[ext_resource type="Script" uid="uid://bjx3bt3jlh8k" path="res://02_core/data/condition_data/check_expression_data.gd" id="11_ft3a2"]
-[ext_resource type="Script" uid="uid://d1j1vbhcjkxhu" path="res://02_core/data/condition_data/consume_released_if_pressed_data.gd" id="12_my866"]
-[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data/hit_data.gd" id="13_b1mxo"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃00_action_task_data.gd" id="1_w8fcd"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃player_catchup_melee_data.gd" id="2_xhvp4"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃hit_area_data.gd" id="3_dlb8v"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃anticipate_block_data.gd" id="4_jix6y"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃player_move_data.gd" id="5_ydvif"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃character_damp_gravity_data.gd" id="6_w1tpd"]
+[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="7_q58bs"]
+[ext_resource type="Script" path="res://02_core/data/action_task_data/废弃add_force_data.gd" id="7_xhvp4"]
+[ext_resource type="Script" path="res://02_core/data/condition_data/废弃00_condition_list_data.gd" id="8_af8tu"]
+[ext_resource type="Script" path="res://02_core/data/condition_data/废弃00_condition_data.gd" id="9_n4spc"]
+[ext_resource type="Script" path="res://02_core/data/condition_data/废弃check_int_data.gd" id="10_2hnuc"]
+[ext_resource type="Script" path="res://02_core/data/condition_data/废弃check_expression_data.gd" id="11_ft3a2"]
+[ext_resource type="Script" path="res://02_core/data/condition_data/废弃consume_released_if_pressed_data.gd" id="12_my866"]
+[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="13_b1mxo"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="14_3bmny"]
 
 [sub_resource type="Resource" id="Resource_mptjo"]
@@ -54,10 +54,6 @@ metadata/_custom_type_script = "uid://d0ysv62rsytsj"
 
 [sub_resource type="Resource" id="Resource_nlppo"]
 script = ExtResource("7_xhvp4")
-force_x = -40.0
-force_y = -30.0
-once = true
-relative_to_faced_direction = true
 action_class = "AddForce"
 frame_number = Vector2i(3, 3)
 metadata/_custom_type_script = "uid://cctvgbli4i8d4"

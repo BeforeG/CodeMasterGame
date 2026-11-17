@@ -6,6 +6,8 @@ var player:Player
 var is_transtioning:bool = false
 
 @onready var player_node: Node2D = $PlayerNode
+@onready var enemy_node: Node2D = $EnemyNode
+
 @onready var camera: Camera2D = $Camera2D
 @onready var transition: Area2D = %Transition
 
@@ -23,6 +25,13 @@ func _ready() -> void:
 	set_camera_target()	
 	set_player_shadow()
 	
+func _physics_process(_delta: float) -> void:
+	if enemy_node:
+		for enemy in enemy_node.get_children():
+			if enemy is Enemy:
+				enemy.target = player
+				
+				
 func set_camera_target() -> void:
 	player = player_node.get_node_or_null("Player")
 	if player:

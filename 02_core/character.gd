@@ -11,8 +11,8 @@ class_name Character
 @onready var _sprite:Node2D = $Sprite2D
 
 # 动画
-@onready var _animation_tree:AnimationTree = $AnimationTree
-@onready var _animation_state_machine:AnimationNodeStateMachinePlayback = _animation_tree.get("parameters/playback")
+@onready var _animation_tree:AnimationTree
+@onready var _animation_state_machine:AnimationNodeStateMachinePlayback
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
@@ -79,26 +79,57 @@ var sqr_distance_to_player:float = 0:
 			return (player.global_position - global_position).length_squared()
 		return 0
 
-var target:Node2D = null
+# 不允许失去目标
+var does_not_lose_target:bool = false
+# 目标中心
+var _target_center:Node2D = null
+# 查询半径
+var aggro_around_radius:float = 65.0
+var target:Node2D = null:
+	get:
+		return target
+	set(value):
+		if target == value or self is Player \
+		or (value and target and does_not_lose_target) \
+		or (not value and does_not_lose_target and get_tree().get_first_node_in_group("Player")):
+			return
+		target = value
+		if target: 
+			_target_center = target.center
+			target_changed.emit(target)
+			if is_instance_valid(self):
+				_aggro_around()
+		else:
+			_target_center = null
+			target_changed.emit(null)
+
 var is_boss:bool = false
 
 var isActiveAndEnabled:bool = true #????AnticipateBlock里面用到进行的判断
 
-func _ready() -> void:
-	# 状态机初始化
-	if state_machine:
-		state_machine.initialize(self)
-	_init_components()
-	
-	_animation_tree.active = true
-	animation_player.active = false
+## 信号 ##########################################
+## 目标已经变换信号
+signal target_changed(target:Node2D)
 
+func _ready() -> void:
+	_animation_tree = get_node_or_null("AnimationTree")
+	if _animation_tree:
+		_animation_state_machine = _animation_tree.get("parameters/playback")
+		_animation_tree.active = true
+		animation_player.active = false
+	else:
+		animation_player.active = true
+	_init_components()
 ## 初始化组件	
 func _init_components():
 	# 运动组件
 	movement = get_node_or_null("Movement")
 	if movement:	
 		movement.setup(self) # 注入宿主节点
+		
+	# 状态机初始化
+	if state_machine:
+		state_machine.initialize(self)
 		
 	if not ward:
 		ward = Ward.new()
@@ -139,12 +170,6 @@ func _update_timer(delta) -> void:
 		last_hit_received_timer = 0
 		_last_hit_received = null
 		
-## 播放动画	
-func play_animation(anim_name: StringName = &"", reset_on_teleport: bool = true) -> void:
-	#if current_animation != anim_name:
-		#current_animation = anim_name
-	_animation_state_machine.travel(anim_name, reset_on_teleport)
-
 
 #region	格挡相关函数
 ## 开启快速预格挡	
@@ -445,7 +470,7 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
-func receive_knockback_from(hit:Hit , dmg_after_absorption:float) -> void:
+func receive_knockback_from(hit:Hit , _dmg_after_absorption:float) -> void:
 	if not hit or not hit.source_center:
 		return
 	#
@@ -582,29 +607,76 @@ func is_facing_point(point:Vector2) -> bool:
 		return true
 	return false
 
-## 设置速度并根据条件设置翻转逻辑
-#func set_character_velocity(_velocity: Vector2, _flip_based_on_velocity:bool = true) -> void:
-	##print("set_character_velocity:",_velocity)
-	#set_velocity(_velocity)
-	#if _flip_based_on_velocity : _update_facing_direction()
-	
 ## 延时到下一帧切换状态机状态	
 #func change_state_delay(state_name) -> void:
 	#await get_tree().physics_frame
 	#state_machine.change_state(state_name)
-			
+	
+# 扫描周边并赋值target
+func _aggro_around() -> void:
+	var wait_time := randf_range(0.2, 0.5)   # 随机 0.2~0.5 秒
+	await get_tree().create_timer(wait_time).timeout
+	
+	var space := get_world_2d().direct_space_state
+	var shape := CircleShape2D.new()
+	shape.radius = aggro_around_radius
+
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.collision_mask = collision_mask
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.exclude = [get_rid()] # 排除自己
+
+	for item in space.intersect_shape(query):
+		if item.collider is Character:
+			item.collider.target = target
+
+## 播放动画	
+func play_animation(anim_name: StringName = &"", reset_on_teleport: bool = true) -> void:
+	#if current_animation != anim_name:
+		#current_animation = anim_name
+	_animation_state_machine.travel(anim_name, reset_on_teleport)
+
+## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
+func get_current_animation_frame(anim_name:String) -> int:
+	var current_pos:float = _animation_state_machine.get_current_play_position()
+	var animation:Animation = animation_player.get_animation(anim_name)
+	var step:float = animation.step  # 动画的步长（帧间隔）
+	if step > 0:
+		# 计算最近的一帧
+		return round(current_pos / step)
+	return 0			
+
+## 获取动画的总长度
+func get_animation_length(anim_name:String) -> float:
+	var animation:Animation = animation_player.get_animation(anim_name)
+	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
+		return animation.length
+	else:
+		return 0
+
 #给攻击状态中转做的桥接，动画无法直接调用状态中的函数
 func on_anim_event(event_name: String) -> void:
 	var state:BaseState = state_machine.current_state
 	if state.has_method("on_anim_event"):
 		state.on_anim_event(event_name)	
 	
-## 更新朝向 需要子类自行处理
+## 更新朝向 TODO player有bug ，更新朝向 不能直接以direction为准
 func _update_facing_direction() -> void:
+	if signf(direction) != 0:
+		if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
+			flip()
+
+## 需要子类自行处理	
+func flip() -> void:
 	pass
 	
-func face(_inverse:bool = false) -> void:
-	pass
+func face(inverse:bool = false) -> void:
+	var flag:bool = not is_zero_approx(direction) \
+					and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
+	if inverse:flag = not flag
+	if flag:flip()
 # =========================================================
 # 信号回调
 # =========================================================

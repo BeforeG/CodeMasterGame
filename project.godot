@@ -51,6 +51,7 @@ folder_colors={
 "res://03_scenes/levels/level_01/": "orange",
 "res://03_scenes/player/": "purple",
 "res://04_shader/": "yellow",
+"res://05_animation/": "purple",
 "res://addons/": "gray",
 "res://build/": "gray",
 "res://export/": "gray"

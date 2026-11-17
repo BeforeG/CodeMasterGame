@@ -1,15 +1,13 @@
 extends ActionTask
 class_name PlayerCatchupMelee
 
-var start_distance:float = 0.0
-var max_distance:float = 0.0
-var ignore_y:bool = false
 
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	start_distance = action_data.start_distance
-	max_distance = action_data.max_distance
-	ignore_y = action_data.ignore_y
+@export var start_distance:float = 20
+@export var max_distance:float = 65
+@export var ignore_y:bool = true
+
+func set_data(_agent:Character) -> void:
+	super(_agent)
 	
 func on_execute() -> void:
 	super()
@@ -18,7 +16,7 @@ func on_execute() -> void:
 	agent.catch_shape_cast.enabled = true
 	agent.catchup(start_distance, max_distance)
 	agent.catch_shape_cast.enabled = false
-	end_action(Enums.Status.Success)
+	end_action(Status.Success)
 		
 func on_stop() -> void:	
 	super()	

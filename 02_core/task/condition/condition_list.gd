@@ -2,11 +2,11 @@ extends ConditionTask
 class_name ConditionList
 
 ## 条件验证通过切换的下一个状态
-var next_state:StringName
+@export var next_state:StringName
 ## 条件检测模式
-var check_mode:ConditionTask.ConditionsCheckMode
-
-var conditions:Array[ConditionTask] = []
+@export var check_mode:ConditionTask.ConditionsCheckMode
+## 条件数据列表
+@export var conditions:Array[ConditionTask] = []
 
 var _all_true_required:bool:
 	get:

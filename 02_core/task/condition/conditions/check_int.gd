@@ -2,18 +2,14 @@ extends ConditionTask
 class_name CheckInt
 
 ## 属性路径
-var property_path:String
-var check_object:ConditionTask.CheckObject
-var compare_method:ConditionTask.CompareMethod
+@export var property_path:String
+@export var check_object:ConditionTask.CheckObject
+@export var compare_method:ConditionTask.CompareMethod
 ## 比较值
-var value:int
+@export var value:int
 
-func set_context(agent_ref: Node2D, state_ref: BaseState, data:ConditionData) -> bool:
-	if not super(agent_ref, state_ref, data): return false
-	property_path = data.property_path
-	check_object = data.check_object
-	compare_method = data.compare_method
-	value = data.value
+func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+	if not super(agent_ref, state_ref): return false
 	return true
 
 func on_check() -> bool:

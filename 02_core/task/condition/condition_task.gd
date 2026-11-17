@@ -1,16 +1,14 @@
-extends RefCounted
+extends Resource
 class_name ConditionTask
 
 #########################
 var is_debug:bool = Global.Condition_Debug
 #########################
-
 ## 条件检测类型
 enum ConditionsCheckMode {
 	AllTrueRequired,
 	AnyTrueSuffice
 }
-
 ## 比较方式 
 enum CompareMethod {
 	## 等于
@@ -26,18 +24,17 @@ enum CompareMethod {
 	## 小于等于    
 	LESS_THAN_OR_EQUAL,
 }
-
 ## 属性归属
 enum CheckObject {
 	Agent,
 	State
 }
 
-
+@export_group("Condition类信息")
 ## 条件翻转
-var invert:bool = false
-## 开启
-var disabled:bool = false
+@export var invert:bool = false
+## 关闭
+@export var disabled:bool = false
 ## 异步结果：null 表示"无待消费结果"，true/false 表示有结果
 var _pending_result: Variant = null
 ## 是否已经 Enable（生命周期守卫）
@@ -47,15 +44,14 @@ var _generation: int = 0
 ## 弱类型上下文，泛型版本由子类自行强类型化
 var agent: Node2D = null
 var state: BaseState = null
-var condition_data:ConditionData = null
 
 # ------------------------------------------------------------
 # 生命周期函数
 # ------------------------------------------------------------
-func enable(agent_ref: Node2D, state_ref: BaseState, data:ConditionData) -> void:
+func enable(agent_ref: Node2D, state_ref: BaseState) -> void:
 	if _is_runtime_enabled:
 		return
-	if not set_context(agent_ref, state_ref, data):
+	if not set_context(agent_ref, state_ref):
 		return
 
 	agent = agent_ref
@@ -97,8 +93,8 @@ func check() -> bool:
 	return not sync_result if invert else sync_result
 
 
-func check_once(agent_ref: Node, state_ref: BaseState, data:ConditionData) -> bool:
-	enable(agent_ref, state_ref, data)
+func check_once(agent_ref: Node, state_ref: BaseState) -> bool:
+	enable(agent_ref, state_ref)
 	var result := check()
 	disable()
 	return result
@@ -141,10 +137,9 @@ func yield_return(value: bool) -> void:
 func is_user_enabled() -> bool:
 	return not disabled
 	
-func set_context(agent_ref: Node2D, state_ref: BaseState, data:ConditionData) -> bool:
+func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
 	agent = agent_ref
 	state = state_ref
-	condition_data = data
 	return true
 
 func on_enable() -> void:
@@ -154,5 +149,5 @@ func on_disable() -> void:
 	pass
 
 func on_check() -> bool:
-	if is_debug and condition_data:print(condition_data.condition_class, ":on_check()")
+	if is_debug: print(get_script().get_global_name(), ":on_check()")
 	return true

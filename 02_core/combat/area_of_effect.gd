@@ -159,25 +159,3 @@ func on_detected(target:Node2D) -> void:
 		#print("on_detected=>",target.name, " hit_result:",hit_result)
 			
 			
-class HashSet:
-	var _dict: Dictionary = {}
-	
-	func add(obj: Object) -> bool:
-		var is_new := not _dict.has(obj)
-		_dict[obj] = true
-		return is_new
-
-	func has(obj: Object) -> bool:
-		return _dict.has(obj)
-
-	func erase(obj: Object) -> void:
-		_dict.erase(obj)
-
-	func size() -> int:
-		return _dict.size()
-
-	func get_all() -> Array:
-		return _dict.keys()
-		
-	func clear_all() -> void:
-		_dict.clear()

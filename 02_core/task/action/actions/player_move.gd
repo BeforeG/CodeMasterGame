@@ -1,33 +1,26 @@
 extends ActionTask
 class_name PlayerMove
 
-var speed:float = 0
-var air_movement_multi_var:float
-var multiplier:float = 1.0
-var face_movement:bool = true
-var once:bool
-var account_for_mid_air_limitation:bool
-var fixed_movement:bool
-var accel_factor:float = 8.0
+@export var speed:float = 134.0
+@export var air_movement_multi_var:float = false
+@export var multiplier:float = 1.0
+@export var face_movement:bool = true
+@export var once:bool = false
+@export var account_for_mid_air_limitation:bool = false
+@export var fixed_movement:bool = false
+@export var accel_factor:float = 8.0
 
 var movement_x:float
 
-func set_data(_agent:Character, _data:ActionTaskData) -> void:
-	super(_agent, _data)
-	speed = action_data.speed
-	air_movement_multi_var = action_data.air_movement_multi_var
-	multiplier = action_data.multiplier
-	face_movement = action_data.face_movement
-	once = action_data.once
-	account_for_mid_air_limitation = action_data.account_for_mid_air_limitation 
-	fixed_movement = action_data.fixed_movement
-	accel_factor = action_data.accel_factor
+func set_data(_agent:Character) -> void:
+	super(_agent)
+
 
 func on_execute() -> void:
 	super()
 	movement_x = agent.movement.controlled_movement.x
 	_do()
-	if once: end_action(Enums.Status.Success)
+	if once: end_action(Status.Success)
 
 func on_update() -> void:
 	super()

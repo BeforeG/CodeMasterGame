@@ -40,7 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://cjhth54uxunq5" path="res://00_assets/player/wall/SPR_Plr_ClingNew.png" id="36_1nmi5"]
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="38_y4nxl"]
-[ext_resource type="Texture2D" uid="uid://5n8y8qd6knv5" path="res://00_assets/Texture2D/ParticleFireworkPixel43px.png" id="41_e0s0p"]
+[ext_resource type="PackedScene" uid="uid://cmffv8uygy3uw" path="res://03_scenes/VFX/vfx_sparks.tscn" id="41_e0s0p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -2427,28 +2427,6 @@ _data = {
 &"ClingLoop": SubResource("Animation_y4nxl")
 }
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(2.5, 0.05, 1)
-velocity_pivot = Vector3(20, 0, 0)
-direction = Vector3(0, -1, 0)
-initial_velocity_min = 120.0
-initial_velocity_max = 160.0
-gravity = Vector3(0, 50, 0)
-scale_min = 0.37
-scale_max = 0.39999998
-collision_mode = 1
-collision_friction = 0.0
-collision_bounce = 0.58
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e0s0p"]
-particle_flag_disable_z = true
-gravity = Vector3(0, 98, 0)
-collision_mode = 1
-collision_friction = 0.0
-collision_bounce = 0.0
-
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 platform_floor_layers = 4294901761
@@ -2529,15 +2507,5 @@ unique_name_in_owner = true
 
 [node name="VFX" type="Node2D" parent="." unique_id=1553192055]
 
-[node name="VFX_Sparks" type="GPUParticles2D" parent="VFX" unique_id=707108175]
-position = Vector2(38, 0)
-amount = 5
-texture = ExtResource("41_e0s0p")
-lifetime = 1.2
-explosiveness = 1.0
-trail_lifetime = 0.03
-process_material = SubResource("ParticleProcessMaterial_4bu10")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="VFX" unique_id=1818689154]
-position = Vector2(19, -14)
-process_material = SubResource("ParticleProcessMaterial_e0s0p")
+[node name="VFX_Sparks" parent="VFX" unique_id=1866399660 instance=ExtResource("41_e0s0p")]
+position = Vector2(38, -2)

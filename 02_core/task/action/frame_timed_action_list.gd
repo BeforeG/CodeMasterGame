@@ -6,5 +6,5 @@ var frame_numbers:Array[Vector2i] = []
 func execute_sub_action(id:int) -> void:
 	actions[id].execute()
 
-func end_sub_action_if_running(id:int, _status:Enums.Status) -> void:
+func end_sub_action_if_running(id:int, _status:Status) -> void:
 	actions[id].end_action(_status)
