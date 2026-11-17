@@ -67,10 +67,9 @@ func get_target_reference() -> Object:
 func _collision_detection() -> void:
 	wall_detected = wall_ray_cast.is_colliding()
 	ground_detected = ground_ray_cast.is_colliding()
-	
+
 #override	
 func flip() -> void:
-	print_debug("flip")
 	_sprite.scale.x *= -1
 	#_sprite.offset.x *= -1
 	facing_direction *= -1

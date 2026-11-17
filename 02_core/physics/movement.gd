@@ -6,6 +6,7 @@ extends Node
 @export var speed: float = 134.0
 @export_range(0.0, 1.0) var friction: float = 0.2
 @export var gravity: float = 10.5
+@export var motion_prode:Node2D
 
 # ================= 内部状态 =================
 var external_force: Force = Force.new(Vector2(1000.0, 1000.0))
@@ -27,6 +28,9 @@ var lock_position_x: bool = false
 ## Y轴上是否衰减，给冲刺的状态标记       
 var y_drag_enabled: bool = false       
 var _DRAG: float = 1.0
+## 动画根运动系数
+var root_motion_multiplier:float = 1.0
+var prevent_falling_from_root_motion:bool = true
 
 ## catchup距离
 var catchup_remaining:Vector2 = Vector2.ZERO
@@ -61,11 +65,8 @@ func reset() -> void:
 func physics_update(delta: float) -> Vector2:
 	_update_forces(delta)
 	_apply_forces_and_input_movement()
-	if catchup_remaining != Vector2.ZERO:
-		var delta_catchup:Vector2 = get_catchup(delta)
-		if Global.AreaOfEffect_Debug: print(">>>>>>>>>>delta_catchup:",delta_catchup)
-		set_position(_character.global_position + delta_catchup)
-	return _character.velocity # 或者直接在这里修改 _host.velocity
+	_apply_root_motion_movement()
+	return _character.velocity
 
 func _update_forces(delta: float) -> void:
 	if disable_gravity_ticks > 0: 
@@ -133,36 +134,53 @@ func _drag_cap() -> float:
 	if _character.is_on_floor(): return 8.0
 	else: return 20.0
 
-func get_catchup(delta:float) -> Vector2:
+func _get_catchup() -> Vector2:
 	if abs(catchup_remaining.x) < 0.1: catchup_remaining.x = 0.0
 	if abs(catchup_remaining.y) < 0.1: catchup_remaining.y = 0.0
 	if catchup_remaining == Vector2.ZERO:
 		return Vector2.ZERO
 
-	var move_x:float = _max_catchup_per_second.x * delta
-	var move_y:float = _max_catchup_per_second.y * delta
+	var move_x:float = _max_catchup_per_second.x / Engine.physics_ticks_per_second
+	var move_y:float = _max_catchup_per_second.y / Engine.physics_ticks_per_second
 	move_x = lerpf(move_x * 0.5, move_x, catchup_remaining.x / 45.0)
 	move_y = lerpf(move_y * 0.5, move_y, catchup_remaining.y / 20.0)
 	var catchup_delta:Vector2 = Vector2(clampf(catchup_remaining.x, -move_x, move_x),
 								   clampf(catchup_remaining.y, -move_y, move_y))
+											
+	catchup_remaining -= catchup_delta
+	return catchup_delta
 
+func _get_root_motion_delta() -> Vector2:
+	var vecter:Vector2 = Vector2.ZERO
+	if motion_prode:	
+		vecter = _character.get_animation_motion() * _character.facing_direction / 10
+	vecter *= root_motion_multiplier
+	vecter += _get_catchup()
 	# 悬崖判定 TODO
 	#if _character.is_on_floor() \
 	#and ((move_vec.x < 0 and not _character.collision.is_bottom_left_on_floor()) \
 	#or (move_vec.x > 0 and not _character.collision.is_bottom_right_on_floor())):
 		#move_vec.x = 0
 		#catchup_remaining.x = 0 # 直接清零，放弃吸附
+	# 悬崖判定 TODO
+	#if prevent_falling_from_root_motion and _character.is_on_floor():
+		
+	return vecter
+
+func _apply_root_motion_movement() -> void:
+	var motion_delta:Vector2 = _get_root_motion_delta()
 	if lock_position_x:
-		catchup_delta.x = 0
-		catchup_remaining.x = 0 # 直接清零，放弃吸附
-	catchup_remaining -= catchup_delta
-	
+		motion_delta.x = 0
+				
 	var collision: = KinematicCollision2D.new()
-	# 如果 catchup_delta 很大，直接移动会穿模
-	if _character.test_move(_character.global_transform, catchup_delta, collision):
+	# 如果 motion_delta 很大，直接移动会穿模
+	if _character.test_move(_character.global_transform, motion_delta, collision):
 		# 截断位移，只移动到碰撞点前
-		catchup_delta = collision.get_travel()
-	return catchup_delta
+		motion_delta = collision.get_travel()
+		
+	if Global.AreaOfEffect_Debug and motion_delta != Vector2.ZERO: 
+		print("[%s]>>>>>>>>motion_delta:%s" % [_character.name, motion_delta])
+	set_position(_character.global_position + motion_delta)
 
 # ================= 公开 API =================
 func disable_gravity_for_ticks(frames: int) -> void:

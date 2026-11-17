@@ -646,7 +646,28 @@ func get_current_animation_frame(anim_name:String) -> int:
 	if step > 0:
 		# 计算最近的一帧
 		return round(current_pos / step)
-	return 0			
+	return 0	
+	
+func get_animation_motion() -> Vector2:
+	if not animation_player or animation_player.current_animation == "":
+		return Vector2.ZERO
+	var animation:Animation = animation_player.get_animation(animation_player.current_animation)
+	if animation == null:
+		return Vector2.ZERO
+
+	var track_idx:int = animation.find_track("MotionProbe:position", Animation.TYPE_VALUE)
+	if track_idx == -1:
+		return Vector2.ZERO
+
+	var t: float = animation_player.current_animation_position
+	var value = animation.value_track_interpolate(track_idx, t)
+
+	# 根据实际数据类型转换（根运动通常是 Vector3，取 xz 平面）
+	if value is Vector3:
+		return Vector2(value.x, value.z)
+	elif value is Vector2:
+		return value
+	return Vector2.ZERO		
 
 ## 获取动画的总长度
 func get_animation_length(anim_name:String) -> float:

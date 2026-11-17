@@ -135,6 +135,18 @@ height = 40.0
 
 [sub_resource type="Animation" id="Animation_pudqa"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MotionProbe:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iwk34"]
 _data = {
@@ -195,13 +207,15 @@ position = Vector2(28, 24)
 target_position = Vector2(0, 33)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
+callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_iwk34")
 
 [node name="StateMachine" type="Node" parent="." unique_id=697872083]
 script = ExtResource("8_c4f7i")
 
-[node name="Movement" type="Node" parent="." unique_id=1649072500]
+[node name="Movement" type="Node" parent="." unique_id=1649072500 node_paths=PackedStringArray("motion_prode")]
 script = ExtResource("14_2nxiy")
+motion_prode = NodePath("../MotionProbe")
 
 [node name="Skills" type="Node2D" parent="." unique_id=1006723576]
 unique_name_in_owner = true
@@ -226,3 +240,5 @@ collision_mask = 2
 position = Vector2(27, -19)
 shape = SubResource("RectangleShape2D_g4y6t")
 debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.09411765)
+
+[node name="MotionProbe" type="Node2D" parent="." unique_id=35501286]
