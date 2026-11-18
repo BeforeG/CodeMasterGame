@@ -1,9 +1,9 @@
 extends Node
 
-const State_Debug:bool = false
-const Action_Debug:bool = true
+const State_Debug:bool = true
+const Action_Debug:bool = false
 const Condition_Debug:bool = false
-const AreaOfEffect_Debug:bool = true
+const AreaOfEffect_Debug:bool = false
 
 ## 预加载res://02_core/task/action/actions/
 #const Actions:Dictionary = {

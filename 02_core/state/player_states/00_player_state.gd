@@ -17,6 +17,13 @@ func _ready():
 func _physics_update(delta: float) -> void:
 	super(delta)
 	
+	if InputProvider.consume_released_if_pressed(
+		Axis.BLOCK,
+		VirtualAxis.VerticalModifier.NONE,
+		VirtualAxis.Mode.PRESS,
+		true):
+			state_machine.change_state(&"Block")
+	
 	###TODO 从墙上起跳感觉不应该允许冲刺
 	#if player.dash_pressed && player.can_dash():
 		#if player.is_on_floor():

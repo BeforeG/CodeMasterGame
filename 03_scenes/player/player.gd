@@ -1,6 +1,23 @@
 extends Character
 class_name Player
 
+## 信号
+#public UltEvent onInitiateCheckPointActivation;
+## 完美格挡
+signal did_perfect_block(hit:Hit)
+#public HitEvent onDidPerfectBlock;
+## 未完美格挡
+signal did_non_perfect_block(hit:Hit)
+#public HitEvent onDidNonPerfectBlock;
+## 闪避
+signal dodged
+#public UltEvent onDodged;
+## 重晕
+signal heavy_stunned
+#public UltEvent onHeavyStunned;
+
+#public UltEvent onWallCling;
+
 # 角色参数设置
 # 基础移动参数
 @export_group("控制参数")
@@ -13,6 +30,7 @@ class_name Player
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
 
+## 计时器
 var jump_buffer_timer: float = 0.0              #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0          #贴墙计时器  
 var last_hit_dealt_timer:int = 0                #处理伤害计时器 
@@ -30,9 +48,31 @@ var climb_area:ClimbArea = null                 #当前可攀爬区域
 var has_weapon:bool = true                      #是否持有武器
 var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
+## shadow
 var shadow: NinePatchRect
 var original_shadow_position:Vector2
 var original_shadow_size:Vector2
+
+## 格挡相关参数
+## 完美弹反窗口是否打开
+var is_perfect_block_window:bool = false
+## 普通格挡窗口是否打开
+var is_block_window:bool = false
+## 刚刚完美格挡
+var _just_performed_perfect_block:bool = false
+## 最近一次完美格挡时间
+var last_perfect_block_time:float = 0
+
+## 闪避几率
+var dodge_chance:int:
+	get:
+		return 20 if is_on_floor() else 40
+	
+## 属性组件
+## 怒气属性组件
+var rage:Rage
+
+var fury:Fury
 
 @onready var collision:CollisionShape2D = %CollisionShape2D
 
@@ -53,6 +93,8 @@ const Skill_Data_List:Array[SkillData] = [
 	#preload("uid://dvkvv4ut1ww6a"), #aerial_combo_3.tres
 	#preload("uid://8fydkguq76dn"),  #aerial_combo_4.tres
 				
+	preload("uid://bd870pbb5gshd"),  #block.tres
+	
 ]
 
 func _ready() -> void:	
@@ -68,18 +110,33 @@ func _ready() -> void:
 	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
 		
 	for skill_data in Skill_Data_List:
-		var skill_node2d:Node2D = Global.Skill.instantiate()
-		skill_node2d.name = skill_data.id
-		
-		var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
-		area_of_effect.set_data(skill_data.area_of_effect_data)
-		area_of_effect.hit.set_data(skill_data.hit_data)
-		area_of_effect.set_hit_dealer(self)
-		skills.add_child(skill_node2d)
+		if skill_data.area_of_effect_data and skill_data.hit_data:
+			var skill_node2d:Node2D = Global.Skill.instantiate()
+			skill_node2d.name = skill_data.id
+			
+			var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
+			area_of_effect.set_data(skill_data.area_of_effect_data)
+			area_of_effect.hit.set_data(skill_data.hit_data)
+			area_of_effect.set_hit_dealer(self)
+			skills.add_child(skill_node2d)
 		
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
+		
+	if not rage:
+		rage = Rage.new()
+		rage.name = &"Rage"
+		rage.max_value = 100
+		rage.start()
+		add_child(rage)
+	
+	if not fury:
+		fury = Fury.new()
+		fury.name = &"Fury"
+		fury.max_value = 100
+		fury.start()
+		add_child(fury)
 		
 	super()
 	#测试状态机所有transition的函数()
@@ -298,7 +355,104 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	#return hitResult;
 #}		
 #endregion
+#region	受击相关函数	
 
+## 主受击函数
+func receive_hit(hit:Hit) -> Enums.HitResult:
+	if is_dead:
+		return Enums.HitResult.Ignored
+	if is_perfect_block_window:
+		var type:Enums.HitSourceType = hit.hit_source_type
+		if type == Enums.HitSourceType.Default or type == Enums.HitSourceType.BypassBlock:
+			_perfect_block_success(hit) 
+			if _last_hit_received != hit:
+				return Enums.HitResult.PerfectBlocked
+			return Enums.HitResult.Ignored
+	if _just_performed_perfect_block:
+		_try_reflect_if_proj(hit)
+		return Enums.HitResult.PerfectBlocked
+	if dodge_chance > 0 and not in_grace_period and randi_range(0, 100) < dodge_chance:
+		start_grace_period(0.5)
+		dodged.emit()
+		return Enums.HitResult.Ignored
+	if not in_grace_period and is_block_window and hit.hit_source_type == Enums.HitSourceType.Default:
+		block_success(hit)
+		return Enums.HitResult.Blocked
+	var hitResult:Enums.HitResult = super(hit)
+	if (not ward or ward.current_value <= 0) and hit.poisonous \
+	and hitResult == Enums.HitResult.Success and randf() <= hit.poison_chance:
+		poison()
+	return hitResult
+	
+## 完美格挡成功
+func _perfect_block_success(hit:Hit) -> void:
+	last_perfect_block_time = Time.get_ticks_msec()
+	is_perfect_block_window = false
+	#if (_PBWindowTurnOffAfterBlockCor != null)
+	#{
+		#StopCoroutine(_PBWindowTurnOffAfterBlockCor);
+	#}
+	#_PBWindowTurnOffAfterBlockCor = StartCoroutine(PBWindowTurnOffAfterBlock());
+	_just_performed_perfect_block = true
+	if hit.source:
+		#face(hit.source)
+		pass
+	#EventCenter.Invoke(new PlayerPerfectBlockedEvent());
+	did_perfect_block.emit(hit)
+	#base.FSMOwner.SendEvent("PerfectBlock");
+	start_grace_period(0.25)
+	_try_reflect_if_proj(hit)
+	
+## 尝试反弹投射物
+func _try_reflect_if_proj(hit:Hit) -> void:
+	pass
+#private void TryReflectIfProj(Hit hit)
+#{
+	#ProjectileReflectableMod component = hit.GetComponent<ProjectileReflectableMod>();
+	#if ((bool)component && hit.Dealer != null)
+	#{
+		#blockingHit.Target = hit.Dealer;
+		#component.Reflect(blockingHit, blockingHit.Target.Center.position - component.transform.position);
+	#}
+#}
+
+func block_success(hit:Hit) -> void:
+	_last_hit_received = hit
+	#if (_resetLastHitReceivedCor != null)
+	#{
+		#StopCoroutine(_resetLastHitReceivedCor);
+	#}
+	#_resetLastHitReceivedCor = StartCoroutine(ResetLastHitReceived());
+	if hit.hit_source_type != Enums.HitSourceType.Hazard and ArtifactInventory.is_active("ArtifactShieldOnce"):
+		var artifact_shield_once:ArtifactShieldOnce = ArtifactInventory.get_artifact_by_id("ShieldOnce")
+		if artifact_shield_once.is_ready:
+			artifact_shield_once.trigger()
+			start_grace_period(grace_period * 0.5)
+			return
+	#int num = (SkillTree.IsUnlocked("BlockLessMana") ? 75 : 150);
+	var num:int = 100
+	if ArtifactInventory.is_active("ArtifactImperfectBlockImprove"):
+		num += 50
+	var num2:int = -1
+	if ArtifactInventory.is_active("ArtifactImperfectBlockImprove") and rage.current_value >= num:
+		num2 = -2		
+	if ArtifactInventory.is_active("ArtifactHealOnBlock"):
+		num2 = 0
+	if hit.damage + num2 == 1:
+		poise.restore(2)
+	take_damage(hit, num2)
+	if not rage.spend(num) and not is_dead:
+		rage.spend(rage.current_value)
+		stun(stun_duration * 2)
+		apply_konckback(Vector2(
+			hit.x_direction * maxf(350.0, absf(hit.knockback.x * 1.3)),
+			maxf(100.0, hit.knockback.y * 1.2)
+		))
+		heavy_stunned.emit()
+		
+	did_non_perfect_block.emit(hit)
+
+#endregion
 #region	信号回调函数
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \

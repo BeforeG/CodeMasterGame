@@ -6,7 +6,6 @@ extends Node
 @export var speed: float = 134.0
 @export_range(0.0, 1.0) var friction: float = 0.2
 @export var gravity: float = 10.5
-@export var motion_prode:Node2D
 
 # ================= 内部状态 =================
 var external_force: Force = Force.new(Vector2(1000.0, 1000.0))
@@ -151,9 +150,8 @@ func _get_catchup() -> Vector2:
 	return catchup_delta
 
 func _get_root_motion_delta() -> Vector2:
-	var vecter:Vector2 = Vector2.ZERO
-	if motion_prode:	
-		vecter = _character.get_animation_motion() * _character.facing_direction / 10
+	var vecter:Vector2 = Vector2.ZERO	
+	vecter = _character.get_animation_motion()
 	vecter *= root_motion_multiplier
 	vecter += _get_catchup()
 	# 悬崖判定 TODO

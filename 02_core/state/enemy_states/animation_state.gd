@@ -82,7 +82,8 @@ func _physics_update(delta: float) -> void:
 			return
 	###################################################################	
 	var current_frame:int = character.get_current_animation_frame(anim_data.lib_anim_name)
-	print("%s[%s]:current_frame=>%d" % [character.name, self.id, current_frame])
+	if Global.Action_Debug:
+		print("%s[%s]:current_frame=>%d" % [character.name, self.id, current_frame])
 	var flag:bool = last_frame != current_frame #上一帧是否跟当前帧一致
 	for i in _action_list.actions.size():
 		var flag2:bool = _is_one_frame_action(i) #检查是否为单帧执行

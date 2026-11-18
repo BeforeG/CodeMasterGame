@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bd870pbb5gshd"]
+
+[ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="1_jprrh"]
+[ext_resource type="Script" uid="uid://ddbgtbapc73mc" path="res://02_core/task/action/actions/player_move.gd" id="2_7m0q8"]
+[ext_resource type="Script" uid="uid://c5fhq0mf1w1a" path="res://02_core/task/action/actions/character_damp_gravity.gd" id="3_v1qk2"]
+[ext_resource type="Script" uid="uid://cvq7vcjx8hoax" path="res://02_core/task/action/actions/anticipate_perfect_block.gd" id="4_y7qqg"]
+[ext_resource type="Script" uid="uid://yia65v02rsco" path="res://02_core/task/action/actions/anticipate_normal_block.gd" id="5_y7qqg"]
+[ext_resource type="Script" uid="uid://cak04f3n407tm" path="res://02_core/task/action/actions/reset_input_triggers.gd" id="6_jprrh"]
+[ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_fcj2w"]
+[ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="9_k75v4"]
+
+[sub_resource type="Resource" id="Resource_br6ni"]
+script = ExtResource("2_7m0q8")
+speed = 0.0
+multiplier = 0.0
+face_movement = false
+once = true
+metadata/_custom_type_script = "uid://ddbgtbapc73mc"
+
+[sub_resource type="Resource" id="Resource_kytgb"]
+script = ExtResource("3_v1qk2")
+frame_number = Vector2i(0, 4)
+metadata/_custom_type_script = "uid://c5fhq0mf1w1a"
+
+[sub_resource type="Resource" id="Resource_0lodo"]
+script = ExtResource("4_y7qqg")
+frame_number = Vector2i(0, 3)
+metadata/_custom_type_script = "uid://cvq7vcjx8hoax"
+
+[sub_resource type="Resource" id="Resource_plojj"]
+script = ExtResource("5_y7qqg")
+frame_number = Vector2i(3, 17)
+metadata/_custom_type_script = "uid://yia65v02rsco"
+
+[sub_resource type="Resource" id="Resource_05q1x"]
+script = ExtResource("6_jprrh")
+axis_name = &"block"
+frame_number = Vector2i(10, 10)
+metadata/_custom_type_script = "uid://cak04f3n407tm"
+
+[resource]
+script = ExtResource("9_k75v4")
+id = &"Block"
+display_name = &"普通格挡"
+anim_name = &"Block"
+lib_anim_name = &"Block/Block"
+interruptable_until_frame = 2
+allowed_exit_frame = 10
+action_list = Array[ExtResource("1_jprrh")]([SubResource("Resource_br6ni"), SubResource("Resource_kytgb"), SubResource("Resource_0lodo"), SubResource("Resource_plojj"), SubResource("Resource_05q1x")])
+metadata/_custom_type_script = "uid://fck8uohuemrv"

@@ -24,6 +24,9 @@ var movement:Movement
 var ward:Ward
 ## 生命属性组件
 var health:Health
+## 韧性属性组件
+var poise:Poise
+
 
 var faction:Enums.Faction = Enums.Faction.Enemy
 
@@ -105,8 +108,6 @@ var target:Node2D = null:
 
 var is_boss:bool = false
 
-var isActiveAndEnabled:bool = true #????AnticipateBlock里面用到进行的判断
-
 ## 信号 ##########################################
 ## 目标已经变换信号
 signal target_changed(target:Node2D)
@@ -144,6 +145,13 @@ func _init_components():
 		health.max_value = 100
 		health.start()
 		add_child(health)
+		
+	if not poise:
+		poise = Poise.new()
+		poise.name = &"Poise"
+		poise.max_value = 100
+		poise.start()
+		add_child(poise)
 		
 func _physics_process(delta: float) -> void:
 	_update_timer(delta)
@@ -537,6 +545,9 @@ func receive_knockback_from(hit:Hit , _dmg_after_absorption:float) -> void:
 	#vector.x *= hit.CalcKbPenalizedMulti();
 	#ApplyKnockback(vector, hit.knockbackType);
 #}
+
+func poison() -> void:
+	pass
 #endregion	
 
 #region	攻击相关函数
@@ -594,6 +605,96 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 		Enums.HitResult.Ignored:
 			pass
 	return hit_result
+	
+func apply_konckback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
+	pass
+	
+#protected void ApplyKnockback(Vector2 kb, KnockbackType type = KnockbackType.Default)
+#{
+	#if (ImmuneToKnockback)
+	#{
+		#return;
+	#}
+	#bool flag = (Stunned && _stunDurationLeft > 0.02f) || IsDead;
+	#if (!flying && type == KnockbackType.BringDown && Stunned)
+	#{
+		#kb = Vector2.Scale(kb, knockbackTakenMultiStunned);
+	#}
+	#else if (type == KnockbackType.Parry)
+	#{
+		#Vector2 vector = Vector2.Scale(kb, flag ? knockbackTakenMultiStunned : knockbackTakenMulti);
+		#kb.x = Mathf.Lerp(kb.x, vector.x, 0.4f);
+		#if (vector.y < 2f)
+		#{
+			#kb.y = 0f;
+		#}
+		#else
+		#{
+			#kb.y = Mathf.Lerp(kb.y, vector.y, 0.2f);
+		#}
+	#}
+	#else
+	#{
+		#kb = Vector2.Scale(kb, flag ? knockbackTakenMultiStunned : knockbackTakenMulti);
+	#}
+	#switch (type)
+	#{
+	#case KnockbackType.Default:
+	#case KnockbackType.Parry:
+		#if (!kb.x.Approximately(0f))
+		#{
+			#Movement.StopForcesX();
+		#}
+		#if (kb.y >= 0f && !flying)
+		#{
+			#if (kb.y > Movement.TotalForce.y)
+			#{
+				#Movement.StopForcesY();
+			#}
+			#else
+			#{
+				#kb.y = 0f;
+			#}
+		#}
+		#break;
+	#case KnockbackType.Light:
+		#Movement.MultiplyTotalForce(0.85f);
+		#break;
+	#case KnockbackType.Uppercut:
+		#if (kb.y <= Movement.TotalForce.y)
+		#{
+			#kb.y = 0f;
+		#}
+		#else
+		#{
+			#Movement.MultiplyTotalForce(0.6f);
+		#}
+		#break;
+	#}
+	#if (flying && type != KnockbackType.BringDown)
+	#{
+		#kb.y /= 2f;
+		#RaycastHit2D raycastHit2D = Physics2DUtility.RaycastForDefaultAndFG(base.transform.position, Vector2.down, 100f);
+		#if (!raycastHit2D)
+		#{
+			#kb.y = 0f;
+		#}
+		#else
+		#{
+			#kb.y = Mathf.Lerp(kb.y, 0f, raycastHit2D.distance / 100f);
+		#}
+	#}
+	#if (IsGrounded && kb.y < 30f)
+	#{
+		#kb.y = 0f;
+	#}
+	#Movement.AddForce(kb);
+	#if (!kb.x.Approximately(0f) || !kb.y.Approximately(0f))
+	#{
+		#onKnockedBack.Invoke(kb);
+	#}
+#}	
+
 #endregion	
 
 #检测是否朝向node2D
@@ -661,12 +762,8 @@ func get_animation_motion() -> Vector2:
 
 	var t: float = animation_player.current_animation_position
 	var value = animation.value_track_interpolate(track_idx, t)
-
-	# 根据实际数据类型转换（根运动通常是 Vector3，取 xz 平面）
-	if value is Vector3:
-		return Vector2(value.x, value.z)
-	elif value is Vector2:
-		return value
+	if value is Vector2:
+		return Vector2(value.x * facing_direction, value.y) * animation.step
 	return Vector2.ZERO		
 
 ## 获取动画的总长度

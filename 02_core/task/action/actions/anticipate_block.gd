@@ -22,5 +22,5 @@ func on_execute() -> void:
 
 func on_stop() -> void:
 	super()
-	if continuous and agent.isActiveAndEnabled:
+	if continuous and agent.is_node_active_in_tree():
 		agent.anticipate_parry_continious_end()
