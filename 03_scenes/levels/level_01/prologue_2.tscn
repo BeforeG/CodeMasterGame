@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_leleo"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_qpp22"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_gypnp"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_rr8bm"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="3_qpp22"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="4_rbvkd"]
@@ -17,42 +18,155 @@
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_qpp22"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
 [ext_resource type="Script" uid="uid://dkuvesqcch0kt" path="res://03_scenes/levels/level_01/light.gd" id="16_de85h"]
-[ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_5.png" id="17_5otdt"]
+[ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="17_5otdt"]
 [ext_resource type="Texture2D" uid="uid://qgrhlxdxxg4j" path="res://00_assets/02_EnvCaves/StaticBackground/light1.png" id="17_86ftu"]
-[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_14.png" id="17_g0sva"]
-[ext_resource type="Texture2D" uid="uid://broxjsb7h4qy7" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Roots4.png" id="17_vu3dx"]
-[ext_resource type="Texture2D" uid="uid://bgn4n4nyjsdlw" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Rocks11.png" id="17_wo8lj"]
+[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="17_g0sva"]
+[ext_resource type="Texture2D" uid="uid://broxjsb7h4qy7" path="res://00_assets/02_EnvCaves/SceneProps/洞穴背景大树根.png" id="17_vu3dx"]
+[ext_resource type="Texture2D" uid="uid://bgn4n4nyjsdlw" path="res://00_assets/02_EnvCaves/SceneProps/背景鸟头行石块.png" id="17_wo8lj"]
 [ext_resource type="Texture2D" uid="uid://bv3i6qha6vk6e" path="res://00_assets/02_EnvCaves/StaticBackground/light2.png" id="18_1g1rq"]
-[ext_resource type="Texture2D" uid="uid://drxjh3qls8joc" path="res://00_assets/02_EnvCaves/SceneProps/ASE_Selected_CAV_Props_0.png" id="18_ydwm1"]
-[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_4.png" id="19_mva5l"]
-[ext_resource type="Texture2D" uid="uid://bdrbfhq1efjee" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Web2.png" id="19_vtlaf"]
+[ext_resource type="Texture2D" uid="uid://drxjh3qls8joc" path="res://00_assets/02_EnvCaves/SceneProps/背景云朵形石块.png" id="18_ydwm1"]
+[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/路边平头长石头.png" id="19_mva5l"]
+[ext_resource type="Texture2D" uid="uid://bdrbfhq1efjee" path="res://00_assets/02_EnvCaves/SceneProps/蜘蛛网.png" id="19_vtlaf"]
 [ext_resource type="Texture2D" uid="uid://caplbcame6avr" path="res://00_assets/02_EnvCaves/StaticBackground/light3.png" id="20_1g1rq"]
-[ext_resource type="Texture2D" uid="uid://c77t1kr8lmdic" path="res://00_assets/02_EnvCoast/MapTiles/SHR_PF_BL2.png" id="21_elpuk"]
-[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_1.png" id="21_y6nxb"]
-[ext_resource type="Texture2D" uid="uid://cacijqk0es2pn" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Rocks12.png" id="22_vd0ok"]
-[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_10.png" id="23_b8xd0"]
-[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK3.png" id="24_k3mck"]
-[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_0.png" id="24_v28wc"]
-[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_9.png" id="24_ywd7v"]
-[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_7.png" id="25_2s83u"]
-[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Roots1.png" id="25_hk7ta"]
+[ext_resource type="Texture2D" uid="uid://c77t1kr8lmdic" path="res://00_assets/02_EnvCoast/MapTiles/-45°斜角石块.png" id="21_elpuk"]
+[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="21_y6nxb"]
+[ext_resource type="Texture2D" uid="uid://43ofk8wwqkhk" path="res://00_assets/02_EnvCaves/StaticBackground/背景45°尖石头.png" id="22_agqso"]
+[ext_resource type="Texture2D" uid="uid://cacijqk0es2pn" path="res://00_assets/02_EnvCaves/SceneProps/背景心脏形石头.png" id="22_vd0ok"]
+[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="23_b8xd0"]
+[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="24_k3mck"]
+[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="24_v28wc"]
+[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/反向尖刺组合.png" id="24_ywd7v"]
+[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/灯柱.png" id="25_2s83u"]
+[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="25_hk7ta"]
 [ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="26_gaoal"]
 [ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="27_5mw55"]
-[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks2.png" id="28_5mw55"]
-[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK1.png" id="29_3y4wr"]
-[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Rocks.png" id="30_iqg8y"]
-[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/SHR_Rocks_FG_C.png" id="31_s5g7v"]
-[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_8.png" id="33_br3w7"]
-[ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_17.png" id="35_f4h1d"]
-[ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_0.png" id="36_gaoal"]
-[ext_resource type="Texture2D" uid="uid://btb7yo80dbcmx" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Roots5.png" id="36_ofi5l"]
+[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="28_5mw55"]
+[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/路边平头短石头i.png" id="29_3y4wr"]
+[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/大块阴影.png" id="30_iqg8y"]
+[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="31_s5g7v"]
+[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/同向尖刺组合.png" id="33_br3w7"]
+[ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="35_f4h1d"]
+[ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/大Y字石块.png" id="36_gaoal"]
+[ext_resource type="Texture2D" uid="uid://btb7yo80dbcmx" path="res://00_assets/02_EnvCaves/SceneProps/带紫花树根小.png" id="36_ofi5l"]
 [ext_resource type="Texture2D" uid="uid://gfeocd062uxt" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_14sh.png" id="38_p2jru"]
-[ext_resource type="Texture2D" uid="uid://cxv8bvtx0kpdd" path="res://00_assets/02_EnvForest/SceneProps/CheckpointObelisk_0.png" id="40_1waj3"]
-[ext_resource type="Texture2D" uid="uid://dpkkv8ajhib2b" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_Roots2.png" id="41_d7d4j"]
-[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="45_fus3e"]
-[ext_resource type="Texture2D" uid="uid://bbl7ib8f0ygbu" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_2.png" id="48_c1jwo"]
-[ext_resource type="Texture2D" uid="uid://ckummlev74pra" path="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_11.png" id="49_sixp7"]
-[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_0.png" id="53_uui8c"]
+[ext_resource type="Texture2D" uid="uid://cxv8bvtx0kpdd" path="res://00_assets/02_EnvForest/SceneProps/界碑.png" id="40_1waj3"]
+[ext_resource type="Texture2D" uid="uid://dpkkv8ajhib2b" path="res://00_assets/02_EnvCaves/SceneProps/带紫花扭曲树根大.png" id="41_d7d4j"]
+[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="45_fus3e"]
+[ext_resource type="Texture2D" uid="uid://bbl7ib8f0ygbu" path="res://00_assets/02_EnvCaves/MapTiles/地下一字形石块.png" id="48_c1jwo"]
+[ext_resource type="Texture2D" uid="uid://ckummlev74pra" path="res://00_assets/02_EnvCaves/MapTiles/-45°斜角石块.png" id="49_sixp7"]
+[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="53_uui8c"]
+[ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="56_3ipq1"]
+
+[sub_resource type="Shader" id="Shader_nhgwm"]
+code = "shader_type canvas_item;
+
+uniform vec4 rain_color : source_color = vec4(0.7, 0.85, 1.0, 0.4);
+uniform float rain_amount = 80.0; 
+uniform float slant = 0.35; // 基础倾斜度
+uniform float speed = 1.2; 
+
+float temporal_noise(float lane, float time_value) {
+    float segment = floor(time_value);
+    float blend = fract(time_value);
+    blend = blend * blend * (3.0 - 2.0 * blend);
+    float seed = lane * 12.9898;
+    float value_a = fract(sin(seed + segment * 78.233) * 43758.5453);
+    float value_b = fract(sin(seed + (segment + 1.0) * 78.233) * 43758.5453);
+    return mix(value_a, value_b, blend);
+}
+
+void fragment() {
+    vec2 uv = UV;
+    
+    // 强制像素化，掩盖因为角度微调产生的细小断裂
+    uv = floor(uv * vec2(960.0, 540.0)) / vec2(960.0, 540.0);
+    
+    // 1. 先用基础倾斜度划分轨道（保证每根线有自己固定的 ID）
+    float base_line = uv.x - uv.y * slant;
+    float base_remainder = mod(base_line, 1.0 / rain_amount);
+    float base_ruv_x = base_line - base_remainder;
+    
+    // 2. 生成三个完全独立的随机数（控制：角度、长短、粗细、明暗）
+    float rand_angle = fract(sin(base_ruv_x * 12.9898) * 43758.5453);
+    float rand_length = fract(sin(base_ruv_x * 78.233) * 43758.5453);
+    float rand_width = fract(sin(base_ruv_x * 45.789) * 43758.5453);
+    float rand_bright = fract(sin(base_ruv_x * 91.234) * 43758.5453);
+    float rand_speed = fract(sin(base_ruv_x * 23.456) * 43758.5453);
+    
+    // ================= 核心修改：角度随机 =================
+    // 在基础倾斜度上，加上一个 -0.05 到 +0.05 的随机偏移
+    // 如果觉得雨丝太乱，可以把 0.1 改小（比如 0.05）；如果想更狂野，改大（比如 0.2）
+    float current_slant = slant + (rand_angle - 0.5) * 0.1; 
+    
+    // 用当前的随机角度，重新计算这条雨丝的位置
+    float current_line = uv.x - uv.y * current_slant;
+    float current_remainder = mod(current_line, 1.0 / rain_amount);
+    float current_ruv_x = current_line - current_remainder;
+    // ======================================================
+    
+    // 3. 使用重新计算后的轨道ID来生成下落位置，避免错位
+    float current_speed = speed * mix(0.3, 3.0, rand_speed);
+    float time_warp = TIME * current_speed
+        + (temporal_noise(base_ruv_x, TIME * 0.35) - 0.5) * 0.8;
+    float tail = fract(uv.y + rand_angle - time_warp);
+    
+    // 4. 长度随机（两端齐平硬切）
+    float min_len = 0.02; 
+    float max_len = 0.08; 
+    float rain_length = mix(min_len, max_len, rand_length);
+    float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
+    
+    // 5. 粗细随机
+    float min_width = 0.04; 
+    float max_width = 0.12; 
+    float current_width = mix(min_width, max_width, rand_width);
+    float width_mask = step(current_remainder * rain_amount, current_width); 
+    
+    // 6. 亮度/透明度随机
+    float current_bright = mix(0.2, 1.0, rand_bright);
+    
+    // 最终输出
+    float alpha = width_mask * trail_mask * current_bright;
+    COLOR = vec4(rain_color.rgb, rain_color.a * alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_agqso"]
+shader = SubResource("Shader_nhgwm")
+shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
+shader_parameter/rain_amount = 30.0
+shader_parameter/slant = -0.15
+shader_parameter/speed = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gypnp"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_3ipq1"]
+offsets = PackedFloat32Array(0, 0.51008064, 0.9939516)
+colors = PackedColorArray(0.38109186, 0.38109186, 0.38109186, 0.2, 0.9018106, 0.9018106, 0.9804042, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgki8"]
+gradient = SubResource("Gradient_3ipq1")
+
+[sub_resource type="Curve" id="Curve_ybdw5"]
+_data = [Vector2(0, 0.6607143), 0.0, 1.4, 0, 0, Vector2(0.51245546, 0.88392854), 0.0, 0.0, 0, 0, Vector2(1, 0.5289855), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cet1n"]
+curve = SubResource("Curve_ybdw5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5wdse"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(-0.5, 1, 0)
+spread = 50.0
+initial_velocity_min = 70.0
+initial_velocity_max = 70.0
+gravity = Vector3(0, 10, 0)
+linear_accel_curve = SubResource("CurveTexture_cet1n")
+scale_min = 0.39999998
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_xgki8")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbvkd"]
 size = Vector2(20, 319)
@@ -98,8 +212,68 @@ color = Color(0.20285092, 0.26244184, 0.2784093, 0.52900004)
 color_ramp = SubResource("GradientTexture1D_4cfyu")
 color_initial_ramp = SubResource("GradientTexture1D_odtnh")
 
+[sub_resource type="Gradient" id="Gradient_agqso"]
+colors = PackedColorArray(0.5204028, 0.5658178, 0.5936789, 0.52900004, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qi6dy"]
+gradient = SubResource("Gradient_agqso")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hkify"]
+lifetime_randomness = 0.3
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(120, 100, 1)
+angle_min = 1.0728835e-05
+angle_max = 5.000011
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 2, 0)
+damping_min = 1.0
+damping_max = 3.0000002
+scale_min = 0.099999994
+scale_max = 0.29999998
+color_ramp = SubResource("GradientTexture1D_qi6dy")
+
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
 script = ExtResource("1_qpp22")
+
+[node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=1794953260]
+
+[node name="雨" type="ColorRect" parent="WeatherCanvas" unique_id=916362486]
+visible = false
+material = SubResource("ShaderMaterial_agqso")
+custom_minimum_size = Vector2(384, 216)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="烟雾团2" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1149940056]
+modulate = Color(0.9063318, 0.95468724, 1, 0.3)
+material = SubResource("CanvasItemMaterial_gypnp")
+position = Vector2(359, -1)
+amount = 10
+texture = ExtResource("2_gypnp")
+lifetime = 10.0
+speed_scale = 0.5
+process_material = SubResource("ParticleProcessMaterial_5wdse")
+
+[node name="烟雾团3" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1194358485]
+modulate = Color(0.9058309, 0.95281494, 1, 0.3)
+top_level = true
+position = Vector2(149, -3)
+amount = 16
+texture = ExtResource("2_gypnp")
+lifetime = 10.0
+speed_scale = 0.5
+process_material = SubResource("ParticleProcessMaterial_5wdse")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=214234678]
 z_index = 99
@@ -425,107 +599,107 @@ debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
 
 [node name="00洞穴背景石头" type="Parallax2D" parent="." unique_id=71406993]
 
-[node name="新石头堆" type="Sprite2D" parent="00洞穴背景石头" unique_id=760630402]
+[node name="背景云朵形石块" type="Sprite2D" parent="00洞穴背景石头" unique_id=760630402]
 position = Vector2(57, 115)
 texture = ExtResource("18_ydwm1")
 centered = false
 
-[node name="三石头组合" type="Sprite2D" parent="00洞穴背景石头" unique_id=105630691]
+[node name="背景心脏形石头" type="Sprite2D" parent="00洞穴背景石头" unique_id=105630691]
 position = Vector2(161, 164)
 rotation = -1.5707964
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块24" type="Sprite2D" parent="00洞穴背景石头" unique_id=424782955]
+[node name="背景U形石头组合24" type="Sprite2D" parent="00洞穴背景石头" unique_id=424782955]
 position = Vector2(284, -17.999985)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 flip_v = true
 
-[node name="洞穴背景石块25" type="Sprite2D" parent="00洞穴背景石头" unique_id=348195045]
+[node name="背景U形石头组合25" type="Sprite2D" parent="00洞穴背景石头" unique_id=348195045]
 position = Vector2(369, 113)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="新石头堆2" type="Sprite2D" parent="00洞穴背景石头" unique_id=1093016397]
+[node name="背景云朵形石块2" type="Sprite2D" parent="00洞穴背景石头" unique_id=1093016397]
 position = Vector2(465, 150)
 texture = ExtResource("18_ydwm1")
 centered = false
 
-[node name="新石头堆3" type="Sprite2D" parent="00洞穴背景石头" unique_id=833623061]
+[node name="背景云朵形石块3" type="Sprite2D" parent="00洞穴背景石头" unique_id=833623061]
 position = Vector2(356, -27)
 texture = ExtResource("18_ydwm1")
 centered = false
 flip_v = true
 
-[node name="洞穴背景石块26" type="Sprite2D" parent="00洞穴背景石头" unique_id=804678737]
+[node name="背景U形石头组合26" type="Sprite2D" parent="00洞穴背景石头" unique_id=804678737]
 position = Vector2(811, 19)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块27" type="Sprite2D" parent="00洞穴背景石头" unique_id=461329433]
+[node name="背景U形石头组合27" type="Sprite2D" parent="00洞穴背景石头" unique_id=461329433]
 position = Vector2(820, 65)
 rotation = -3.1415925
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="洞穴背景石块28" type="Sprite2D" parent="00洞穴背景石头" unique_id=2037756635]
+[node name="背景U形石头组合28" type="Sprite2D" parent="00洞穴背景石头" unique_id=2037756635]
 position = Vector2(993, 80)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="新石头" type="Sprite2D" parent="00洞穴背景石头" unique_id=2135366616]
+[node name="背景翅膀形石块" type="Sprite2D" parent="00洞穴背景石头" unique_id=2135366616]
 position = Vector2(1007, 57)
 rotation = 1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_v = true
 
-[node name="三石头组合3" type="Sprite2D" parent="00洞穴背景石头" unique_id=533856057]
+[node name="背景心形石头3" type="Sprite2D" parent="00洞穴背景石头" unique_id=533856057]
 position = Vector2(998, -8)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_v = true
 
-[node name="新石头堆4" type="Sprite2D" parent="00洞穴背景石头" unique_id=2016295954]
+[node name="背景云朵形石块4" type="Sprite2D" parent="00洞穴背景石头" unique_id=2016295954]
 position = Vector2(1006, 154)
 texture = ExtResource("18_ydwm1")
 centered = false
 
-[node name="拐角大石2" type="Sprite2D" parent="00洞穴背景石头" unique_id=844340382]
+[node name="背景鸟头形石块2" type="Sprite2D" parent="00洞穴背景石头" unique_id=844340382]
 position = Vector2(1247, -19)
 rotation = 3.1415925
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_v = true
 
-[node name="三石头组合7" type="Sprite2D" parent="00洞穴背景石头" unique_id=1431122921]
+[node name="背景心形石头7" type="Sprite2D" parent="00洞穴背景石头" unique_id=1431122921]
 position = Vector2(1258, -113)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="新石头2" type="Sprite2D" parent="00洞穴背景石头" unique_id=453385659]
+[node name="背景翅膀形石块2" type="Sprite2D" parent="00洞穴背景石头" unique_id=453385659]
 position = Vector2(1200, 115)
 rotation = 1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_v = true
 
-[node name="洞穴背景石块29" type="Sprite2D" parent="00洞穴背景石头" unique_id=1700970684]
+[node name="背景U形石头组合29" type="Sprite2D" parent="00洞穴背景石头" unique_id=1700970684]
 position = Vector2(1096, 163)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="拐角大石3" type="Sprite2D" parent="00洞穴背景石头" unique_id=1711127356]
+[node name="背景鸟头形石块3" type="Sprite2D" parent="00洞穴背景石头" unique_id=1711127356]
 position = Vector2(1307, 140)
 rotation = 1.5707964
 texture = ExtResource("17_wo8lj")
@@ -533,95 +707,101 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="拐角大石5" type="Sprite2D" parent="00洞穴背景石头" unique_id=2128218842]
+[node name="背景鸟头形石块7" type="Sprite2D" parent="00洞穴背景石头" unique_id=2128218842]
 position = Vector2(1691, 139)
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="拐角大石7" type="Sprite2D" parent="00洞穴背景石头" unique_id=832801275]
+[node name="背景鸟头形石块" type="Sprite2D" parent="00洞穴背景石头" unique_id=832801275]
 position = Vector2(1431, -298)
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块30" type="Sprite2D" parent="00洞穴背景石头" unique_id=1163992636]
+[node name="背景U形石头组合30" type="Sprite2D" parent="00洞穴背景石头" unique_id=1163992636]
 position = Vector2(1291, 164)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="拐角大石4" type="Sprite2D" parent="00洞穴背景石头" unique_id=1566905146]
+[node name="背景45°尖石头" type="Sprite2D" parent="00洞穴背景石头" unique_id=76677888]
+position = Vector2(312, 154)
+texture = ExtResource("22_agqso")
+centered = false
+flip_h = true
+
+[node name="背景鸟头形石块6" type="Sprite2D" parent="00洞穴背景石头" unique_id=1566905146]
 position = Vector2(1410, 139)
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_h = true
 
-[node name="三石头组合4" type="Sprite2D" parent="00洞穴背景石头" unique_id=2032603842]
+[node name="背景心形石头4" type="Sprite2D" parent="00洞穴背景石头" unique_id=2032603842]
 position = Vector2(1488, 148)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块31" type="Sprite2D" parent="00洞穴背景石头" unique_id=1940700458]
+[node name="背景U形石头组合31" type="Sprite2D" parent="00洞穴背景石头" unique_id=1940700458]
 position = Vector2(1537, 191)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="洞穴背景石块32" type="Sprite2D" parent="00洞穴背景石头" unique_id=1639903007]
+[node name="背景U形石头组合32" type="Sprite2D" parent="00洞穴背景石头" unique_id=1639903007]
 position = Vector2(1545, 100.99999)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 flip_v = true
 
-[node name="新石头3" type="Sprite2D" parent="00洞穴背景石头" unique_id=162720282]
+[node name="背景翅膀形石块4" type="Sprite2D" parent="00洞穴背景石头" unique_id=162720282]
 position = Vector2(1686, 253)
 rotation = -3.1415925
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_h = true
 
-[node name="三石头组合5" type="Sprite2D" parent="00洞穴背景石头" unique_id=2025145997]
+[node name="背景心形石头5" type="Sprite2D" parent="00洞穴背景石头" unique_id=2025145997]
 position = Vector2(1665, 275)
 rotation = -1.5707964
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="拐角大石6" type="Sprite2D" parent="00洞穴背景石头" unique_id=1280049944]
+[node name="背景鸟头形石块4" type="Sprite2D" parent="00洞穴背景石头" unique_id=1280049944]
 position = Vector2(1811, 161)
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_h = true
 
-[node name="三石头组合6" type="Sprite2D" parent="00洞穴背景石头" unique_id=191713988]
+[node name="背景心形石头6" type="Sprite2D" parent="00洞穴背景石头" unique_id=191713988]
 position = Vector2(1906, 168)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="三石头组合9" type="Sprite2D" parent="00洞穴背景石头" unique_id=1150357164]
+[node name="背景心形石头9" type="Sprite2D" parent="00洞穴背景石头" unique_id=1150357164]
 position = Vector2(2897, 102)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="三石头组合10" type="Sprite2D" parent="00洞穴背景石头" unique_id=1672365987]
+[node name="背景心形石头10" type="Sprite2D" parent="00洞穴背景石头" unique_id=1672365987]
 position = Vector2(3170, 83)
 texture = ExtResource("22_vd0ok")
 centered = false
 
-[node name="洞穴背景石块33" type="Sprite2D" parent="00洞穴背景石头" unique_id=1361211844]
+[node name="背景U形石头组合33" type="Sprite2D" parent="00洞穴背景石头" unique_id=1361211844]
 position = Vector2(2049, 25)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 flip_v = true
 
-[node name="洞穴背景石块34" type="Sprite2D" parent="00洞穴背景石头" unique_id=764151977]
+[node name="背景U形石头组合34" type="Sprite2D" parent="00洞穴背景石头" unique_id=764151977]
 position = Vector2(2145, 137)
 rotation = -1.5707964
 scale = Vector2(0.89999986, 0.89999986)
@@ -629,97 +809,97 @@ texture = ExtResource("28_5mw55")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块35" type="Sprite2D" parent="00洞穴背景石头" unique_id=1108869814]
+[node name="背景U形石头组合35" type="Sprite2D" parent="00洞穴背景石头" unique_id=1108869814]
 position = Vector2(2525, 86)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="洞穴背景石块38" type="Sprite2D" parent="00洞穴背景石头" unique_id=1450203274]
+[node name="背景U形石头组合38" type="Sprite2D" parent="00洞穴背景石头" unique_id=1450203274]
 position = Vector2(2739, 167)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="洞穴背景石块37" type="Sprite2D" parent="00洞穴背景石头" unique_id=1588421543]
+[node name="背景U形石头组合37" type="Sprite2D" parent="00洞穴背景石头" unique_id=1588421543]
 position = Vector2(2640, 152)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="洞穴背景石块36" type="Sprite2D" parent="00洞穴背景石头" unique_id=1268025945]
+[node name="背景U形石头组合36" type="Sprite2D" parent="00洞穴背景石头" unique_id=1268025945]
 position = Vector2(2589, 10)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 flip_v = true
 
-[node name="新石头4" type="Sprite2D" parent="00洞穴背景石头" unique_id=819303820]
+[node name="背景翅膀形石块3" type="Sprite2D" parent="00洞穴背景石头" unique_id=819303820]
 position = Vector2(1295, -117)
 rotation = -1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_v = true
 
-[node name="新石头5" type="Sprite2D" parent="00洞穴背景石头" unique_id=512075605]
+[node name="背景翅膀形石块6" type="Sprite2D" parent="00洞穴背景石头" unique_id=512075605]
 position = Vector2(1310, -187)
 rotation = -1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_h = true
 
-[node name="新石头6" type="Sprite2D" parent="00洞穴背景石头" unique_id=78544705]
+[node name="背景翅膀形石块5" type="Sprite2D" parent="00洞穴背景石头" unique_id=78544705]
 position = Vector2(2336, 189)
 rotation = -3.1415925
 texture = ExtResource("35_f4h1d")
 centered = false
 
-[node name="新石头7" type="Sprite2D" parent="00洞穴背景石头" unique_id=505829360]
+[node name="背景翅膀形石块8" type="Sprite2D" parent="00洞穴背景石头" unique_id=505829360]
 position = Vector2(2501, 29)
 rotation = 1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_h = true
 
-[node name="新石头8" type="Sprite2D" parent="00洞穴背景石头" unique_id=1441175096]
+[node name="背景翅膀形石块7" type="Sprite2D" parent="00洞穴背景石头" unique_id=1441175096]
 position = Vector2(2482, 90)
 rotation = -1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 
-[node name="三石头组合8" type="Sprite2D" parent="00洞穴背景石头" unique_id=1711072816]
+[node name="背景心形石头8" type="Sprite2D" parent="00洞穴背景石头" unique_id=1711072816]
 position = Vector2(2399, 72)
 texture = ExtResource("22_vd0ok")
 centered = false
 flip_h = true
 
-[node name="新石头10" type="Sprite2D" parent="00洞穴背景石头" unique_id=602577933]
+[node name="背景翅膀形石块9" type="Sprite2D" parent="00洞穴背景石头" unique_id=602577933]
 position = Vector2(2922, 117)
 rotation = 3.1415925
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_v = true
 
-[node name="拐角大石8" type="Sprite2D" parent="00洞穴背景石头" unique_id=726213908]
+[node name="背景鸟头形石块5" type="Sprite2D" parent="00洞穴背景石头" unique_id=726213908]
 position = Vector2(2801, 70)
 texture = ExtResource("17_wo8lj")
 centered = false
 flip_v = true
 
-[node name="新石头9" type="Sprite2D" parent="00洞穴背景石头" unique_id=1366369408]
+[node name="背景翅膀形石块10" type="Sprite2D" parent="00洞穴背景石头" unique_id=1366369408]
 position = Vector2(2832, 94)
 rotation = 1.5707964
 texture = ExtResource("35_f4h1d")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块39" type="Sprite2D" parent="00洞穴背景石头" unique_id=1930645938]
+[node name="背景U形石头组合39" type="Sprite2D" parent="00洞穴背景石头" unique_id=1930645938]
 position = Vector2(2950, 94.00001)
 scale = Vector2(0.89999986, 0.89999986)
 texture = ExtResource("28_5mw55")
 centered = false
 
-[node name="新石头11" type="Sprite2D" parent="00洞穴背景石头" unique_id=1336876496]
+[node name="背景翅膀形石块11" type="Sprite2D" parent="00洞穴背景石头" unique_id=1336876496]
 position = Vector2(3035.0002, 132)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
@@ -731,13 +911,13 @@ flip_v = true
 scroll_offset = Vector2(-38, -24)
 script = ExtResource("16_de85h")
 
-[node name="悬挂倒刺1" type="Sprite2D" parent="01洞穴附着" unique_id=1574445204]
+[node name="洞穴悬挂蔓藤" type="Sprite2D" parent="01洞穴附着" unique_id=1574445204]
 position = Vector2(35, 75)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="拐角大石" type="Sprite2D" parent="01洞穴附着" unique_id=1536414836]
+[node name="背景鸟头形石块" type="Sprite2D" parent="01洞穴附着" unique_id=1536414836]
 position = Vector2(826, 136)
 rotation = 1.5707964
 texture = ExtResource("17_wo8lj")
@@ -745,7 +925,7 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="大树根3" type="Sprite2D" parent="01洞穴附着" unique_id=555974962]
+[node name="洞穴背景大树根3" type="Sprite2D" parent="01洞穴附着" unique_id=555974962]
 position = Vector2(600, 50)
 texture = ExtResource("17_vu3dx")
 centered = false
@@ -770,7 +950,7 @@ position = Vector2(605, -1)
 texture = ExtResource("20_1g1rq")
 centered = false
 
-[node name="小石堆1" type="Sprite2D" parent="01洞穴附着" unique_id=1236766674]
+[node name="路边平头短石头" type="Sprite2D" parent="01洞穴附着" unique_id=1236766674]
 position = Vector2(28, 165)
 texture = ExtResource("17_5otdt")
 centered = false
@@ -781,37 +961,37 @@ texture = ExtResource("19_vtlaf")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺2" type="Sprite2D" parent="01洞穴附着" unique_id=678408661]
+[node name="洞穴悬挂蔓藤2" type="Sprite2D" parent="01洞穴附着" unique_id=678408661]
 position = Vector2(172, 46)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="大树根1" type="Sprite2D" parent="01洞穴附着" unique_id=1537126120]
+[node name="洞穴背景大树根" type="Sprite2D" parent="01洞穴附着" unique_id=1537126120]
 position = Vector2(28, 79)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="乱石堆1" type="Sprite2D" parent="01洞穴附着" unique_id=1736593817]
+[node name="路边平头长石头" type="Sprite2D" parent="01洞穴附着" unique_id=1736593817]
 position = Vector2(114, 164)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="大树根2" type="Sprite2D" parent="01洞穴附着" unique_id=203819122]
+[node name="洞穴背景大树根2" type="Sprite2D" parent="01洞穴附着" unique_id=203819122]
 position = Vector2(214, 46)
 texture = ExtResource("17_vu3dx")
 centered = false
 
-[node name="悬挂弯尖刺" type="Sprite2D" parent="01洞穴附着" unique_id=1538168732]
+[node name="黑灰尖刺组合" type="Sprite2D" parent="01洞穴附着" unique_id=1538168732]
 position = Vector2(115, 72)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="拐角小石块1" type="Sprite2D" parent="01洞穴附着" unique_id=44166689]
+[node name="路边尖石头" type="Sprite2D" parent="01洞穴附着" unique_id=44166689]
 position = Vector2(350, 164)
 texture = ExtResource("24_k3mck")
 centered = false
@@ -827,19 +1007,19 @@ sprite_frames = SubResource("SpriteFrames_3y4wr")
 autoplay = "default"
 centered = false
 
-[node name="悬挂倒刺3" type="Sprite2D" parent="01洞穴附着" unique_id=307989843]
+[node name="洞穴悬挂蔓藤4" type="Sprite2D" parent="01洞穴附着" unique_id=307989843]
 position = Vector2(333, -37)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂弯尖刺2" type="Sprite2D" parent="01洞穴附着" unique_id=826387158]
+[node name="黑灰尖刺组合2" type="Sprite2D" parent="01洞穴附着" unique_id=826387158]
 position = Vector2(393, 186)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_h = true
 
-[node name="石头5" type="Sprite2D" parent="01洞穴附着" unique_id=245072153]
+[node name="路边平头短石头2" type="Sprite2D" parent="01洞穴附着" unique_id=245072153]
 position = Vector2(385, 204)
 texture = ExtResource("29_3y4wr")
 centered = false
@@ -850,13 +1030,13 @@ texture = ExtResource("19_vtlaf")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺4" type="Sprite2D" parent="01洞穴附着" unique_id=311925255]
+[node name="洞穴悬挂蔓藤3" type="Sprite2D" parent="01洞穴附着" unique_id=311925255]
 position = Vector2(482.00003, 62.000004)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="三石头组合2" type="Sprite2D" parent="01洞穴附着" unique_id=2147281772]
+[node name="背景心形石头2" type="Sprite2D" parent="01洞穴附着" unique_id=2147281772]
 position = Vector2(618, 268)
 rotation = -1.5707964
 texture = ExtResource("22_vd0ok")
@@ -864,12 +1044,12 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="拐角小石块2" type="Sprite2D" parent="01洞穴附着" unique_id=1177545585]
+[node name="路边尖石头2" type="Sprite2D" parent="01洞穴附着" unique_id=1177545585]
 position = Vector2(468, 215)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石头堆6" type="Sprite2D" parent="01洞穴附着" unique_id=663364228]
+[node name="路边平头长石头2" type="Sprite2D" parent="01洞穴附着" unique_id=663364228]
 position = Vector2(511, 218)
 texture = ExtResource("19_mva5l")
 centered = false
@@ -880,84 +1060,84 @@ position = Vector2(588, 209)
 texture = ExtResource("25_2s83u")
 centered = false
 
-[node name="悬挂弯尖刺3" type="Sprite2D" parent="01洞穴附着" unique_id=431014091]
+[node name="黑灰尖刺组合3" type="Sprite2D" parent="01洞穴附着" unique_id=431014091]
 position = Vector2(622, 218)
 texture = ExtResource("23_b8xd0")
 centered = false
 
-[node name="悬挂倒刺5" type="Sprite2D" parent="01洞穴附着" unique_id=1108109447]
+[node name="洞穴悬挂蔓藤22" type="Sprite2D" parent="01洞穴附着" unique_id=1108109447]
 position = Vector2(673, 18)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺6" type="Sprite2D" parent="01洞穴附着" unique_id=867770350]
+[node name="洞穴悬挂蔓藤5" type="Sprite2D" parent="01洞穴附着" unique_id=867770350]
 position = Vector2(716, 37)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺7" type="Sprite2D" parent="01洞穴附着" unique_id=977574577]
+[node name="洞穴悬挂蔓藤21" type="Sprite2D" parent="01洞穴附着" unique_id=977574577]
 position = Vector2(761, 21.000002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="小石头堆7" type="Sprite2D" parent="01洞穴附着" unique_id=1289628526]
+[node name="路边平头长石头7" type="Sprite2D" parent="01洞穴附着" unique_id=1289628526]
 position = Vector2(692, 187)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="悬挂弯尖刺4" type="Sprite2D" parent="01洞穴附着" unique_id=45792790]
+[node name="黑灰尖刺组合5" type="Sprite2D" parent="01洞穴附着" unique_id=45792790]
 position = Vector2(773, 167)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_h = true
 
-[node name="拐角小石块3" type="Sprite2D" parent="01洞穴附着" unique_id=2061164227]
+[node name="路边尖石头10" type="Sprite2D" parent="01洞穴附着" unique_id=2061164227]
 position = Vector2(789, 174)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="悬挂倒刺8" type="Sprite2D" parent="01洞穴附着" unique_id=2144124844]
+[node name="洞穴悬挂蔓藤6" type="Sprite2D" parent="01洞穴附着" unique_id=2144124844]
 position = Vector2(858, -20)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺10" type="Sprite2D" parent="01洞穴附着" unique_id=1238249278]
+[node name="洞穴悬挂蔓藤20" type="Sprite2D" parent="01洞穴附着" unique_id=1238249278]
 position = Vector2(901.00006, -47)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺9" type="Sprite2D" parent="01洞穴附着" unique_id=688127391]
+[node name="洞穴悬挂蔓藤7" type="Sprite2D" parent="01洞穴附着" unique_id=688127391]
 position = Vector2(934.00006, -30)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂弯尖刺5" type="Sprite2D" parent="01洞穴附着" unique_id=1812040401]
+[node name="黑灰尖刺组合4" type="Sprite2D" parent="01洞穴附着" unique_id=1812040401]
 position = Vector2(811, 89)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_h = true
 
-[node name="小石堆2" type="Sprite2D" parent="01洞穴附着" unique_id=795019555]
+[node name="路边平头短石头3" type="Sprite2D" parent="01洞穴附着" unique_id=795019555]
 position = Vector2(846, 117)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="小石头堆8" type="Sprite2D" parent="01洞穴附着" unique_id=1004159175]
+[node name="路边平头长石头3" type="Sprite2D" parent="01洞穴附着" unique_id=1004159175]
 position = Vector2(895, 123)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="拐角小石块4" type="Sprite2D" parent="01洞穴附着" unique_id=1251938003]
+[node name="路边尖石头3" type="Sprite2D" parent="01洞穴附着" unique_id=1251938003]
 position = Vector2(962, 117)
 texture = ExtResource("24_k3mck")
 centered = false
@@ -990,48 +1170,48 @@ texture = ExtResource("18_1g1rq")
 centered = false
 flip_h = true
 
-[node name="小石堆3" type="Sprite2D" parent="01洞穴附着" unique_id=1374229400]
+[node name="路边平头短石头5" type="Sprite2D" parent="01洞穴附着" unique_id=1374229400]
 position = Vector2(1091, 214)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="悬挂倒刺11" type="Sprite2D" parent="01洞穴附着" unique_id=118110967]
+[node name="洞穴悬挂蔓藤19" type="Sprite2D" parent="01洞穴附着" unique_id=118110967]
 position = Vector2(1073, -27)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="拐角小石块5" type="Sprite2D" parent="01洞穴附着" unique_id=1679761564]
+[node name="路边尖石头9" type="Sprite2D" parent="01洞穴附着" unique_id=1679761564]
 position = Vector2(1084, 71)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="带紫花树根" type="Sprite2D" parent="01洞穴附着" unique_id=817197078]
+[node name="带紫花树根小" type="Sprite2D" parent="01洞穴附着" unique_id=817197078]
 position = Vector2(1168, -6)
 texture = ExtResource("36_ofi5l")
 
-[node name="小石头堆9" type="Sprite2D" parent="01洞穴附着" unique_id=54415094]
+[node name="路边平头长石头6" type="Sprite2D" parent="01洞穴附着" unique_id=54415094]
 position = Vector2(1115, 43)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="小石头堆13" type="Sprite2D" parent="01洞穴附着" unique_id=1122087558]
+[node name="路边平头长石头5" type="Sprite2D" parent="01洞穴附着" unique_id=1122087558]
 position = Vector2(1432, -181)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="拐角小石块6" type="Sprite2D" parent="01洞穴附着" unique_id=1388642963]
+[node name="路边尖石头4" type="Sprite2D" parent="01洞穴附着" unique_id=1388642963]
 position = Vector2(1212, -9)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="大树根4" type="Sprite2D" parent="01洞穴附着" unique_id=525437395]
+[node name="洞穴背景大树根4" type="Sprite2D" parent="01洞穴附着" unique_id=525437395]
 position = Vector2(1230, -136)
 texture = ExtResource("17_vu3dx")
 centered = false
@@ -1066,25 +1246,25 @@ position = Vector2(1140, -231)
 texture = ExtResource("17_86ftu")
 centered = false
 
-[node name="悬挂倒刺12" type="Sprite2D" parent="01洞穴附着" unique_id=1953637255]
+[node name="洞穴悬挂蔓藤8" type="Sprite2D" parent="01洞穴附着" unique_id=1953637255]
 position = Vector2(1129, 118)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺13" type="Sprite2D" parent="01洞穴附着" unique_id=1121365172]
+[node name="洞穴悬挂蔓藤18" type="Sprite2D" parent="01洞穴附着" unique_id=1121365172]
 position = Vector2(1230, 89)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="小石头堆10" type="Sprite2D" parent="01洞穴附着" unique_id=533553739]
+[node name="路边平头长石头4" type="Sprite2D" parent="01洞穴附着" unique_id=533553739]
 position = Vector2(1152, 222.00002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 
-[node name="拐角小石块7" type="Sprite2D" parent="01洞穴附着" unique_id=1041483325]
+[node name="路边尖石头8" type="Sprite2D" parent="01洞穴附着" unique_id=1041483325]
 position = Vector2(1266, 215)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
@@ -1095,18 +1275,18 @@ position = Vector2(1246, 211)
 texture = ExtResource("25_2s83u")
 centered = false
 
-[node name="悬挂倒刺14" type="Sprite2D" parent="01洞穴附着" unique_id=1299826489]
+[node name="洞穴悬挂蔓藤9" type="Sprite2D" parent="01洞穴附着" unique_id=1299826489]
 position = Vector2(1318, 113.00001)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="-45度斜角石堆3" type="Sprite2D" parent="01洞穴附着" unique_id=594223644]
+[node name="-45°斜角石块" type="Sprite2D" parent="01洞穴附着" unique_id=594223644]
 position = Vector2(1316, 117)
 texture = ExtResource("49_sixp7")
 centered = false
 
-[node name="-45度斜角石堆2" type="Sprite2D" parent="01洞穴附着" unique_id=1785125696]
+[node name="-45°斜角石块2" type="Sprite2D" parent="01洞穴附着" unique_id=1785125696]
 position = Vector2(1254, 90)
 texture = ExtResource("49_sixp7")
 centered = false
@@ -1116,59 +1296,59 @@ visible = false
 position = Vector2(1375, 258)
 texture = ExtResource("38_p2jru")
 
-[node name="小石堆4" type="Sprite2D" parent="01洞穴附着" unique_id=1069286138]
+[node name="路边平头短石头4" type="Sprite2D" parent="01洞穴附着" unique_id=1069286138]
 position = Vector2(1395, 254)
 texture = ExtResource("17_5otdt")
 centered = false
 flip_h = true
 
-[node name="小石堆9" type="Sprite2D" parent="01洞穴附着" unique_id=1308619763]
+[node name="路边平头短石头7" type="Sprite2D" parent="01洞穴附着" unique_id=1308619763]
 position = Vector2(1344, -73)
 texture = ExtResource("17_5otdt")
 centered = false
 flip_h = true
 
-[node name="大Y字石头4" type="Sprite2D" parent="01洞穴附着" unique_id=1005235090]
+[node name="大Y字石块4" type="Sprite2D" parent="01洞穴附着" unique_id=1005235090]
 position = Vector2(1456, 154)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 
-[node name="大Y字石头5" type="Sprite2D" parent="01洞穴附着" unique_id=2077777546]
+[node name="大Y字石块5" type="Sprite2D" parent="01洞穴附着" unique_id=2077777546]
 position = Vector2(1485, -275)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 
-[node name="带紫花树根2" type="Sprite2D" parent="01洞穴附着" unique_id=395692580]
+[node name="带紫花树根小2" type="Sprite2D" parent="01洞穴附着" unique_id=395692580]
 position = Vector2(1812, 266)
 texture = ExtResource("36_ofi5l")
 
-[node name="大树根5" type="Sprite2D" parent="01洞穴附着" unique_id=493215872]
+[node name="洞穴背景大树根5" type="Sprite2D" parent="01洞穴附着" unique_id=493215872]
 position = Vector2(1460, 129)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="小石头堆11" type="Sprite2D" parent="01洞穴附着" unique_id=1286854786]
+[node name="路边平头长石头9" type="Sprite2D" parent="01洞穴附着" unique_id=1286854786]
 position = Vector2(1444.0001, 261.00003)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="小石堆5" type="Sprite2D" parent="01洞穴附着" unique_id=1553788386]
+[node name="路边平头短石头6" type="Sprite2D" parent="01洞穴附着" unique_id=1553788386]
 position = Vector2(1534, 263)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="拐角小石块8" type="Sprite2D" parent="01洞穴附着" unique_id=1564463462]
+[node name="路边尖石头5" type="Sprite2D" parent="01洞穴附着" unique_id=1564463462]
 position = Vector2(1564.0001, 258.00003)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石堆6" type="Sprite2D" parent="01洞穴附着" unique_id=1363019912]
+[node name="路边平头短石头9" type="Sprite2D" parent="01洞穴附着" unique_id=1363019912]
 position = Vector2(1648, 259)
 texture = ExtResource("17_5otdt")
 centered = false
@@ -1208,156 +1388,156 @@ position = Vector2(1554, 15)
 texture = ExtResource("18_1g1rq")
 centered = false
 
-[node name="悬挂倒刺15" type="Sprite2D" parent="01洞穴附着" unique_id=1385081444]
+[node name="洞穴悬挂蔓藤17" type="Sprite2D" parent="01洞穴附着" unique_id=1385081444]
 position = Vector2(1705, 152)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="拐角小石块9" type="Sprite2D" parent="01洞穴附着" unique_id=1950821207]
+[node name="路边尖石头7" type="Sprite2D" parent="01洞穴附着" unique_id=1950821207]
 position = Vector2(1687, 253)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 flip_h = true
 
-[node name="拐角小石块10" type="Sprite2D" parent="01洞穴附着" unique_id=1500274956]
+[node name="路边尖石头6" type="Sprite2D" parent="01洞穴附着" unique_id=1500274956]
 position = Vector2(1753, 261)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="悬挂倒刺16" type="Sprite2D" parent="01洞穴附着" unique_id=1982172949]
+[node name="洞穴悬挂蔓藤10" type="Sprite2D" parent="01洞穴附着" unique_id=1982172949]
 position = Vector2(1797, 146)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="小石堆7" type="Sprite2D" parent="01洞穴附着" unique_id=116978281]
+[node name="路边平头短石头8" type="Sprite2D" parent="01洞穴附着" unique_id=116978281]
 position = Vector2(1838, 260)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="大树根6" type="Sprite2D" parent="01洞穴附着" unique_id=1735355352]
+[node name="洞穴背景大树根6" type="Sprite2D" parent="01洞穴附着" unique_id=1735355352]
 position = Vector2(1879, 147)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="带紫花树根3" type="Sprite2D" parent="01洞穴附着" unique_id=348794444]
+[node name="带紫花树根小3" type="Sprite2D" parent="01洞穴附着" unique_id=348794444]
 position = Vector2(2582, 126)
 texture = ExtResource("36_ofi5l")
 
-[node name="大树根7" type="Sprite2D" parent="01洞穴附着" unique_id=1655849155]
+[node name="洞穴背景大树根7" type="Sprite2D" parent="01洞穴附着" unique_id=1655849155]
 position = Vector2(1989, 40)
 texture = ExtResource("17_vu3dx")
 centered = false
 
-[node name="大树根8" type="Sprite2D" parent="01洞穴附着" unique_id=1345984933]
+[node name="洞穴背景大树根8" type="Sprite2D" parent="01洞穴附着" unique_id=1345984933]
 position = Vector2(1492, -316)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="大树根9" type="Sprite2D" parent="01洞穴附着" unique_id=1687178909]
+[node name="洞穴背景大树根9" type="Sprite2D" parent="01洞穴附着" unique_id=1687178909]
 position = Vector2(2371, 51)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="大树根10" type="Sprite2D" parent="01洞穴附着" unique_id=1997889382]
+[node name="洞穴背景大树根10" type="Sprite2D" parent="01洞穴附着" unique_id=1997889382]
 position = Vector2(2870, 76)
 texture = ExtResource("17_vu3dx")
 centered = false
 flip_h = true
 
-[node name="大树根11" type="Sprite2D" parent="01洞穴附着" unique_id=1107892042]
+[node name="洞穴背景大树根11" type="Sprite2D" parent="01洞穴附着" unique_id=1107892042]
 position = Vector2(3159, 68)
 texture = ExtResource("17_vu3dx")
 centered = false
 
-[node name="悬挂倒刺18" type="Sprite2D" parent="01洞穴附着" unique_id=1611394037]
+[node name="洞穴悬挂蔓藤16" type="Sprite2D" parent="01洞穴附着" unique_id=1611394037]
 position = Vector2(1877.0001, 132)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺20" type="Sprite2D" parent="01洞穴附着" unique_id=382657860]
+[node name="洞穴悬挂蔓藤11" type="Sprite2D" parent="01洞穴附着" unique_id=382657860]
 position = Vector2(2031.0001, 15.000002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺21" type="Sprite2D" parent="01洞穴附着" unique_id=1568664172]
+[node name="洞穴悬挂蔓藤15" type="Sprite2D" parent="01洞穴附着" unique_id=1568664172]
 position = Vector2(2400, 35.000004)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬挂倒刺22" type="Sprite2D" parent="01洞穴附着" unique_id=919006450]
+[node name="洞穴悬挂蔓藤12" type="Sprite2D" parent="01洞穴附着" unique_id=919006450]
 position = Vector2(2637.0002, 24)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺19" type="Sprite2D" parent="01洞穴附着" unique_id=45738631]
+[node name="洞穴悬挂蔓藤14" type="Sprite2D" parent="01洞穴附着" unique_id=45738631]
 position = Vector2(1386, -284)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="拐角小石块11" type="Sprite2D" parent="01洞穴附着" unique_id=752317291]
+[node name="路边尖石头12" type="Sprite2D" parent="01洞穴附着" unique_id=752317291]
 position = Vector2(1912, 261)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石头堆12" type="Sprite2D" parent="01洞穴附着" unique_id=1176333890]
+[node name="路边平头长石头8" type="Sprite2D" parent="01洞穴附着" unique_id=1176333890]
 position = Vector2(1941.0001, 263)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="-45度斜角石堆6" type="Sprite2D" parent="01洞穴附着" unique_id=1804440493]
+[node name="-45°斜角石块3" type="Sprite2D" parent="01洞穴附着" unique_id=1804440493]
 position = Vector2(1953, 77)
 texture = ExtResource("49_sixp7")
 centered = false
 flip_h = true
 
-[node name="-45度斜角石堆7" type="Sprite2D" parent="01洞穴附着" unique_id=513733909]
+[node name="-45°斜角石块4" type="Sprite2D" parent="01洞穴附着" unique_id=513733909]
 position = Vector2(2390, -7)
 rotation = 0.7853982
 texture = ExtResource("49_sixp7")
 centered = false
 flip_h = true
 
-[node name="小石堆8" type="Sprite2D" parent="01洞穴附着" unique_id=396299602]
+[node name="路边平头短石头11" type="Sprite2D" parent="01洞穴附着" unique_id=396299602]
 position = Vector2(2058, 180)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="拐角小石块12" type="Sprite2D" parent="01洞穴附着" unique_id=1008439819]
+[node name="路边尖石头11" type="Sprite2D" parent="01洞穴附着" unique_id=1008439819]
 position = Vector2(1406, -187)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石堆10" type="Sprite2D" parent="01洞穴附着" unique_id=1481594673]
+[node name="路边平头短石头10" type="Sprite2D" parent="01洞穴附着" unique_id=1481594673]
 position = Vector2(1580, -187)
 texture = ExtResource("17_5otdt")
 centered = false
 flip_h = true
 
-[node name="小石头堆14" type="Sprite2D" parent="01洞穴附着" unique_id=97408878]
+[node name="路边平头长石头11" type="Sprite2D" parent="01洞穴附着" unique_id=97408878]
 position = Vector2(2099, 179)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="扭曲带紫花大树根" type="Sprite2D" parent="01洞穴附着" unique_id=656145830]
+[node name="带紫花扭曲树根大" type="Sprite2D" parent="01洞穴附着" unique_id=656145830]
 position = Vector2(2271, 105)
 texture = ExtResource("41_d7d4j")
 
@@ -1405,107 +1585,107 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("20_1g1rq")
 centered = false
 
-[node name="拐角小石块13" type="Sprite2D" parent="01洞穴附着" unique_id=1568710130]
+[node name="路边尖石头14" type="Sprite2D" parent="01洞穴附着" unique_id=1568710130]
 position = Vector2(2223, 182)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="拐角小石块14" type="Sprite2D" parent="01洞穴附着" unique_id=353975160]
+[node name="路边尖石头13" type="Sprite2D" parent="01洞穴附着" unique_id=353975160]
 position = Vector2(2387, 179)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石头堆15" type="Sprite2D" parent="01洞穴附着" unique_id=150125845]
+[node name="路边平头长石头10" type="Sprite2D" parent="01洞穴附着" unique_id=150125845]
 position = Vector2(2271.0002, 179.00002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="小石堆11" type="Sprite2D" parent="01洞穴附着" unique_id=971764823]
+[node name="路边平头短石头13" type="Sprite2D" parent="01洞穴附着" unique_id=971764823]
 position = Vector2(2422, 178)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="拐角小石块15" type="Sprite2D" parent="01洞穴附着" unique_id=1189219402]
+[node name="路边尖石头16" type="Sprite2D" parent="01洞穴附着" unique_id=1189219402]
 position = Vector2(2469.0002, 183.00002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石头堆16" type="Sprite2D" parent="01洞穴附着" unique_id=485139319]
+[node name="路边平头长石头13" type="Sprite2D" parent="01洞穴附着" unique_id=485139319]
 position = Vector2(2511, 189)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="小石堆12" type="Sprite2D" parent="01洞穴附着" unique_id=512809975]
+[node name="路边平头短石头12" type="Sprite2D" parent="01洞穴附着" unique_id=512809975]
 position = Vector2(2631, 175)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="拐角小石块16" type="Sprite2D" parent="01洞穴附着" unique_id=1710430095]
+[node name="路边尖石头15" type="Sprite2D" parent="01洞穴附着" unique_id=1710430095]
 position = Vector2(2669, 179.00002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="拐角小石块17" type="Sprite2D" parent="01洞穴附着" unique_id=1738369711]
+[node name="路边尖石头18" type="Sprite2D" parent="01洞穴附着" unique_id=1738369711]
 position = Vector2(2688, 243)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石头堆17" type="Sprite2D" parent="01洞穴附着" unique_id=821086181]
+[node name="路边平头长石头12" type="Sprite2D" parent="01洞穴附着" unique_id=821086181]
 position = Vector2(2729, 246)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_mva5l")
 centered = false
 flip_h = true
 
-[node name="小石堆13" type="Sprite2D" parent="01洞穴附着" unique_id=1071522547]
+[node name="路边平头短石头15" type="Sprite2D" parent="01洞穴附着" unique_id=1071522547]
 position = Vector2(2725, 242)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="小石堆14" type="Sprite2D" parent="01洞穴附着" unique_id=746228941]
+[node name="路边平头短石头14" type="Sprite2D" parent="01洞穴附着" unique_id=746228941]
 position = Vector2(2889, 196)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="拐角小石块18" type="Sprite2D" parent="01洞穴附着" unique_id=679780363]
+[node name="路边尖石头17" type="Sprite2D" parent="01洞穴附着" unique_id=679780363]
 position = Vector2(3002, 194)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 
-[node name="小石堆15" type="Sprite2D" parent="01洞穴附着" unique_id=1890820897]
+[node name="路边平头短石头16" type="Sprite2D" parent="01洞穴附着" unique_id=1890820897]
 position = Vector2(3062, 194)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="带紫花树根4" type="Sprite2D" parent="01洞穴附着" unique_id=1704046773]
+[node name="带紫花树根小4" type="Sprite2D" parent="01洞穴附着" unique_id=1704046773]
 position = Vector2(3159, 142)
 texture = ExtResource("36_ofi5l")
 
-[node name="拐角小石块19" type="Sprite2D" parent="01洞穴附着" unique_id=1667400718]
+[node name="路边尖石头19" type="Sprite2D" parent="01洞穴附着" unique_id=1667400718]
 position = Vector2(3118, 194.00002)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("24_k3mck")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺25" type="Sprite2D" parent="01洞穴附着" unique_id=1433301329]
+[node name="洞穴悬挂蔓藤13" type="Sprite2D" parent="01洞穴附着" unique_id=1433301329]
 position = Vector2(2951, 61)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺26" type="Sprite2D" parent="01洞穴附着" unique_id=1278415479]
+[node name="洞穴悬挂蔓藤26" type="Sprite2D" parent="01洞穴附着" unique_id=1278415479]
 position = Vector2(3253.0002, 115)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
@@ -1521,35 +1701,35 @@ tile_set = ExtResource("15_rbvkd")
 
 [node name="03洞穴前景" type="Parallax2D" parent="." unique_id=356513275]
 
-[node name="悬垂蔓藤4" type="Sprite2D" parent="03洞穴前景" unique_id=222943151]
+[node name="悬垂蔓藤阴影大" type="Sprite2D" parent="03洞穴前景" unique_id=222943151]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-52, -58)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤5" type="Sprite2D" parent="03洞穴前景" unique_id=300306766]
+[node name="悬垂蔓藤阴影大2" type="Sprite2D" parent="03洞穴前景" unique_id=300306766]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(19, -69)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤3" type="Sprite2D" parent="03洞穴前景" unique_id=1683280109]
+[node name="悬垂蔓藤阴影大3" type="Sprite2D" parent="03洞穴前景" unique_id=1683280109]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(109, -46)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤6" type="Sprite2D" parent="03洞穴前景" unique_id=1136926426]
+[node name="悬垂蔓藤阴影大4" type="Sprite2D" parent="03洞穴前景" unique_id=1136926426]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(909, -103)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="组合尖刺10" type="Sprite2D" parent="03洞穴前景" unique_id=1392249484]
+[node name="反向尖刺组合" type="Sprite2D" parent="03洞穴前景" unique_id=1392249484]
 position = Vector2(242, -62)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -1562,7 +1742,7 @@ texture = ExtResource("33_br3w7")
 centered = false
 flip_v = true
 
-[node name="组合尖刺11" type="Sprite2D" parent="03洞穴前景" unique_id=961144624]
+[node name="反向尖刺组合2" type="Sprite2D" parent="03洞穴前景" unique_id=961144624]
 position = Vector2(510, 5)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -1591,7 +1771,7 @@ scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="悬垂蔓藤7" type="Sprite2D" parent="03洞穴前景" unique_id=1658530689]
+[node name="悬垂蔓藤阴影大5" type="Sprite2D" parent="03洞穴前景" unique_id=1658530689]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1022, -131)
 texture = ExtResource("25_hk7ta")
@@ -1610,151 +1790,151 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_v = true
 
-[node name="组合尖刺7" type="Sprite2D" parent="03洞穴前景" unique_id=1008125516]
+[node name="反向尖刺组合3" type="Sprite2D" parent="03洞穴前景" unique_id=1008125516]
 position = Vector2(962.99994, -112)
 scale = Vector2(1.21, 1.21)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_v = true
 
-[node name="悬垂蔓藤8" type="Sprite2D" parent="03洞穴前景" unique_id=1342099098]
+[node name="悬垂蔓藤阴影大6" type="Sprite2D" parent="03洞穴前景" unique_id=1342099098]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1141, -215)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="组合尖刺12" type="Sprite2D" parent="03洞穴前景" unique_id=232936448]
+[node name="同向尖刺组合2" type="Sprite2D" parent="03洞穴前景" unique_id=232936448]
 position = Vector2(1232, 17)
 texture = ExtResource("33_br3w7")
 centered = false
 flip_v = true
 
-[node name="组合尖刺9" type="Sprite2D" parent="03洞穴前景" unique_id=1504826423]
+[node name="反向尖刺组合4" type="Sprite2D" parent="03洞穴前景" unique_id=1504826423]
 position = Vector2(1271, -34)
 scale = Vector2(1.21, 1.21)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺15" type="Sprite2D" parent="03洞穴前景" unique_id=1016968493]
+[node name="反向尖刺组合6" type="Sprite2D" parent="03洞穴前景" unique_id=1016968493]
 position = Vector2(1276, 8)
 scale = Vector2(1.21, 1.21)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="悬挂弯尖刺6" type="Sprite2D" parent="03洞穴前景" unique_id=703247248]
+[node name="黑灰尖刺组合2" type="Sprite2D" parent="03洞穴前景" unique_id=703247248]
 position = Vector2(1354, -118)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_h = true
 
-[node name="悬挂弯尖刺7" type="Sprite2D" parent="03洞穴前景" unique_id=1159851371]
+[node name="黑灰尖刺组合" type="Sprite2D" parent="03洞穴前景" unique_id=1159851371]
 position = Vector2(2657, 29)
 texture = ExtResource("23_b8xd0")
 centered = false
 flip_v = true
 
-[node name="组合尖刺18" type="Sprite2D" parent="03洞穴前景" unique_id=42931676]
+[node name="反向尖刺组合5" type="Sprite2D" parent="03洞穴前景" unique_id=42931676]
 position = Vector2(1375, -115)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺20" type="Sprite2D" parent="03洞穴前景" unique_id=1959762345]
+[node name="反向尖刺组合7" type="Sprite2D" parent="03洞穴前景" unique_id=1959762345]
 position = Vector2(1441, -153)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺19" type="Sprite2D" parent="03洞穴前景" unique_id=692744788]
+[node name="同向尖刺组合3" type="Sprite2D" parent="03洞穴前景" unique_id=692744788]
 position = Vector2(1352, -107)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="组合尖刺16" type="Sprite2D" parent="03洞穴前景" unique_id=475092040]
+[node name="反向尖刺组合8" type="Sprite2D" parent="03洞穴前景" unique_id=475092040]
 position = Vector2(1343, -23)
 rotation = -1.5707964
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺17" type="Sprite2D" parent="03洞穴前景" unique_id=990110476]
+[node name="反向尖刺组合9" type="Sprite2D" parent="03洞穴前景" unique_id=990110476]
 position = Vector2(1379, -81)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺14" type="Sprite2D" parent="03洞穴前景" unique_id=172386024]
+[node name="同向尖刺组合4" type="Sprite2D" parent="03洞穴前景" unique_id=172386024]
 position = Vector2(1238, -11)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="悬垂蔓藤9" type="Sprite2D" parent="03洞穴前景" unique_id=1708198346]
+[node name="悬垂蔓藤阴影大7" type="Sprite2D" parent="03洞穴前景" unique_id=1708198346]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1312, 71)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤16" type="Sprite2D" parent="03洞穴前景" unique_id=1215119545]
+[node name="悬垂蔓藤阴影大8" type="Sprite2D" parent="03洞穴前景" unique_id=1215119545]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1258, -333)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="悬垂蔓藤10" type="Sprite2D" parent="03洞穴前景" unique_id=552039533]
+[node name="悬垂蔓藤阴影大9" type="Sprite2D" parent="03洞穴前景" unique_id=552039533]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1380, 45)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="悬垂蔓藤11" type="Sprite2D" parent="03洞穴前景" unique_id=1254118917]
+[node name="悬垂蔓藤阴影大10" type="Sprite2D" parent="03洞穴前景" unique_id=1254118917]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1458, 46)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤12" type="Sprite2D" parent="03洞穴前景" unique_id=1231474928]
+[node name="悬垂蔓藤阴影大11" type="Sprite2D" parent="03洞穴前景" unique_id=1231474928]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1478, 33)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤17" type="Sprite2D" parent="03洞穴前景" unique_id=1028165344]
+[node name="悬垂蔓藤阴影大12" type="Sprite2D" parent="03洞穴前景" unique_id=1028165344]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1530, -346)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="-45度斜角石堆4" type="Sprite2D" parent="03洞穴前景" unique_id=380595745]
+[node name="-45°斜角石块" type="Sprite2D" parent="03洞穴前景" unique_id=380595745]
 position = Vector2(1588, 59)
 texture = ExtResource("49_sixp7")
 centered = false
 
-[node name="-45度斜角石堆5" type="Sprite2D" parent="03洞穴前景" unique_id=427736087]
+[node name="-45°斜角石块2" type="Sprite2D" parent="03洞穴前景" unique_id=427736087]
 position = Vector2(1647, 113)
 texture = ExtResource("49_sixp7")
 centered = false
 
-[node name="-45度斜角石堆6" type="Sprite2D" parent="03洞穴前景" unique_id=451863307]
+[node name="-45°斜角石块3" type="Sprite2D" parent="03洞穴前景" unique_id=451863307]
 position = Vector2(1363, -327)
 texture = ExtResource("49_sixp7")
 centered = false
 
-[node name="-45度斜角石堆7" type="Sprite2D" parent="03洞穴前景" unique_id=2112205422]
+[node name="-45°斜角石块4" type="Sprite2D" parent="03洞穴前景" unique_id=2112205422]
 position = Vector2(1506, -188)
 texture = ExtResource("49_sixp7")
 centered = false
 flip_v = true
 
-[node name="悬垂蔓藤13" type="Sprite2D" parent="03洞穴前景" unique_id=294355570]
+[node name="悬垂蔓藤阴影大13" type="Sprite2D" parent="03洞穴前景" unique_id=294355570]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1538, 3)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="悬垂蔓藤14" type="Sprite2D" parent="03洞穴前景" unique_id=1879930490]
+[node name="悬垂蔓藤阴影大14" type="Sprite2D" parent="03洞穴前景" unique_id=1879930490]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1627, 66)
 texture = ExtResource("25_hk7ta")
@@ -1779,26 +1959,26 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_v = true
 
-[node name="大Y字石头4" type="Sprite2D" parent="03洞穴前景" unique_id=1904719659]
+[node name="大Y字石块2" type="Sprite2D" parent="03洞穴前景" unique_id=1904719659]
 position = Vector2(1752, 140)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 
-[node name="大Y字石头5" type="Sprite2D" parent="03洞穴前景" unique_id=431461368]
+[node name="大Y字石块" type="Sprite2D" parent="03洞穴前景" unique_id=431461368]
 position = Vector2(1857, 105)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 
-[node name="组合尖刺13" type="Sprite2D" parent="03洞穴前景" unique_id=835561350]
+[node name="同向尖刺组合" type="Sprite2D" parent="03洞穴前景" unique_id=835561350]
 position = Vector2(1765, 71)
 texture = ExtResource("33_br3w7")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="组合尖刺8" type="Sprite2D" parent="03洞穴前景" unique_id=1470210546]
+[node name="反向尖刺组合10" type="Sprite2D" parent="03洞穴前景" unique_id=1470210546]
 position = Vector2(1709.9999, 70)
 scale = Vector2(1.21, 1.21)
 texture = ExtResource("24_ywd7v")
@@ -1806,47 +1986,47 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="悬垂蔓藤15" type="Sprite2D" parent="03洞穴前景" unique_id=2013864406]
+[node name="悬垂蔓藤阴影大15" type="Sprite2D" parent="03洞穴前景" unique_id=2013864406]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1819, 26)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤18" type="Sprite2D" parent="03洞穴前景" unique_id=1293563205]
+[node name="悬垂蔓藤阴影大16" type="Sprite2D" parent="03洞穴前景" unique_id=1293563205]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1918, 10)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="悬垂蔓藤19" type="Sprite2D" parent="03洞穴前景" unique_id=1561102402]
+[node name="悬垂蔓藤阴影大17" type="Sprite2D" parent="03洞穴前景" unique_id=1561102402]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2001, -17)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤20" type="Sprite2D" parent="03洞穴前景" unique_id=1090866121]
+[node name="悬垂蔓藤阴影大19" type="Sprite2D" parent="03洞穴前景" unique_id=1090866121]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2061, -50)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤21" type="Sprite2D" parent="03洞穴前景" unique_id=1487940868]
+[node name="悬垂蔓藤阴影大18" type="Sprite2D" parent="03洞穴前景" unique_id=1487940868]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2301, -42)
 texture = ExtResource("25_hk7ta")
 centered = false
 flip_h = true
 
-[node name="悬垂蔓藤22" type="Sprite2D" parent="03洞穴前景" unique_id=1546100525]
+[node name="悬垂蔓藤阴影大20" type="Sprite2D" parent="03洞穴前景" unique_id=1546100525]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2540, -40)
 texture = ExtResource("25_hk7ta")
 centered = false
 
-[node name="悬垂蔓藤23" type="Sprite2D" parent="03洞穴前景" unique_id=2016054800]
+[node name="悬垂蔓藤阴影大21" type="Sprite2D" parent="03洞穴前景" unique_id=2016054800]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2540, -40)
 texture = ExtResource("25_hk7ta")
@@ -1895,26 +2075,26 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_v = true
 
-[node name="大Y字石头6" type="Sprite2D" parent="03洞穴前景" unique_id=1457522471]
+[node name="大Y字石块4" type="Sprite2D" parent="03洞穴前景" unique_id=1457522471]
 position = Vector2(2640, 20)
 texture = ExtResource("36_gaoal")
 centered = false
 
-[node name="悬挂倒刺23" type="Sprite2D" parent="03洞穴前景" unique_id=384158179]
+[node name="洞穴悬挂蔓藤" type="Sprite2D" parent="03洞穴前景" unique_id=384158179]
 position = Vector2(2649, 8)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="悬挂倒刺24" type="Sprite2D" parent="03洞穴前景" unique_id=794210945]
+[node name="洞穴悬挂蔓藤2" type="Sprite2D" parent="03洞穴前景" unique_id=794210945]
 position = Vector2(2729, 69)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("17_g0sva")
 centered = false
 flip_h = true
 
-[node name="-45度斜角石堆8" type="Sprite2D" parent="03洞穴前景" unique_id=274002893]
+[node name="-45°斜角石块5" type="Sprite2D" parent="03洞穴前景" unique_id=274002893]
 position = Vector2(2681, 40)
 texture = ExtResource("49_sixp7")
 centered = false
@@ -1937,46 +2117,46 @@ position = Vector2(3077, 16)
 texture = ExtResource("17_g0sva")
 centered = false
 
-[node name="组合尖刺26" type="Sprite2D" parent="03洞穴前景" unique_id=1327849710]
+[node name="反向尖刺组合11" type="Sprite2D" parent="03洞穴前景" unique_id=1327849710]
 position = Vector2(2775, 222)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="大Y字石头7" type="Sprite2D" parent="03洞穴前景" unique_id=349574542]
+[node name="大Y字石块3" type="Sprite2D" parent="03洞穴前景" unique_id=349574542]
 position = Vector2(2812, 266)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_v = true
 
-[node name="大Y字石头8" type="Sprite2D" parent="03洞穴前景" unique_id=453938997]
+[node name="大Y字石块7" type="Sprite2D" parent="03洞穴前景" unique_id=453938997]
 position = Vector2(2816, 69)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 
-[node name="大Y字石头9" type="Sprite2D" parent="03洞穴前景" unique_id=1288294770]
+[node name="大Y字石块5" type="Sprite2D" parent="03洞穴前景" unique_id=1288294770]
 position = Vector2(2973, 48)
 texture = ExtResource("36_gaoal")
 centered = false
 
-[node name="大Y字石头10" type="Sprite2D" parent="03洞穴前景" unique_id=407572937]
+[node name="大Y字石块6" type="Sprite2D" parent="03洞穴前景" unique_id=407572937]
 position = Vector2(3013, 55)
 texture = ExtResource("36_gaoal")
 centered = false
 
-[node name="组合尖刺27" type="Sprite2D" parent="03洞穴前景" unique_id=1001876623]
+[node name="反向尖刺组合12" type="Sprite2D" parent="03洞穴前景" unique_id=1001876623]
 position = Vector2(2781, 264)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺28" type="Sprite2D" parent="03洞穴前景" unique_id=195835627]
+[node name="反向尖刺组合13" type="Sprite2D" parent="03洞穴前景" unique_id=195835627]
 position = Vector2(2746, 265)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺21" type="Sprite2D" parent="03洞穴前景" unique_id=1190345200]
+[node name="同向尖刺组合5" type="Sprite2D" parent="03洞穴前景" unique_id=1190345200]
 position = Vector2(2751, 240)
 texture = ExtResource("33_br3w7")
 centered = false
@@ -2041,7 +2221,7 @@ position = Vector2(3055, -6)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="-45度斜角石堆9" type="Sprite2D" parent="03洞穴前景" unique_id=1430789583]
+[node name="-45°斜角石块6" type="Sprite2D" parent="03洞穴前景" unique_id=1430789583]
 position = Vector2(3173, 68)
 texture = ExtResource("49_sixp7")
 centered = false
@@ -2098,25 +2278,25 @@ process_material = SubResource("ParticleProcessMaterial_1eyr2")
 z_index = 1
 scroll_offset = Vector2(-38, -24)
 
-[node name="长草石头堆1" type="Sprite2D" parent="04道路下方" unique_id=1773235575]
+[node name="地下长草石堆" type="Sprite2D" parent="04道路下方" unique_id=1773235575]
 position = Vector2(66, 195)
 texture = ExtResource("21_y6nxb")
 centered = false
 flip_h = true
 
-[node name="斜片形石堆" type="Sprite2D" parent="04道路下方" unique_id=1457626118]
+[node name="-45°斜角石块6" type="Sprite2D" parent="04道路下方" unique_id=1457626118]
 position = Vector2(27, 183)
 texture = ExtResource("21_elpuk")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="石片堆1" type="Sprite2D" parent="04道路下方" unique_id=164409186]
+[node name="地下石片堆" type="Sprite2D" parent="04道路下方" unique_id=164409186]
 position = Vector2(211, 190)
 texture = ExtResource("24_v28wc")
 centered = false
 
-[node name="组合尖刺9" type="Sprite2D" parent="04道路下方" unique_id=810136719]
+[node name="反向尖刺组合" type="Sprite2D" parent="04道路下方" unique_id=810136719]
 position = Vector2(190, 202)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -2133,12 +2313,12 @@ position = Vector2(-116, 208)
 texture = ExtResource("30_iqg8y")
 centered = false
 
-[node name="洞穴背景石块22" type="Sprite2D" parent="04道路下方" unique_id=816998866]
+[node name="背景U形石头组合22" type="Sprite2D" parent="04道路下方" unique_id=816998866]
 position = Vector2(358, 230)
 texture = ExtResource("31_s5g7v")
 centered = false
 
-[node name="大Y字石头" type="Sprite2D" parent="04道路下方" unique_id=1880810444]
+[node name="大Y字石块" type="Sprite2D" parent="04道路下方" unique_id=1880810444]
 position = Vector2(336, 193)
 texture = ExtResource("36_gaoal")
 centered = false
@@ -2151,61 +2331,61 @@ texture = ExtResource("30_iqg8y")
 centered = false
 flip_h = true
 
-[node name="石片堆2" type="Sprite2D" parent="04道路下方" unique_id=216858706]
+[node name="地下石片堆2" type="Sprite2D" parent="04道路下方" unique_id=216858706]
 position = Vector2(407, 240)
 texture = ExtResource("24_v28wc")
 centered = false
 
-[node name="组合尖刺1" type="Sprite2D" parent="04道路下方" unique_id=922782481]
+[node name="同向尖刺组合" type="Sprite2D" parent="04道路下方" unique_id=922782481]
 position = Vector2(475, 263)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="组合尖刺3" type="Sprite2D" parent="04道路下方" unique_id=241370599]
+[node name="同向尖刺组合2" type="Sprite2D" parent="04道路下方" unique_id=241370599]
 position = Vector2(597, 236)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="组合尖刺2" type="Sprite2D" parent="04道路下方" unique_id=562239594]
+[node name="反向尖刺组合2" type="Sprite2D" parent="04道路下方" unique_id=562239594]
 position = Vector2(524, 259)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺4" type="Sprite2D" parent="04道路下方" unique_id=592439272]
+[node name="反向尖刺组合4" type="Sprite2D" parent="04道路下方" unique_id=592439272]
 position = Vector2(593.99994, 254)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺5" type="Sprite2D" parent="04道路下方" unique_id=345576491]
+[node name="反向尖刺组合3" type="Sprite2D" parent="04道路下方" unique_id=345576491]
 position = Vector2(633.99994, 249.99998)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺6" type="Sprite2D" parent="04道路下方" unique_id=745607151]
+[node name="反向尖刺组合5" type="Sprite2D" parent="04道路下方" unique_id=745607151]
 position = Vector2(628, 217)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="大Y字石头2" type="Sprite2D" parent="04道路下方" unique_id=646549453]
+[node name="大Y字石块3" type="Sprite2D" parent="04道路下方" unique_id=646549453]
 position = Vector2(705, 203)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="石片堆3" type="Sprite2D" parent="04道路下方" unique_id=1325032855]
+[node name="地下石片堆3" type="Sprite2D" parent="04道路下方" unique_id=1325032855]
 position = Vector2(713, 216)
 texture = ExtResource("24_v28wc")
 centered = false
 
-[node name="石片堆5" type="Sprite2D" parent="04道路下方" unique_id=838302156]
+[node name="地下石片堆4" type="Sprite2D" parent="04道路下方" unique_id=838302156]
 position = Vector2(1430, -163)
 texture = ExtResource("24_v28wc")
 centered = false
@@ -2217,25 +2397,25 @@ texture = ExtResource("30_iqg8y")
 centered = false
 flip_h = true
 
-[node name="石片堆4" type="Sprite2D" parent="04道路下方" unique_id=1220786499]
+[node name="地下石片堆5" type="Sprite2D" parent="04道路下方" unique_id=1220786499]
 position = Vector2(821, 144)
 texture = ExtResource("24_v28wc")
 centered = false
 flip_h = true
 
-[node name="组合尖刺10" type="Sprite2D" parent="04道路下方" unique_id=1980155273]
+[node name="同向尖刺组合4" type="Sprite2D" parent="04道路下方" unique_id=1980155273]
 position = Vector2(820, 173)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="组合尖刺8" type="Sprite2D" parent="04道路下方" unique_id=8825296]
+[node name="反向尖刺组合6" type="Sprite2D" parent="04道路下方" unique_id=8825296]
 position = Vector2(785, 201)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺7" type="Sprite2D" parent="04道路下方" unique_id=535385476]
+[node name="反向尖刺组合7" type="Sprite2D" parent="04道路下方" unique_id=535385476]
 position = Vector2(857.99994, 157)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -2273,17 +2453,17 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_v = true
 
-[node name="长草石头堆2" type="Sprite2D" parent="04道路下方" unique_id=631441878]
+[node name="地下长草石头堆2" type="Sprite2D" parent="04道路下方" unique_id=631441878]
 position = Vector2(896, 146)
 texture = ExtResource("21_y6nxb")
 centered = false
 
-[node name="洞穴背景石块23" type="Sprite2D" parent="04道路下方" unique_id=2125667407]
+[node name="背景U形石头组合23" type="Sprite2D" parent="04道路下方" unique_id=2125667407]
 position = Vector2(989, 166)
 texture = ExtResource("31_s5g7v")
 centered = false
 
-[node name="长草石头堆3" type="Sprite2D" parent="04道路下方" unique_id=572139620]
+[node name="地下长草石头堆" type="Sprite2D" parent="04道路下方" unique_id=572139620]
 position = Vector2(1117, 66)
 texture = ExtResource("21_y6nxb")
 centered = false
@@ -2332,37 +2512,37 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_h = true
 
-[node name="长形石头堆" type="Sprite2D" parent="04道路下方" unique_id=1948659805]
+[node name="地下一字形石块" type="Sprite2D" parent="04道路下方" unique_id=1948659805]
 position = Vector2(1094, 247)
 texture = ExtResource("48_c1jwo")
 centered = false
 
-[node name="-45度斜角石堆" type="Sprite2D" parent="04道路下方" unique_id=2892111]
+[node name="-45°斜角石块" type="Sprite2D" parent="04道路下方" unique_id=2892111]
 position = Vector2(1121, 309)
 rotation = 3.1415927
 texture = ExtResource("49_sixp7")
 centered = false
 
-[node name="洞穴背景石块24" type="Sprite2D" parent="04道路下方" unique_id=12475790]
+[node name="背景U形石头组合24" type="Sprite2D" parent="04道路下方" unique_id=12475790]
 position = Vector2(1219, 238)
 texture = ExtResource("31_s5g7v")
 centered = false
 flip_h = true
 
-[node name="大Y字石头3" type="Sprite2D" parent="04道路下方" unique_id=618641907]
+[node name="大Y字石块2" type="Sprite2D" parent="04道路下方" unique_id=618641907]
 position = Vector2(1243, 272)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_v = true
 
-[node name="-45度斜角石堆4" type="Sprite2D" parent="04道路下方" unique_id=861426319]
+[node name="-45°斜角石块2" type="Sprite2D" parent="04道路下方" unique_id=861426319]
 position = Vector2(1287, 263)
 texture = ExtResource("49_sixp7")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="组合尖刺13" type="Sprite2D" parent="04道路下方" unique_id=682515063]
+[node name="同向尖刺组合3" type="Sprite2D" parent="04道路下方" unique_id=682515063]
 position = Vector2(1133, 264)
 texture = ExtResource("33_br3w7")
 centered = false
@@ -2381,7 +2561,7 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="组合尖刺14" type="Sprite2D" parent="04道路下方" unique_id=1587092793]
+[node name="反向尖刺组合8" type="Sprite2D" parent="04道路下方" unique_id=1587092793]
 position = Vector2(1382, 297)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -2394,45 +2574,45 @@ centered = false
 flip_h = true
 flip_v = true
 
-[node name="小石堆6" type="Sprite2D" parent="04道路下方" unique_id=183523289]
+[node name="路边平头短石头" type="Sprite2D" parent="04道路下方" unique_id=183523289]
 position = Vector2(1509, 289)
 texture = ExtResource("17_5otdt")
 centered = false
 
-[node name="小石堆7" type="Sprite2D" parent="04道路下方" unique_id=572762851]
+[node name="路边平头短石头3" type="Sprite2D" parent="04道路下方" unique_id=572762851]
 position = Vector2(1623, 291)
 texture = ExtResource("17_5otdt")
 centered = false
 flip_h = true
 
-[node name="组合尖刺15" type="Sprite2D" parent="04道路下方" unique_id=132400497]
+[node name="反向尖刺组合9" type="Sprite2D" parent="04道路下方" unique_id=132400497]
 position = Vector2(1507, 319)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺16" type="Sprite2D" parent="04道路下方" unique_id=1475159793]
+[node name="同向尖刺组合5" type="Sprite2D" parent="04道路下方" unique_id=1475159793]
 position = Vector2(1456, 323)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("33_br3w7")
 centered = false
 flip_h = true
 
-[node name="组合尖刺19" type="Sprite2D" parent="04道路下方" unique_id=1902627738]
+[node name="同向尖刺组合7" type="Sprite2D" parent="04道路下方" unique_id=1902627738]
 position = Vector2(1691.9999, 312)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("33_br3w7")
 centered = false
 flip_h = true
 
-[node name="组合尖刺17" type="Sprite2D" parent="04道路下方" unique_id=1227273278]
+[node name="反向尖刺组合10" type="Sprite2D" parent="04道路下方" unique_id=1227273278]
 position = Vector2(1623, 325)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺18" type="Sprite2D" parent="04道路下方" unique_id=1408918935]
+[node name="反向尖刺组合14" type="Sprite2D" parent="04道路下方" unique_id=1408918935]
 position = Vector2(1740, 301.99997)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -2510,56 +2690,56 @@ position = Vector2(1878, 308)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="小石堆8" type="Sprite2D" parent="04道路下方" unique_id=1036496160]
+[node name="路边平头短石头2" type="Sprite2D" parent="04道路下方" unique_id=1036496160]
 position = Vector2(1947, 289)
 texture = ExtResource("17_5otdt")
 centered = false
 flip_h = true
 
-[node name="组合尖刺20" type="Sprite2D" parent="04道路下方" unique_id=87501504]
+[node name="反向尖刺组合11" type="Sprite2D" parent="04道路下方" unique_id=87501504]
 position = Vector2(1985, 278)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺21" type="Sprite2D" parent="04道路下方" unique_id=1206510812]
+[node name="反向尖刺组合15" type="Sprite2D" parent="04道路下方" unique_id=1206510812]
 position = Vector2(2040, 239)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺24" type="Sprite2D" parent="04道路下方" unique_id=188889464]
+[node name="反向尖刺组合12" type="Sprite2D" parent="04道路下方" unique_id=188889464]
 position = Vector2(2147, 242.99998)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 
-[node name="组合尖刺23" type="Sprite2D" parent="04道路下方" unique_id=1196197227]
+[node name="同向尖刺组合8" type="Sprite2D" parent="04道路下方" unique_id=1196197227]
 position = Vector2(2015.9999, 252.99998)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("33_br3w7")
 centered = false
 
-[node name="组合尖刺22" type="Sprite2D" parent="04道路下方" unique_id=1535333949]
+[node name="反向尖刺组合13" type="Sprite2D" parent="04道路下方" unique_id=1535333949]
 position = Vector2(2051, 277)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
 centered = false
 flip_h = true
 
-[node name="长草石头堆4" type="Sprite2D" parent="04道路下方" unique_id=2140611143]
+[node name="地下长草石头堆3" type="Sprite2D" parent="04道路下方" unique_id=2140611143]
 position = Vector2(2090, 212)
 texture = ExtResource("21_y6nxb")
 centered = false
 
-[node name="V形石堆5" type="Sprite2D" parent="04道路下方" unique_id=2021141949]
+[node name="背景或地下V形石块2" type="Sprite2D" parent="04道路下方" unique_id=2021141949]
 position = Vector2(2199, 203)
 texture = ExtResource("53_uui8c")
 centered = false
 flip_h = true
 
-[node name="组合尖刺25" type="Sprite2D" parent="04道路下方" unique_id=1409005983]
+[node name="反向尖刺组合16" type="Sprite2D" parent="04道路下方" unique_id=1409005983]
 position = Vector2(2278, 212.99998)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_ywd7v")
@@ -2576,7 +2756,7 @@ position = Vector2(2195, 233)
 texture = ExtResource("30_iqg8y")
 centered = false
 
-[node name="长形石头堆2" type="Sprite2D" parent="04道路下方" unique_id=1855914426]
+[node name="地下一字形石块2" type="Sprite2D" parent="04道路下方" unique_id=1855914426]
 position = Vector2(2407, 230)
 texture = ExtResource("48_c1jwo")
 
@@ -2585,7 +2765,7 @@ position = Vector2(2343, 232)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="洞穴背景石块25" type="Sprite2D" parent="04道路下方" unique_id=1297413578]
+[node name="背景U形石头组合25" type="Sprite2D" parent="04道路下方" unique_id=1297413578]
 position = Vector2(2453, 207)
 texture = ExtResource("31_s5g7v")
 centered = false
@@ -2596,12 +2776,12 @@ position = Vector2(2387, 236)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="长草石头堆5" type="Sprite2D" parent="04道路下方" unique_id=341828879]
+[node name="地下长草石头堆4" type="Sprite2D" parent="04道路下方" unique_id=341828879]
 position = Vector2(2564, 207)
 texture = ExtResource("21_y6nxb")
 centered = false
 
-[node name="V形石堆6" type="Sprite2D" parent="04道路下方" unique_id=144632879]
+[node name="背景或地下V形石块" type="Sprite2D" parent="04道路下方" unique_id=144632879]
 position = Vector2(2529, 221)
 texture = ExtResource("53_uui8c")
 centered = false
@@ -2623,21 +2803,21 @@ texture = ExtResource("30_iqg8y")
 centered = false
 flip_v = true
 
-[node name="大Y字石头4" type="Sprite2D" parent="04道路下方" unique_id=2141037064]
+[node name="大Y字石块5" type="Sprite2D" parent="04道路下方" unique_id=2141037064]
 position = Vector2(2708, 274)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="-45度斜角石堆9" type="Sprite2D" parent="04道路下方" unique_id=1951501807]
+[node name="-45°斜角石块3" type="Sprite2D" parent="04道路下方" unique_id=1951501807]
 position = Vector2(2623, 233)
 texture = ExtResource("49_sixp7")
 centered = false
 flip_h = true
 flip_v = true
 
-[node name="-45度斜角石堆10" type="Sprite2D" parent="04道路下方" unique_id=1750831387]
+[node name="-45°斜角石块4" type="Sprite2D" parent="04道路下方" unique_id=1750831387]
 position = Vector2(2767, 276)
 texture = ExtResource("49_sixp7")
 centered = false
@@ -2666,19 +2846,19 @@ position = Vector2(2762, 296)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="长草石头堆6" type="Sprite2D" parent="04道路下方" unique_id=974431418]
+[node name="地下长草石头堆5" type="Sprite2D" parent="04道路下方" unique_id=974431418]
 position = Vector2(2874, 223)
 texture = ExtResource("21_y6nxb")
 centered = false
 flip_h = true
 
-[node name="洞穴背景石块26" type="Sprite2D" parent="04道路下方" unique_id=959772719]
+[node name="背景U形石头组合26" type="Sprite2D" parent="04道路下方" unique_id=959772719]
 position = Vector2(2884, 239)
 texture = ExtResource("31_s5g7v")
 centered = false
 flip_h = true
 
-[node name="组合尖刺26" type="Sprite2D" parent="04道路下方" unique_id=1262335096]
+[node name="同向尖刺组合6" type="Sprite2D" parent="04道路下方" unique_id=1262335096]
 position = Vector2(2893, 261)
 texture = ExtResource("33_br3w7")
 centered = false
@@ -2689,19 +2869,19 @@ texture = ExtResource("30_iqg8y")
 centered = false
 flip_v = true
 
-[node name="-45度斜角石堆11" type="Sprite2D" parent="04道路下方" unique_id=1146379917]
+[node name="-45°斜角石块5" type="Sprite2D" parent="04道路下方" unique_id=1146379917]
 position = Vector2(2931, 241)
 texture = ExtResource("49_sixp7")
 centered = false
 flip_v = true
 
-[node name="大Y字石头5" type="Sprite2D" parent="04道路下方" unique_id=81043821]
+[node name="大Y字石块4" type="Sprite2D" parent="04道路下方" unique_id=81043821]
 position = Vector2(3020, 228)
 texture = ExtResource("36_gaoal")
 centered = false
 flip_v = true
 
-[node name="大Y字石头6" type="Sprite2D" parent="04道路下方" unique_id=1645259363]
+[node name="大Y字石块6" type="Sprite2D" parent="04道路下方" unique_id=1645259363]
 position = Vector2(3100, 236)
 texture = ExtResource("36_gaoal")
 centered = false
@@ -2718,7 +2898,7 @@ texture = ExtResource("45_fus3e")
 centered = false
 flip_h = true
 
-[node name="长草石头堆7" type="Sprite2D" parent="04道路下方" unique_id=1385817936]
+[node name="地下长草石头堆6" type="Sprite2D" parent="04道路下方" unique_id=1385817936]
 position = Vector2(3148, 229)
 texture = ExtResource("21_y6nxb")
 centered = false
@@ -2739,3 +2919,12 @@ flip_h = true
 position = Vector2(3237, 227)
 texture = ExtResource("45_fus3e")
 centered = false
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=811996786]
+position = Vector2(682, 112)
+amount = 20
+texture = ExtResource("56_3ipq1")
+lifetime = 4.0
+local_coords = true
+draw_order = 2
+process_material = SubResource("ParticleProcessMaterial_hkify")
