@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_g0e1y"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_plojj"]
 [ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="3_plojj"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
@@ -21,45 +22,45 @@
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="18_k23rm"]
 [ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="20_1eao8"]
 [ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="20_eqpfp"]
-[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateB.png" id="21_5cxg5"]
+[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/木门B.png" id="21_5cxg5"]
 [ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="21_rmxpl"]
-[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/WoodenGateA.png" id="22_eqpfp"]
+[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/木门A.png" id="22_eqpfp"]
 [ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="22_f2406"]
-[ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/torch.png" id="22_jft40"]
-[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_16.png" id="22_rhp1h"]
-[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_10.png" id="23_r28ek"]
-[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK3.png" id="23_vvvok"]
-[ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/SPR_FOR_BUSH1.png" id="25_30ipf"]
-[ext_resource type="Texture2D" uid="uid://3o2srb2cdkc6" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence_Broken.png" id="26_yfmwg"]
+[ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/高火把台.png" id="22_jft40"]
+[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="22_rhp1h"]
+[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="23_r28ek"]
+[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="23_vvvok"]
+[ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/大草团.png" id="25_30ipf"]
+[ext_resource type="Texture2D" uid="uid://3o2srb2cdkc6" path="res://00_assets/02_EnvForest/SceneProps/坏栅栏.png" id="26_yfmwg"]
 [ext_resource type="Texture2D" uid="uid://bgb1xtm46ufbt" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence.png" id="27_6pj0x"]
-[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/FCV_MG_ROCK1.png" id="27_bpkhn"]
-[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_7.png" id="28_30ipf"]
+[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/路边平头短石头i.png" id="27_bpkhn"]
+[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/灯柱.png" id="28_30ipf"]
 [ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="28_dq5bu"]
 [ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="29_aarsk"]
-[ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/FOR_Cart.png" id="29_r28ek"]
-[ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/WoodBridge1B.png" id="30_y7oap"]
-[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_0.png" id="32_76iv0"]
-[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_4.png" id="32_ljetj"]
-[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_0.png" id="33_0f2xx"]
-[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_1.png" id="34_0f2xx"]
+[ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/小推车.png" id="29_r28ek"]
+[ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/桥下立柱.png" id="30_y7oap"]
+[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="32_76iv0"]
+[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/路边平头长石头.png" id="32_ljetj"]
+[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="33_0f2xx"]
+[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="34_0f2xx"]
 [ext_resource type="Texture2D" uid="uid://dtehvd40b3xor" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_12.png" id="36_lkf28"]
-[ext_resource type="Texture2D" uid="uid://cxfu7qgpbmnqt" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_0.png" id="39_50rj6"]
-[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_14.png" id="40_s1sdm"]
+[ext_resource type="Texture2D" uid="uid://cxfu7qgpbmnqt" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口大石.png" id="39_50rj6"]
+[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="40_s1sdm"]
 [ext_resource type="Texture2D" uid="uid://8m8rpwgor5kk" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_17.png" id="40_vue4o"]
-[ext_resource type="Texture2D" uid="uid://15y5uaj6pt7a" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_SpikesFG.png" id="40_ykk3f"]
-[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_9.png" id="42_0utj8"]
+[ext_resource type="Texture2D" uid="uid://15y5uaj6pt7a" path="res://00_assets/02_EnvForest/SceneProps/黑色阴影尖刺组合.png" id="40_ykk3f"]
+[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/反向尖刺组合.png" id="42_0utj8"]
 [ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="43_0utj8"]
-[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_8.png" id="43_r3n5t"]
-[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_RocksSmall.png" id="44_r3n5t"]
-[ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_2.png" id="46_0o2al"]
+[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/同向尖刺组合.png" id="43_r3n5t"]
+[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="44_r3n5t"]
+[ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口长草石头.png" id="46_0o2al"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="46_hj522"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="47_syt5b"]
-[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks2.png" id="50_5jti3"]
-[ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/FOR_CaveEntrance_1.png" id="50_6i7wv"]
+[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="50_5jti3"]
+[ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口歪脖大树.png" id="50_6i7wv"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks1a.png" id="50_bsspl"]
-[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/SHR_Rocks_FG_C.png" id="50_wq5tf"]
-[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Rocks.png" id="51_61dk1"]
-[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/FOR_CaveProps_FGB_Roots1.png" id="52_wbqhx"]
+[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="50_wq5tf"]
+[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/大块阴影.png" id="51_61dk1"]
+[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="52_wbqhx"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
@@ -226,8 +227,9 @@ modulate = Color(0.9063318, 0.95468724, 1, 0.3)
 material = SubResource("CanvasItemMaterial_plojj")
 position = Vector2(359, -1)
 amount = 10
-texture = ExtResource("64_mx407")
+texture = ExtResource("2_plojj")
 lifetime = 10.0
+speed_scale = 0.5
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
 
 [node name="烟雾团3" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1931092641]
@@ -235,8 +237,9 @@ modulate = Color(0.9058309, 0.95281494, 1, 0.3)
 top_level = true
 position = Vector2(149, -3)
 amount = 16
-texture = ExtResource("64_mx407")
+texture = ExtResource("2_plojj")
 lifetime = 10.0
+speed_scale = 0.5
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
 
 [node name="CaveZone" type="Area2D" parent="." unique_id=2108292565 node_paths=PackedStringArray("player", "rain_effect")]
@@ -990,8 +993,9 @@ centered = false
 flip_h = true
 
 [node name="折树" type="Sprite2D" parent="03森林近景" unique_id=356813576]
-position = Vector2(6219, 6)
+position = Vector2(5992, -59)
 texture = ExtResource("22_f2406")
+centered = false
 
 [node name="04道路及路边物品" type="Parallax2D" parent="." unique_id=1672166604]
 scroll_offset = Vector2(2, -1)
