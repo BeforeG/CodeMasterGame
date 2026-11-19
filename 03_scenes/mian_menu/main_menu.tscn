@@ -13,6 +13,8 @@
 [ext_resource type="StyleBox" uid="uid://cgut0tkwgkvfb" path="res://03_scenes/mian_menu/主菜单按钮Normal样式.tres" id="4_ocw62"]
 [ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="4_tjddt"]
 [ext_resource type="Texture2D" uid="uid://qfl86y0vd7wn" path="res://00_assets/02_EnvForest/SceneProps/WoodBridge1A.png" id="5_04obp"]
+[ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="5_15qb8"]
+[ext_resource type="Texture2D" uid="uid://ctacr2v8ut4c" path="res://00_assets/gradient/WhiteToAlphaGradientLinear.png" id="5_33ct4"]
 [ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="5_hx06k"]
 [ext_resource type="Texture2D" uid="uid://iap1aeoavnx" path="res://00_assets/02_EnvForest/MapTiles/Grass_IC_R.png" id="5_iu1k0"]
 [ext_resource type="StyleBox" uid="uid://pahdln6yrkv4" path="res://03_scenes/mian_menu/主菜单按钮Focus样式.tres" id="5_nhgwm"]
@@ -125,6 +127,15 @@ initial_velocity_max = 60.0
 gravity = Vector3(0, 200, 0)
 scale_curve = SubResource("CurveTexture_56r82")
 color_ramp = SubResource("GradientTexture1D_fdqfu")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdqfu"]
+
+[sub_resource type="Gradient" id="Gradient_hkify"]
+colors = PackedColorArray(0.39215687, 0.69411767, 0.7882353, 0.16078432, 0.34117648, 0.6392157, 0.7294118, 0.11764706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lrfwe"]
+gradient = SubResource("Gradient_hkify")
+fill_from = Vector2(0, 0.018771332)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_008uw"]
 atlas = ExtResource("17_pje7q")
@@ -539,7 +550,7 @@ void fragment() {
     // ================= 核心修改：角度随机 =================
     // 在基础倾斜度上，加上一个 -0.05 到 +0.05 的随机偏移
     // 如果觉得雨丝太乱，可以把 0.1 改小（比如 0.05）；如果想更狂野，改大（比如 0.2）
-    float current_slant = slant + (rand_angle - 0.5) * 0.1; 
+    float current_slant = slant + (rand_angle - 0.5) * 0.06; 
     
     // 用当前的随机角度，重新计算这条雨丝的位置
     float current_line = uv.x - uv.y * current_slant;
@@ -554,19 +565,19 @@ void fragment() {
     float tail = fract(uv.y + rand_angle - time_warp);
     
     // 4. 长度随机（两端齐平硬切）
-    float min_len = 0.02; 
+    float min_len = 0.03; 
     float max_len = 0.08; 
     float rain_length = mix(min_len, max_len, rand_length);
     float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
     
     // 5. 粗细随机
     float min_width = 0.04; 
-    float max_width = 0.12; 
+    float max_width = 0.08; 
     float current_width = mix(min_width, max_width, rand_width);
     float width_mask = step(current_remainder * rain_amount, current_width); 
     
     // 6. 亮度/透明度随机
-    float current_bright = mix(0.2, 1.0, rand_bright);
+    float current_bright = mix(0.4, 0.8, rand_bright);
     
     // 最终输出
     float alpha = width_mask * trail_mask * current_bright;
@@ -578,7 +589,7 @@ shader = SubResource("Shader_c70f4")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
 shader_parameter/rain_amount = 50.0
 shader_parameter/slant = -0.15
-shader_parameter/speed = 1.0
+shader_parameter/speed = 1.2
 
 [sub_resource type="Gradient" id="Gradient_lrfwe"]
 offsets = PackedFloat32Array(0, 0.9939516)
@@ -654,9 +665,29 @@ texture = ExtResource("33_u3i48")
 lifetime = 0.35000000000000003
 process_material = SubResource("ParticleProcessMaterial_u3i48")
 
-[node name="PixelFire" parent="CanvasLayer" unique_id=615247724 instance=ExtResource("7_c70f4")]
-position = Vector2(143, 89)
-speed_scale = 0.5
+[node name="PixelFire2" parent="CanvasLayer" unique_id=615247724 instance=ExtResource("7_c70f4")]
+position = Vector2(142, 88.00001)
+
+[node name="光晕" type="Sprite2D" parent="CanvasLayer/PixelFire2" unique_id=2026437515]
+visible = false
+modulate = Color(0.8005936, 0.60014075, 0.28872296, 0.49019608)
+z_index = 1
+material = SubResource("CanvasItemMaterial_fdqfu")
+position = Vector2(-6.2857146, -5.1428595)
+scale = Vector2(0.10714284, 0.07589286)
+texture = ExtResource("5_33ct4")
+centered = false
+
+[node name="PixelFire" parent="CanvasLayer" unique_id=2038044686 instance=ExtResource("7_c70f4")]
+z_index = 1
+position = Vector2(143, 88)
+scale = Vector2(1.7, 1.7)
+amount = 20
+texture = ExtResource("5_15qb8")
+lifetime = 0.9
+speed_scale = 1.0
+explosiveness = 0.08
+randomness = 0.2
 
 [node name="MainButtons" type="Control" parent="CanvasLayer" unique_id=1841858004]
 unique_name_in_owner = true
@@ -767,6 +798,20 @@ position = Vector2(0, -48)
 texture = ExtResource("2_hx06k")
 centered = false
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=472026344]
+z_index = -4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -20.0
+offset_right = 496.0
+offset_bottom = 246.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_lrfwe")
+stretch_mode = 1
+
 [node name="01" type="Node2D" parent="." unique_id=1131083072]
 
 [node name="ForHills0" type="Sprite2D" parent="01" unique_id=1858159913]
@@ -791,23 +836,6 @@ centered = false
 [node name="ForHills2" type="Sprite2D" parent="01" unique_id=1522800867]
 position = Vector2(-80, -19)
 texture = ExtResource("4_tjddt")
-centered = false
-
-[node name="frog" type="Parallax2D" parent="." unique_id=1383624460]
-visible = false
-scroll_scale = Vector2(1.2, 1)
-scroll_offset = Vector2(300, 0)
-repeat_size = Vector2(200, 0)
-autoscroll = Vector2(10, 0)
-repeat_times = 2
-
-[node name="FogRound512" type="Sprite2D" parent="frog" unique_id=441063367]
-modulate = Color(0.85130984, 0.85130984, 0.85130984, 0.35686275)
-position = Vector2(101.99997, 0.9999981)
-rotation = -0.31066862
-scale = Vector2(0.4, 0.4)
-skew = -0.07853982
-texture = ExtResource("3_nhgwm")
 centered = false
 
 [node name="02" type="Node2D" parent="." unique_id=682052094]
