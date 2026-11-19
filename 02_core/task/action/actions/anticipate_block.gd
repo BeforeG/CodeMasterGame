@@ -15,7 +15,7 @@ func set_data(_agent:Character) -> void:
 func on_execute() -> void:
 	super()
 	if continuous:
-		agent.anticipate_parry_continious_begin()
+		agent.anticipate_parry_continuous_begin()
 		return
 	agent.anticipate_parry_quick(hit_override)
 	end_action(Status.Success)
@@ -23,4 +23,4 @@ func on_execute() -> void:
 func on_stop() -> void:
 	super()
 	if continuous and agent.is_node_active_in_tree():
-		agent.anticipate_parry_continious_end()
+		agent.anticipate_parry_continuous_end()

@@ -17,7 +17,8 @@ func _ready():
 func _physics_update(delta: float) -> void:
 	super(delta)
 	
-	if InputProvider.consume_released_if_pressed(
+	if player.has_weapon \
+	and InputProvider.consume_released_if_pressed(
 		Axis.BLOCK,
 		VirtualAxis.VerticalModifier.NONE,
 		VirtualAxis.Mode.PRESS,

@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://cg6kcdtuwupof"]
+
+[ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="1_ghlu6"]
+[ext_resource type="Script" uid="uid://ddbgtbapc73mc" path="res://02_core/task/action/actions/player_move.gd" id="2_4t2y5"]
+[ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="5_4t2y5"]
+[ext_resource type="Script" uid="uid://cak04f3n407tm" path="res://02_core/task/action/actions/reset_input_triggers.gd" id="6_p0ail"]
+[ext_resource type="Script" uid="uid://baaek7l16j8y6" path="res://02_core/task/condition/conditions/check_int.gd" id="6_vrk8a"]
+[ext_resource type="Script" uid="uid://dqrgajygm4lq6" path="res://02_core/task/condition/conditions/consume_released_if_pressed.gd" id="7_8sfwl"]
+[ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_2083h"]
+[ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="8_bw7ph"]
+[ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="8_x2pdd"]
+[ext_resource type="Script" uid="uid://b54wnrdnyxx5t" path="res://02_core/task/condition/conditions/check_hold.gd" id="9_vrk8a"]
+[ext_resource type="Script" uid="uid://bs6rcvmkpfurk" path="res://02_core/task/condition/conditions/timeout.gd" id="10_8sfwl"]
+
+[sub_resource type="Resource" id="Resource_br6ni"]
+script = ExtResource("2_4t2y5")
+speed = 0.0
+multiplier = 0.0
+face_movement = false
+once = true
+metadata/_custom_type_script = "uid://ddbgtbapc73mc"
+
+[sub_resource type="Resource" id="Resource_05q1x"]
+script = ExtResource("6_p0ail")
+axis_name = &"block"
+frame_number = Vector2i(0, 5)
+metadata/_custom_type_script = "uid://cak04f3n407tm"
+
+[sub_resource type="Resource" id="Resource_mkm60"]
+script = ExtResource("7_8sfwl")
+axis = &"primary_attack"
+metadata/_custom_type_script = "uid://dqrgajygm4lq6"
+
+[sub_resource type="Resource" id="Resource_h15aw"]
+script = ExtResource("8_x2pdd")
+expression_string = "is_on_floor()"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_2jady"]
+script = ExtResource("6_vrk8a")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 9
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_7qqoo"]
+script = ExtResource("7_2083h")
+next_state = &"DefaultCombo3"
+conditions = Array[ExtResource("5_4t2y5")]([SubResource("Resource_mkm60"), SubResource("Resource_h15aw"), SubResource("Resource_2jady")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_7nk2d"]
+script = ExtResource("6_vrk8a")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 4
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_plojj"]
+script = ExtResource("9_vrk8a")
+axis_name = &"block"
+value = 0.017
+metadata/_custom_type_script = "uid://b54wnrdnyxx5t"
+
+[sub_resource type="Resource" id="Resource_1nmi5"]
+script = ExtResource("10_8sfwl")
+timeout = 0.198
+metadata/_custom_type_script = "uid://bs6rcvmkpfurk"
+
+[sub_resource type="Resource" id="Resource_8oc38"]
+script = ExtResource("7_2083h")
+next_state = &"Block"
+conditions = Array[ExtResource("5_4t2y5")]([SubResource("Resource_7nk2d"), SubResource("Resource_plojj"), SubResource("Resource_1nmi5")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[resource]
+script = ExtResource("8_bw7ph")
+id = &"BlockPerfect"
+display_name = &"普通格挡"
+anim_name = &"BlockPerfect"
+lib_anim_name = &"Block/BlockPerfect"
+interruptable_until_frame = 2
+allowed_exit_frame = 9
+action_list = Array[ExtResource("1_ghlu6")]([SubResource("Resource_br6ni"), SubResource("Resource_05q1x")])
+conditionlist_list = Array[ExtResource("7_2083h")]([SubResource("Resource_7qqoo"), SubResource("Resource_8oc38")])
+metadata/_custom_type_script = "uid://fck8uohuemrv"

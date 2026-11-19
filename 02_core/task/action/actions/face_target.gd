@@ -31,6 +31,6 @@ func _do() -> void:
 			var num:float = agent.target.global_position.x - agent.global_position.x 
 			if absf(num) > 0.1:
 				agent.direction = int(signf(num))
-				#agent.face(invert)
+				agent.face_direction(agent.direction)
 	if not repeat:
 		end_action(Status.Success)

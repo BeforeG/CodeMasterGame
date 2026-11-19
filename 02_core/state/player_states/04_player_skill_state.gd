@@ -46,7 +46,7 @@ func _enter() -> void:
 		player._animation_state_machine.state_finished.connect(_on_state_finished)
 	if skill_data.face_input_on_execute:
 		if player.direction > 0.1 || player.direction < 0.1:
-			player.face()
+			player.face_direction(player.direction)
 		player.movement.set_controlled_movement(Vector2.ZERO)
 
 	last_frame = -1
@@ -72,6 +72,8 @@ func _physics_update(delta: float) -> void:
 	###################################################################
 	for conditionlist in _conditionlist_list:	
 		if conditionlist.check():
+			if Global.Condition_Debug: 
+				print("[%s][%s]check = true" % [character.name, conditionlist.next_state])
 			state_machine.change_state(conditionlist.next_state)
 			return
 	###################################################################	

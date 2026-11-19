@@ -15,13 +15,17 @@ enum HitType {
 	ManualEnd = 3              #手动关闭
 }
 
-## 击中结果        
-#Success 成功, Parried 被格挡, Blocked 格挡, PerfectBlocked 完美格挡, Ignored 忽略            
+## 击中结果                  
 enum HitResult {
+	## 成功
 	Success = 0,
+	## 被弹反
 	Parried = 1,
+	## 被格挡
 	Blocked = 2,
+	## 被完美格挡
 	PerfectBlocked = 3,
+	## 忽略
 	Ignored = 4
 }
 ## 阵营
@@ -43,11 +47,16 @@ enum HitSourceType {
 
 ## 击退类型
 enum KnockbackType {
-	Default = 0,        #默认击退
-	Light = 1,          #轻击退
-	Uppercut = 2,       #上挑击飞
-	BringDown = 3,      #坠击下压 / 砸落（空中强制落地）
-	Parry = 4           #弹反击退
+	## 默认击退
+	Default = 0,        
+	## 轻击退
+	Light = 1,          
+	## 上挑击飞
+	Uppercut = 2,       
+	## 坠击下压 / 砸落（空中强制落地）
+	BringDown = 3,
+	## 弹反击退      
+	Parry = 4           
 }
 
 ## 击晕类型

@@ -46,20 +46,20 @@ collision_mask = 4
 points = PackedVector2Array(45.941, -17.697, 45.185, -25.668, 35.599, -30.558, 11.791, -32.423, -4.501, -26.118, -13.705, -18.457, 5.23, -11.306, 40.642, -10.218)
 metadata/_custom_type_script = "uid://ddj0tuo2h757g"
 
-[sub_resource type="Resource" id="Resource_w53kb"]
-script = ExtResource("9_s1cyq")
-property_path = "last_frame"
-check_object = 1
-compare_method = 4
-value = 6
-metadata/_custom_type_script = "uid://baaek7l16j8y6"
-
-[sub_resource type="Resource" id="Resource_y08jb"]
+[sub_resource type="Resource" id="Resource_cin0b"]
 script = ExtResource("10_rse7f")
 expression_string = "is_on_floor()"
 metadata/_custom_type_script = "uid://c6w4ad7qagil8"
 
-[sub_resource type="Resource" id="Resource_em8co"]
+[sub_resource type="Resource" id="Resource_e1gyg"]
+script = ExtResource("9_s1cyq")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 7
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_7ep6u"]
 script = ExtResource("11_d2tf1")
 axis = &"primary_attack"
 metadata/_custom_type_script = "uid://dqrgajygm4lq6"
@@ -67,7 +67,7 @@ metadata/_custom_type_script = "uid://dqrgajygm4lq6"
 [sub_resource type="Resource" id="Resource_yaffq"]
 script = ExtResource("7_dgk73")
 next_state = &"DefaultCombo3"
-conditions = Array[ExtResource("8_14glv")]([SubResource("Resource_w53kb"), SubResource("Resource_y08jb"), SubResource("Resource_em8co")])
+conditions = Array[ExtResource("8_14glv")]([SubResource("Resource_cin0b"), SubResource("Resource_e1gyg"), SubResource("Resource_7ep6u")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_gwsty"]

@@ -10,5 +10,5 @@ func on_execute() -> void:
 	
 func on_stop() -> void:
 	super()
-	if agent.is_node_active_in_tree():
+	if agent.can_process():
 		agent.is_block_window = false

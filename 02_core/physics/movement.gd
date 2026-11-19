@@ -181,6 +181,10 @@ func _apply_root_motion_movement() -> void:
 	set_position(_character.global_position + motion_delta)
 
 # ================= 公开 API =================
+func multiply_total_force(multi:float) -> void:
+	external_force.value *= multi
+	gravity_force.value *= multi
+
 func disable_gravity_for_ticks(frames: int) -> void:
 	affected_by_gravity = false
 	disable_gravity_ticks = frames

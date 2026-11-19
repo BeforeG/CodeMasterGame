@@ -32,6 +32,7 @@ func _physics_update(delta: float) -> void:
 	
 	if player.direction != 0 and signf(player.direction) != player.facing_direction:
 		player.movement.add_force_x(-player.facing_direction * 40)
+		player.face_direction(player.direction)
 		state_machine.change_state(&"FallState")
 		return
 	if player.is_on_floor():

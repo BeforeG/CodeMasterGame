@@ -65,7 +65,6 @@
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
 [ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="63_05q1x"]
-[ext_resource type="Texture2D" uid="uid://ddijhxlwubeto" path="res://00_assets/main_menu/FogRound512.png" id="64_mx407"]
 
 [sub_resource type="Shader" id="Shader_nhgwm"]
 code = "shader_type canvas_item;
@@ -2998,6 +2997,7 @@ z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
 position = Vector2(4364, 5)
+max_hp = 100
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
@@ -3008,12 +3008,6 @@ visible = true
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
 position = Vector2(4280, -8)
-jump_force = null
-wall_slide_speed = null
-coyote_time = null
-jump_buffer_time = null
-counter_attack_duration = null
-max_hp = null
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 

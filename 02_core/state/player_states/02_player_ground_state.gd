@@ -35,7 +35,7 @@ func _physics_update(delta: float) -> void:
 	if signf(player.direction) == player.facing_direction and player.touching_wall and player.is_facing_wall():
 		return
 	_calculate_horizontal_movement(1.0 if fixed_movement else player.direction, delta)
-
+	player.face_direction(player.direction)
 	player.movement.set_controlled_movement_x(h_speed)
 		
 func _exit() -> void:

@@ -52,9 +52,9 @@ func _physics_update(delta: float) -> void:
 		return
 
 	#if (isWallClimb && !base.agent.NearWall):
-	if true: #TODO TODO TODO
+	if not player.near_wall: #TODO TODO TODO
 		_calculate_horizontal_movement(player.direction, delta)
-		#print(h_speed)
+		player.face_direction(player.direction)
 		player.movement.set_controlled_movement_x(h_speed)
 	
 func _exit() -> void:

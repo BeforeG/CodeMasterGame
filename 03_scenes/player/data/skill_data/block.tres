@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://yia65v02rsco" path="res://02_core/task/action/actions/anticipate_normal_block.gd" id="5_y7qqg"]
 [ext_resource type="Script" uid="uid://cak04f3n407tm" path="res://02_core/task/action/actions/reset_input_triggers.gd" id="6_jprrh"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_fcj2w"]
+[ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="8_7qqoo"]
+[ext_resource type="Script" uid="uid://cvw4coyjch1x7" path="res://02_core/task/condition/conditions/check_signal.gd" id="9_dnsit"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="9_k75v4"]
 
 [sub_resource type="Resource" id="Resource_br6ni"]
@@ -38,6 +40,17 @@ axis_name = &"block"
 frame_number = Vector2i(10, 10)
 metadata/_custom_type_script = "uid://cak04f3n407tm"
 
+[sub_resource type="Resource" id="Resource_du8f3"]
+script = ExtResource("9_dnsit")
+signal_name = &"did_perfect_block"
+metadata/_custom_type_script = "uid://cvw4coyjch1x7"
+
+[sub_resource type="Resource" id="Resource_kob3t"]
+script = ExtResource("7_fcj2w")
+next_state = &"BlockPerfect"
+conditions = Array[ExtResource("8_7qqoo")]([SubResource("Resource_du8f3")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
 [resource]
 script = ExtResource("9_k75v4")
 id = &"Block"
@@ -47,4 +60,5 @@ lib_anim_name = &"Block/Block"
 interruptable_until_frame = 2
 allowed_exit_frame = 10
 action_list = Array[ExtResource("1_jprrh")]([SubResource("Resource_br6ni"), SubResource("Resource_kytgb"), SubResource("Resource_0lodo"), SubResource("Resource_plojj"), SubResource("Resource_05q1x")])
+conditionlist_list = Array[ExtResource("7_fcj2w")]([SubResource("Resource_kob3t")])
 metadata/_custom_type_script = "uid://fck8uohuemrv"

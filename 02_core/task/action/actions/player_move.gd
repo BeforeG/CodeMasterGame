@@ -32,7 +32,7 @@ func _do() -> void:
 	else:
 		_calculate_movement(1 if fixed_movement else InputProvider.horizontal.digital_value)
 		if face_movement:
-			agent.face()
+			agent.face_direction(agent.direction)
 	agent.movement.set_controlled_movement_x(movement_x)
 
 func _calculate_movement(input:int) -> void:

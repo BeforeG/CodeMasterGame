@@ -13,11 +13,14 @@ var _all_true_required:bool:
 		return check_mode == ConditionTask.ConditionsCheckMode.AllTrueRequired
 	
 func check() -> bool:
+	if not is_user_enabled():
+		return false
 	var num:int = 0
 	for condition in conditions:
 		if not condition.is_user_enabled():
-			num += 1
-			continue
+			#num += 1
+			#continue
+			return false
 		if condition.check():
 			if not _all_true_required:
 				return true

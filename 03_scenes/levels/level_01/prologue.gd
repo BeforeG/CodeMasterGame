@@ -36,6 +36,7 @@ func set_camera_target() -> void:
 	player = player_node.get_node_or_null("Player")
 	if player:
 		camera.set_target(player)
+		LevelManager.player = player #TODO 临时放一下
 		
 func set_player_shadow() -> void:
 	player.shadow = shadow

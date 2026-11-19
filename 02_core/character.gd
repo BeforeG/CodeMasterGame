@@ -2,6 +2,39 @@
 extends CharacterBody2D
 class_name Character
 
+## 信号 ##########################################
+## 目标已经变换信号
+signal target_changed(target:Node2D)
+
+#public HitEvent onHitReceived;
+## 攻击命中信号
+signal hit_dealt(hit:Hit)
+#public HitEvent onHitDealt;
+#
+#public HitEvent onDeath;
+## 被击晕信号
+signal stunned
+#public UltEvent onStun;
+## 弹反成功信号
+signal did_parry(hit:Hit)
+#public HitEvent onDidParry;
+## 被完美格挡信号
+signal perfect_blocked(hit:Hit)
+#public HitEvent onPerfectBlocked;
+## 被格挡或者被弹反信号
+signal got_blocked_or_parried(hit:Hit)
+#public HitEvent onGotBlockedOrParried;
+#
+#public FloatEvent onGracePeriodStarted;
+#
+#public UltEvent onPoisoned;
+#
+#public UltEvent onPoisonDamageTaken;
+#
+#public UltEvent onAggro;
+## 被击退信号
+signal knocked_back(kb:Vector2)
+
 # 角色参数
 @export var max_hp:int = 100
 
@@ -34,19 +67,30 @@ var center:Marker2D                     # 中心点
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1            # 朝向
 var direction: float = 0                # 水平方向向量
+
+## 处于眩晕状态时，所受击退倍率
+var _knockback_taken_multi_stunned:Vector2 = Vector2.ONE
+## 击退倍率
+var _knockback_taken_multi:Vector2 = Vector2.ONE
 ## 角色是否死亡
-var is_dead:bool = false                
+var is_dead:bool = false   
+## 角色是否飞
+var is_flying:bool = false            
 ## 角色免疫
 var immune:bool  = false
 ## 角色被击晕                
-var stunned:bool = false                
+var is_stunned:bool = false 
+## 击晕剩余时间  
+var _stun_duration_left:float = 0
+## 韧性霸体
+var poise_super_armor:bool = false           
 ## 未被击晕时的伤害倍数
 var damage_taken_multi_unstunned:float = 1.0 
 ## 是否处于被命中的保护时间
 var in_grace_period:bool = false        
 ## 保护时间
 var grace_period:float = 0.1            
-# 保护时间Timer
+## 保护时间Timer
 var grace_duration_timer:float = 0      
 ## 处于灵体状态
 var is_phasing:bool = false   
@@ -59,14 +103,23 @@ var parry_hit:Hit
 var _anticipating_parry:bool = false 
 ## 预格挡计数器
 var _parry_generation:int = 0  
-
-var _last_time_hit_by_hazard:float = 0       #最近一次被陷阱伤害时间 毫秒
-
-var _last_hit_received:Hit = null           #最近一次受击
-var last_hit_received_timer:float = 0   #最近一次受击清理计时器
-var stun_duration:float = 1.2           #眩晕时间
-# 被blink攻击次数
+## 最近一次被陷阱伤害时间 毫秒
+var _last_time_hit_by_hazard:float = 0       
+## 最近一次被完美格挡时间
+var _last_time_got_perfect_blocked:float = 0 
+## 被格挡时削减的韧性百分比
+var _poise_reduced_percent_on_got_blocked:float = 0.2
+## 最近一次受击
+var _last_hit_received:Hit = null 
+## 最近一次受击清理计时器          
+var last_hit_received_timer:float = 0  
+## 眩晕时长
+var stun_duration:float = 1.2       
+## 上一次连续眩晕开始的时间点
+var last_time_continuous_stun_began:float = 0    
+## 被blink攻击次数
 var _hits_taken_from_blink:int = 0
+## 生命值是否在斩杀线
 var at_deaths_door:bool:
 	get:
 		if health:
@@ -74,20 +127,24 @@ var at_deaths_door:bool:
 		else:
 			return false
 var deaths_door_indicator:Object
-
+## 距离player的距离
 var sqr_distance_to_player:float = 0:
 	get:
 		var player = get_tree().get_first_node_in_group("Player")
 		if player:
 			return (player.global_position - global_position).length_squared()
 		return 0
-
-# 不允许失去目标
+## 是否免疫击退
+var immune_to_knockback:bool = false
+## 不允许失去目标
 var does_not_lose_target:bool = false
-# 目标中心
+
+
+## 目标中心
 var _target_center:Node2D = null
-# 查询半径
+## 目标同步其他同类查询半径
 var aggro_around_radius:float = 65.0
+## 目标
 var target:Node2D = null:
 	get:
 		return target
@@ -105,13 +162,10 @@ var target:Node2D = null:
 		else:
 			_target_center = null
 			target_changed.emit(null)
-
+## 是否为boss
 var is_boss:bool = false
 
-## 信号 ##########################################
-## 目标已经变换信号
-signal target_changed(target:Node2D)
-
+## override _ready()
 func _ready() -> void:
 	_animation_tree = get_node_or_null("AnimationTree")
 	if _animation_tree:
@@ -121,7 +175,8 @@ func _ready() -> void:
 	else:
 		animation_player.active = true
 	_init_components()
-## 初始化组件	
+	
+## ready中调用函数 初始化组件	
 func _init_components():
 	# 运动组件
 	movement = get_node_or_null("Movement")
@@ -160,7 +215,7 @@ func _physics_process(delta: float) -> void:
 	#由组件计算当前应该拥有的速度
 	movement.physics_update(delta)
 	#更新朝向 
-	_update_facing_direction()
+	#_update_facing_direction()
 	#应用最终移动
 	move_and_slide()
 	
@@ -201,22 +256,43 @@ func _reset_parry_anticipation(gen:int) -> void:
 	_anticipating_parry = false 
 
 ## 开启预格挡
-func anticipate_parry_continious_begin() -> void:
+func anticipate_parry_continuous_begin() -> void:
 	_anticipating_parry = true
 	_parry_generation += 1
 
 ## 关闭预格挡
-func anticipate_parry_continious_end() -> void:
+func anticipate_parry_continuous_end() -> void:
 	_anticipating_parry = false
 #endregion
 	
 #region	受击相关函数
 ## 被击晕	
-func stun(_override_duration:float) -> void:
-	pass #TODO
-	
+func stun(duration:float) -> void:
+	if not is_dead and health.current_value > 0 and duration > 0:
+		if not is_stunned:
+			last_time_continuous_stun_began = Time.get_ticks_msec()
+
+		#if (_stunCoroutine != null)
+		#{
+			#StopCoroutine(_stunCoroutine);
+			#_stunCoroutine = null;
+		#}
+		var num:float = duration
+		if self is not Player and ArtifactInventory.is_active("ArtifactMoreStun"):
+			num *= 0.66
+		_stun_duration_left = maxf(_stun_duration_left, num)
+		is_stunned = true
+		poise_super_armor = false
+		if self is not Player and poise.max_value > 10:
+			#EventCenter.Invoke(new EnemyStunnedEvent(this));
+			pass
+		#_stunCoroutine = StartCoroutine(StunCor());
+		if _last_hit_received and absf(_last_hit_received.knockback.x) > 50.0:
+			face_direction(_last_hit_received.x_direction)
+		stunned.emit()
+
 ## 开启受保护状态
-func start_grace_period(override_duration:float) -> void:
+func start_grace_period(override_duration:float = 0) -> void:
 	var num:float = override_duration if override_duration > 0 else grace_period
 	if num > grace_duration_timer:
 		grace_duration_timer = num
@@ -277,7 +353,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 	take_damage(hit, dmg_added)
 	return Enums.HitResult.Success
 
-## 
+## 受到伤害主函数
 func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 	var num:int = hit.damage + dmg_added
 	if self is not Player and hit.faction == Enums.Faction.Hazards and hit.damage < 4:
@@ -288,36 +364,24 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		if 	_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral:
 			num *= 6
 	if self is not Player:
-		var _num2:float = 1.0
+		var num2:float = 1.0
 		if hit.is_spell:
-			pass
-			#if (ArtifactInventory.IsActive<ArtifactStunOnce>() && !PlayerProfile.Current.skillSlots.Contains("Heal"))
-			#{
-				#num2 += 0.2f;
-			#}
-			#if (ArtifactInventory.IsActive<ArtifactRampingSpellDamage>())
-			#{
-				#num2 += ArtifactRampingSpellDamage.increase;
-			#}
-			#if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.IncreaseDamageSpells))
-			#{
-				#num2 += 0.501f;
-			#}
-		#}
-		#else if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.IncreaseDamageAttacks))
-		#{
-			#num2 += 0.501f;
-		#}
-		#if (num2 > 1f)
-		#{
-			#num = Mathf.RoundToInt((float)num * num2);
-		#}
-	#}
+			if ArtifactInventory.is_active("ArtifactStunOnce"): #&& !PlayerProfile.Current.skillSlots.Contains("Heal"))
+				num2 += 0.2
+			if ArtifactInventory.is_active("ArtifactRampingSpellDamage"):	
+				num2 += ArtifactRampingSpellDamage.increase
+			if LevelManager.player.fury.is_fury_effect_active(Fury.ModeEffect.IncreaseDamageSpells):
+				num2 += 0.501
+		elif LevelManager.player.fury.is_fury_effect_active(Fury.ModeEffect.IncreaseDamageAttacks):
+			num2 += 0.501
+		if num2 > 1.0:
+			num = roundi(num * num2)
+	
 	#if (this is Fjor && ArtifactInventory.IsActive<ArtifactFuryGainTradeoff>() && num != 0)
 	#{
 		#num++;
 	#}
-	if not stunned:
+	if not is_stunned:
 		num = roundi(num * damage_taken_multi_unstunned)
 	if self is not Player:
 		if hit.is_spell:
@@ -367,7 +431,7 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		die(hit)
 		if is_dead:
 			if abs(hit.knockback.x > 40.0) or hit.knockback.y > 40.0 or hit.knockback.y < 40.0:
-				face(-hit.x_direction) #TODO 
+				face_direction(-hit.x_direction)
 			receive_knockback_from(hit, num3)
 			return	
 	if not _at_deaths_door and at_deaths_door:
@@ -478,7 +542,7 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
-func receive_knockback_from(hit:Hit , _dmg_after_absorption:float) -> void:
+func receive_knockback_from(hit:Hit, _dmg_after_absorption:float) -> void:
 	if not hit or not hit.source_center:
 		return
 	#
@@ -553,124 +617,86 @@ func poison() -> void:
 #region	攻击相关函数
 ## 攻击	
 func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
-	#print_debug(hit, target)
 	hit.dealer = self
 	if hit.source_facing_direction_is_hit_direction:
 		hit.override_hit_direction(facing_direction)
 	var hit_result:Enums.HitResult = hit.apply(_target, self, center)
 	match hit_result:
-		Enums.HitResult.Success:
-			#onHitDealt.Invoke(hit);
+		# 成功
+		Enums.HitResult.Success: 
+			hit_dealt.emit(hit)
+		# 被弹反
+		Enums.HitResult.Parried: 
+			on_got_parried(hit)
+			if self is not Player:
+				var amount:int = 3 + roundi(poise.max_value * _poise_reduced_percent_on_got_blocked * 0.66)
+				receive_poise_damage(amount)
+				var num:float = signf(center.global_position.x - hit.target.center.global_position.x)
+				var kb:Vector2 = Vector2(num * (100 + hit.knockback.x * 0.33), -20.0 + hit.knockback.y / 2)
+				apply_knockback(kb, hit.knockback_type)
+				start_grace_period()
+			if target and target is Character:
+				target.parry_success(hit)
 			pass
-		Enums.HitResult.Parried:
-			#OnGotParried(hit);
-			#if (!CompareTag("Player"))
-			#{
-				#int amount = 3 + Mathf.RoundToInt((float)Poise.MaxValue * poiseReducedPercentOnGotBlocked * 0.66f);
-				#ReceivePoiseDamage(amount);
-				#float num2 = Mathf.Sign(Center.position.x - hit.Target.Center.position.x);
-				#Vector2 kb2 = new Vector2(num2 * (100f + hit.knockback.x / 3f), 20f + hit.knockback.y / 2f);
-				#ApplyKnockback(kb2, hit.knockbackType);
-				#StartGracePeriod();
-			#}
-			#(target as Combatant)?.ParrySuccess(hit);
-			pass
-		Enums.HitResult.PerfectBlocked:
-			#if (!hit.IsProjectile && !hit.isShockwave && !(_lastTimeGotPerfectBlocked > Time.time - 0.26f))
-			#{
-				#_lastTimeGotPerfectBlocked = Time.time;
-				#if (_poise.MaxValue < 5)
-				#{
-					#Stun(2.5f);
-				#}
-				#else
-				#{
-					#int amount2 = 6 + Mathf.RoundToInt((float)Poise.MaxValue * poiseReducedPercentOnGotBlocked);
-					#ReceivePoiseDamage(amount2);
-				#}
-				#float num3 = -FacingDirection;
-				#Vector2 kb3 = (IsGrounded ? new Vector2(num3 * 170f, 110f) : new Vector2(num3 * 120f, 40f));
-				#ApplyKnockback(kb3, KnockbackType.Parry);
-				#onPerfectBlocked.Invoke(hit);
-			#}
-			pass
+		# 被完美格挡
+		Enums.HitResult.PerfectBlocked: 
+			if not hit.is_projectile and not hit.is_shockwave \
+			and Time.get_ticks_msec() - _last_time_got_perfect_blocked >= 260:
+				_last_time_got_perfect_blocked = Time.get_ticks_msec()
+				if poise.max_value < 5:
+					stun(2.5)
+				else:
+					var amount:int = 6 + roundi(poise.max_value * _poise_reduced_percent_on_got_blocked)
+					receive_poise_damage(amount)
+				var kb:Vector2 = Vector2(-facing_direction * 170, -110) if is_on_floor() else Vector2(-facing_direction * 120, -40)
+				apply_knockback(kb, Enums.KnockbackType.Parry)
+				perfect_blocked.emit(hit)
+		# 被格挡
 		Enums.HitResult.Blocked:
-			#if (!hit.IsProjectile)
-			#{
-				#float num = Mathf.Sign(Center.position.x - hit.Target.Center.position.x);
-				#Vector2 kb = new Vector2(num * 100f, 60f);
-				#ApplyKnockback(kb, hit.knockbackType);
-			#}
-			pass
-		Enums.HitResult.Ignored:
+			if not hit.is_projectile:
+				var num:float = signf(center.global_position.x - hit.target.center.global_position.x)
+				var kb:Vector2 = Vector2(num * 100.0, -60.0)
+				apply_knockback(kb, hit.knockback_type)
+		# 被忽略
+		Enums.HitResult.Ignored: 
 			pass
 	return hit_result
 	
-func apply_konckback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
-	pass
+func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
+	if immune_to_knockback: return
+	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
 	
-#protected void ApplyKnockback(Vector2 kb, KnockbackType type = KnockbackType.Default)
-#{
-	#if (ImmuneToKnockback)
-	#{
-		#return;
-	#}
-	#bool flag = (Stunned && _stunDurationLeft > 0.02f) || IsDead;
-	#if (!flying && type == KnockbackType.BringDown && Stunned)
-	#{
-		#kb = Vector2.Scale(kb, knockbackTakenMultiStunned);
-	#}
-	#else if (type == KnockbackType.Parry)
-	#{
-		#Vector2 vector = Vector2.Scale(kb, flag ? knockbackTakenMultiStunned : knockbackTakenMulti);
-		#kb.x = Mathf.Lerp(kb.x, vector.x, 0.4f);
-		#if (vector.y < 2f)
-		#{
-			#kb.y = 0f;
-		#}
-		#else
-		#{
-			#kb.y = Mathf.Lerp(kb.y, vector.y, 0.2f);
-		#}
-	#}
-	#else
-	#{
-		#kb = Vector2.Scale(kb, flag ? knockbackTakenMultiStunned : knockbackTakenMulti);
-	#}
-	#switch (type)
-	#{
-	#case KnockbackType.Default:
-	#case KnockbackType.Parry:
-		#if (!kb.x.Approximately(0f))
-		#{
-			#Movement.StopForcesX();
-		#}
-		#if (kb.y >= 0f && !flying)
-		#{
-			#if (kb.y > Movement.TotalForce.y)
-			#{
-				#Movement.StopForcesY();
-			#}
-			#else
-			#{
-				#kb.y = 0f;
-			#}
-		#}
-		#break;
-	#case KnockbackType.Light:
-		#Movement.MultiplyTotalForce(0.85f);
-		#break;
-	#case KnockbackType.Uppercut:
-		#if (kb.y <= Movement.TotalForce.y)
-		#{
-			#kb.y = 0f;
-		#}
-		#else
-		#{
-			#Movement.MultiplyTotalForce(0.6f);
-		#}
-		#break;
-	#}
+	if not is_flying and type == Enums.KnockbackType.BringDown and is_stunned:
+		kb = kb * _knockback_taken_multi_stunned
+	elif type == Enums.KnockbackType.Parry:
+		var vector:Vector2 = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
+		kb.x = lerpf(kb.x, vector.x, 0.4)
+		if vector.y < 2.0:
+			kb.y = 0
+		else:
+			kb.y = lerpf(kb.y, vector.y, 0.2)
+	else:
+		kb = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
+	match type:
+		Enums.KnockbackType.Default: pass
+		Enums.KnockbackType.Parry:
+			if is_zero_approx(kb.x):
+				movement.stop_forces_x()
+			if 	kb.y < 0 and not is_flying:
+				if kb.y < movement.total_force.y:
+					movement.stop_forces_y()
+				else:
+					kb.y = 0
+		Enums.KnockbackType.Light:
+			movement.multiply_total_force(0.85)
+		Enums.KnockbackType.Uppercut:
+			if kb.y <= movement.total_force.y:
+				kb.y = 0
+			else:
+				movement.multiply_total_force(0.6)
+	if is_flying and type != Enums.KnockbackType.BringDown:
+		kb.y *= 0.5
+		pass
 	#if (flying && type != KnockbackType.BringDown)
 	#{
 		#kb.y /= 2f;
@@ -684,16 +710,54 @@ func apply_konckback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 			#kb.y = Mathf.Lerp(kb.y, 0f, raycastHit2D.distance / 100f);
 		#}
 	#}
-	#if (IsGrounded && kb.y < 30f)
+	if is_on_floor() and kb.y > 30.0:
+		kb.y = 0
+	movement.add_force(kb)
+	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
+		knocked_back.emit(kb)
+
+## 弹反成功
+func parry_success(hit:Hit) -> void:
+	if hit.source_center:
+		face_target(hit.source_center)
+		var num:float = signf(center.global_position.x - hit.source_center.global_position.x)
+		var kb:Vector2 = Vector2(-num * 100.0, -60)
+		apply_knockback(kb, hit.knockback_type)
+	did_parry.emit(hit)
+
+## 被弹反
+func on_got_parried(hit:Hit) -> void:
+	got_blocked_or_parried.emit(hit)
+
+## 承受削韧伤害
+func receive_poise_damage(amount:int) -> void:
+	pass
+#
+#public virtual void ReceivePoiseDamage(int amount)
+#{
+	#if (!(this is Fjor))
 	#{
-		#kb.y = 0f;
+		#float num = amount;
+		#if (ArtifactInventory.IsActive<ArtifactMoreStun>())
+		#{
+			#num *= 1.2f;
+		#}
+		#if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.StunPotencyAndResistance))
+		#{
+			#num *= 1.33f;
+		#}
+		#if (PoiseSuperArmor)
+		#{
+			#num--;
+			#num *= 0.6f;
+		#}
+		#amount = (int)Math.Round(num, MidpointRounding.AwayFromZero);
 	#}
-	#Movement.AddForce(kb);
-	#if (!kb.x.Approximately(0f) || !kb.y.Approximately(0f))
+	#if ((bool)Poise)
 	#{
-		#onKnockedBack.Invoke(kb);
+		#Poise.Reduce(amount);
 	#}
-#}	
+#}
 
 #endregion	
 
@@ -781,18 +845,31 @@ func on_anim_event(event_name: String) -> void:
 		state.on_anim_event(event_name)	
 	
 ## 更新朝向 TODO player有bug ，更新朝向 不能直接以direction为准
-func _update_facing_direction() -> void:
-	if signf(direction) != 0:
-		if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
-			flip()
+#func _update_facing_direction() -> void:
+	#if signf(direction) != 0:
+		#if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
+			#flip()
 
 ## 需要子类自行处理	
 func flip() -> void:
 	pass
 	
-func face(inverse:bool = false) -> void:
-	var flag:bool = not is_zero_approx(direction) \
-					and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
+#func face(inverse:bool = false) -> void:
+	#var flag:bool = not is_zero_approx(direction) \
+					#and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
+	#if inverse:flag = not flag
+	#if flag:flip()
+	
+func face_direction(x_direction:float, inverse:bool = false) -> void:
+	var flag:bool = not is_zero_approx(x_direction) \
+					and ((x_direction > 0 && facing_direction < 0) or (x_direction < 0 && facing_direction > 0))
+	if inverse:flag = not flag
+	if flag:flip()
+
+func face_target(_target:Node2D, inverse:bool = false) -> void:
+	var target_direction:float = _target.global_position.x - global_position.x
+	var flag:bool = not is_zero_approx(target_direction) \
+					and ((target_direction > 0 && facing_direction < 0) or (target_direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
 # =========================================================

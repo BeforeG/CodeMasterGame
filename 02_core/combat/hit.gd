@@ -47,6 +47,7 @@ var _overriden_hit_direction:int
 ##附加效果, 命中成功后执行的额外效果	
 #var _effects:HitEffectBase[]
 var _effects:Array[Node2D] = []
+## 是否为投射物
 var is_projectile:bool:
 	get:
 		return get_parent().get_node("AreaOfEffect").query_collision_mask == 9 #"Projectile"

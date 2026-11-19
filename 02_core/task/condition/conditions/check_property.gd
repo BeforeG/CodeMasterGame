@@ -10,7 +10,7 @@ class_name CheckProperty
 ## 比较值
 @export var check_value:Variant
 ## 浮点比较容差
-@export var float_tolerance: float = 0.05
+@export var threshold: float = 0.05
 
 var target_node:Node = null
 
@@ -42,10 +42,10 @@ func on_check() -> bool:
 func _compare(actual: Variant) -> bool:
 	# 浮点：带容差比较（对应 OperationTools.Compare(..., 0.05f)）
 	if typeof(actual) == TYPE_FLOAT or typeof(check_value) == TYPE_FLOAT:
-		return _compare_float(float(actual), float(check_value), compare_method)
+		return Global.compare_float(float(actual), float(check_value), compare_method, threshold)
 	# 整数：精确比较
 	if typeof(actual) == TYPE_INT or typeof(check_value) == TYPE_INT:
-		return _compare_int(int(actual), int(check_value), compare_method)
+		return Global.compare_int(int(actual), int(check_value), compare_method)
 	# 其他类型：仅支持相等/不等（对应 ObjectUtils.AnyEquals）
 	match compare_method:
 		ConditionTask.CompareMethod.EQUAL_TO:
@@ -55,35 +55,3 @@ func _compare(actual: Variant) -> bool:
 		_:
 			push_warning("CheckProperty: 类型 %s 不支持比较方式 %s" % [typeof(actual), compare_method])
 			return false
-
-func _compare_float(a: float, b: float, op: CompareMethod) -> bool:
-	match op:
-		ConditionTask.CompareMethod.EQUAL_TO:
-			return absf(a - b) <= float_tolerance
-		ConditionTask.CompareMethod.NOT_EQUAL_TO:
-			return absf(a - b) > float_tolerance
-		ConditionTask.CompareMethod.GREATER_THAN:
-			return a > b
-		ConditionTask.CompareMethod.LESS_THAN:
-			return a < b
-		ConditionTask.CompareMethod.GREATER_THAN_OR_EQUAL:
-			return a >= b
-		ConditionTask.CompareMethod.LESS_THAN_OR_EQUAL:
-			return a <= b
-	return false
-
-func _compare_int(a: int, b: int, op: CompareMethod) -> bool:
-	match op:
-		ConditionTask.CompareMethod.EQUAL_TO:
-			return a == b
-		ConditionTask.CompareMethod.NOT_EQUAL_TO:
-			return a != b
-		ConditionTask.CompareMethod.GREATER_THAN:
-			return a > b
-		ConditionTask.CompareMethod.LESS_THAN:
-			return a < b
-		ConditionTask.CompareMethod.GREATER_THAN_OR_EQUAL:
-			return a >= b
-		ConditionTask.CompareMethod.LESS_THAN_OR_EQUAL:
-			return a <= b
-	return false

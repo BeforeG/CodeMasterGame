@@ -94,6 +94,7 @@ const Skill_Data_List:Array[SkillData] = [
 	#preload("uid://8fydkguq76dn"),  #aerial_combo_4.tres
 				
 	preload("uid://bd870pbb5gshd"),  #block.tres
+	preload("uid://cg6kcdtuwupof"),  #block_perfect.tres
 	
 ]
 
@@ -222,7 +223,6 @@ func can_jump() -> bool:
 func wants_to_jump() -> bool:
 	return jump_buffer_timer > 0
 
-					
 #override		
 func flip() -> void:
 	_sprite.scale.x *= -1
@@ -234,7 +234,6 @@ func flip() -> void:
 	skills.scale.x *= -1
 	if shadow: shadow.scale.x *= -1
 	
-
 
 #region	攻击相关函数	
 func catchup(start_distance:float, end_distance:float) -> void:
@@ -386,6 +385,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 	
 ## 完美格挡成功
 func _perfect_block_success(hit:Hit) -> void:
+	print(name,":>>>>>>>>>>>>>>>>>>>>_perfect_block_success")
 	last_perfect_block_time = Time.get_ticks_msec()
 	is_perfect_block_window = false
 	#if (_PBWindowTurnOffAfterBlockCor != null)
@@ -395,13 +395,13 @@ func _perfect_block_success(hit:Hit) -> void:
 	#_PBWindowTurnOffAfterBlockCor = StartCoroutine(PBWindowTurnOffAfterBlock());
 	_just_performed_perfect_block = true
 	if hit.source:
-		#face(hit.source)
-		pass
+		face_target(hit.source)
 	#EventCenter.Invoke(new PlayerPerfectBlockedEvent());
 	did_perfect_block.emit(hit)
-	#base.FSMOwner.SendEvent("PerfectBlock");
 	start_grace_period(0.25)
 	_try_reflect_if_proj(hit)
+	
+	
 	
 ## 尝试反弹投射物
 func _try_reflect_if_proj(hit:Hit) -> void:
@@ -417,6 +417,7 @@ func _try_reflect_if_proj(hit:Hit) -> void:
 #}
 
 func block_success(hit:Hit) -> void:
+	print(name,":block_success")
 	_last_hit_received = hit
 	#if (_resetLastHitReceivedCor != null)
 	#{
@@ -444,7 +445,7 @@ func block_success(hit:Hit) -> void:
 	if not rage.spend(num) and not is_dead:
 		rage.spend(rage.current_value)
 		stun(stun_duration * 2)
-		apply_konckback(Vector2(
+		apply_knockback(Vector2(
 			hit.x_direction * maxf(350.0, absf(hit.knockback.x * 1.3)),
 			maxf(100.0, hit.knockback.y * 1.2)
 		))

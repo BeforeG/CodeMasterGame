@@ -43,7 +43,7 @@ func _enter() -> void:
 	super()
 	if anim_data.face_input_on_execute:
 		if absf(InputProvider.horizontal.analog_value) > 0.1:
-			character.face()
+			character.face_direction(InputProvider.horizontal.analog_value)
 		character.movement.set_controlled_movement(Vector2.ZERO)
 
 	last_frame = -1

@@ -6,7 +6,7 @@ class_name CheckSignal
 
 var _satisfied:bool = false
 var _conn: Callable = Callable()
-var target:Node2D = null
+var obj:Object = null
 
 func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
 	if not super(agent_ref, state_ref): return false
@@ -27,9 +27,9 @@ func on_check() -> bool:
 	return false
 	
 #兼容带参信号
-func _on_raised(_target:Node2D) -> void: 
-	target = _target
-	if target:            
+func _on_raised(_obj:Object) -> void: 
+	obj = _obj
+	if obj:            
 		_satisfied = true
 	else:
 		_satisfied = false	

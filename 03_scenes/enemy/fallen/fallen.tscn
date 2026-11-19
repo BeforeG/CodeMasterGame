@@ -213,9 +213,8 @@ libraries/ = SubResource("AnimationLibrary_iwk34")
 [node name="StateMachine" type="Node" parent="." unique_id=697872083]
 script = ExtResource("8_c4f7i")
 
-[node name="Movement" type="Node" parent="." unique_id=1649072500 node_paths=PackedStringArray("motion_prode")]
+[node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_2nxiy")
-motion_prode = NodePath("../MotionProbe")
 
 [node name="Skills" type="Node2D" parent="." unique_id=1006723576]
 unique_name_in_owner = true
