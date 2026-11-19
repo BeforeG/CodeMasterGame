@@ -180,6 +180,12 @@ color_ramp = SubResource("GradientTexture1D_xgki8")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyr2"]
 size = Vector2(865, 594.5)
 
+[sub_resource type="Gradient" id="Gradient_g1ddh"]
+colors = PackedColorArray(0.29411766, 0.3372549, 0.40784314, 0.09803922, 0.29411766, 0.3372549, 0.40784314, 0.09803922)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_plojj"]
+gradient = SubResource("Gradient_g1ddh")
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
 animations = [{
 "frames": [{
@@ -494,11 +500,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
+modulate = Color(0.27058825, 0.27058825, 0.27058825, 0.77254903)
 z_index = -5
 scroll_scale = Vector2(0.08, 1)
-repeat_size = Vector2(800, 0)
+repeat_size = Vector2(1200, 0)
 autoscroll = Vector2(-8, 0)
-repeat_times = 3
 
 [node name="SprForSky" type="Sprite2D" parent="00天空背景" unique_id=1435967720]
 modulate = Color(0.17254902, 0.25882354, 0.33333334, 1)
@@ -507,15 +513,17 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("16_yk13v")
 centered = false
 
-[node name="skycloud" type="Sprite2D" parent="00天空背景/SprForSky" unique_id=151251952]
-position = Vector2(3.0517578e-05, 127.33331)
-scale = Vector2(0.6666667, 0.6666667)
+[node name="skycloud" type="Sprite2D" parent="00天空背景" unique_id=151251952]
+modulate = Color(0.6901961, 0.6901961, 0.6901961, 1)
+position = Vector2(-0.9999542, -64.00003)
 texture = ExtResource("16_61dk1")
 centered = false
 
 [node name="01森林远景1" type="Parallax2D" parent="." unique_id=1568639930]
+modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
 z_index = -4
 scroll_scale = Vector2(0.3, 1)
+repeat_times = 5
 
 [node name="大山坡树林1" type="Sprite2D" parent="01森林远景1" unique_id=2090761338]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
@@ -790,6 +798,7 @@ texture = ExtResource("17_s7f8i")
 centered = false
 
 [node name="02森林远景2" type="Parallax2D" parent="." unique_id=1729500217]
+modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
 z_index = -3
 scroll_scale = Vector2(0.5, 1)
 scroll_offset = Vector2(-800, 0)
@@ -923,6 +932,20 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("21_rmxpl")
 centered = false
 flip_h = true
+
+[node name="灰色蒙版2" type="TextureRect" parent="." unique_id=835803430]
+z_index = -4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -224.0
+offset_right = 7004.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_plojj")
+stretch_mode = 1
 
 [node name="03森林近景" type="Parallax2D" parent="." unique_id=704406271]
 z_index = -2
