@@ -312,7 +312,7 @@ offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="烟雾团2" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1263257372]
+[node name="烟雾团22" type="GPUParticles2D" parent="WeatherCanvas" unique_id=1263257372]
 modulate = Color(0.6121956, 0.6448713, 0.67754686, 0.18431373)
 material = SubResource("CanvasItemMaterial_hxjgu")
 position = Vector2(263, -23)
