@@ -6,6 +6,7 @@ class_name CheckSignal
 
 var _satisfied:bool = false
 var _conn: Callable = Callable()
+var _signal_has_arg: bool = false
 var obj:Object = null
 
 func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
@@ -13,6 +14,12 @@ func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
 
 	if not is_instance_valid(agent) or not agent.has_signal(signal_name):
 		return false
+		
+	# 探测信号参数个数
+	for s in agent.get_signal_list():
+		if s.name == signal_name:
+			_signal_has_arg = s.args.size() > 0
+			break
 		
 	_conn = Callable(self, "_on_raised")
 	var sig:Signal = agent.get(signal_name)
@@ -27,12 +34,12 @@ func on_check() -> bool:
 	return false
 	
 #兼容带参信号
-func _on_raised(_obj:Object) -> void: 
+func _on_raised(_obj:Object = null) -> void: 
 	obj = _obj
-	if obj:            
-		_satisfied = true
+	if _signal_has_arg:
+		_satisfied = (_obj != null)
 	else:
-		_satisfied = false	
+		_satisfied = true	
 
 #销毁时断开，不依赖基类钩子
 func _notification(what: int) -> void:        

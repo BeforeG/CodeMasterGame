@@ -28,7 +28,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if enemy_node:
 		for enemy in enemy_node.get_children():
-			if enemy is Enemy:
+			if enemy is Enemy and player:
 				enemy.target = player
 				
 				

@@ -17,7 +17,6 @@ func set_target(_target:Node2D) -> void:
 		_last_target_position = target.global_position
 		global_position = _follow_position()
 
-
 func _process(_delta: float) -> void:
 	if _following:
 		global_position = _follow_position()
@@ -36,15 +35,15 @@ func on_dialog_end(duration: float = 0.6) -> void:
 	t.tween_property(self, "global_position", _follow_position(), duration)
 	await t.finished
 	_following = true
-	
 		
 func _follow_position() -> Vector2:	
 	if not is_inside_tree():
 		return Vector2.ZERO
-		
+	#if is_instance_valid(target): 
+		#return Vector2.ZERO
 	var new_target_position:Vector2 = target.global_position
 	if _last_target_position == new_target_position: return global_position
-	# 获取屏幕大小（假设你的项目设置里是 viewport 大小）
+	# 获取屏幕大小(假设你的项目设置里是 viewport 大小)
 	var viewport_size:Vector2 = get_viewport_rect().size
 	# 计算屏幕的半宽和半高 (基于 anchor_mode 为 DRAG_CENTER)
 	var half_screen:Vector2 = viewport_size / 2.0

@@ -46,6 +46,7 @@ var _do_override_hit_direction:bool
 var _overriden_hit_direction:int
 ##附加效果, 命中成功后执行的额外效果	
 #var _effects:HitEffectBase[]
+@warning_ignore("unused_private_class_variable")
 var _effects:Array[Node2D] = []
 ## 是否为投射物
 var is_projectile:bool:
@@ -118,3 +119,18 @@ func apply_all_effects() -> void:
 		#}
 	#}
 #}
+## 计算衰减后的击退倍率
+func calc_knockback_penalized_multi() -> float:
+	if not source:
+		return 1.0
+	if not target:
+		return 1.0
+	var value:float = absf(target.center.global_position.x - source.global_position.x)
+	var t:float = inverse_lerp(25.0, knockback_proximity_max_distance, value)
+	return lerpf(1.0, knockback_proximity_multiplier, t)
+
+## 计算相对于伤害的 X 轴击退值
+func calc_knockback_x_rel_to_dmg() -> float:
+	var num:float = 1.15
+	var num2:float = 6.4
+	return 150.0 / (1 + exp(-num * (damage - num2)))

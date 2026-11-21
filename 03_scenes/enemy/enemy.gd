@@ -48,6 +48,8 @@ func _ready() -> void:
 		state.set_data(state_data)
 
 	super()
+	
+	poise.max_value = 1
 
 func _physics_process(delta: float) -> void:
 	super(delta)

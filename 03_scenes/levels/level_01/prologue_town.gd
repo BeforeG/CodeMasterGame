@@ -85,7 +85,15 @@ func on_body_entered(body:Node2D) -> void:
 		get_tree().paused = true #暂停
 		Transition.switch_to.call_deferred(&"prologue_1")
 	
-func _input(event: InputEvent) -> void:
-	if not npc_in_dialog and event.is_action_pressed(&"ui_cancel"):
-		PauseMenu.open_pause_menu()
+func _process(_delta: float) -> void:
+	# 首先判断条件：如果当前不在对话中
+	if not npc_in_dialog:
+		# 查询是否按下了 ui_cancel
+		if InputProvider.consume_released_if_pressed(
+			&"ui_cancel",                       # 动作名（如果是字符串用 "ui_cancel"）
+			VirtualAxis.VerticalModifier.NONE, 
+			VirtualAxis.Mode.PRESS, 
+			true
+		):
+			PauseMenu.open_pause_menu()
 		

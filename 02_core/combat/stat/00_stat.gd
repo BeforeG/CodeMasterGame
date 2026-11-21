@@ -101,7 +101,7 @@ func restore_up_to(amount: int) -> void:
 
 func _check_restore() -> bool:
 	var parent:Node2D = get_parent()
-	return parent is not Player or self is not Health or not parent.has_node("/ArtifactLifeRegen")
+	return not parent is Player or not self is Health or not parent.has_node("/ArtifactLifeRegen")
 
 
 ## 直接增加指定值
@@ -120,7 +120,7 @@ func restore_from_rune(amount: int) -> void:
 		
 ## 延迟恢复
 func restore_delayed(delay: float) -> void:
-	await get_tree().create_timer(delay).timeout
+	await get_tree().create_timer(delay, false).timeout
 	_restore_one()
 	
 func _restore_one() -> void:

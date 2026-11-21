@@ -23,7 +23,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	# 这里以 F 键为例，如果你有 InputMap 动作，请用 event.is_action_pressed("interact")
 	#if event is InputEventKey and event.is_action_pressed(&"Dialog") and event.pressed and not event.echo:
-	if event.is_action_pressed(&"Dialog"):
+	if InputProvider.consume_released_if_pressed(
+		Axis.INTERACT,
+		VirtualAxis.VerticalModifier.NONE,
+		VirtualAxis.Mode.PRESS,
+		true):
+	#if event.is_action_pressed(&"Dialog"):
 		get_viewport().set_input_as_handled() # 消耗事件，防止穿透给 Player
 		_advance_dialogue()
 

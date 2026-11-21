@@ -35,10 +35,8 @@ func _on_mainmeun_button_pressed() -> void:
 	canvas_layer.process_mode = Node.PROCESS_MODE_DISABLED
 	canvas_layer.hide()
 	#get_viewport().gui_release_focus()
-	Transition.transition_to("res://03_scenes/mian_menu/main_menu.tscn")
+	Transition.switch_to_main_menu()
 	
-
-
 #退出游戏	
 func _on_quit_button_pressed():
 	# 退出前最好先恢复游戏树的时间流逝（防止某些引擎底层的清理问题）
@@ -56,9 +54,19 @@ func _hide_pause_menu() -> void:
 
 func _unhandled_input(event):
 	# 检测是否按下了“上”键（使用内置的 ui_up 动作）
-	if event.is_action_pressed("ui_up"):
+	if InputProvider.consume_released_if_pressed(
+			&"ui_up",                       # 动作名（如果是字符串用 "ui_cancel"）
+			VirtualAxis.VerticalModifier.NONE, 
+			VirtualAxis.Mode.PRESS, 
+			true
+		):
 		get_viewport().set_input_as_handled() # 告诉引擎这个事件已被处理，防止继续传递
 		
 	# 检测是否按下了“下”键（使用内置的 ui_down 动作）
-	elif event.is_action_pressed("ui_down"):
+	elif InputProvider.consume_released_if_pressed(
+			&"ui_down",                       # 动作名（如果是字符串用 "ui_cancel"）
+			VirtualAxis.VerticalModifier.NONE, 
+			VirtualAxis.Mode.PRESS, 
+			true
+		):
 		get_viewport().set_input_as_handled()

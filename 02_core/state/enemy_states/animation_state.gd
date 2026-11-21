@@ -1,4 +1,4 @@
-extends BaseState
+extends EnemyState
 class_name AnimationState
 
 var anim_data:AnimationStateData                         #传入数据
@@ -59,7 +59,6 @@ func _enter() -> void:
 	character.play_animation(anim_data.anim_name)
 	
 func _physics_update(delta: float) -> void:
-	#print(player.velocity)
 	super(delta)
 	if not is_active: return #检查super()后是否切换了状态
 	#if (saveElapsedTime.isDefined)

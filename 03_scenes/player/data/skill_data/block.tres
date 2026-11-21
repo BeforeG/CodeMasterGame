@@ -26,12 +26,12 @@ metadata/_custom_type_script = "uid://c5fhq0mf1w1a"
 
 [sub_resource type="Resource" id="Resource_0lodo"]
 script = ExtResource("4_y7qqg")
-frame_number = Vector2i(0, 3)
+frame_number = Vector2i(0, 6)
 metadata/_custom_type_script = "uid://cvq7vcjx8hoax"
 
 [sub_resource type="Resource" id="Resource_plojj"]
 script = ExtResource("5_y7qqg")
-frame_number = Vector2i(3, 17)
+frame_number = Vector2i(6, 17)
 metadata/_custom_type_script = "uid://yia65v02rsco"
 
 [sub_resource type="Resource" id="Resource_05q1x"]

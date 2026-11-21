@@ -92,8 +92,9 @@ func _add_animation() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_face_player()
-	if not in_dialog and can_dialog and Input.is_action_pressed(&"Dialog")\
-		and player.state_machine.current_state.id == &"GroundState":
+	if not in_dialog and can_dialog \
+		and player.state_machine.current_state.id == &"GroundState" \
+		and InputProvider.consume_released_if_pressed(Axis.INTERACT, VirtualAxis.VerticalModifier.NONE, VirtualAxis.Mode.PRESS, true):
 		dialog_button.visible = false
 		in_dialog = true
 		start_dialogue()
@@ -117,7 +118,7 @@ func _on_body_exited(body: Node2D) -> void:
 		
 func on_dialog_end() -> void:
 	if not in_dialog:return
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	in_dialog = false
 	has_talked = true
 	_show_dialog_button()

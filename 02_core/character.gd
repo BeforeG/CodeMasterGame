@@ -5,7 +5,8 @@ class_name Character
 ## 信号 ##########################################
 ## 目标已经变换信号
 signal target_changed(target:Node2D)
-
+## 被攻击成功信号
+signal hit_received(hit:Hit)
 #public HitEvent onHitReceived;
 ## 攻击命中信号
 signal hit_dealt(hit:Hit)
@@ -15,6 +16,8 @@ signal hit_dealt(hit:Hit)
 ## 被击晕信号
 signal stunned
 #public UltEvent onStun;
+## 击晕解除信号
+signal un_stun
 ## 弹反成功信号
 signal did_parry(hit:Hit)
 #public HitEvent onDidParry;
@@ -34,6 +37,9 @@ signal got_blocked_or_parried(hit:Hit)
 #public UltEvent onAggro;
 ## 被击退信号
 signal knocked_back(kb:Vector2)
+## 受伤信号
+signal damage_received
+#public UltEvent onDamageReceived;
 
 # 角色参数
 @export var max_hp:int = 100
@@ -60,7 +66,6 @@ var health:Health
 ## 韧性属性组件
 var poise:Poise
 
-
 var faction:Enums.Faction = Enums.Faction.Enemy
 
 var center:Marker2D                     # 中心点
@@ -72,6 +77,8 @@ var direction: float = 0                # 水平方向向量
 var _knockback_taken_multi_stunned:Vector2 = Vector2.ONE
 ## 击退倍率
 var _knockback_taken_multi:Vector2 = Vector2.ONE
+## 最小击退向量
+var minimum_knockback:Vector2 = Vector2(1, -1)
 ## 角色是否死亡
 var is_dead:bool = false   
 ## 角色是否飞
@@ -82,6 +89,8 @@ var immune:bool  = false
 var is_stunned:bool = false 
 ## 击晕剩余时间  
 var _stun_duration_left:float = 0
+## 击晕协程计时器
+var _stun_generation:int = 0
 ## 韧性霸体
 var poise_super_armor:bool = false           
 ## 未被击晕时的伤害倍数
@@ -101,7 +110,7 @@ var _parry_only_if_facing_target:bool = true
 var parry_hit:Hit 
 ## 是否处于预格挡  
 var _anticipating_parry:bool = false 
-## 预格挡计数器
+## 预格挡携程计数器
 var _parry_generation:int = 0  
 ## 最近一次被陷阱伤害时间 毫秒
 var _last_time_hit_by_hazard:float = 0       
@@ -138,7 +147,6 @@ var sqr_distance_to_player:float = 0:
 var immune_to_knockback:bool = false
 ## 不允许失去目标
 var does_not_lose_target:bool = false
-
 
 ## 目标中心
 var _target_center:Node2D = null
@@ -233,7 +241,6 @@ func _update_timer(delta) -> void:
 		last_hit_received_timer = 0
 		_last_hit_received = null
 		
-
 #region	格挡相关函数
 ## 开启快速预格挡	
 func anticipate_parry_quick(hit_override:Hit = null) -> void:
@@ -271,26 +278,47 @@ func stun(duration:float) -> void:
 	if not is_dead and health.current_value > 0 and duration > 0:
 		if not is_stunned:
 			last_time_continuous_stun_began = Time.get_ticks_msec()
-
+		# 取消旧协程：代数 +1，旧协程恢复时会发现代数变了直接退出
+		_stun_generation += 1
+		var generation:int = _stun_generation
 		#if (_stunCoroutine != null)
 		#{
 			#StopCoroutine(_stunCoroutine);
 			#_stunCoroutine = null;
 		#}
 		var num:float = duration
-		if self is not Player and ArtifactInventory.is_active("ArtifactMoreStun"):
+		if not self is Player and ArtifactInventory.is_active("ArtifactMoreStun"):
 			num *= 0.66
 		_stun_duration_left = maxf(_stun_duration_left, num)
 		is_stunned = true
 		poise_super_armor = false
-		if self is not Player and poise.max_value > 10:
-			#EventCenter.Invoke(new EnemyStunnedEvent(this));
-			pass
-		#_stunCoroutine = StartCoroutine(StunCor());
+		if not self is Player and poise.max_value > 10:
+			EventBus.enemy_stunned.emit(self)
+			
+		stun_coroutine(generation)
 		if _last_hit_received and absf(_last_hit_received.knockback.x) > 50.0:
 			face_direction(_last_hit_received.x_direction)
 		stunned.emit()
-
+		
+func stun_coroutine(generation:int) -> void:
+	await get_tree().create_timer(_stun_duration_left, false).timeout
+	if generation != _stun_generation:
+		return   # 已被新的 stun 取消
+	if not is_on_floor() and not is_flying and not self is Player:
+		_stun_duration_left = 1.0
+		while not (is_on_floor() and movement.total_force.y < -10.0):
+			await get_tree().process_frame
+			if generation != _stun_generation:
+				return   # 已被新的 stun 取消
+			if not is_instance_valid(self) or not is_instance_valid(movement):
+				return
+		_stun_duration_left = 0.0
+	if generation != _stun_generation:
+		return   # 已被新的 stun 取消	
+	is_stunned = false
+	movement.stop_forces_y()
+	un_stun.emit()	
+	
 ## 开启受保护状态
 func start_grace_period(override_duration:float = 0) -> void:
 	var num:float = override_duration if override_duration > 0 else grace_period
@@ -321,7 +349,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 		   hit.hit_source_type == Enums.HitSourceType.BypassBlock:
 			return Enums.HitResult.Ignored
 			
-	if (not hit.is_projectile or self is not Player) \
+	if (not hit.is_projectile or not self is Player) \
 		and hit.hit_source_type == Enums.HitSourceType.Default \
 		and hit.source \
 		and _anticipating_parry \
@@ -356,14 +384,14 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 ## 受到伤害主函数
 func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 	var num:int = hit.damage + dmg_added
-	if self is not Player and hit.faction == Enums.Faction.Hazards and hit.damage < 4:
+	if not self is Player and hit.faction == Enums.Faction.Hazards and hit.damage < 4:
 		num *= 10
 	var _faction:Enums.Faction
-	if self is not Player and hit.dealer is not Player:
+	if not self is Player and not hit.dealer is Player:
 		_faction = hit.faction
 		if 	_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral:
 			num *= 6
-	if self is not Player:
+	if not self is Player:
 		var num2:float = 1.0
 		if hit.is_spell:
 			if ArtifactInventory.is_active("ArtifactStunOnce"): #&& !PlayerProfile.Current.skillSlots.Contains("Heal"))
@@ -376,30 +404,19 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 			num2 += 0.501
 		if num2 > 1.0:
 			num = roundi(num * num2)
-	
-	#if (this is Fjor && ArtifactInventory.IsActive<ArtifactFuryGainTradeoff>() && num != 0)
-	#{
-		#num++;
-	#}
+	if self is Player and num != 0 and ArtifactInventory.is_active("ArtifactFuryGainTradeoff"):
+		num += 1
 	if not is_stunned:
 		num = roundi(num * damage_taken_multi_unstunned)
-	if self is not Player:
+	if not self is Player:
 		if hit.is_spell:
-			#if (ArtifactInventory.IsActive<ArtifactManaOnSkill>())
-			#{
-				#num = Mathf.RoundToInt((float)num * 0.801f);
-			#}
-			pass
+			if ArtifactInventory.is_active("ArtifactManaOnSkill"):
+				num = roundi(num * 0.801)
 		else:
-			#if (ArtifactInventory.IsActive<ArtifactManaRegen>() && LevelManager.ActiveSceneID != "prologuedream" && num > 3)
-			#{
-				#num = ((num > 8) ? Mathf.RoundToInt((float)num * 0.8f) : (num - 1));
-			#}
-			#if ((Stunned || AtDeathsDoor) && ArtifactInventory.IsActive<ArtifactDamageVsLowLife>() && num > 2)
-			#{
-				#num = ((num > 5) ? Mathf.RoundToInt((float)num * 1.201f) : (num + 1));
-			#}
-			pass
+			if ArtifactInventory.is_active("ArtifactManaRegen") and LevelManager.active_scene_id != "prologuedream" and num > 3:
+				num = roundi(num * 0.8) if num > 8 else num - 1
+			if (is_stunned or at_deaths_door) and ArtifactInventory.is_active("ArtifactDamageVsLowLife") and num > 2:
+				num = roundi(num * 1.201) if num > 5 else num + 1
 	var num3:int = num
 	if self is Player:
 		num3 = maxi(0, num - ward.current_value)
@@ -439,30 +456,27 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 			deaths_door_indicator.active(true)
 	elif _at_deaths_door and not at_deaths_door and deaths_door_indicator:
 		deaths_door_indicator.set_active(false)
-	
-	#if (hit != LevelManager.PoisonHit)
-	#{
-		#ReceivePoiseDamage((hit.type == HitSourceType.Hazard) ? ((int)(100f * hit.poiseDamageMultiplier)) : ((int)((float)num3 * hit.poiseDamageMultiplier)));
-		#if (Stunned && (Mathf.Abs(hit.knockback.x) > 40f || hit.knockback.y > 40f || hit.knockback.y < 40f))
-		#{
-			#_flippable.Face(-hit.XDirection);
-		#}
-		#ReceiveKnockbackFrom(hit, (hit.type == HitSourceType.Hazard) ? 1 : num3);
-	#}
-	if (faction == Enums.Faction.Enemy or faction == Enums.Faction.Neutral) \
-	and not target and not is_boss and hit.source:
-		if hit.source is Player:
-			target = hit.source
-		#else if ((bool)gameObject.GetComponent<Combatant>())
-		#{
-			#Target = gameObject;
-		#}
+	if hit != LevelManager.poison_hit:
+		receive_poise_damage(int(100 * hit.poise_damage_multiplier) \
+							if hit.hit_source_type == Enums.HitSourceType.Hazard else int(num3 * hit.poise_damage_multiplier))
+		if is_stunned and (absf(hit.knockback.x) > 40.0):
+			face_direction(-hit.x_direction)
+			receive_knockback_from(hit, 1 if hit.hit_source_type == Enums.HitSourceType.Hazard else num3)
 			
-	#onHitReceived.Invoke(hit);
+	_faction = faction	
+	if (_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral) \
+		and not target and not is_boss and hit.source:
+			
+		if hit.source is Player: #TODO && ScreenUtility.ScreenRectWorldSpace.Contains(gameObject.transform.position))
+			target = hit.source
+		elif hit.source is Character:
+			target = hit.source
+
+	hit_received.emit(hit)		
 	var num6:float = grace_period * 0.5 if hit.hit_source_type == Enums.HitSourceType.BypassBlock else grace_period
 	num6 *= hit.grace_period_multi
 	if num3 > 0:
-		#onDamageReceived.Invoke();
+		damage_received.emit()
 		#onDamageReceivedAmount?.Invoke(num3);
 		if not hit.doesnt_cause_grace_period:
 			start_grace_period(num6)
@@ -542,76 +556,85 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
-func receive_knockback_from(hit:Hit, _dmg_after_absorption:float) -> void:
+func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
 	if not hit or not hit.source_center:
 		return
-	#
-	#
-	#
-#protected void ReceiveKnockbackFrom(Hit hit, float dmgAfterAbsorption)
-#{
-	#if (!hit || !hit.SourceCenter)
-	#{
-		#return;
-	#}
-	#Vector2 vector = Vector2.zero;
-	#float f = Center.position.x - hit.SourceCenter.position.x;
-	#if (flying)
-	#{
-		#if (hit.knockback.x < 40f)
-		#{
-			#vector.x = 0f;
-		#}
-		#else
-		#{
-			#vector = vector.WithX(hit.CalcKnockbackXRelToDmg() * (float)hit.XDirection);
-		#}
-		#if (vector.y > 200f)
-		#{
-			#vector.y *= 0.33f;
-		#}
-		#else if (vector.y > 0f)
-		#{
-			#vector.y *= 0.66f;
-		#}
-		#if (vector.y > 0f && vector.y < 50f)
-		#{
-			#vector.y *= 0.33f;
-		#}
-		#vector.y = hit.knockback.y;
-		#ApplyKnockback(vector, hit.knockbackType);
-		#return;
-	#}
-	#float x = ((hit.knockback.x > 0f) ? Mathf.Max(minimumKnockback.x, hit.knockback.x) : hit.knockback.x);
-	#float y = hit.knockback.y;
-	#float num = ((y < 20f && y >= 0f) ? Mathf.Max(minimumKnockback.y, hit.knockback.y) : hit.knockback.y);
-	#if (hit.knockbackType == KnockbackType.Uppercut && !IsGrounded && !flying)
-	#{
-		#num = Mathf.Lerp(num, num * 0.33f, Movement.TimeMidAir / 3.2f);
-		#RaycastHit2D raycastHit2D = Physics2DUtility.RaycastForDefault(base.transform.position, Vector2.down, 300f);
-		#if ((bool)raycastHit2D)
-		#{
-			#vector.y = Mathf.Lerp(vector.y, 0.33f, raycastHit2D.distance / 300f);
-		#}
-	#}
-	#vector = new Vector2(x, num);
-	#if (Health.CurrentValue <= 0 && this is Fjor)
-	#{
-		#vector.x = Mathf.Max(350f, Mathf.Abs(vector.x * 1.5f));
-		#vector.y = Mathf.Max(125f, vector.y * 1.2f);
-	#}
-	#if (dmgAfterAbsorption == 0f && hit.stunType == StunType.Default)
-	#{
-		#vector.x *= 0.5f;
-		#vector.y *= 0.25f;
-	#}
-	#vector.x *= Mathf.Sign(f);
-	#vector.x *= hit.CalcKbPenalizedMulti();
-	#ApplyKnockback(vector, hit.knockbackType);
-#}
+	var vector:Vector2 = Vector2.ZERO
+	var f:float = center.global_position.x - hit.source_center.global_position.x
+	if is_flying:
+		if hit.knockback.x < 40.0:
+			vector.x = 0
+		else:
+			vector.x = hit.calc_knockback_x_rel_to_dmg() * hit.x_direction
+		vector.y = hit.knockback.y
+		if vector.y < -200.0:
+			vector.y *= 0.33
+		elif vector.y < 0:
+			vector.y *= 0.66
+			
+		if vector.y < 0 and vector.y > -50.0:
+			vector.y *= 0.33
+		apply_knockback(vector, hit.knockback_type)
+		return	
+	var x:float = maxf(minimum_knockback.x, hit.knockback.x) if hit.knockback.x > 0 else hit.knockback.x
+	var y:float = hit.knockback.y
+	var num:float = maxf(minimum_knockback.y, hit.knockback.y) if (y <= 0 and y > -20)  else hit.knockback.y
+	if hit.knockback_type == Enums.KnockbackType.Uppercut and not is_on_floor() and not is_flying:
+		num = lerpf(num, num * 0.33, movement.time_mid_air / 3.2)
+		
+		var space_state = get_world_2d().direct_space_state
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position,                    	# 起点
+			global_position + Vector2.DOWN * 300,   # 终点
+			collision_mask
+		)
+		var result:Dictionary = space_state.intersect_ray(query)
+		if result:
+			vector.y = lerpf(vector.y, 0.33, global_position.distance_to(result.position) / 300)
+	vector = Vector2(x, num)	
+	if health.current_value <= 0 and self is Player:
+		vector.x = maxf(350, absf(vector.x * 1.5))
+		vector.y = minf(-125, vector.y * 1.2)
+	if dmg_after_absorption == 0 and hit.stun_type == Enums.StunType.Default:
+		vector.x *= 0.5
+		vector.y *= 0.25
+	vector.x *= signf(f)
+	vector.x *= hit.calc_knockback_penalized_multi()
+	apply_knockback(vector, hit.knockback_type)
+
 
 func poison() -> void:
 	pass
+#public void Poison()
+#{
+	#if (!_poisoned)
+	#{
+		#onPoisoned.Invoke();
+		#_poisoned = true;
+		#_poisonCor = StartCoroutine(ProcessPoison());
+		#if (this is Fjor)
+		#{
+			#EventCenter.Invoke<PlayerPoisonedEvent>();
+		#}
+	#}
+	#IEnumerator ProcessPoison()
+	#{
+		#yield return new WaitForSeconds(3.5f);
+		#_poisoned = false;
+		#if (this is Fjor)
+		#{
+			#EventCenter.Invoke<PlayerUnpoisonedEvent>();
+		#}
+		#if ((int)Health > 1 && !inGracePeriod && !Immune && !IsDead)
+		#{
+			#LevelManager.PoisonHit.SourceCenter = Center;
+			#LevelManager.PoisonHit.Target = this;
+			#TakeDamage(LevelManager.PoisonHit);
+			#onPoisonDamageTaken.Invoke();
+		#}
+	#}
+#}
+
 #endregion	
 
 #region	攻击相关函数
@@ -628,7 +651,7 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 		# 被弹反
 		Enums.HitResult.Parried: 
 			on_got_parried(hit)
-			if self is not Player:
+			if not self is Player:
 				var amount:int = 3 + roundi(poise.max_value * _poise_reduced_percent_on_got_blocked * 0.66)
 				receive_poise_damage(amount)
 				var num:float = signf(center.global_position.x - hit.target.center.global_position.x)
@@ -663,6 +686,7 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 	return hit_result
 	
 func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
+	print("[%s]apply_knockback:%s type:%s" % [self.name, kb, type])
 	if immune_to_knockback: return
 	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
 	
@@ -730,6 +754,7 @@ func on_got_parried(hit:Hit) -> void:
 	got_blocked_or_parried.emit(hit)
 
 ## 承受削韧伤害
+@warning_ignore("unused_parameter")
 func receive_poise_damage(amount:int) -> void:
 	pass
 #
@@ -759,6 +784,8 @@ func receive_poise_damage(amount:int) -> void:
 	#}
 #}
 
+
+
 #endregion	
 
 #检测是否朝向node2D
@@ -780,7 +807,7 @@ func is_facing_point(point:Vector2) -> bool:
 # 扫描周边并赋值target
 func _aggro_around() -> void:
 	var wait_time := randf_range(0.2, 0.5)   # 随机 0.2~0.5 秒
-	await get_tree().create_timer(wait_time).timeout
+	await get_tree().create_timer(wait_time, false).timeout
 	
 	var space := get_world_2d().direct_space_state
 	var shape := CircleShape2D.new()

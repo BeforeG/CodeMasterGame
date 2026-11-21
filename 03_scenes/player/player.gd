@@ -59,9 +59,11 @@ var is_perfect_block_window:bool = false
 ## 普通格挡窗口是否打开
 var is_block_window:bool = false
 ## 刚刚完美格挡
-var _just_performed_perfect_block:bool = false
+var is_just_performed_perfect_block:bool = false
 ## 最近一次完美格挡时间
 var last_perfect_block_time:float = 0
+## 
+var _perfect_block_window_generation:int = 0
 
 ## 闪避几率
 var dodge_chance:int:
@@ -367,7 +369,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 			if _last_hit_received != hit:
 				return Enums.HitResult.PerfectBlocked
 			return Enums.HitResult.Ignored
-	if _just_performed_perfect_block:
+	if is_just_performed_perfect_block:
 		_try_reflect_if_proj(hit)
 		return Enums.HitResult.PerfectBlocked
 	if dodge_chance > 0 and not in_grace_period and randi_range(0, 100) < dodge_chance:
@@ -382,26 +384,28 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 	and hitResult == Enums.HitResult.Success and randf() <= hit.poison_chance:
 		poison()
 	return hitResult
-	
+		
 ## 完美格挡成功
 func _perfect_block_success(hit:Hit) -> void:
 	print(name,":>>>>>>>>>>>>>>>>>>>>_perfect_block_success")
 	last_perfect_block_time = Time.get_ticks_msec()
 	is_perfect_block_window = false
-	#if (_PBWindowTurnOffAfterBlockCor != null)
-	#{
-		#StopCoroutine(_PBWindowTurnOffAfterBlockCor);
-	#}
-	#_PBWindowTurnOffAfterBlockCor = StartCoroutine(PBWindowTurnOffAfterBlock());
-	_just_performed_perfect_block = true
+	_perfect_block_window_generation += 1
+	var generation:int = _perfect_block_window_generation
+	is_just_performed_perfect_block = true
+	perfect_block_window_turn_off_after_block(generation)
 	if hit.source:
 		face_target(hit.source)
-	#EventCenter.Invoke(new PlayerPerfectBlockedEvent());
+	EventBus.player_perfect_blocked.emit()
 	did_perfect_block.emit(hit)
 	start_grace_period(0.25)
 	_try_reflect_if_proj(hit)
-	
-	
+
+func perfect_block_window_turn_off_after_block(generation:int) -> void:
+	await get_tree().create_timer(0.25, false).timeout	
+	if generation != _perfect_block_window_generation:
+		return   
+	is_just_performed_perfect_block = false
 	
 ## 尝试反弹投射物
 func _try_reflect_if_proj(hit:Hit) -> void:
