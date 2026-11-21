@@ -720,20 +720,18 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 				movement.multiply_total_force(0.6)
 	if is_flying and type != Enums.KnockbackType.BringDown:
 		kb.y *= 0.5
-		pass
-	#if (flying && type != KnockbackType.BringDown)
-	#{
-		#kb.y /= 2f;
-		#RaycastHit2D raycastHit2D = Physics2DUtility.RaycastForDefaultAndFG(base.transform.position, Vector2.down, 100f);
-		#if (!raycastHit2D)
-		#{
-			#kb.y = 0f;
-		#}
-		#else
-		#{
-			#kb.y = Mathf.Lerp(kb.y, 0f, raycastHit2D.distance / 100f);
-		#}
-	#}
+		var space_state = get_world_2d().direct_space_state
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position,                    	# 起点
+			global_position + Vector2.DOWN * 100,   # 终点
+			collision_mask
+		)
+		var result:Dictionary = space_state.intersect_ray(query)
+		if not result:
+			kb.y = 0
+		else:
+			kb.y = lerpf(kb.y, 0 , global_position.distance_to(result.position) * 0.01)
+			
 	if is_on_floor() and kb.y > 30.0:
 		kb.y = 0
 	movement.add_force(kb)
