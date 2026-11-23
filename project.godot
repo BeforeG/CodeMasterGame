@@ -42,7 +42,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/minimize_html_build/plugin.cfg")
+enabled=PackedStringArray()
 
 [file_customization]
 

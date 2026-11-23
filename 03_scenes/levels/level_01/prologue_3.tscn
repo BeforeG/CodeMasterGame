@@ -162,9 +162,9 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51sj8"]
 shader = SubResource("Shader_nhgwm")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
-shader_parameter/rain_amount = 30.0
+shader_parameter/rain_amount = 50.0
 shader_parameter/slant = -0.15
-shader_parameter/speed = 1.0
+shader_parameter/speed = 1.2
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hxjgu"]
 blend_mode = 1
@@ -338,7 +338,7 @@ process_material = SubResource("ParticleProcessMaterial_p2ka3")
 z_index = 99
 position = Vector2(10, 126)
 offset = Vector2(0, -18)
-limit_left = 6180
+limit_left = 0
 limit_top = -90
 limit_right = 8500
 limit_bottom = 600
@@ -588,7 +588,7 @@ z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_47k1v")]
 z_index = 2
-position = Vector2(6150, -83)
+position = Vector2(150, -83)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=1490305189]
 
