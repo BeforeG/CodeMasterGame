@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm5pkgxwn8ahd"
-path="res://.godot/imported/Selected_CAV_Props_RunesBG.png-1ac2acbe8d5cfc72d6868d62c7135163.ctex"
+uid="uid://c3m48141tvuo1"
+path="res://.godot/imported/烟花粒子缩小.png-4bd03bf07841138dbefe3a303b3012f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/02_EnvCaves/StaticBackground/Selected_CAV_Props_RunesBG.png"
-dest_files=["res://.godot/imported/Selected_CAV_Props_RunesBG.png-1ac2acbe8d5cfc72d6868d62c7135163.ctex"]
+source_file="res://00_assets/Texture2D/烟花粒子缩小.png"
+dest_files=["res://.godot/imported/烟花粒子缩小.png-4bd03bf07841138dbefe3a303b3012f2.ctex"]
 
 [params]
 

@@ -52,7 +52,7 @@
 [ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="31_eg14s"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="31_oetrj"]
 [ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="32_335vw"]
-[ext_resource type="Texture2D" uid="uid://bm5pkgxwn8ahd" path="res://00_assets/02_EnvCaves/StaticBackground/Selected_CAV_Props_RunesBG.png" id="32_lpdxv"]
+[ext_resource type="Texture2D" uid="uid://bm5pkgxwn8ahd" path="res://00_assets/02_EnvCaves/StaticBackground/发光背景.png" id="32_lpdxv"]
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="33_7p8g5"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="34_8d35a"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="34_m7pw7"]
