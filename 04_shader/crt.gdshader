@@ -1,3 +1,4 @@
+//yang
 shader_type canvas_item;
 
 // 屏幕纹理
