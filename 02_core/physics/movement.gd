@@ -6,7 +6,8 @@ extends Node
 @export var speed: float = 134.0
 @export_range(0.0, 1.0) var friction: float = 0.2
 @export var gravity: float = 10.5
-
+@export var prevent_falling_from_root_motion:bool = true
+@export var affected_by_gravity: bool = true
 # ================= 内部状态 =================
 var external_force: Force = Force.new(Vector2(1000.0, 1000.0))
 var gravity_force: Force = Force.new(Vector2(350.0, 350.0))
@@ -18,7 +19,7 @@ var _char_push_force: Vector2 = Vector2.ZERO
 
 var fall_begin_position_y: float = 0.0
 var disable_gravity_ticks: int = 0      #屏蔽重力ticks
-var affected_by_gravity: bool = true
+
 var time_mid_air: float = 0.0           #空中时间 应用重力阻尼系数的时候使用
 var gravity_damping: bool = false       #重力阻尼开关
 
@@ -29,7 +30,7 @@ var y_drag_enabled: bool = false
 var _DRAG: float = 1.0
 ## 动画根运动系数
 var root_motion_multiplier:float = 1.0
-var prevent_falling_from_root_motion:bool = true
+
 
 ## catchup距离
 var catchup_remaining:Vector2 = Vector2.ZERO

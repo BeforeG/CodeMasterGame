@@ -76,8 +76,6 @@ var rage:Rage
 
 var fury:Fury
 
-@onready var collision:CollisionShape2D = %CollisionShape2D
-
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 @onready var shadow_raycast: RayCast2D = %ShadowRaycast
@@ -366,17 +364,17 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 		var type:Enums.HitSourceType = hit.hit_source_type
 		if type == Enums.HitSourceType.Default or type == Enums.HitSourceType.BypassBlock:
 			_perfect_block_success(hit) 
-			if _last_hit_received != hit:
+			if last_hit_received != hit:
 				return Enums.HitResult.PerfectBlocked
 			return Enums.HitResult.Ignored
 	if is_just_performed_perfect_block:
 		_try_reflect_if_proj(hit)
 		return Enums.HitResult.PerfectBlocked
-	if dodge_chance > 0 and not in_grace_period and randi_range(0, 100) < dodge_chance:
+	if dodge_chance > 0 and not is_in_grace_period and randi_range(0, 100) < dodge_chance:
 		start_grace_period(0.5)
 		dodged.emit()
 		return Enums.HitResult.Ignored
-	if not in_grace_period and is_block_window and hit.hit_source_type == Enums.HitSourceType.Default:
+	if not is_in_grace_period and is_block_window and hit.hit_source_type == Enums.HitSourceType.Default:
 		block_success(hit)
 		return Enums.HitResult.Blocked
 	var hitResult:Enums.HitResult = super(hit)
@@ -422,7 +420,7 @@ func _try_reflect_if_proj(hit:Hit) -> void:
 
 func block_success(hit:Hit) -> void:
 	print(name,":block_success")
-	_last_hit_received = hit
+	last_hit_received = hit
 	#if (_resetLastHitReceivedCor != null)
 	#{
 		#StopCoroutine(_resetLastHitReceivedCor);

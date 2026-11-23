@@ -20,8 +20,11 @@
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="8_c4f7i"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="11_l5l5n"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="14_2nxiy"]
+[ext_resource type="Shader" uid="uid://ce3vmuryw6q1b" path="res://04_shader/sprite_flash.gdshader" id="14_fjxbq"]
 [ext_resource type="Texture2D" uid="uid://c8l6nmk117r11" path="res://00_assets/enemy/fallen/SPR_FallenIdle.png" id="14_vl2v3"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
+[ext_resource type="PackedScene" uid="uid://kn2tqd8ocudv" path="res://03_scenes/VFX/vfx_sprite_flash.tscn" id="24_l5l5n"]
+[ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="25_2k4mo"]
 
 [sub_resource type="Resource" id="Resource_wxt84"]
 script = ExtResource("6_rs2a6")
@@ -149,9 +152,12 @@ area_of_effect_data = SubResource("Resource_rehiv")
 hit_data = SubResource("Resource_pbpu5")
 metadata/_custom_type_script = "uid://dwoxhwsaaiga3"
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bu10"]
-radius = 8.0
-height = 40.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vl2v3"]
+shader = ExtResource("14_fjxbq")
+shader_parameter/overlaid_color = Color(1, 1, 1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plojj"]
+size = Vector2(14, 42)
 
 [sub_resource type="Animation" id="Animation_pudqa"]
 length = 0.001
@@ -190,14 +196,18 @@ script = ExtResource("1_o3drm")
 speed = 50
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
 skill_data_list = Array[ExtResource("5_6yk2q")]([SubResource("Resource_1lid7")])
-max_hp = 20
+max_hp = 28
+max_poise = 11
+damp_time = 0.39
+distance = 500.0
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Center" type="Marker2D" parent="." unique_id=1493456788]
 unique_name_in_owner = true
-position = Vector2(0, -31)
+position = Vector2(-2, -24)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
+material = SubResource("ShaderMaterial_vl2v3")
 texture = ExtResource("14_vl2v3")
 centered = false
 offset = Vector2(-28, -47)
@@ -211,8 +221,9 @@ target_position = Vector2(300, 0)
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
-position = Vector2(0, -20)
-shape = SubResource("CapsuleShape2D_4bu10")
+unique_name_in_owner = true
+position = Vector2(-1, -21)
+shape = SubResource("RectangleShape2D_plojj")
 debug_color = Color(0, 0.6, 0.69803923, 0.14901961)
 
 [node name="WallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1283706038]
@@ -235,6 +246,7 @@ script = ExtResource("8_c4f7i")
 
 [node name="Movement" type="Node" parent="." unique_id=1649072500]
 script = ExtResource("14_2nxiy")
+prevent_falling_from_root_motion = false
 
 [node name="Skills" type="Node2D" parent="." unique_id=1006723576]
 unique_name_in_owner = true
@@ -261,3 +273,18 @@ shape = SubResource("RectangleShape2D_g4y6t")
 debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.09411765)
 
 [node name="MotionProbe" type="Node2D" parent="." unique_id=35501286]
+
+[node name="VFX" type="Node2D" parent="." unique_id=878724651]
+
+[node name="VFX_SpriteFlash" parent="VFX" unique_id=1181737742 node_paths=PackedStringArray("sprite", "instance_parent") instance=ExtResource("24_l5l5n")]
+color = Color(1, 1, 1, 0.78431374)
+sprite = NodePath("../../Sprite2D")
+instance_parent = NodePath("..")
+
+[node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 instance=ExtResource("25_2k4mo")]
+position = Vector2(0, -23)
+flip_to_hit_direction = true
+multiply_particles_by_hit_damage = true
+
+[connection signal="hit_received" from="." to="VFX/VFX_SpriteFlash" method="play_from_hit"]
+[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play_from_hit"]

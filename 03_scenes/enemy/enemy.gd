@@ -9,13 +9,10 @@ class_name Enemy
 
 @onready var skills:Node2D = %Skills
 @onready var triggers: Node2D = %Triggers
+@onready var vfx: Node2D = $VFX
 
 var wall_detected: = false         #墙体检测
 var ground_detected: = false       #地面边缘检测
-
-@export var battle_move_speed:float = 100      #追击时移动速度
-@export var attack_distance:float = 50         #距离目标多远开始攻击
-@export var battle_time_duration:float = 5     #攻击状态保持的持续时间，每次攻击后会刷新重新计时
 
 @export_group("基础数据")
 @export var speed:int
@@ -74,10 +71,12 @@ func _collision_detection() -> void:
 func flip() -> void:
 	_sprite.scale.x *= -1
 	#_sprite.offset.x *= -1
+	center.position.x *= -1
 	facing_direction *= -1
-	#collision.position.x *= -1
+	collision.position.x *= -1
 	skills.scale.x *= -1
 	triggers.scale.x *= -1
+	#vfx.scale.x *= -1
 	#if shadow: shadow.scale.x *= -1
 	
 ## 播放动画	

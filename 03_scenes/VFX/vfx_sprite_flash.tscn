@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://kn2tqd8ocudv"]
+
+[ext_resource type="Script" uid="uid://clvwy31sfm52i" path="res://02_core/effect/sprite_flash_effect.gd" id="1_c188n"]
+
+[sub_resource type="Curve" id="Curve_l5l5n"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 1, Vector2(1, 1), 0.0, 0.0, 1, 0]
+point_count = 2
+
+[node name="VFX_SpriteFlash" type="Node2D" unique_id=1181737742 node_paths=PackedStringArray("sprite", "instance_parent")]
+script = ExtResource("1_c188n")
+color = Color(1, 1, 1, 1)
+duration = 0.08
+curve = SubResource("Curve_l5l5n")
+sprite = NodePath("")
+inherit_scale = false
+inherit_rotation = false
+instance_parent = NodePath("")

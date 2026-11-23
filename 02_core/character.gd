@@ -42,12 +42,18 @@ signal damage_received
 #public UltEvent onDamageReceived;
 
 # 角色参数
-@export var max_hp:int = 100
+@export_group("角色参数")
+@export var max_hp:int
+@export var max_poise:int
+@export var damp_time:float
+## 清理距离
+@export var distance:float
 
 # 节点初始化
 # 精灵图
 @warning_ignore("unused_private_class_variable")
 @onready var _sprite:Node2D = $Sprite2D
+@onready var collision: CollisionShape2D = %CollisionShape2D
 
 # 动画
 @onready var _animation_tree:AnimationTree
@@ -65,7 +71,7 @@ var ward:Ward
 var health:Health
 ## 韧性属性组件
 var poise:Poise
-
+## 阵营
 var faction:Enums.Faction = Enums.Faction.Enemy
 
 var center:Marker2D                     # 中心点
@@ -84,32 +90,34 @@ var is_dead:bool = false
 ## 角色是否飞
 var is_flying:bool = false            
 ## 角色免疫
-var immune:bool  = false
+var is_immune:bool  = false
 ## 角色被击晕                
 var is_stunned:bool = false 
+## 处于灵体状态
+var is_phasing:bool = false  
+## 是否处于被命中的保护时间
+var is_in_grace_period:bool = false  
+## 韧性霸体
+var is_poise_super_armor:bool = false      
 ## 击晕剩余时间  
 var _stun_duration_left:float = 0
-## 击晕协程计时器
+## 击晕协程计数器
 var _stun_generation:int = 0
-## 韧性霸体
-var poise_super_armor:bool = false           
+	  
 ## 未被击晕时的伤害倍数
 var damage_taken_multi_unstunned:float = 1.0 
-## 是否处于被命中的保护时间
-var in_grace_period:bool = false        
+	  
 ## 保护时间
 var grace_period:float = 0.1            
 ## 保护时间Timer
 var grace_duration_timer:float = 0      
-## 处于灵体状态
-var is_phasing:bool = false   
 
 ## 仅朝向目标时才可弹反 
 var _parry_only_if_facing_target:bool = true  
 ## 格挡伤害
 var parry_hit:Hit 
 ## 是否处于预格挡  
-var _anticipating_parry:bool = false 
+var is_anticipating_parry:bool = false 
 ## 预格挡携程计数器
 var _parry_generation:int = 0  
 ## 最近一次被陷阱伤害时间 毫秒
@@ -119,7 +127,7 @@ var _last_time_got_perfect_blocked:float = 0
 ## 被格挡时削减的韧性百分比
 var _poise_reduced_percent_on_got_blocked:float = 0.2
 ## 最近一次受击
-var _last_hit_received:Hit = null 
+var last_hit_received:Hit = null 
 ## 最近一次受击清理计时器          
 var last_hit_received_timer:float = 0  
 ## 眩晕时长
@@ -205,7 +213,7 @@ func _init_components():
 	if not health:
 		health = Health.new()
 		health.name = &"Health"
-		health.max_value = 100
+		health.max_value = max_hp
 		health.start()
 		add_child(health)
 		
@@ -239,18 +247,19 @@ func _update_timer(delta) -> void:
 		last_hit_received_timer = max(0, last_hit_received_timer - delta)
 	else:
 		last_hit_received_timer = 0
-		_last_hit_received = null
+		last_hit_received = null
 		
 #region	格挡相关函数
-## 开启快速预格挡	
+## 开启快速反击
 func anticipate_parry_quick(hit_override:Hit = null) -> void:
 	if hit_override:
 		parry_hit = hit_override	
-	_anticipating_parry = true
+	is_anticipating_parry = true
 	_parry_generation += 1
 	var gen:int = _parry_generation
 	_reset_parry_anticipation(gen)
-	
+
+## 重置反击	
 func _reset_parry_anticipation(gen:int) -> void:
 	# 等2帧
 	await get_tree().process_frame
@@ -260,16 +269,16 @@ func _reset_parry_anticipation(gen:int) -> void:
 	if gen != _parry_generation:
 		return   #被新的预判覆盖了
 
-	_anticipating_parry = false 
+	is_anticipating_parry = false 
 
-## 开启预格挡
+## 开启反击
 func anticipate_parry_continuous_begin() -> void:
-	_anticipating_parry = true
+	is_anticipating_parry = true
 	_parry_generation += 1
 
-## 关闭预格挡
+## 关闭反击
 func anticipate_parry_continuous_end() -> void:
-	_anticipating_parry = false
+	is_anticipating_parry = false
 #endregion
 	
 #region	受击相关函数
@@ -291,15 +300,16 @@ func stun(duration:float) -> void:
 			num *= 0.66
 		_stun_duration_left = maxf(_stun_duration_left, num)
 		is_stunned = true
-		poise_super_armor = false
+		is_poise_super_armor = false
 		if not self is Player and poise.max_value > 10:
 			EventBus.enemy_stunned.emit(self)
 			
 		stun_coroutine(generation)
-		if _last_hit_received and absf(_last_hit_received.knockback.x) > 50.0:
-			face_direction(_last_hit_received.x_direction)
+		if last_hit_received and absf(last_hit_received.knockback.x) > 50.0:
+			face_direction(last_hit_received.x_direction)
 		stunned.emit()
 		
+## 击晕协程函数，用来清理击晕状态、计时器、发信号		
 func stun_coroutine(generation:int) -> void:
 	await get_tree().create_timer(_stun_duration_left, false).timeout
 	if generation != _stun_generation:
@@ -324,19 +334,19 @@ func start_grace_period(override_duration:float = 0) -> void:
 	var num:float = override_duration if override_duration > 0 else grace_period
 	if num > grace_duration_timer:
 		grace_duration_timer = num
-		in_grace_period = true
+		is_in_grace_period = true
 		
 ## 关闭受保护状态
 func stop_grace_period() -> void:
 	grace_duration_timer = 0
-	in_grace_period = false
+	is_in_grace_period = false
 
 ## 受击的主体函数，根据攻击Hit和自身状态来判断此次受击是否生效
 func receive_hit(hit:Hit) -> Enums.HitResult:	
-	if is_dead or immune: 
+	if is_dead or is_immune: 
 		return Enums.HitResult.Ignored
 		
-	_last_hit_received = hit
+	last_hit_received = hit
 	last_hit_received_timer = 0.1 #计时器归0时会自动清理_last_hit_received = null
 
 	if hit.stun_type == Enums.StunType.Heavy and self is Player \
@@ -344,7 +354,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 		 or not ArtifactInventory.get_artifact_by_id("ShieldOnce").is_ready):
 		stun(stun_duration * 1.8)
 		
-	if (in_grace_period && not hit.bypass_grace_period) or is_phasing:
+	if (is_in_grace_period && not hit.bypass_grace_period) or is_phasing:
 		if hit.hit_source_type == Enums.HitSourceType.Default or \
 		   hit.hit_source_type == Enums.HitSourceType.BypassBlock:
 			return Enums.HitResult.Ignored
@@ -352,7 +362,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 	if (not hit.is_projectile or not self is Player) \
 		and hit.hit_source_type == Enums.HitSourceType.Default \
 		and hit.source \
-		and _anticipating_parry \
+		and is_anticipating_parry \
 		and (not _parry_only_if_facing_target or is_facing_node2D(hit.source_center)):
 		start_grace_period(grace_period / 3.0)
 		return Enums.HitResult.Parried
@@ -556,6 +566,61 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
+## 应用击退
+func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
+	print("[%s]apply_knockback:%s type:%s" % [self.name, kb, type])
+	if immune_to_knockback: return
+	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
+	
+	if not is_flying and type == Enums.KnockbackType.BringDown and is_stunned:
+		kb = kb * _knockback_taken_multi_stunned
+	elif type == Enums.KnockbackType.Parry:
+		var vector:Vector2 = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
+		kb.x = lerpf(kb.x, vector.x, 0.4)
+		if vector.y < 2.0:
+			kb.y = 0
+		else:
+			kb.y = lerpf(kb.y, vector.y, 0.2)
+	else:
+		kb = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
+	match type:
+		Enums.KnockbackType.Default: pass
+		Enums.KnockbackType.Parry:
+			if is_zero_approx(kb.x):
+				movement.stop_forces_x()
+			if 	kb.y < 0 and not is_flying:
+				if kb.y < movement.total_force.y:
+					movement.stop_forces_y()
+				else:
+					kb.y = 0
+		Enums.KnockbackType.Light:
+			movement.multiply_total_force(0.85)
+		Enums.KnockbackType.Uppercut:
+			if kb.y <= movement.total_force.y:
+				kb.y = 0
+			else:
+				movement.multiply_total_force(0.6)
+	if is_flying and type != Enums.KnockbackType.BringDown:
+		kb.y *= 0.5
+		var space_state = get_world_2d().direct_space_state
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position,                    	# 起点
+			global_position + Vector2.DOWN * 100,   # 终点
+			collision_mask
+		)
+		var result:Dictionary = space_state.intersect_ray(query)
+		if not result:
+			kb.y = 0
+		else:
+			kb.y = lerpf(kb.y, 0 , global_position.distance_to(result.position) * 0.01)
+			
+	if is_on_floor() and kb.y > 30.0:
+		kb.y = 0
+	movement.add_force(kb)
+	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
+		knocked_back.emit(kb)
+
+
 func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
 	if not hit or not hit.source_center:
 		return
@@ -684,59 +749,6 @@ func deal_hit(hit:Hit, _target:Node2D) -> Enums.HitResult:
 		Enums.HitResult.Ignored: 
 			pass
 	return hit_result
-	
-func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
-	print("[%s]apply_knockback:%s type:%s" % [self.name, kb, type])
-	if immune_to_knockback: return
-	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
-	
-	if not is_flying and type == Enums.KnockbackType.BringDown and is_stunned:
-		kb = kb * _knockback_taken_multi_stunned
-	elif type == Enums.KnockbackType.Parry:
-		var vector:Vector2 = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
-		kb.x = lerpf(kb.x, vector.x, 0.4)
-		if vector.y < 2.0:
-			kb.y = 0
-		else:
-			kb.y = lerpf(kb.y, vector.y, 0.2)
-	else:
-		kb = kb * (_knockback_taken_multi_stunned if flag else _knockback_taken_multi)
-	match type:
-		Enums.KnockbackType.Default: pass
-		Enums.KnockbackType.Parry:
-			if is_zero_approx(kb.x):
-				movement.stop_forces_x()
-			if 	kb.y < 0 and not is_flying:
-				if kb.y < movement.total_force.y:
-					movement.stop_forces_y()
-				else:
-					kb.y = 0
-		Enums.KnockbackType.Light:
-			movement.multiply_total_force(0.85)
-		Enums.KnockbackType.Uppercut:
-			if kb.y <= movement.total_force.y:
-				kb.y = 0
-			else:
-				movement.multiply_total_force(0.6)
-	if is_flying and type != Enums.KnockbackType.BringDown:
-		kb.y *= 0.5
-		var space_state = get_world_2d().direct_space_state
-		var query := PhysicsRayQueryParameters2D.create(
-			global_position,                    	# 起点
-			global_position + Vector2.DOWN * 100,   # 终点
-			collision_mask
-		)
-		var result:Dictionary = space_state.intersect_ray(query)
-		if not result:
-			kb.y = 0
-		else:
-			kb.y = lerpf(kb.y, 0 , global_position.distance_to(result.position) * 0.01)
-			
-	if is_on_floor() and kb.y > 30.0:
-		kb.y = 0
-	movement.add_force(kb)
-	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
-		knocked_back.emit(kb)
 
 ## 弹反成功
 func parry_success(hit:Hit) -> void:
