@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw86lsppo2ch"
-path="res://.godot/imported/Prop_CookingPot.png-237bfdaff0e8fcc6a3afa244dca236b4.ctex"
+uid="uid://cqfc5wxn176gs"
+path="res://.godot/imported/水柱.png-608c4b600367b401fe3408e228589894.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/02_EnvCoast/SceneProps/Prop_CookingPot.png"
-dest_files=["res://.godot/imported/Prop_CookingPot.png-237bfdaff0e8fcc6a3afa244dca236b4.ctex"]
+source_file="res://00_assets/Texture2D/水柱.png"
+dest_files=["res://.godot/imported/水柱.png-608c4b600367b401fe3408e228589894.ctex"]
 
 [params]
 
