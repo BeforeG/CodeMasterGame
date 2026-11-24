@@ -60,6 +60,7 @@
 [ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="56_3ipq1"]
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="58_ybdw5"]
 [ext_resource type="Script" uid="uid://bbqlpkvb8fcta" path="res://03_scenes/levels/level_01/倒影.gd" id="59_5wdse"]
+[ext_resource type="Shader" uid="uid://8p4adcyn5ra8" path="res://04_shader/垂直水流.gdshader" id="61_c6njm"]
 
 [sub_resource type="Shader" id="Shader_nhgwm"]
 code = "shader_type canvas_item;
@@ -258,7 +259,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 3.4522722
+shader_parameter/y_zoom = 1.6637502
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -278,6 +279,35 @@ shader_parameter/swell_depth = 1.5
 shader_parameter/flow_dir = 1.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_1eyr2"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v14vc"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nd3jr"]
+width = 45
+height = 600
+noise = SubResource("FastNoiseLite_v14vc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1eyr2"]
+shader = ExtResource("61_c6njm")
+shader_parameter/flow_noise = SubResource("NoiseTexture2D_nd3jr")
+shader_parameter/stream_color = Color(0, 0, 0, 0.20784314)
+shader_parameter/streak_color = Color(0.42352942, 0.54901963, 0.59607846, 0.14901961)
+shader_parameter/stripe_density = 14.0
+shader_parameter/width_variation = 0.7
+shader_parameter/flow_speed = -0.8
+shader_parameter/bend_amount = 0.15
+shader_parameter/pixel_size = 7.0
+shader_parameter/fade_top = 0.08
+shader_parameter/fade_bottom = 0.15
+shader_parameter/fade_sides = 0.22
+shader_parameter/streak_threshold = 0.55
+shader_parameter/streak_contrast = 2.5
+shader_parameter/bg_distort = 0.025
+
+[sub_resource type="Gradient" id="Gradient_c6njm"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v14vc"]
+gradient = SubResource("Gradient_c6njm")
 
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
 script = ExtResource("1_qpp22")
@@ -3041,3 +3071,11 @@ scale = Vector2(-805.9522, 75.70304)
 texture = SubResource("CanvasTexture_1eyr2")
 centered = false
 script = ExtResource("59_5wdse")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1260744338]
+visible = false
+material = SubResource("ShaderMaterial_1eyr2")
+position = Vector2(1626, 116)
+scale = Vector2(0.133, 3)
+texture = SubResource("GradientTexture2D_v14vc")
+centered = false
