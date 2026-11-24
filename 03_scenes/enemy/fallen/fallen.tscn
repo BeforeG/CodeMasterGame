@@ -25,6 +25,25 @@
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
 [ext_resource type="PackedScene" uid="uid://kn2tqd8ocudv" path="res://03_scenes/VFX/vfx_sprite_flash.tscn" id="24_l5l5n"]
 [ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="25_2k4mo"]
+[ext_resource type="Texture2D" uid="uid://uyn3t5vyhhhw" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_0.png" id="26_8i1qe"]
+[ext_resource type="Script" uid="uid://bgjlits25a7y" path="res://02_core/effect/random_effect.gd" id="26_ksvfv"]
+[ext_resource type="Script" uid="uid://dm0efqtc0mrwv" path="res://02_core/effect/minimal_animation.gd" id="27_krm4f"]
+[ext_resource type="Texture2D" uid="uid://c62fjlkvv6l5x" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_1.png" id="27_pc0xg"]
+[ext_resource type="Texture2D" uid="uid://6vv6ah6qkgon" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_2.png" id="28_ksvfv"]
+[ext_resource type="Texture2D" uid="uid://bcbwdd3egeyv6" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_3.png" id="31_mj4hc"]
+[ext_resource type="Texture2D" uid="uid://bpl6d74pu88hg" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_4.png" id="32_y61s1"]
+[ext_resource type="Texture2D" uid="uid://chfvs8pqa75f3" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_5.png" id="33_4o3l4"]
+[ext_resource type="Texture2D" uid="uid://b4v1ahy6myw4m" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_6.png" id="34_awoty"]
+[ext_resource type="Texture2D" uid="uid://dq56horwub1tj" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_7.png" id="35_bg5e7"]
+[ext_resource type="Texture2D" uid="uid://cwp2pvat2vymm" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_8.png" id="36_81mc2"]
+[ext_resource type="PackedScene" uid="uid://ch1x578iyfbas" path="res://03_scenes/VFX/vfx_generic_hit_smash.tscn" id="37_y61s1"]
+[ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="38_bg5e7"]
+[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="39_81mc2"]
+[ext_resource type="AudioStream" uid="uid://c8gkr4wqd0w6v" path="res://00_assets/audio/strange_breath.wav" id="40_etqtf"]
+[ext_resource type="AudioStream" uid="uid://cupj1716hnsgp" path="res://00_assets/audio/bughitted7.wav" id="41_xi40t"]
+[ext_resource type="AudioStream" uid="uid://dfsmhb0n4mbq8" path="res://00_assets/audio/bughitted8.wav" id="42_r2j1f"]
+[ext_resource type="AudioStream" uid="uid://c2lk0brpob3s5" path="res://00_assets/audio/bughitted9.wav" id="43_my65r"]
+[ext_resource type="AudioStream" uid="uid://563pvtrt76jb" path="res://00_assets/audio/bughitted10.wav" id="44_lv1f1"]
 
 [sub_resource type="Resource" id="Resource_wxt84"]
 script = ExtResource("6_rs2a6")
@@ -190,6 +209,68 @@ size = Vector2(81, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 size = Vector2(53, 38)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_4bu10"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_8i1qe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_pc0xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ksvfv")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4y6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_mj4hc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_y61s1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_4o3l4")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ysidu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_awoty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_bg5e7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_81mc2")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="Resource" id="Resource_4bu10"]
+script = ExtResource("39_81mc2")
+bus = &"Sound"
+max_channels = 20
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_bg5e7"]
+script = ExtResource("39_81mc2")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825]
 collision_layer = 4
 script = ExtResource("1_o3drm")
@@ -281,10 +362,76 @@ color = Color(1, 1, 1, 0.78431374)
 sprite = NodePath("../../Sprite2D")
 instance_parent = NodePath("..")
 
-[node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 instance=ExtResource("25_2k4mo")]
+[node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 node_paths=PackedStringArray("agent") instance=ExtResource("25_2k4mo")]
 position = Vector2(0, -23)
 flip_to_hit_direction = true
 multiply_particles_by_hit_damage = true
+agent = NodePath("../..")
 
-[connection signal="hit_received" from="." to="VFX/VFX_SpriteFlash" method="play_from_hit"]
-[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play_from_hit"]
+[node name="VFX_GenericHitSmash" parent="VFX" unique_id=1153169008 node_paths=PackedStringArray("agent") instance=ExtResource("37_y61s1")]
+position = Vector2(0, -23)
+flip_to_hit_direction = true
+multiply_particles_by_hit_damage = true
+agent = NodePath("../..")
+
+[node name="VFX_GenericHitAnimSparkRandom" type="Node2D" parent="VFX" unique_id=1844705083]
+modulate = Color(0.80784315, 0.06666667, 0.06666667, 0.80784315)
+z_index = 1
+position = Vector2(0, -23.228)
+script = ExtResource("26_ksvfv")
+
+[node name="VFX_GenericHitAnimSpark1" type="Node2D" parent="VFX/VFX_GenericHitAnimSparkRandom" unique_id=1637553853 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("27_krm4f")
+animated_sprite = NodePath("AnimatedSprite2D")
+inherit_scale = false
+inherit_rotation = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark1" unique_id=2108451284]
+visible = false
+sprite_frames = SubResource("SpriteFrames_4bu10")
+frame = 2
+frame_progress = 1.0
+
+[node name="VFX_GenericHitAnimSpark2" type="Node2D" parent="VFX/VFX_GenericHitAnimSparkRandom" unique_id=224127261 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("27_krm4f")
+animated_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark2" unique_id=1730999208]
+visible = false
+sprite_frames = SubResource("SpriteFrames_g4y6t")
+
+[node name="VFX_GenericHitAnimSpark3" type="Node2D" parent="VFX/VFX_GenericHitAnimSparkRandom" unique_id=1149291160 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("27_krm4f")
+animated_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark3" unique_id=1692059224]
+visible = false
+sprite_frames = SubResource("SpriteFrames_ysidu")
+
+[node name="SFX" type="Node2D" parent="." unique_id=2104138718]
+
+[node name="SFX_DarkSoulHit" type="Node2D" parent="SFX" unique_id=1821044386]
+script = ExtResource("38_bg5e7")
+group = SubResource("Resource_4bu10")
+clips = Array[AudioStream]([ExtResource("40_etqtf")])
+max_pitch = 1.05
+volume = 0.71
+min_distance = 1.0
+max_distance = 500.0
+
+[node name="SFX_BugHurtMetal" type="Node2D" parent="SFX" unique_id=921692583]
+script = ExtResource("38_bg5e7")
+group = SubResource("Resource_bg5e7")
+clips = Array[AudioStream]([ExtResource("41_xi40t"), ExtResource("42_r2j1f"), ExtResource("43_my65r"), ExtResource("44_lv1f1")])
+min_pitch = 1.0
+max_pitch = 1.0
+volume = 0.13
+min_distance = 50.0
+max_distance = 350.0
+
+[connection signal="hit_received" from="." to="VFX/VFX_SpriteFlash" method="play"]
+[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play"]
+[connection signal="hit_received" from="." to="VFX/VFX_GenericHitSmash" method="play"]
+[connection signal="hit_received" from="." to="SFX/SFX_DarkSoulHit" method="play"]
+[connection signal="hit_received" from="." to="SFX/SFX_BugHurtMetal" method="play"]
+[connection signal="effect_play" from="VFX/VFX_GenericHitSmash" to="VFX/VFX_GenericHitAnimSparkRandom" method="play"]

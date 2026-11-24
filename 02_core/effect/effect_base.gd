@@ -31,7 +31,8 @@ func play_from_hit(hit:Hit) -> void:
 	_from_hit = true
 	play()
 
-func play() -> void:
+@warning_ignore("unused_parameter")
+func play(hit:Hit = null) -> void:
 	if should_make_instance:
 		_make_instance().on_play()
 	else:

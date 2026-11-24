@@ -120,3 +120,7 @@ func get_animation_length(anim_name:String) -> float:
 		return animation.length
 	else:
 		return 0
+
+
+func _on_hit_received(hit: Hit) -> void:
+	pass # Replace with function body.
