@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_bcqx4"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_mgwk0"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_286nf"]
+[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/new_rain.gdshader" id="2_mp4mw"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_xd7pb"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="3_qp31b"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="4_gn14u"]
@@ -88,85 +89,13 @@
 [ext_resource type="Texture2D" uid="uid://dqkpwpdkpyijc" path="res://00_assets/02_EnvCatacombs/SceneProps/蜡烛.png" id="66_2dby3"]
 [ext_resource type="Texture2D" uid="uid://dw86lsppo2ch" path="res://00_assets/02_EnvCoast/SceneProps/三角架吊锅.png" id="87_1u1c1"]
 
-[sub_resource type="Shader" id="Shader_nhgwm"]
-code = "shader_type canvas_item;
-
-uniform vec4 rain_color : source_color = vec4(0.7, 0.85, 1.0, 0.4);
-uniform float rain_amount = 80.0; 
-uniform float slant = 0.35; // 基础倾斜度
-uniform float speed = 1.2; 
-
-float temporal_noise(float lane, float time_value) {
-    float segment = floor(time_value);
-    float blend = fract(time_value);
-    blend = blend * blend * (3.0 - 2.0 * blend);
-    float seed = lane * 12.9898;
-    float value_a = fract(sin(seed + segment * 78.233) * 43758.5453);
-    float value_b = fract(sin(seed + (segment + 1.0) * 78.233) * 43758.5453);
-    return mix(value_a, value_b, blend);
-}
-
-void fragment() {
-    vec2 uv = UV;
-    
-    // 强制像素化，掩盖因为角度微调产生的细小断裂
-    uv = floor(uv * vec2(960.0, 540.0)) / vec2(960.0, 540.0);
-    
-    // 1. 先用基础倾斜度划分轨道（保证每根线有自己固定的 ID）
-    float base_line = uv.x - uv.y * slant;
-    float base_remainder = mod(base_line, 1.0 / rain_amount);
-    float base_ruv_x = base_line - base_remainder;
-    
-    // 2. 生成三个完全独立的随机数（控制：角度、长短、粗细、明暗）
-    float rand_angle = fract(sin(base_ruv_x * 12.9898) * 43758.5453);
-    float rand_length = fract(sin(base_ruv_x * 78.233) * 43758.5453);
-    float rand_width = fract(sin(base_ruv_x * 45.789) * 43758.5453);
-    float rand_bright = fract(sin(base_ruv_x * 91.234) * 43758.5453);
-    float rand_speed = fract(sin(base_ruv_x * 23.456) * 43758.5453);
-    
-    // ================= 核心修改：角度随机 =================
-    // 在基础倾斜度上，加上一个 -0.05 到 +0.05 的随机偏移
-    // 如果觉得雨丝太乱，可以把 0.1 改小（比如 0.05）；如果想更狂野，改大（比如 0.2）
-    float current_slant = slant + (rand_angle - 0.5) * 0.07; 
-    
-    // 用当前的随机角度，重新计算这条雨丝的位置
-    float current_line = uv.x - uv.y * current_slant;
-    float current_remainder = mod(current_line, 1.0 / rain_amount);
-    float current_ruv_x = current_line - current_remainder;
-    // ======================================================
-    
-    // 3. 使用重新计算后的轨道ID来生成下落位置，避免错位
-    float current_speed = speed * mix(0.3, 3.0, rand_speed);
-    float time_warp = TIME * current_speed
-        + (temporal_noise(base_ruv_x, TIME * 0.35) - 0.5) * 0.8;
-    float tail = fract(uv.y + rand_angle - time_warp);
-    
-    // 4. 长度随机（两端齐平硬切）
-    float min_len = 0.03; 
-    float max_len = 0.07; 
-    float rain_length = mix(min_len, max_len, rand_length);
-    float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
-    
-    // 5. 粗细随机
-    float min_width = 0.04; 
-    float max_width = 0.08; 
-    float current_width = mix(min_width, max_width, rand_width);
-    float width_mask = step(current_remainder * rain_amount, current_width); 
-    
-    // 6. 亮度/透明度随机
-    float current_bright = mix(0.2, 0.8, rand_bright);
-    
-    // 最终输出
-    float alpha = width_mask * trail_mask * current_bright;
-    COLOR = vec4(rain_color.rgb, rain_color.a * alpha);
-}"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51sj8"]
-shader = SubResource("Shader_nhgwm")
+shader = ExtResource("2_mp4mw")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
 shader_parameter/rain_amount = 50.0
 shader_parameter/slant = -0.15
 shader_parameter/speed = 1.2
+shader_parameter/speed_spread = 0.6
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hxjgu"]
 blend_mode = 1
