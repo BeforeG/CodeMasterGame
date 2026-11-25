@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/木门B.png" id="2_vkxkf"]
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="3_1y805"]
 [ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="3_aa0po"]
+[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="3_fdqfu"]
 [ext_resource type="Texture2D" uid="uid://d0hquynvbnul7" path="res://00_assets/02_EnvForest/MapTiles/Grass_TL.png" id="3_kdwea"]
 [ext_resource type="Texture2D" uid="uid://ddijhxlwubeto" path="res://00_assets/main_menu/FogRound512.png" id="3_nhgwm"]
 [ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="4_86osn"]
@@ -26,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://cso250q4mm7yf" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exorted_0.png" id="8_0tlor"]
 [ext_resource type="Texture2D" uid="uid://jihqur4wy5gy" path="res://00_assets/main_menu/black.png" id="8_yth3w"]
 [ext_resource type="Texture2D" uid="uid://bh5sfwyfypw6o" path="res://00_assets/02_EnvForest/MapTiles/Earth_PF_TR.png" id="9_lt0th"]
+[ext_resource type="Texture2D" uid="uid://cgkpkmr214mm8" path="res://00_assets/Texture2D/软粒子.png" id="10_33ct4"]
 [ext_resource type="Texture2D" uid="uid://ciopdmteh41rr" path="res://00_assets/02_EnvForest/MapTiles/Grass_PF_NearHouses.png" id="10_mtee3"]
 [ext_resource type="Texture2D" uid="uid://bg4h45ac7w76l" path="res://00_assets/main_menu/SPR_Bird_Idle.png" id="17_pje7q"]
 [ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="18_276w7"]
@@ -33,7 +35,6 @@
 [ext_resource type="Texture2D" uid="uid://by07kdjf1c13l" path="res://00_assets/main_menu/GameLogo_DarkerOutlined.png" id="19_des7b"]
 [ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="19_xi2os"]
 [ext_resource type="Texture2D" uid="uid://dfca2cpbayn16" path="res://00_assets/02_EnvForest/MapTiles/Grass_L.png" id="22_dss1q"]
-[ext_resource type="Texture2D" uid="uid://dt82g6xxhm78g" path="res://00_assets/gradient/WhiteToAlphaGradientDoubled.png" id="23_xi2os"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="26_dss1q"]
 [ext_resource type="Texture2D" uid="uid://ebkkooavxj4m" path="res://00_assets/Texture2D/水花.png" id="33_u3i48"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="35_lrfwe"]
@@ -46,12 +47,12 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_15qb8"]
 curve = SubResource("Curve_yth3w")
 
-[sub_resource type="Gradient" id="Gradient_yth3w"]
-offsets = PackedFloat32Array(0.203125, 0.64453125)
-colors = PackedColorArray(1, 0.89411765, 0.21568628, 1, 11.652218, 0, 0, 0.52156866)
+[sub_resource type="Gradient" id="Gradient_56r82"]
+offsets = PackedFloat32Array(0, 0.4778481, 0.971519)
+colors = PackedColorArray(1, 0.9647059, 0.57254905, 1, 1, 0.41568628, 0, 1, 1, 0.31764707, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_33ct4"]
-gradient = SubResource("Gradient_yth3w")
+gradient = SubResource("Gradient_56r82")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ysidu"]
 particle_flag_rotate_y = true
@@ -60,12 +61,16 @@ angle_min = -119.99999
 angle_max = 120.000015
 angle_curve = SubResource("CurveTexture_15qb8")
 direction = Vector3(0, -1, 0)
-spread = 30.0
+spread = 25.0
 initial_velocity_min = 80.0
-initial_velocity_max = 120.0
-angular_velocity_min = 179.99998
-angular_velocity_max = 179.99998
-gravity = Vector3(0, 150, 0)
+initial_velocity_max = 160.0
+angular_velocity_min = 49.99998
+angular_velocity_max = 49.99998
+gravity = Vector3(0, 180, 0)
+damping_min = 8.0
+damping_max = 10.0
+scale_min = 0.39999998
+scale_max = 0.55
 color_ramp = SubResource("GradientTexture1D_33ct4")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yth3w"]
@@ -129,6 +134,44 @@ scale_curve = SubResource("CurveTexture_56r82")
 color_ramp = SubResource("GradientTexture1D_fdqfu")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fdqfu"]
+
+[sub_resource type="Animation" id="Animation_fdqfu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.5]
+}
+
+[sub_resource type="Animation" id="Animation_56r82"]
+resource_name = "glow_pulse"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.5, 1.5, 2.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ctjko"]
+_data = {
+&"RESET": SubResource("Animation_fdqfu"),
+&"glow_pulse": SubResource("Animation_56r82")
+}
 
 [sub_resource type="Gradient" id="Gradient_hkify"]
 colors = PackedColorArray(0.39215687, 0.69411767, 0.7882353, 0.16078432, 0.34117648, 0.6392157, 0.7294118, 0.11764706)
@@ -511,86 +554,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Shader" id="Shader_c70f4"]
-code = "shader_type canvas_item;
-
-uniform vec4 rain_color : source_color = vec4(0.7, 0.85, 1.0, 0.4);
-uniform float rain_amount = 80.0; 
-uniform float slant = 0.35; // 基础倾斜度
-uniform float speed = 1.2; 
-
-float temporal_noise(float lane, float time_value) {
-    float segment = floor(time_value);
-    float blend = fract(time_value);
-    blend = blend * blend * (3.0 - 2.0 * blend);
-    float seed = lane * 12.9898;
-    float value_a = fract(sin(seed + segment * 78.233) * 43758.5453);
-    float value_b = fract(sin(seed + (segment + 1.0) * 78.233) * 43758.5453);
-    return mix(value_a, value_b, blend);
-}
-
-void fragment() {
-    vec2 uv = UV;
-    
-    // 强制像素化，掩盖因为角度微调产生的细小断裂
-    uv = floor(uv * vec2(960.0, 540.0)) / vec2(960.0, 540.0);
-    
-    // 1. 先用基础倾斜度划分轨道（保证每根线有自己固定的 ID）
-    float base_line = uv.x - uv.y * slant;
-    float base_remainder = mod(base_line, 1.0 / rain_amount);
-    float base_ruv_x = base_line - base_remainder;
-    
-    // 2. 生成三个完全独立的随机数（控制：角度、长短、粗细、明暗）
-    float rand_angle = fract(sin(base_ruv_x * 12.9898) * 43758.5453);
-    float rand_length = fract(sin(base_ruv_x * 78.233) * 43758.5453);
-    float rand_width = fract(sin(base_ruv_x * 45.789) * 43758.5453);
-    float rand_bright = fract(sin(base_ruv_x * 91.234) * 43758.5453);
-    float rand_speed = fract(sin(base_ruv_x * 23.456) * 43758.5453);
-    
-    // ================= 核心修改：角度随机 =================
-    // 在基础倾斜度上，加上一个 -0.05 到 +0.05 的随机偏移
-    // 如果觉得雨丝太乱，可以把 0.1 改小（比如 0.05）；如果想更狂野，改大（比如 0.2）
-    float current_slant = slant + (rand_angle - 0.5) * 0.06; 
-    
-    // 用当前的随机角度，重新计算这条雨丝的位置
-    float current_line = uv.x - uv.y * current_slant;
-    float current_remainder = mod(current_line, 1.0 / rain_amount);
-    float current_ruv_x = current_line - current_remainder;
-    // ======================================================
-    
-    // 3. 使用重新计算后的轨道ID来生成下落位置，避免错位
-    float current_speed = speed * mix(0.3, 3.0, rand_speed);
-    float time_warp = TIME * current_speed
-        + (temporal_noise(base_ruv_x, TIME * 0.35) - 0.5) * 0.8;
-    float tail = fract(uv.y + rand_angle - time_warp);
-    
-    // 4. 长度随机（两端齐平硬切）
-    float min_len = 0.03; 
-    float max_len = 0.08; 
-    float rain_length = mix(min_len, max_len, rand_length);
-    float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
-    
-    // 5. 粗细随机
-    float min_width = 0.04; 
-    float max_width = 0.08; 
-    float current_width = mix(min_width, max_width, rand_width);
-    float width_mask = step(current_remainder * rain_amount, current_width); 
-    
-    // 6. 亮度/透明度随机
-    float current_bright = mix(0.4, 0.8, rand_bright);
-    
-    // 最终输出
-    float alpha = width_mask * trail_mask * current_bright;
-    COLOR = vec4(rain_color.rgb, rain_color.a * alpha);
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
-shader = SubResource("Shader_c70f4")
-shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
-shader_parameter/rain_amount = 50.0
-shader_parameter/slant = -0.15
-shader_parameter/speed = 1.2
-
 [sub_resource type="Gradient" id="Gradient_lrfwe"]
 offsets = PackedFloat32Array(0, 0.9939516)
 colors = PackedColorArray(0.38109186, 0.38109186, 0.38109186, 0.33800003, 1, 1, 1, 0.060000002)
@@ -619,6 +582,74 @@ scale_min = 0.29999998
 scale_max = 0.39999998
 color_ramp = SubResource("GradientTexture1D_lrfwe")
 
+[sub_resource type="Shader" id="Shader_c70f4"]
+code = "//zippoxinxin
+shader_type canvas_item;
+
+uniform vec4 rain_color : source_color = vec4(0.7, 0.85, 1.0, 0.4);
+uniform float rain_amount = 80.0;
+uniform float slant = 0.35;
+
+// 基准速度：每秒下落多少个屏幕高度。
+// 480p 下 0.6≈324px/s；1080p 下 0.6≈648px/s
+uniform float speed = 0.6;
+
+// 速度差异：0 = 所有雨丝一样快；0.6 = 1.0~1.6 倍
+uniform float speed_spread = 0.6;
+
+void fragment() {
+    vec2 uv = UV;
+
+    // 强制像素化
+    uv = floor(uv * vec2(960.0, 540.0)) / vec2(960.0, 540.0);
+
+    float base_line = uv.x - uv.y * slant;
+    float base_remainder = mod(base_line, 1.0 / rain_amount);
+    float base_ruv_x = base_line - base_remainder;
+
+    // 五个独立随机数
+    float rand_angle = fract(sin(base_ruv_x * 12.9898) * 43758.5453);
+    float rand_length = fract(sin(base_ruv_x * 78.233) * 43758.5453);
+    float rand_width = fract(sin(base_ruv_x * 45.789) * 43758.5453);
+    float rand_bright = fract(sin(base_ruv_x * 91.234) * 43758.5453);
+    float rand_speed = fract(sin(base_ruv_x * 23.456) * 43758.5453);
+
+    float current_slant = slant + (rand_angle - 0.5) * 0.1;
+    float current_line = uv.x - uv.y * current_slant;
+    float current_remainder = mod(current_line, 1.0 / rain_amount);
+
+    // 加长雨丝：从 0.03 到 0.09（约 16~49 px）
+    float min_len = 0.03;
+    float max_len = 0.07;
+    float rain_length = mix(min_len, max_len, pow(rand_length, 3.0));
+
+    // 每根雨丝速度恒定，只和 rand_speed 有关
+    float current_speed = speed * mix(1.0, 1.0 + speed_spread, rand_speed);
+
+    // 关键：不再叠加 sin，不会出现瞬时速度接近 0 的雨丝
+    float time_warp = TIME * current_speed;
+
+    // 下落
+    float tail = fract(uv.y + rand_angle - time_warp);
+
+    float trail_mask = step(0.5 - rain_length, tail) * step(tail, 0.5);
+
+    float current_width = mix(0.04, 0.1, rand_width);
+    float width_mask = step(current_remainder * rain_amount, current_width);
+    float current_bright = mix(0.2, 1.0, rand_bright);
+
+    float alpha = width_mask * trail_mask * current_bright;
+    COLOR = vec4(rain_color.rgb, rain_color.a * alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
+shader = SubResource("Shader_c70f4")
+shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
+shader_parameter/rain_amount = 50.0
+shader_parameter/slant = -0.15
+shader_parameter/speed = 1.2
+shader_parameter/speed_spread = 0.6
+
 [node name="MainMenu" type="Node2D" unique_id=527152661]
 script = ExtResource("1_iqvs3")
 
@@ -630,11 +661,12 @@ scale = Vector2(0.08, 0.08)
 texture = ExtResource("19_des7b")
 centered = false
 
-[node name="FireParticles" type="GPUParticles2D" parent="CanvasLayer" unique_id=161332182]
+[node name="喷射火星" type="GPUParticles2D" parent="CanvasLayer" unique_id=161332182]
 position = Vector2(105.5, 141)
-amount = 3
-lifetime = 0.5
-explosiveness = 0.3
+amount = 5
+texture = ExtResource("3_fdqfu")
+lifetime = 0.6
+randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_ysidu")
 
 [node name="树叶飘落" type="GPUParticles2D" parent="CanvasLayer" unique_id=936020022]
@@ -665,20 +697,19 @@ texture = ExtResource("33_u3i48")
 lifetime = 0.35000000000000003
 process_material = SubResource("ParticleProcessMaterial_u3i48")
 
-[node name="PixelFire2" parent="CanvasLayer" unique_id=615247724 instance=ExtResource("7_c70f4")]
+[node name="火苗2" parent="CanvasLayer" unique_id=615247724 instance=ExtResource("7_c70f4")]
 position = Vector2(142, 88.00001)
 
-[node name="光晕" type="Sprite2D" parent="CanvasLayer/PixelFire2" unique_id=2026437515]
-visible = false
-modulate = Color(0.8005936, 0.60014075, 0.28872296, 0.49019608)
+[node name="光晕" type="Sprite2D" parent="CanvasLayer" unique_id=2026437515]
+modulate = Color(0.8, 0.6, 0.2901961, 0.34901962)
 z_index = 1
 material = SubResource("CanvasItemMaterial_fdqfu")
-position = Vector2(-6.2857146, -5.1428595)
-scale = Vector2(0.10714284, 0.07589286)
+position = Vector2(127.99999, 74.00001)
+scale = Vector2(0.43750012, 0.18749997)
 texture = ExtResource("5_33ct4")
 centered = false
 
-[node name="PixelFire" parent="CanvasLayer" unique_id=2038044686 instance=ExtResource("7_c70f4")]
+[node name="火苗" parent="CanvasLayer" unique_id=2038044686 instance=ExtResource("7_c70f4")]
 z_index = 1
 position = Vector2(143, 88)
 scale = Vector2(1.7, 1.7)
@@ -785,8 +816,13 @@ color = Color(0.6361068, 0.8036162, 1.0025334, 1)
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=390628741]
 position = Vector2(105, 142)
 color = Color(0.9679803, 0.75287527, 0.37833256, 1)
-energy = 2.0
-texture = ExtResource("23_xi2os")
+energy = 2.5
+texture = ExtResource("10_33ct4")
+texture_scale = 3.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PointLight2D" unique_id=330270150]
+libraries/ = SubResource("AnimationLibrary_ctjko")
+autoplay = &"glow_pulse"
 
 [node name="天空背景" type="Parallax2D" parent="." unique_id=381046938]
 repeat_size = Vector2(800, 0)
@@ -858,7 +894,7 @@ texture = ExtResource("7_hx06k")
 centered = false
 
 [node name="FcvMgRock3" type="Sprite2D" parent="02" unique_id=1219798974]
-position = Vector2(101, 118)
+position = Vector2(101, 122)
 texture = ExtResource("5_hx06k")
 centered = false
 
@@ -962,6 +998,7 @@ flip_h = true
 position = Vector2(101, 136)
 sprite_frames = SubResource("SpriteFrames_1y805")
 autoplay = "default"
+frame_progress = 0.604151
 centered = false
 
 [node name="WoodenGateA" type="Sprite2D" parent="04" unique_id=1902586998]
@@ -994,19 +1031,6 @@ texture = ExtResource("26_dss1q")
 position = Vector2(250, 208)
 texture = ExtResource("26_dss1q")
 
-[node name="雨" type="ColorRect" parent="." unique_id=1656313308]
-material = SubResource("ShaderMaterial_hkify")
-custom_minimum_size = Vector2(384, 216)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = -2.0
-offset_right = 383.0
-offset_bottom = 214.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=690601969]
 position = Vector2(352, -47)
 texture = ExtResource("3_nhgwm")
@@ -1020,3 +1044,17 @@ amount = 16
 texture = ExtResource("35_lrfwe")
 lifetime = 10.0
 process_material = SubResource("ParticleProcessMaterial_qi6dy")
+
+[node name="雨" type="ColorRect" parent="." unique_id=1656313308]
+z_index = 4
+material = SubResource("ShaderMaterial_hkify")
+custom_minimum_size = Vector2(384, 216)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 385.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
