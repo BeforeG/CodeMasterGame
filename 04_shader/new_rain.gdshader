@@ -42,7 +42,8 @@ void fragment() {
     float current_speed = speed * mix(1.0, 1.0 + speed_spread, rand_speed);
 
     // 关键：不再叠加 sin，不会出现瞬时速度接近 0 的雨丝
-    float time_warp = TIME * current_speed;
+    float time_warp = TIME * current_speed
+                + sin(TIME * 0.8 + rand_angle * 6.2832) * current_speed * 0.1;
 
     // 下落
     float tail = fract(uv.y + rand_angle - time_warp);
