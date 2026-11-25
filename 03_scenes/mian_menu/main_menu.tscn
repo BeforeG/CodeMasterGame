@@ -38,6 +38,8 @@
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="26_dss1q"]
 [ext_resource type="Texture2D" uid="uid://ebkkooavxj4m" path="res://00_assets/Texture2D/水花.png" id="33_u3i48"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="35_lrfwe"]
+[ext_resource type="Shader" uid="uid://dhtblno088clq" path="res://04_shader/burnfire.gdshader" id="39_ctjko"]
+[ext_resource type="Texture2D" uid="uid://b6r1h30cj0s4v" path="res://00_assets/Texture2D/火苗2.png" id="40_qh882"]
 
 [sub_resource type="Curve" id="Curve_yth3w"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -645,10 +647,44 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
 shader = SubResource("Shader_c70f4")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
-shader_parameter/rain_amount = 50.0
+shader_parameter/rain_amount = 60.0
 shader_parameter/slant = -0.15
 shader_parameter/speed = 1.2
 shader_parameter/speed_spread = 0.6
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j6iym"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_odtnh"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_j6iym")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4cfyu"]
+shader = ExtResource("39_ctjko")
+shader_parameter/flame_tex = ExtResource("40_qh882")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_odtnh")
+shader_parameter/color_edge = Color(0.455, 0.243, 0.212, 1)
+shader_parameter/color_body = Color(0.694, 0.353, 0.263, 1)
+shader_parameter/color_hot = Color(0.875, 0.6, 0.38, 1)
+shader_parameter/color_core = Color(0.945, 0.816, 0.596, 1)
+shader_parameter/brightness = 1.15
+shader_parameter/glow = 0.15
+shader_parameter/pixel_size = 1.0
+shader_parameter/anim_fps = 0.0
+shader_parameter/edge_cut = 0.5
+shader_parameter/edge_wobble = 0.2
+shader_parameter/edge_wobble_scale = 0.45
+shader_parameter/edge_wobble_speed = 0.08
+shader_parameter/breakup_var = 1.0
+shader_parameter/warp_strength = 0.08
+shader_parameter/warp_scale = 3.0
+shader_parameter/warp_speed = 500.0
+shader_parameter/value_amount = 0.4
+shader_parameter/value_scale = 0.45
+shader_parameter/value_speed = 0.35
+shader_parameter/value_detail = 0.12
+shader_parameter/sway_amount = 0.006
 
 [node name="MainMenu" type="Node2D" unique_id=527152661]
 script = ExtResource("1_iqvs3")
@@ -1058,3 +1094,13 @@ offset_right = 385.0
 offset_bottom = 215.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1662844365]
+visible = false
+material = SubResource("ShaderMaterial_4cfyu")
+custom_minimum_size = Vector2(64, 96)
+offset_left = 132.0
+offset_top = 71.0
+offset_right = 196.0
+offset_bottom = 167.0
+scale = Vector2(0.25, 0.25)
