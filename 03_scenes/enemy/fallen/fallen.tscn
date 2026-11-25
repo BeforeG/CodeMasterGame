@@ -274,7 +274,6 @@ bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825]
-visible = false
 collision_layer = 4
 script = ExtResource("1_o3drm")
 speed = 50

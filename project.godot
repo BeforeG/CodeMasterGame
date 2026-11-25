@@ -29,6 +29,8 @@ SkillSystem="*uid://im3xmqc03mjp"
 InputProvider="*uid://dx4y7q6wucam2"
 GameplayInputHandler="*uid://bexfr40ixw0tq"
 LevelManager="*uid://b377kphir00re"
+ScreenUtility="*uid://dmu3ubn0ckmen"
+PlayerPreferences="*uid://dab2quyi6gda0"
 
 [display]
 

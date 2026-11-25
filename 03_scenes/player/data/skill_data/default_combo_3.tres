@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="4_p08tq"]
 [ext_resource type="Script" uid="uid://baaek7l16j8y6" path="res://02_core/task/condition/conditions/check_int.gd" id="5_5bkeg"]
 [ext_resource type="Script" uid="uid://dv4v7nhdfnldk" path="res://02_core/task/action/actions/modify_character_shadow.gd" id="5_wjpws"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="6_ba4y8"]
 [ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_n7acm"]
 [ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="6_wjpws"]
 [ext_resource type="Script" uid="uid://dqrgajygm4lq6" path="res://02_core/task/condition/conditions/consume_released_if_pressed.gd" id="7_n7acm"]
@@ -39,6 +40,12 @@ pos_offset = Vector2(3, 0)
 size_change = Vector2(6, 0)
 frame_number = Vector2i(0, 13)
 metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
+
+[sub_resource type="Resource" id="Resource_hh2y3"]
+script = ExtResource("6_ba4y8")
+effect_name = &"SFX_PlayerSwordAttack_15"
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_m1sdb"]
 script = ExtResource("6_n7acm")
@@ -85,7 +92,7 @@ anim_name = &"DefaultCombo3"
 lib_anim_name = &"DefaultCombo/DefaultCombo3"
 interruptable_until_frame = 2
 allowed_exit_frame = 9
-action_list = Array[ExtResource("1_a3py5")]([SubResource("Resource_ba4y8"), SubResource("Resource_15sv4"), SubResource("Resource_8knv5"), SubResource("Resource_n7acm")])
+action_list = Array[ExtResource("1_a3py5")]([SubResource("Resource_ba4y8"), SubResource("Resource_15sv4"), SubResource("Resource_8knv5"), SubResource("Resource_n7acm"), SubResource("Resource_hh2y3")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 conditionlist_list = Array[ExtResource("3_3h01a")]([SubResource("Resource_83qob")])

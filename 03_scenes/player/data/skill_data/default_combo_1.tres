@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b7qws0w7ix6na" path="res://02_core/task/action/actions/anticipate_block.gd" id="4_e1gyg"]
 [ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="5_7ep6u"]
 [ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="6_30u2o"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="6_e1gyg"]
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="8_akqho"]
 [ext_resource type="Script" uid="uid://baaek7l16j8y6" path="res://02_core/task/condition/conditions/check_int.gd" id="9_wmhw0"]
 [ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="10_bqn61"]
@@ -36,6 +37,12 @@ type = 1
 skill_id = "DefaultCombo1"
 frame_number = Vector2i(2, 4)
 metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_mkm60"]
+script = ExtResource("6_e1gyg")
+effect_name = &"SFX_PlayerSwordAttack_10"
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_wmhw0"]
 script = ExtResource("4_aro55")
@@ -82,7 +89,7 @@ anim_name = &"DefaultCombo1"
 lib_anim_name = &"DefaultCombo/DefaultCombo1"
 interruptable_until_frame = 2
 allowed_exit_frame = 7
-action_list = Array[ExtResource("1_aro55")]([SubResource("Resource_cin0b"), SubResource("Resource_e1gyg"), SubResource("Resource_7ep6u"), SubResource("Resource_akqho")])
+action_list = Array[ExtResource("1_aro55")]([SubResource("Resource_cin0b"), SubResource("Resource_e1gyg"), SubResource("Resource_7ep6u"), SubResource("Resource_akqho"), SubResource("Resource_mkm60")])
 area_of_effect_data = SubResource("Resource_wmhw0")
 hit_data = SubResource("Resource_bqn61")
 conditionlist_list = Array[ExtResource("3_gwsty")]([SubResource("Resource_2jady")])

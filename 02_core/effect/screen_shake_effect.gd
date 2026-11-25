@@ -9,8 +9,7 @@ const max_multiplier:float = 3.0
 func on_play() -> void:
 	if scale_with_force:
 		settings.intensity_multiplier *= minf(max_multiplier, multiplier)
-	print("ScreenShakeEffect:on_play")
-	#ScreenUtility.Shake(screenshake)
+	ScreenUtility.shake(settings)
 
 func on_stop() -> void:
 	pass

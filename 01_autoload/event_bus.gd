@@ -5,6 +5,8 @@ extends Node
 signal dialog_start(player: Node2D, npc: Node2D)
 ## 对话结束信号
 @warning_ignore("UNUSED_SIGNAL")
+
+
 signal dialog_end
 ## enemy被眩晕信号
 @warning_ignore("UNUSED_SIGNAL")
@@ -12,3 +14,7 @@ signal enemy_stunned(character:Character)
 ## enemy被眩晕信号
 @warning_ignore("UNUSED_SIGNAL")
 signal player_perfect_blocked
+
+## 摄像机激活
+@warning_ignore("UNUSED_SIGNAL")
+signal camera_activated(camera:Camera2D)

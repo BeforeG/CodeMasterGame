@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bu0amhp5r06wp"]
 
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_g0e1y"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_g0e1y"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
 [ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/new_rain.gdshader" id="2_05q1x"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
@@ -2948,7 +2948,6 @@ centered = false
 z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
-visible = true
 position = Vector2(4364, 5)
 max_hp = 0
 
