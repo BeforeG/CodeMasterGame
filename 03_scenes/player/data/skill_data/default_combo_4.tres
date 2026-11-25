@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="4_ixrpq"]
 [ext_resource type="Script" uid="uid://dv4v7nhdfnldk" path="res://02_core/task/action/actions/modify_character_shadow.gd" id="5_phr0m"]
 [ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_mxkq4"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="6_n2vxq"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_247gt"]
 [ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="12_h61vn"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="13_tqu4c"]
@@ -36,6 +37,36 @@ size_change = Vector2(6, 0)
 frame_number = Vector2i(2, 18)
 metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
 
+[sub_resource type="Resource" id="Resource_li8nj"]
+script = ExtResource("6_n2vxq")
+effect_name = &"SFX_PlayerSwordAttack_15"
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_f63i5"]
+script = ExtResource("6_n2vxq")
+effect_name = &"SFX_PL_Sword_Whoosh"
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_k7045"]
+script = ExtResource("6_n2vxq")
+effect_name = &"SFX_ExplosionLiquid"
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_0licn"]
+script = ExtResource("6_n2vxq")
+effect_name = &"Screenshake_Great"
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_mkm60"]
+script = ExtResource("6_n2vxq")
+effect_name = &"VFX_Sparks"
+frame_number = Vector2i(3, 3)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
 [sub_resource type="Resource" id="Resource_m1sdb"]
 script = ExtResource("6_mxkq4")
 collision_mask = 4
@@ -60,7 +91,7 @@ anim_name = &"DefaultCombo4"
 lib_anim_name = &"DefaultCombo/DefaultCombo4"
 interruptable_until_frame = 2
 allowed_exit_frame = 11
-action_list = Array[ExtResource("1_e7wdv")]([SubResource("Resource_15sv4"), SubResource("Resource_8knv5"), SubResource("Resource_255kf"), SubResource("Resource_65c4v")])
+action_list = Array[ExtResource("1_e7wdv")]([SubResource("Resource_15sv4"), SubResource("Resource_8knv5"), SubResource("Resource_255kf"), SubResource("Resource_65c4v"), SubResource("Resource_li8nj"), SubResource("Resource_f63i5"), SubResource("Resource_k7045"), SubResource("Resource_0licn"), SubResource("Resource_mkm60")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 metadata/_custom_type_script = "uid://fck8uohuemrv"

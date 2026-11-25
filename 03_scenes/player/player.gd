@@ -82,6 +82,7 @@ var fury:Fury
 
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
+@onready var vfx: Node2D = %VFX
 
 const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"),  #default_combo_1.tres
@@ -232,6 +233,7 @@ func flip() -> void:
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
+	vfx.scale.x *= -1
 	if shadow: shadow.scale.x *= -1
 	
 
@@ -406,6 +408,7 @@ func perfect_block_window_turn_off_after_block(generation:int) -> void:
 	is_just_performed_perfect_block = false
 	
 ## 尝试反弹投射物
+@warning_ignore("unused_parameter")
 func _try_reflect_if_proj(hit:Hit) -> void:
 	pass
 #private void TryReflectIfProj(Hit hit)

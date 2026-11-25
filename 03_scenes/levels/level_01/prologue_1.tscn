@@ -3019,6 +3019,7 @@ centered = false
 z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
+visible = true
 position = Vector2(4364, 5)
 max_hp = 0
 

@@ -181,6 +181,9 @@ var target:Node2D = null:
 ## 是否为boss
 var is_boss:bool = false
 
+## 保存所有fx
+var fx_list:Dictionary = {}
+
 ## override _ready()
 func _ready() -> void:
 	_animation_tree = get_node_or_null("AnimationTree")
@@ -191,6 +194,7 @@ func _ready() -> void:
 	else:
 		animation_player.active = true
 	_init_components()
+	_init_fx_list()
 	
 ## ready中调用函数 初始化组件	
 func _init_components():
@@ -223,6 +227,17 @@ func _init_components():
 		poise.max_value = 100
 		poise.start()
 		add_child(poise)
+		
+func _init_fx_list() -> void:
+	var vfx_node:Node = get_node_or_null("VFX")
+	if vfx_node:
+		for child in vfx_node.get_children():
+			fx_list[child.name] = child
+			
+	var sfx_node:Node = get_node_or_null("SFX")
+	if sfx_node:
+		for child in sfx_node.get_children():
+			fx_list[child.name] = child
 		
 func _physics_process(delta: float) -> void:
 	_update_timer(delta)
@@ -603,6 +618,7 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 	if is_flying and type != Enums.KnockbackType.BringDown:
 		kb.y *= 0.5
 		var space_state = get_world_2d().direct_space_state
+		# 即时射线检测
 		var query := PhysicsRayQueryParameters2D.create(
 			global_position,                    	# 起点
 			global_position + Vector2.DOWN * 100,   # 终点

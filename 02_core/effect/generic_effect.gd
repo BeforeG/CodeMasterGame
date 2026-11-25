@@ -51,6 +51,7 @@ func _ready() -> void:
 		play()
 		
 func on_play() -> void:
+	
 	# 对应 base.gameObject.activeSelf 判断
 	if not visible: # 或者 if not is_visible_in_tree():
 		if auto_disable:
@@ -86,6 +87,7 @@ func _auto_destroy_or_disable() -> void:
 		queue_free()
 		
 func _do_play() -> void:
+	
 	if _from_hit:
 		_do_play_with_hit()
 		return
@@ -110,7 +112,7 @@ func _do_play() -> void:
 
 	if up_direction != Vector2.ZERO:
 		rotation = up_direction.angle() - PI / 2.0
-
+	print(name," ",agent," _do_play()")
 	effect_play.emit()
 	
 	if auto_destroy or auto_disable:

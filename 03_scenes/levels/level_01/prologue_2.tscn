@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="15_1l3aq"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
 [ext_resource type="Script" uid="uid://dkuvesqcch0kt" path="res://03_scenes/levels/level_01/light.gd" id="16_de85h"]
+[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="16_fnfhu"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="17_5otdt"]
 [ext_resource type="Texture2D" uid="uid://qgrhlxdxxg4j" path="res://00_assets/02_EnvCaves/StaticBackground/light1.png" id="17_86ftu"]
 [ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="17_g0sva"]
@@ -259,7 +260,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 1.6637502
+shader_parameter/y_zoom = 4.1772494
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -591,13 +592,23 @@ position = Vector2(1704.0001, -175)
 scale = Vector2(3, 3)
 texture = ExtResource("13_rr8bm")
 
+[node name="EnemyNode" type="Node2D" parent="." unique_id=1455894346]
+
+[node name="Fallen1" parent="EnemyNode" unique_id=459143825 instance=ExtResource("16_fnfhu")]
+visible = true
+position = Vector2(1533, 209)
+
+[node name="Fallen2" parent="EnemyNode" unique_id=1304428184 instance=ExtResource("16_fnfhu")]
+visible = true
+position = Vector2(1647, 233)
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1293459946]
 z_index = 1
 
 [node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_1l3aq")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
-position = Vector2(1324, 196)
+position = Vector2(1494, 194)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 

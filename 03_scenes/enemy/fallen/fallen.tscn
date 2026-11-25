@@ -46,11 +46,13 @@
 [ext_resource type="AudioStream" uid="uid://563pvtrt76jb" path="res://00_assets/audio/bughitted10.wav" id="44_lv1f1"]
 
 [sub_resource type="Resource" id="Resource_wxt84"]
+resource_local_to_scene = true
 script = ExtResource("6_rs2a6")
 signal_name = &"target_changed"
 metadata/_custom_type_script = "uid://cvw4coyjch1x7"
 
 [sub_resource type="Resource" id="Resource_e0s0p"]
+resource_local_to_scene = true
 script = ExtResource("11_l5l5n")
 next_state = &"Move"
 conditions = Array[ExtResource("5_m4d3q")]([SubResource("Resource_wxt84")])
@@ -272,6 +274,7 @@ bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825]
+visible = false
 collision_layer = 4
 script = ExtResource("1_o3drm")
 speed = 50

@@ -44,6 +44,15 @@
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="38_y4nxl"]
 [ext_resource type="PackedScene" uid="uid://cmffv8uygy3uw" path="res://03_scenes/VFX/vfx_sparks.tscn" id="41_e0s0p"]
+[ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="45_jknjd"]
+[ext_resource type="Script" uid="uid://c4rsbqeiqjsou" path="res://02_core/effect/screen_shake_effect.gd" id="45_k7045"]
+[ext_resource type="Script" uid="uid://dkmmhgyk21bgw" path="res://02_core/screen_shake.gd" id="46_f63i5"]
+[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="46_t371n"]
+[ext_resource type="AudioStream" uid="uid://ok7tticm50jx" path="res://00_assets/audio/_SFX_PlayerFireAttackTest3.wav" id="47_jknjd"]
+[ext_resource type="AudioStream" uid="uid://bgig32f8lhj5a" path="res://00_assets/audio/swosh-sword-swing.wav" id="48_c85wp"]
+[ext_resource type="AudioStream" uid="uid://cmkhj6eqp5xs" path="res://00_assets/audio/fast-sword-swing-sound.wav" id="49_f6llo"]
+[ext_resource type="AudioStream" uid="uid://b0naw2n2td6me" path="res://00_assets/audio/swipe-whoosh.wav" id="50_k7045"]
+[ext_resource type="AudioStream" uid="uid://ct2lv5shjsons" path="res://00_assets/audio/SFX_LiquidExplosion_01.ogg" id="51_f6llo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -2224,6 +2233,38 @@ _data = {
 &"ClingLoop": SubResource("Animation_y4nxl")
 }
 
+[sub_resource type="Curve" id="Curve_f63i5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.209), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ndjf5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3986014, 0.5389222), -1.8602111, -1.8602111, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_kwf8f"]
+script = ExtResource("46_f63i5")
+duration = 0.33
+intensity_multiplier = 4.5
+frequency_multiplier = 38.0
+intensity_curve = SubResource("Curve_ndjf5")
+frequency_curve = SubResource("Curve_f63i5")
+metadata/_custom_type_script = "uid://dkmmhgyk21bgw"
+
+[sub_resource type="Resource" id="Resource_4bu10"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_g4y6t"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_ysidu"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 platform_floor_layers = 4294901761
@@ -2304,6 +2345,36 @@ libraries/Wall = SubResource("AnimationLibrary_1nmi5")
 unique_name_in_owner = true
 
 [node name="VFX" type="Node2D" parent="." unique_id=1553192055]
+unique_name_in_owner = true
 
-[node name="VFX_Sparks" parent="VFX" unique_id=1866399660 instance=ExtResource("41_e0s0p")]
+[node name="Screenshake_Great" type="Node2D" parent="VFX" unique_id=1876547422]
+script = ExtResource("45_k7045")
+scale_with_force = false
+settings = SubResource("Resource_kwf8f")
+
+[node name="VFX_Sparks" parent="VFX" unique_id=1676462966 instance=ExtResource("41_e0s0p")]
 position = Vector2(38, -2)
+
+[node name="SFX" type="Node2D" parent="." unique_id=61046239]
+
+[node name="SFX_PlayerSwordAttack_15" type="Node2D" parent="SFX" unique_id=862140429]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_4bu10")
+clips = Array[AudioStream]([ExtResource("47_jknjd")])
+spatialize = false
+volume = 0.64
+
+[node name="SFX_PL_Sword_Whoosh" type="Node2D" parent="SFX" unique_id=1123913791]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_g4y6t")
+clips = Array[AudioStream]([ExtResource("48_c85wp"), ExtResource("49_f6llo"), ExtResource("50_k7045")])
+spatialize = false
+volume = 0.5
+
+[node name="SFX_ExplosionLiquid" type="Node2D" parent="SFX" unique_id=1705339610]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_ysidu")
+clips = Array[AudioStream]([ExtResource("51_f6llo")])
+min_pitch = 0.8
+max_pitch = 0.9
+volume = 0.86
