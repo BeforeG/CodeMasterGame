@@ -631,7 +631,7 @@ texture = ExtResource("28_vjnm3")
 centered = false
 
 [node name="skycloud" type="Sprite2D" parent="00天空背景" unique_id=1573947244]
-modulate = Color(0.69135684, 0.6913568, 0.69135684, 1)
+modulate = Color(0, 0.6039216, 0.87058824, 0.78039217)
 position = Vector2(21, -108)
 texture = ExtResource("29_mgwk0")
 centered = false
@@ -644,7 +644,7 @@ texture = ExtResource("28_vjnm3")
 centered = false
 
 [node name="skycloud2" type="Sprite2D" parent="00天空背景" unique_id=1970127307]
-modulate = Color(0.69135684, 0.6913568, 0.69135684, 1)
+modulate = Color(0, 0.6039216, 0.87058824, 0.78039217)
 position = Vector2(96, -389)
 texture = ExtResource("29_mgwk0")
 centered = false
@@ -973,6 +973,7 @@ texture = ExtResource("30_si4pe")
 centered = false
 
 [node name="灰色蒙版" type="TextureRect" parent="." unique_id=511576570]
+modulate = Color(0.15135552, 0.24083214, 0.6136515, 0.6745098)
 z_index = -4
 anchors_preset = 15
 anchor_right = 1.0
