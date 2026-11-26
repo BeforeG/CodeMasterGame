@@ -222,7 +222,7 @@ color_initial_ramp = SubResource("GradientTexture1D_odtnh")
 [sub_resource type="Gradient" id="Gradient_agqso"]
 colors = PackedColorArray(0.5204028, 0.5658178, 0.5936789, 0.52900004, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_qi6dy"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c6njm"]
 gradient = SubResource("Gradient_agqso")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hkify"]
@@ -241,7 +241,7 @@ damping_min = 1.0
 damping_max = 3.0000002
 scale_min = 0.099999994
 scale_max = 0.29999998
-color_ramp = SubResource("GradientTexture1D_qi6dy")
+color_ramp = SubResource("GradientTexture1D_c6njm")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fnfhu"]
 noise_type = 0
@@ -259,7 +259,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 1.6637502
+shader_parameter/y_zoom = 2.9474351
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -3054,7 +3054,7 @@ position = Vector2(3237, 227)
 texture = ExtResource("45_fus3e")
 centered = false
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=811996786]
+[node name="浮沉" type="GPUParticles2D" parent="." unique_id=811996786]
 position = Vector2(682, 112)
 amount = 20
 texture = ExtResource("56_3ipq1")

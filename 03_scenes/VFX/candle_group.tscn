@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://dqkpwpdkpyijc" path="res://00_assets/02_EnvCatacombs/SceneProps/蜡烛.png" id="1_candle"]
+[ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://u814ioaqatq0" path="res://03_scenes/levels/level_01/candle_group.gd" id="3_script"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="4_light"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_candle"]
+shader = ExtResource("2_shader")
+
+[node name="CandleGroup" type="Node2D"]
+z_index = 1
+script = ExtResource("3_script")
+
+[node name="Candles" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_candle")
+position = Vector2(-8, -18)
+texture = ExtResource("1_candle")
+centered = false
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -12)
+color = Color(1, 0.72, 0.38, 1)
+energy = 0.9
+texture = ExtResource("4_light")
