@@ -11,7 +11,8 @@ signal hit_received(hit:Hit)
 ## 攻击命中信号
 signal hit_dealt(hit:Hit)
 #public HitEvent onHitDealt;
-#
+## 死亡信号
+signal death(hit:Hit)
 #public HitEvent onDeath;
 ## 被击晕信号
 signal stunned
@@ -104,12 +105,15 @@ var is_phasing:bool = false
 ## 是否处于被命中的保护时间
 var is_in_grace_period:bool = false  
 ## 韧性霸体
-var is_poise_super_armor:bool = false      
+var is_poise_super_armor:bool = false
+## 死亡不清除
+var dont_cleanup_on_death:bool = false
+## 保持状态机
+var cleanup_but_keep_fsm:bool = false      
 ## 击晕剩余时间  
 var _stun_duration_left:float = 0
 ## 击晕协程计数器
-var _stun_generation:int = 0
-	  
+var _stun_generation:int = 0  
 ## 未被击晕时的伤害倍数
 var damage_taken_multi_unstunned:float = 1.0 
 	  
@@ -161,11 +165,17 @@ var sqr_distance_to_player:float = 0:
 var immune_to_knockback:bool = false
 ## 不允许失去目标
 var does_not_lose_target:bool = false
-
+		
 ## 目标中心
 var _target_center:Node2D = null
 ## 目标同步其他同类查询半径
 var aggro_around_radius:float = 65.0
+## 最近一次受击时间
+var last_time_anyone_got_hit:float
+## 死亡时需要关闭的组件
+var disable_children_on_death: Array[Node] = []
+
+var _summons:Array[Character] = []
 ## 目标
 var target:Node2D = null:
 	get:
@@ -524,78 +534,77 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		start_grace_period(num6 / 2.4)
 	print(self.name, ":hit_damage=", hit.damage, " apply_damage=", num3, " health:", health.current_value)
 
-func die(_hit:Hit) -> void:
-	pass
-#
-#public virtual void Die(Hit hit)
-#{
-	#if (this == null || IsDead || base.gameObject == null || !base.gameObject.activeInHierarchy)
-	#{
-		#return;
-	#}
-	#if ((bool)deathsDoorIndicator)
-	#{
-		#deathsDoorIndicator.SetActive(value: false);
-	#}
-	#IsDead = true;
-	#onDeath.Invoke(hit);
+func die(hit:Hit) -> void:
+	if is_dead or not is_inside_tree() or is_queued_for_deletion():
+		return
+	if deaths_door_indicator:
+		deaths_door_indicator.set_active(false)
+	is_dead = true
+	death.emit(hit)
 	#onDeathGeneral.Invoke();
 	#FSMOwner.UpdateBehaviour();
 	#_movement.Collision.IgnoreCharacters = true;
 	#_movement.Collision.DoesntPushOtherCharacters = true;
+	if is_boss:
+		pass
 	#if (isBoss)
 	#{
 		#BossStatBar.current.RestoreColor();
 		#EventCenter.Invoke(new BossDiedEvent(this));
 	#}
-	#if (!dontCleanupOnDeath)
-	#{
-		#if (!cleanupButKeepFSM)
-		#{
-			#FSMOwner.StopBehaviour();
-			#FSMOwner.enabled = false;
-		#}
-		#Movement.StopForces();
-		#Movement.enabled = false;
-		#Animation.animator.enabled = false;
-		#Renderer.enabled = false;
-		#Renderer.color = Color.clear;
-		#_col.enabled = false;
+	if not dont_cleanup_on_death:
+		if not cleanup_but_keep_fsm:
+			state_machine.set_process(false)
+			state_machine.set_physics_process(false)
+			
+		movement.stop_forces()
+		movement.set_physics_process(false)
+		
+		if _animation_tree:
+			_animation_tree.active = false
+			animation_player.active = false
+		else:
+			animation_player.active = false
+		
+		if collision:
+			collision.set_deferred("disabled", true)	
+		_sprite.hide()	
+
 		#if ((bool)extraCollider)
 		#{
 			#extraCollider.enabled = false;
 		#}
-		#foreach (GameObject item in disableChildrenOnDeath)
-		#{
-			#if ((bool)item)
-			#{
-				#item.SetActive(value: false);
-			#}
-		#}
-		#UnityEngine.Object.Destroy(base.gameObject, 2.5f);
-	#}
-	#foreach (Combatant summon in _summons)
-	#{
-		#summon.Die(_lastHitReceived);
-	#}
-	#_summons.Clear();
-	#base.enabled = false;
-	#EventCenter.Invoke(new EnemyDiedEvent(this));
+		for item in disable_children_on_death:
+			if not is_instance_valid(item):
+				continue
+			item.set_process(false)
+			item.set_physics_process(false)
+
+			if item is CanvasItem: 
+				item.hide()
+
+		var timer := get_tree().create_timer(2.5, true, false, true)
+		timer.timeout.connect(queue_free)
+		
+	for summon in _summons:
+		summon.die(last_hit_received)
+	_summons.clear()
+	# 禁用自身处理
+	set_process(false)
+	set_physics_process(false)
+	
+	EventBus.enemy_died.emit(self)
+
 	#if (LevelManager.MoneyDropsEnabled && CanDropMoney)
 	#{
 		#DropSpawner.DropMoney(moneyDrop, Center.position, hit);
 	#}
-	#if (hit != null)
-	#{
-		#if (lastTimeAnyoneGotHit > Time.time + 0.032f)
-		#{
-			#TimeManager.FreezeTicks(0.75f);
-			#return;
-		#}
-		#TimeManager.FreezeTicks(0.75f + Mathf.Clamp(Mathf.FloorToInt((float)(Health.MaxValue + 30) / 20f), 1.5f, 3f));
-		#lastTimeAnyoneGotHit = Time.time;
-	#}
-#}
+	if hit:
+		if last_time_anyone_got_hit > Time.get_ticks_msec() + get_physics_process_delta_time() * 2:
+			TimeManager.freeze_ticks(0.75)
+			return
+		TimeManager.freeze_ticks(0.75 + clampf((health.max_value + 30) * 0.05, 1.5, 3))
+		last_time_anyone_got_hit = Time.get_ticks_msec()
 
 func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
 	if not hit or not hit.source_center:
@@ -645,7 +654,7 @@ func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
 
 ## 应用击退
 func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
-	print("[%s]apply_knockback:%s type:%s" % [self.name, kb, type])
+	print("[%s]>>>>>apply_knockback:%s type:%s" % [self.name, kb, type])
 	if immune_to_knockback: return
 	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
 	
@@ -673,7 +682,7 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 		Enums.KnockbackType.Light:
 			movement.multiply_total_force(0.85)
 		Enums.KnockbackType.Uppercut:
-			if kb.y <= movement.total_force.y:
+			if kb.y >= movement.total_force.y:
 				kb.y = 0
 			else:
 				movement.multiply_total_force(0.6)
@@ -696,6 +705,7 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 		kb.y = 0
 	movement.add_force(kb)
 	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
+		print("[%s]<<<<<apply_knockback:%s type:%s" % [self.name, kb, type])
 		knocked_back.emit(kb)
 
 ## 被弹反
@@ -716,6 +726,8 @@ func receive_poise_damage(amount:int) -> void:
 		amount = roundi(num)
 	if poise:
 		poise.reduce(amount)
+		
+## 		
 func poison() -> void:
 	pass
 #public void Poison()

@@ -92,7 +92,7 @@ func freeze_ticks(ticks: float) -> void:
 	#print_debug(ticks)
 	if dbg_time_scale_locked or ticks <= 0.0:
 		return
-	_freeze_time_left += ticks * 0.016  # 沿用原逻辑，1 tick ≈ 16ms
+	_freeze_time_left += ticks * get_physics_process_delta_time()  # 沿用原逻辑，1 tick ≈ 16ms
 	_set_time_scale(0.0)
 
 

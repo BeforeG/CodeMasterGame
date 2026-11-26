@@ -31,7 +31,6 @@ var _DRAG: float = 1.0
 ## 动画根运动系数
 var root_motion_multiplier:float = 1.0
 
-
 ## catchup距离
 var catchup_remaining:Vector2 = Vector2.ZERO
 # catchup每秒最大移动量
