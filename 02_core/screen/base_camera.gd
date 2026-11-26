@@ -16,7 +16,7 @@ func set_target(_target:Node2D) -> void:
 	if _following:
 		_last_target_position = target.global_position
 		global_position = _follow_position()
-		#EventBus.camera_activated.emit(self)
+		EventBus.camera_activated.emit(self)
 
 func _process(_delta: float) -> void:
 	if _following:

@@ -45,8 +45,6 @@ func _ready() -> void:
 		state.set_data(state_data)
 
 	super()
-	
-	poise.max_value = 1
 
 func _physics_process(delta: float) -> void:
 	super(delta)
@@ -120,7 +118,3 @@ func get_animation_length(anim_name:String) -> float:
 		return animation.length
 	else:
 		return 0
-
-
-func _on_hit_received(hit: Hit) -> void:
-	pass # Replace with function body.

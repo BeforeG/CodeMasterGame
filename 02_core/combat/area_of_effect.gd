@@ -96,7 +96,7 @@ func detect_overlaps_one_frame() -> void:
 
 ## one_frame检测结束		
 func finish_after_one_frame() -> void:
-	#await get_tree().process_frame
+	#await get_tree().physics_frame
 	end_overlap_detection()
 
 ## 关闭检测

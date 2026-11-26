@@ -54,6 +54,11 @@
 [ext_resource type="AudioStream" uid="uid://b0naw2n2td6me" path="res://00_assets/audio/swipe-whoosh.wav" id="50_k7045"]
 [ext_resource type="AudioStream" uid="uid://ct2lv5shjsons" path="res://00_assets/audio/SFX_LiquidExplosion_01.ogg" id="51_f6llo"]
 [ext_resource type="AudioStream" uid="uid://6o2h6aci03uk" path="res://00_assets/audio/SFX_PlayerFireAttack10.wav" id="54_ndjf5"]
+[ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="55_6jcl5"]
+[ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="56_gn8dq"]
+[ext_resource type="Script" uid="uid://co12aw8peler7" path="res://02_core/combat/stat/ward.gd" id="57_gn8dq"]
+[ext_resource type="Script" uid="uid://dp7cyk63fi57a" path="res://02_core/combat/stat/fury.gd" id="58_fidg1"]
+[ext_resource type="Script" uid="uid://cd6hggq6pnlsj" path="res://02_core/combat/stat/rage.gd" id="59_r5tpi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -2235,11 +2240,11 @@ _data = {
 }
 
 [sub_resource type="Curve" id="Curve_f63i5"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.209), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, -0.438, 0, 0, Vector2(1, 0.209), -1.273, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_ndjf5"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3986014, 0.5389222), -1.8602111, -1.8602111, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, -1.414, 0, 0, Vector2(0.3986014, 0.5389222), -0.958, -0.958, 0, 0, Vector2(1, 0), -1.018, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Resource" id="Resource_kwf8f"]
@@ -2391,3 +2396,27 @@ script = ExtResource("45_jknjd")
 group = SubResource("Resource_g0x0h")
 clips = Array[AudioStream]([ExtResource("54_ndjf5")])
 volume = 0.34
+
+[node name="Health" type="Node" parent="." unique_id=948613999]
+script = ExtResource("55_6jcl5")
+current_value = 100
+metadata/_custom_type_script = "uid://64q7g3u0c2kt"
+
+[node name="Poise" type="Node" parent="." unique_id=259488619]
+script = ExtResource("56_gn8dq")
+current_value = 100
+metadata/_custom_type_script = "uid://kv12a1yppqt6"
+
+[node name="Ward" type="Node" parent="." unique_id=2052363213]
+script = ExtResource("57_gn8dq")
+current_value = 100
+metadata/_custom_type_script = "uid://co12aw8peler7"
+
+[node name="Fury" type="Node" parent="." unique_id=126731864]
+script = ExtResource("58_fidg1")
+metadata/_custom_type_script = "uid://dp7cyk63fi57a"
+
+[node name="Rage" type="Node" parent="." unique_id=2145672983]
+script = ExtResource("59_r5tpi")
+current_value = 100
+metadata/_custom_type_script = "uid://cd6hggq6pnlsj"

@@ -50,7 +50,7 @@ func _shake(generation:int) -> void:
 				module.amplitude_gain = intensity.sample(t) * intensity_multiplier
 				module.frequency_gain = frequency.sample(t) * frequency_multiplier
 		shake_current_time += get_physics_process_delta_time() # 返回自上次物理回调以来经过的时间（单位为秒）
-		await get_tree().process_frame		
+		await get_tree().physics_frame		
 	
 	shake_current_time = 0
 	shake_total_time = 0

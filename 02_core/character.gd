@@ -40,6 +40,8 @@ signal knocked_back(kb:Vector2)
 ## 受伤信号
 signal damage_received
 #public UltEvent onDamageReceived;
+## 受伤数值信号
+signal damage_received_amount(amount:int)
 
 # 角色参数
 @export_group("角色参数")
@@ -71,6 +73,10 @@ var ward:Ward
 var health:Health
 ## 韧性属性组件
 var poise:Poise
+##
+var fury:Fury
+##
+var rage:Rage
 ## 阵营
 var faction:Enums.Faction = Enums.Faction.Enemy
 
@@ -196,6 +202,39 @@ func _ready() -> void:
 	_init_components()
 	_init_fx_list()
 	
+	## 信号连接#########################
+	# 韧性耗尽眩晕
+	if poise: 
+		poise.depleted.connect(stun)
+	# 治疗解毒
+	health.restored.connect(un_poison)
+	####################################
+	#_defaultLayerOfThis = base.gameObject.layer;
+	#_phasingLayer = LayerMask.NameToLayer("Phasing");
+	#HomePosition = base.transform.position;
+	#DefaultFacingDirection = Flippable.FacingDirection;
+	#if ((bool)Poise)
+	#{
+		#Poise.Depleted += Stun;
+	#}
+	#_col = GetComponent<Collider2D>();
+	#_movement = GetComponent<CharacterMovement>();
+	#_hasMovementComponent = _movement;
+	#Health.Restored += Unpoison;
+	#_renderer = GetComponent<SpriteRenderer>();
+	#if (isBoss && FSMOwner.enabled)
+	#{
+		#CalculateArenaBounds();
+	#}
+	#_pushFilter = default;
+	#_pushFilter.SetLayerMask(LevelManager.LayerDamageable);
+	#_pushFilter.useTriggers = false;
+	#if ((bool)parryHit)
+	#{
+		#parryHit.SourceCenter = base.transform;
+		#parryHit.Target = null;
+	#}
+	
 ## ready中调用函数 初始化组件	
 func _init_components():
 	# 运动组件
@@ -207,27 +246,12 @@ func _init_components():
 	if state_machine:
 		state_machine.initialize(self)
 		
-	if not ward:
-		ward = Ward.new()
-		ward.name = &"Ward"
-		ward.max_value = 0
-		ward.start()
-		add_child(ward)
-		
-	if not health:
-		health = Health.new()
-		health.name = &"Health"
-		health.max_value = max_hp
-		health.start()
-		add_child(health)
-		
-	if not poise:
-		poise = Poise.new()
-		poise.name = &"Poise"
-		poise.max_value = 100
-		poise.start()
-		add_child(poise)
-		
+	ward = get_node_or_null("Ward")
+	health = get_node_or_null("Health")
+	poise = get_node_or_null("Poise")
+	fury = get_node_or_null("Fury")
+	rage = get_node_or_null("Rage")
+			
 func _init_fx_list() -> void:
 	var vfx_node:Node = get_node_or_null("VFX")
 	if vfx_node:
@@ -277,8 +301,8 @@ func anticipate_parry_quick(hit_override:Hit = null) -> void:
 ## 重置反击	
 func _reset_parry_anticipation(gen:int) -> void:
 	# 等2帧
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	if not is_instance_valid(self) or not is_inside_tree():
 		return
 	if gen != _parry_generation:
@@ -298,18 +322,13 @@ func anticipate_parry_continuous_end() -> void:
 	
 #region	受击相关函数
 ## 被击晕	
-func stun(duration:float) -> void:
+func stun(duration:float = stun_duration) -> void:
 	if not is_dead and health.current_value > 0 and duration > 0:
 		if not is_stunned:
 			last_time_continuous_stun_began = Time.get_ticks_msec()
 		# 取消旧协程：代数 +1，旧协程恢复时会发现代数变了直接退出
 		_stun_generation += 1
 		var generation:int = _stun_generation
-		#if (_stunCoroutine != null)
-		#{
-			#StopCoroutine(_stunCoroutine);
-			#_stunCoroutine = null;
-		#}
 		var num:float = duration
 		if not self is Player and ArtifactInventory.is_active("ArtifactMoreStun"):
 			num *= 0.66
@@ -332,7 +351,7 @@ func stun_coroutine(generation:int) -> void:
 	if not is_on_floor() and not is_flying and not self is Player:
 		_stun_duration_left = 1.0
 		while not (is_on_floor() and movement.total_force.y < -10.0):
-			await get_tree().process_frame
+			await get_tree().physics_frame
 			if generation != _stun_generation:
 				return   # 已被新的 stun 取消
 			if not is_instance_valid(self) or not is_instance_valid(movement):
@@ -411,10 +430,8 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 	var num:int = hit.damage + dmg_added
 	if not self is Player and hit.faction == Enums.Faction.Hazards and hit.damage < 4:
 		num *= 10
-	var _faction:Enums.Faction
 	if not self is Player and not hit.dealer is Player:
-		_faction = hit.faction
-		if 	_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral:
+		if 	hit.faction == Enums.Faction.Enemy or hit.faction == Enums.Faction.Neutral:
 			num *= 6
 	if not self is Player:
 		var num2:float = 1.0
@@ -453,10 +470,9 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 		elif hit.is_projectile: 
 			num4 = num4 * 0.75 if hit.source == self else num4 * 0.33 #== self这里是不是判断自己发射的被弹反了
 		var num5:int = floori(num4)
-		if num5 == 0:num5 = 1
+		if num5 == 0: num5 = 1
 		num3 = maxi(0, num5 - ward.current_value)
 		ward.reduce(num5)	
-		#DivinumDebug.SpawnFallingText(Center.position.PlusY(55f), num5.ToString(), hit.knockback * 0.1f);
 	
 	var _at_deaths_door:bool = at_deaths_door # 记录一个临时状态,后面生命值有变化
 	
@@ -472,24 +488,23 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 	if health.current_value <= 0:
 		die(hit)
 		if is_dead:
-			if abs(hit.knockback.x > 40.0) or hit.knockback.y > 40.0 or hit.knockback.y < 40.0:
+			if absf(hit.knockback.x) > 40.0 or absf(hit.knockback.y) > 40.0:
 				face_direction(-hit.x_direction)
 			receive_knockback_from(hit, num3)
 			return	
 	if not _at_deaths_door and at_deaths_door:
 		if deaths_door_indicator:
-			deaths_door_indicator.active(true)
+			deaths_door_indicator.active(true)  #TODO 这个deaths_door_indicator 不确定是干吗用的
 	elif _at_deaths_door and not at_deaths_door and deaths_door_indicator:
 		deaths_door_indicator.set_active(false)
 	if hit != LevelManager.poison_hit:
 		receive_poise_damage(int(100 * hit.poise_damage_multiplier) \
 							if hit.hit_source_type == Enums.HitSourceType.Hazard else int(num3 * hit.poise_damage_multiplier))
-		if is_stunned and (absf(hit.knockback.x) > 40.0):
+		if is_stunned and (absf(hit.knockback.x) > 40.0 or absf(hit.knockback.y) > 40.0):
 			face_direction(-hit.x_direction)
 			receive_knockback_from(hit, 1 if hit.hit_source_type == Enums.HitSourceType.Hazard else num3)
 			
-	_faction = faction	
-	if (_faction == Enums.Faction.Enemy or _faction == Enums.Faction.Neutral) \
+	if (faction == Enums.Faction.Enemy or faction == Enums.Faction.Neutral) \
 		and not target and not is_boss and hit.source:
 			
 		if hit.source is Player: #TODO && ScreenUtility.ScreenRectWorldSpace.Contains(gameObject.transform.position))
@@ -502,7 +517,7 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 	num6 *= hit.grace_period_multi
 	if num3 > 0:
 		damage_received.emit()
-		#onDamageReceivedAmount?.Invoke(num3);
+		damage_received_amount.emit(num3)
 		if not hit.doesnt_cause_grace_period:
 			start_grace_period(num6)
 	elif not hit.doesnt_cause_grace_period:
@@ -581,6 +596,53 @@ func die(_hit:Hit) -> void:
 		#lastTimeAnyoneGotHit = Time.time;
 	#}
 #}
+
+func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
+	if not hit or not hit.source_center:
+		return
+	var vector:Vector2 = Vector2.ZERO
+	var f:float = center.global_position.x - hit.source_center.global_position.x
+	if is_flying:
+		if hit.knockback.x < 40.0:
+			vector.x = 0
+		else:
+			vector.x = hit.calc_knockback_x_rel_to_dmg() * hit.x_direction
+		vector.y = hit.knockback.y
+		if vector.y < -200.0:
+			vector.y *= 0.33
+		elif vector.y < 0:
+			vector.y *= 0.66
+			
+		if vector.y < 0 and vector.y > -50.0:
+			vector.y *= 0.33
+		apply_knockback(vector, hit.knockback_type)
+		return	
+	var x:float = maxf(minimum_knockback.x, hit.knockback.x) if hit.knockback.x > 0 else hit.knockback.x
+	var y:float = hit.knockback.y
+	var num:float = maxf(minimum_knockback.y, hit.knockback.y) if (y <= 0 and y > -20)  else hit.knockback.y
+	if hit.knockback_type == Enums.KnockbackType.Uppercut and not is_on_floor() and not is_flying:
+		num = lerpf(num, num * 0.33, movement.time_mid_air / 3.2)
+		
+		var space_state = get_world_2d().direct_space_state
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position,                    	# 起点
+			global_position + Vector2.DOWN * 300,   # 终点
+			collision_mask
+		)
+		var result:Dictionary = space_state.intersect_ray(query)
+		if result:
+			vector.y = lerpf(vector.y, 0.33, global_position.distance_to(result.position) / 300)
+	vector = Vector2(x, num)	
+	if health.current_value <= 0 and self is Player:
+		vector.x = maxf(350, absf(vector.x * 1.5))
+		vector.y = minf(-125, vector.y * 1.2)
+	if dmg_after_absorption == 0 and hit.stun_type == Enums.StunType.Default:
+		vector.x *= 0.5
+		vector.y *= 0.25
+	vector.x *= signf(f)
+	vector.x *= hit.calc_knockback_penalized_multi()
+	apply_knockback(vector, hit.knockback_type)
+
 ## 应用击退
 func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
 	print("[%s]apply_knockback:%s type:%s" % [self.name, kb, type])
@@ -636,54 +698,24 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
 		knocked_back.emit(kb)
 
+## 被弹反
+func on_got_parried(hit:Hit) -> void:
+	got_blocked_or_parried.emit(hit)
 
-func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
-	if not hit or not hit.source_center:
-		return
-	var vector:Vector2 = Vector2.ZERO
-	var f:float = center.global_position.x - hit.source_center.global_position.x
-	if is_flying:
-		if hit.knockback.x < 40.0:
-			vector.x = 0
-		else:
-			vector.x = hit.calc_knockback_x_rel_to_dmg() * hit.x_direction
-		vector.y = hit.knockback.y
-		if vector.y < -200.0:
-			vector.y *= 0.33
-		elif vector.y < 0:
-			vector.y *= 0.66
-			
-		if vector.y < 0 and vector.y > -50.0:
-			vector.y *= 0.33
-		apply_knockback(vector, hit.knockback_type)
-		return	
-	var x:float = maxf(minimum_knockback.x, hit.knockback.x) if hit.knockback.x > 0 else hit.knockback.x
-	var y:float = hit.knockback.y
-	var num:float = maxf(minimum_knockback.y, hit.knockback.y) if (y <= 0 and y > -20)  else hit.knockback.y
-	if hit.knockback_type == Enums.KnockbackType.Uppercut and not is_on_floor() and not is_flying:
-		num = lerpf(num, num * 0.33, movement.time_mid_air / 3.2)
-		
-		var space_state = get_world_2d().direct_space_state
-		var query := PhysicsRayQueryParameters2D.create(
-			global_position,                    	# 起点
-			global_position + Vector2.DOWN * 300,   # 终点
-			collision_mask
-		)
-		var result:Dictionary = space_state.intersect_ray(query)
-		if result:
-			vector.y = lerpf(vector.y, 0.33, global_position.distance_to(result.position) / 300)
-	vector = Vector2(x, num)	
-	if health.current_value <= 0 and self is Player:
-		vector.x = maxf(350, absf(vector.x * 1.5))
-		vector.y = minf(-125, vector.y * 1.2)
-	if dmg_after_absorption == 0 and hit.stun_type == Enums.StunType.Default:
-		vector.x *= 0.5
-		vector.y *= 0.25
-	vector.x *= signf(f)
-	vector.x *= hit.calc_knockback_penalized_multi()
-	apply_knockback(vector, hit.knockback_type)
-
-
+## 承受韧性伤害
+func receive_poise_damage(amount:int) -> void:
+	if not self is Player:
+		var num:float = float(amount)
+		if ArtifactInventory.is_active("ArtifactMoreStun"):
+			num *= 1.2
+		if LevelManager.player.fury.is_fury_effect_active(Fury.ModeEffect.StunPotencyAndResistance):
+			num *= 1.33
+		if is_poise_super_armor:
+			num -= 1
+			num *= 0.6
+		amount = roundi(num)
+	if poise:
+		poise.reduce(amount)
 func poison() -> void:
 	pass
 #public void Poison()
@@ -712,6 +744,25 @@ func poison() -> void:
 			#LevelManager.PoisonHit.Target = this;
 			#TakeDamage(LevelManager.PoisonHit);
 			#onPoisonDamageTaken.Invoke();
+		#}
+	#}
+#}
+
+func un_poison() -> void:
+	pass
+		
+#public void Unpoison()
+#{
+	#if (_poisoned)
+	#{
+		#if (_poisonCor != null)
+		#{
+			#StopCoroutine(_poisonCor);
+		#}
+		#_poisoned = false;
+		#if (this is Fjor)
+		#{
+			#EventCenter.Invoke<PlayerUnpoisonedEvent>();
 		#}
 	#}
 #}
@@ -774,44 +825,6 @@ func parry_success(hit:Hit) -> void:
 		var kb:Vector2 = Vector2(-num * 100.0, -60)
 		apply_knockback(kb, hit.knockback_type)
 	did_parry.emit(hit)
-
-## 被弹反
-func on_got_parried(hit:Hit) -> void:
-	got_blocked_or_parried.emit(hit)
-
-## 承受削韧伤害
-@warning_ignore("unused_parameter")
-func receive_poise_damage(amount:int) -> void:
-	pass
-#
-#public virtual void ReceivePoiseDamage(int amount)
-#{
-	#if (!(this is Fjor))
-	#{
-		#float num = amount;
-		#if (ArtifactInventory.IsActive<ArtifactMoreStun>())
-		#{
-			#num *= 1.2f;
-		#}
-		#if (LevelManager.Player.Fury.IsFuryEffectActive(FuryModeEffect.StunPotencyAndResistance))
-		#{
-			#num *= 1.33f;
-		#}
-		#if (PoiseSuperArmor)
-		#{
-			#num--;
-			#num *= 0.6f;
-		#}
-		#amount = (int)Math.Round(num, MidpointRounding.AwayFromZero);
-	#}
-	#if ((bool)Poise)
-	#{
-		#Poise.Reduce(amount);
-	#}
-#}
-
-
-
 #endregion	
 
 #检测是否朝向node2D

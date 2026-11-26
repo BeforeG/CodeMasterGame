@@ -70,12 +70,6 @@ var dodge_chance:int:
 	get:
 		return 20 if is_on_floor() else 40
 	
-## 属性组件
-## 怒气属性组件
-var rage:Rage
-
-var fury:Fury
-
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 @onready var shadow_raycast: RayCast2D = %ShadowRaycast
@@ -125,21 +119,7 @@ func _ready() -> void:
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
-		
-	if not rage:
-		rage = Rage.new()
-		rage.name = &"Rage"
-		rage.max_value = 100
-		rage.start()
-		add_child(rage)
-	
-	if not fury:
-		fury = Fury.new()
-		fury.name = &"Fury"
-		fury.max_value = 100
-		fury.start()
-		add_child(fury)
-		
+			
 	super()
 	#测试状态机所有transition的函数()
 

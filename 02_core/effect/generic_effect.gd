@@ -112,7 +112,7 @@ func _do_play() -> void:
 
 	if up_direction != Vector2.ZERO:
 		rotation = up_direction.angle() - PI / 2.0
-	print(name," ",agent," _do_play()")
+	#print(name," ",agent," _do_play()")
 	effect_play.emit()
 	
 	if auto_destroy or auto_disable:

@@ -14,16 +14,18 @@
 [ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_jo155"]
 [ext_resource type="Script" uid="uid://cvw4coyjch1x7" path="res://02_core/task/condition/conditions/check_signal.gd" id="6_rs2a6"]
 [ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="7_mkap3"]
-[ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="7_rs2a6"]
-[ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="7_vl2v3"]
-[ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="8_3ba3m"]
+[ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="7_r2j1f"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="8_c4f7i"]
+[ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="9_lv1f1"]
+[ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="10_twlv1"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="11_l5l5n"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="14_2nxiy"]
 [ext_resource type="Shader" uid="uid://ce3vmuryw6q1b" path="res://04_shader/sprite_flash.gdshader" id="14_fjxbq"]
 [ext_resource type="Texture2D" uid="uid://c8l6nmk117r11" path="res://00_assets/enemy/fallen/SPR_FallenIdle.png" id="14_vl2v3"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
+[ext_resource type="Script" uid="uid://cwm6tm45f2lww" path="res://02_core/combat/knockback_gravity_damper.gd" id="22_xi40t"]
 [ext_resource type="PackedScene" uid="uid://kn2tqd8ocudv" path="res://03_scenes/VFX/vfx_sprite_flash.tscn" id="24_l5l5n"]
+[ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="24_my65r"]
 [ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="25_2k4mo"]
 [ext_resource type="Texture2D" uid="uid://uyn3t5vyhhhw" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_0.png" id="26_8i1qe"]
 [ext_resource type="Script" uid="uid://bgjlits25a7y" path="res://02_core/effect/random_effect.gd" id="26_ksvfv"]
@@ -44,6 +46,7 @@
 [ext_resource type="AudioStream" uid="uid://dfsmhb0n4mbq8" path="res://00_assets/audio/bughitted8.wav" id="42_r2j1f"]
 [ext_resource type="AudioStream" uid="uid://c2lk0brpob3s5" path="res://00_assets/audio/bughitted9.wav" id="43_my65r"]
 [ext_resource type="AudioStream" uid="uid://563pvtrt76jb" path="res://00_assets/audio/bughitted10.wav" id="44_lv1f1"]
+[ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="45_r2j1f"]
 
 [sub_resource type="Resource" id="Resource_wxt84"]
 resource_local_to_scene = true
@@ -67,8 +70,8 @@ finish_on_anim_end = false
 conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_e0s0p")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
-[sub_resource type="Resource" id="Resource_rs2a6"]
-script = ExtResource("7_vl2v3")
+[sub_resource type="Resource" id="Resource_u3nrf"]
+script = ExtResource("7_r2j1f")
 mode = 1
 metadata/_custom_type_script = "uid://dmuprpm51x72m"
 
@@ -100,18 +103,18 @@ id = &"Move"
 anim_name = &"Fallen_Move"
 lib_anim_name = &"Fallen_Move"
 finish_on_anim_end = false
-action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_rs2a6")])
+action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_u3nrf")])
 conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_yealp")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
-[sub_resource type="Resource" id="Resource_r135l"]
-script = ExtResource("7_rs2a6")
+[sub_resource type="Resource" id="Resource_mkm60"]
+script = ExtResource("9_lv1f1")
 skill_id = "MainHit"
 frame_number = Vector2i(15, 15)
 metadata/_custom_type_script = "uid://cfj7oa05j32c3"
 
-[sub_resource type="Resource" id="Resource_l5l5n"]
-script = ExtResource("8_3ba3m")
+[sub_resource type="Resource" id="Resource_30bx7"]
+script = ExtResource("10_twlv1")
 force_x = 170.0
 once = true
 relative_to_faced_direction = true
@@ -128,7 +131,7 @@ script = ExtResource("2_uwwfy")
 id = &"Attack"
 anim_name = &"Fallen_Attack"
 lib_anim_name = &"Fallen_Attack"
-action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_r135l"), SubResource("Resource_l5l5n")])
+action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_mkm60"), SubResource("Resource_30bx7")])
 conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_vl2v3")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
@@ -204,6 +207,14 @@ _data = {
 &"Fallen_Move": ExtResource("6_ct2rn"),
 &"RESET": SubResource("Animation_pudqa")
 }
+
+[sub_resource type="Curve" id="Curve_xi40t"]
+_data = [Vector2(0, 0), 0.0, 0.006, 0, 0, Vector2(0.538, 0.411), 1.228, 1.228, 0, 0, Vector2(1, 1), 0.488, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_r2j1f"]
+_data = [Vector2(0, 1), 0.0, -0.003, 0, 0, Vector2(0.125, 0.1), 0.006, 0.006, 0, 0, Vector2(0.585, 0.367), 1.131, 1.131, 0, 0, Vector2(1, 1), 0.449, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(81, 38)
@@ -324,12 +335,33 @@ target_position = Vector2(0, 33)
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_iwk34")
 
-[node name="StateMachine" type="Node" parent="." unique_id=697872083]
+[node name="StateMachine" type="Node" parent="." unique_id=1439752499]
 script = ExtResource("8_c4f7i")
+metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
-[node name="Movement" type="Node" parent="." unique_id=1649072500]
+[node name="Movement" type="Node" parent="." unique_id=2089313596]
 script = ExtResource("14_2nxiy")
 prevent_falling_from_root_motion = false
+metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
+
+[node name="Poise" type="Node" parent="." unique_id=1237398499]
+script = ExtResource("45_r2j1f")
+max_value = 11
+current_value = 11
+metadata/_custom_type_script = "uid://kv12a1yppqt6"
+
+[node name="Health" type="Node" parent="." unique_id=1997427421]
+script = ExtResource("24_my65r")
+max_value = 28
+current_value = 28
+metadata/_custom_type_script = "uid://64q7g3u0c2kt"
+
+[node name="KnockbackGravityDamper" type="Node" parent="." unique_id=894405075]
+script = ExtResource("22_xi40t")
+damp_curve = SubResource("Curve_xi40t")
+uppercut_damp_curve = SubResource("Curve_r2j1f")
+damp_time = 0.39
+metadata/_custom_type_script = "uid://cwm6tm45f2lww"
 
 [node name="Skills" type="Node2D" parent="." unique_id=1006723576]
 unique_name_in_owner = true
