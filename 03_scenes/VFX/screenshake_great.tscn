@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bj0bt4xxiaiqs"]
+
+[ext_resource type="Script" uid="uid://c4rsbqeiqjsou" path="res://02_core/effect/screen_shake_effect.gd" id="1_awos8"]
+[ext_resource type="Script" uid="uid://dkmmhgyk21bgw" path="res://02_core/screen/screen_shake.gd" id="2_yqotu"]
+
+[sub_resource type="Curve" id="Curve_f63i5"]
+_data = [Vector2(0, 1), 0.0, -0.438, 0, 0, Vector2(1, 0.209), -1.273, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ndjf5"]
+_data = [Vector2(0, 1), 0.0, -1.414, 0, 0, Vector2(0.3986014, 0.5389222), -0.958, -0.958, 0, 0, Vector2(1, 0), -1.018, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_kwf8f"]
+script = ExtResource("2_yqotu")
+duration = 0.33
+intensity_multiplier = 4.5
+frequency_multiplier = 38.0
+intensity_curve = SubResource("Curve_ndjf5")
+frequency_curve = SubResource("Curve_f63i5")
+metadata/_custom_type_script = "uid://dkmmhgyk21bgw"
+
+[node name="Screenshake_Great" type="Node2D" unique_id=935164736]
+script = ExtResource("1_awos8")
+scale_with_force = false
+settings = SubResource("Resource_kwf8f")

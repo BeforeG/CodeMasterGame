@@ -3449,7 +3449,7 @@ unique_name_in_owner = true
 visible = true
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(50, -30)
+position = Vector2(4536, 28)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
