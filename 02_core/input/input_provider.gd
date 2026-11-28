@@ -7,6 +7,9 @@ enum InputSources { KEYBOARD, XBOX_CONTROLLER, PS_CONTROLLER }
 
 const INIT_WAIT_FRAMES := 5
 
+var _gameplay_axes: Array[VirtualAxis] = []
+var _gameplay_block_count: int = 0
+
 var _waited_frames: int = 0
 var _axes: Array[VirtualAxis] = []
 var _handlers: Array[IInputHandler] = []  # 栈，末尾是栈顶
@@ -105,6 +108,15 @@ func _init_axes_if_needed() -> void:
 	# 技能轴初始未绑定
 	skill_1 = _create_axis(&"")
 	skill_2 = _create_axis(&"")
+	
+	# 填充 gameplay 轴组：Player 每帧轮询的这些
+	_gameplay_axes = [
+		horizontal, vertical,
+		primary_attack, block, jump, dash,
+		heal, thunderbolt, drain, flame_rise, blink, earthshatter,
+		blade_echo, barrage, ward, fissure, apotheosis, firestorm,
+		skill_1, skill_2,
+	]
 
 func _create_axis(action: StringName) -> VirtualAxis:
 	var axis := VirtualAxis.new(action)
@@ -355,6 +367,20 @@ func _keyboard_recently_used() -> bool:
 func reset_all_triggers() -> void:
 	for axis in _axes:
 		axis.silent_reset()
+		
+
+func push_gameplay_input_block() -> void:
+	_gameplay_block_count += 1
+	if _gameplay_block_count == 1:
+		for axis in _gameplay_axes:
+			axis.block_input_indefinite()
+
+func pop_gameplay_input_block() -> void:
+	_gameplay_block_count = maxi(0, _gameplay_block_count - 1)
+	if _gameplay_block_count == 0:
+		for axis in _gameplay_axes:
+			axis.unblock_input()
+		reset_all_triggers()  # 防止封锁期间按下的键被恢复后误消费
 
 # ============================ 条件工具 ============================
 

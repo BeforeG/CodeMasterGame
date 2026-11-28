@@ -145,3 +145,13 @@ func on_trial_ended() -> void:
 ## 进入/退出全过场模式
 func set_full_cutscene_mode(enabled: bool) -> void:
 	full_cutscene_mode = enabled
+	
+# gameplay_input_handler.gd
+
+## 进入过场/对话等需要完全屏蔽 gameplay 输入的状态
+func set_gameplay_input_enabled(enabled: bool) -> void:
+	full_cutscene_mode = not enabled
+	if enabled:
+		InputProvider.pop_gameplay_input_block()
+	else:
+		InputProvider.push_gameplay_input_block()

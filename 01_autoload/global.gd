@@ -3,7 +3,7 @@ extends Node
 const State_Debug:bool = true
 const Action_Debug:bool = false
 const Condition_Debug:bool = false
-const AreaOfEffect_Debug:bool = true
+const AreaOfEffect_Debug:bool = false
 
 # 预加载技能场景 res://02_core/combat/skill.tscn
 #const Skill = preload("uid://cd5y5ehgrsvio")

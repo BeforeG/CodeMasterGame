@@ -2510,26 +2510,7 @@ scale = Vector2(1.1406249, 1)
 color = Color(0.35686275, 0.52156866, 1, 0.7490196)
 texture = SubResource("GradientTexture2D_qdjm7")
 
-[node name="Health" type="Node" parent="." unique_id=948613999]
-script = ExtResource("55_6jcl5")
-current_value = 100
-metadata/_custom_type_script = "uid://64q7g3u0c2kt"
-
-[node name="Poise" type="Node" parent="." unique_id=259488619]
-script = ExtResource("56_gn8dq")
-current_value = 100
-metadata/_custom_type_script = "uid://kv12a1yppqt6"
-
-[node name="Ward" type="Node" parent="." unique_id=2052363213]
-script = ExtResource("57_gn8dq")
-current_value = 100
-metadata/_custom_type_script = "uid://co12aw8peler7"
-
-[node name="Fury" type="Node" parent="." unique_id=126731864]
-script = ExtResource("58_fidg1")
-metadata/_custom_type_script = "uid://dp7cyk63fi57a"
-
-[node name="Rage" type="Node" parent="." unique_id=2145672983]
-script = ExtResource("59_r5tpi")
-current_value = 100
-metadata/_custom_type_script = "uid://cd6hggq6pnlsj"
+[connection signal="activated" from="Skills/DefaultCombo1/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo3/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo4/AreaOfEffect" to="." method="send_attacked_event"]

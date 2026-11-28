@@ -40,7 +40,7 @@ signal perfect_blocked_hit    #完美格挡事件 命中结果为 PerfectBlocked
 signal applied_hit            #命中生效事件 （非完美格挡/非忽略）时
 
 var _called_on_applied_hit:bool = false
-var _initial_enable:bool = false
+#var _initial_enable:bool = false
 
 var _cached_targets:HashSet = HashSet.new()      #本次激活内已命中的目标，用于去重
 #public Action<IHittable> overlapDetected; 在造成伤害之前调用，给外部一个“发现了目标”的钩子

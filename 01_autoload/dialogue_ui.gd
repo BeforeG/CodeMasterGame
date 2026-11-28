@@ -16,21 +16,6 @@ var _is_player_on_left:bool = true #player对话时是否在左侧
 func _ready() -> void:
 	hide() # 初始状态隐藏
 	
-# 监听按键
-func _unhandled_input(event: InputEvent) -> void:
-	if not _is_dialogue_active:
-		return
-		
-	# 这里以 F 键为例，如果你有 InputMap 动作，请用 event.is_action_pressed("interact")
-	#if event is InputEventKey and event.is_action_pressed(&"Dialog") and event.pressed and not event.echo:
-	if InputProvider.consume_released_if_pressed(
-		Axis.INTERACT,
-		VirtualAxis.VerticalModifier.NONE,
-		VirtualAxis.Mode.PRESS,
-		true):
-	#if event.is_action_pressed(&"Dialog"):
-		get_viewport().set_input_as_handled() # 消耗事件，防止穿透给 Player
-		_advance_dialogue()
 
 # 显示对话的接口（改造版）
 func show_dialogue(player: Node2D, npc: Node2D, lines: Array[DialogueLine]) -> void:
@@ -42,8 +27,8 @@ func show_dialogue(player: Node2D, npc: Node2D, lines: Array[DialogueLine]) -> v
 	_is_dialogue_active = true
 	show()
 	_is_player_on_left = player.global_position.x <= npc.global_position.x
-	# 如果你之前写了 InputGate，这里可以锁住玩家输入：
-	# InputGate.acquire("dialogue")
+	
+	GameplayInputHandler.set_gameplay_input_enabled(false)
 	
 	_play_line()
 
@@ -107,8 +92,6 @@ func _end_dialogue() -> void:
 	_is_dialogue_active = false
 	hide()
 	
-	# 如果你之前写了 InputGate，这里释放：
-	# InputGate.release("dialogue")
+	GameplayInputHandler.set_gameplay_input_enabled(true)
 	
-	# 4. 发出结束信号！
 	EventBus.dialog_end.emit()

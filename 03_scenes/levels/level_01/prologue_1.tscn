@@ -3546,7 +3546,7 @@ centered = false
 z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
-position = Vector2(4364, 5)
+position = Vector2(113, 90)
 max_hp = 0
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
