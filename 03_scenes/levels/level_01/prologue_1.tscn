@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="22_f2406"]
 [ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/高火把台.png" id="22_jft40"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="22_rhp1h"]
+[ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/cave_tone_grade.gdshader" id="23_py8oa"]
 [ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="23_r28ek"]
 [ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="23_vvvok"]
 [ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/大草团.png" id="25_30ipf"]
@@ -77,6 +78,9 @@
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
 [ext_resource type="PackedScene" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
+[ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/rain_splash.gd" id="80_4s7es"]
+[ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/lightning.gd" id="81_41qyj"]
+[ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/lightning_flash.gdshader" id="81_fcfun"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6cqxv"]
 particle_flag_rotate_y = true
@@ -123,6 +127,13 @@ scale_min = 0.39999998
 scale_max = 0.5
 color_ramp = SubResource("GradientTexture1D_xgki8")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7lewm"]
+shader = ExtResource("81_fcfun")
+shader_parameter/flash_color = Color(0.6, 0.72, 0.95, 1)
+shader_parameter/vertical_falloff = 0.0
+shader_parameter/horizontal_falloff = 0.2
+shader_parameter/dither_strength = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_plojj"]
 shader = ExtResource("2_05q1x")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
@@ -133,6 +144,18 @@ shader_parameter/speed_spread = 0.6
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyr2"]
 size = Vector2(865, 594.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_py8oa"]
+shader = ExtResource("23_py8oa")
+shader_parameter/strength = 0.6000000285
+shader_parameter/tint = Color(0.51511866, 0.6816847, 0.8889669, 1)
+shader_parameter/saturation = 0.8
+shader_parameter/contrast = 1.04
+shader_parameter/haze_color = Color(0.05, 0.07, 0.11, 1)
+shader_parameter/haze_strength = 0.6
+shader_parameter/haze_height = 0.45
+shader_parameter/vignette = 0.3
+shader_parameter/vignette_radius = 0.75
 
 [sub_resource type="Gradient" id="Gradient_g1ddh"]
 colors = PackedColorArray(0.29411766, 0.3372549, 0.40784314, 0.09803922, 0.29411766, 0.3372549, 0.40784314, 0.09803922)
@@ -187,6 +210,20 @@ damping_max = 10.0
 scale_min = 0.39999998
 scale_max = 0.55
 color_ramp = SubResource("GradientTexture1D_33ct4")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eyr2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("76_6y87w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_kxbcn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6cqxv"]
 shader = ExtResource("74_6y87w")
@@ -564,43 +601,17 @@ size = Vector2(78, 41)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bsspl"]
 size = Vector2(63, 103)
 
-[sub_resource type="Animation" id="Animation_py8oa"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("76_6y87w")]
-}
-
-[sub_resource type="Animation" id="Animation_4s7es"]
-resource_name = "candle"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("76_6y87w"), ExtResource("77_kxbcn"), ExtResource("76_6y87w"), ExtResource("77_kxbcn"), ExtResource("76_6y87w")]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_41qyj"]
-_data = {
-&"RESET": SubResource("Animation_py8oa"),
-&"candle": SubResource("Animation_4s7es")
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
+shader = ExtResource("23_py8oa")
+shader_parameter/strength = 0.85
+shader_parameter/tint = Color(1, 1.01, 1.04, 1)
+shader_parameter/saturation = 0.86
+shader_parameter/contrast = 1.02
+shader_parameter/haze_color = Color(0.05, 0.07, 0.11, 1)
+shader_parameter/haze_strength = 0.6
+shader_parameter/haze_height = 0.45
+shader_parameter/vignette = 0.2
+shader_parameter/vignette_radius = 0.85
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
@@ -611,7 +622,7 @@ position = Vector2(1048, -37.000008)
 scale = Vector2(1.5, 1.5)
 amount = 100
 texture = ExtResource("73_op4gl")
-lifetime = 8.0
+lifetime = 10.0
 interp_to_end = 1.0
 preprocess = 10.0
 speed_scale = 0.5
@@ -621,18 +632,47 @@ draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_6cqxv")
 
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=1709951367]
-modulate = Color(0.99607843, 0.98039216, 1, 0.19607843)
+modulate = Color(0.9960334, 0.9804042, 1, 0.20500001)
 z_index = 4
 material = SubResource("CanvasItemMaterial_plojj")
 position = Vector2(3450, -10)
-amount = 400
+amount = 350
 texture = ExtResource("2_plojj")
-lifetime = 7.0
+lifetime = 6.0
 preprocess = 12.0
-speed_scale = 0.8
 fixed_fps = 0
 visibility_rect = Rect2(-3600, -400, 7200, 1000)
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
+
+[node name="雨滴溅射" type="Node2D" parent="." unique_id=108767964 node_paths=PackedStringArray("rain_visual")]
+z_index = 2
+script = ExtResource("80_4s7es")
+rain_visual = NodePath("../WeatherCanvas/雨")
+splashes_per_second = 10.0
+drops_per_splash_max = 3
+drop_speed_up_min = 40.0
+drop_speed_up_max = 85.0
+drop_life = 0.4
+gravity = 160.0
+color = Color(0.72156864, 0.8392157, 0.9490196, 0.7058824)
+max_drops = 150
+
+[node name="Lightning" type="CanvasLayer" parent="." unique_id=965007768 node_paths=PackedStringArray("rain_visual")]
+layer = 2
+script = ExtResource("81_41qyj")
+rain_visual = NodePath("../WeatherCanvas/雨")
+flash_color = Color(0.79595864, 0.86663747, 0.9776916, 1)
+interval_max = 15.0
+max_alpha = 0.15
+
+[node name="Flash" type="ColorRect" parent="Lightning" unique_id=488206242]
+material = SubResource("ShaderMaterial_7lewm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=991815764]
 
@@ -902,7 +942,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
-modulate = Color(0.27058825, 0.27058825, 0.27058825, 0.77254903)
 z_index = -5
 scroll_scale = Vector2(0.08, 1)
 repeat_size = Vector2(1200, 0)
@@ -915,26 +954,26 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("16_yk13v")
 centered = false
 
-[node name="skycloud" type="Sprite2D" parent="00天空背景" unique_id=151251952]
-modulate = Color(0.570363, 0.66550964, 0.66550964, 1)
-position = Vector2(-0.9999542, -64.00003)
+[node name="skycloud" type="Sprite2D" parent="00天空背景/SprForSky" unique_id=151251952]
+position = Vector2(3.0517578e-05, 127.33331)
+scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("16_61dk1")
 centered = false
 
 [node name="01森林远景1" type="Parallax2D" parent="." unique_id=1568639930]
-modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
+modulate = Color(1.0627335, 1.0627335, 1.0627335, 0.8392157)
 z_index = -4
 scroll_scale = Vector2(0.3, 1)
 repeat_times = 5
 
 [node name="小山坡树林3" type="Sprite2D" parent="01森林远景1" unique_id=368469642]
-modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
+modulate = Color(0.4075735, 0.5989282, 0.7955984, 0.9607843)
 position = Vector2(23, 4)
 texture = ExtResource("18_k23rm")
 centered = false
 
 [node name="大山坡树林3" type="Sprite2D" parent="01森林远景1" unique_id=1363434287]
-modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
+modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(161, 1)
 texture = ExtResource("17_s7f8i")
 centered = false
@@ -953,13 +992,13 @@ texture = ExtResource("17_s7f8i")
 centered = false
 
 [node name="小山坡树林11" type="Sprite2D" parent="01森林远景1" unique_id=336843493]
-modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
+modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(1073, -132)
 texture = ExtResource("18_k23rm")
 centered = false
 
 [node name="小山坡树林12" type="Sprite2D" parent="01森林远景1" unique_id=1082468673]
-modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
+modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(811, -1)
 texture = ExtResource("18_k23rm")
 centered = false
@@ -1168,16 +1207,17 @@ position = Vector2(6224, -107)
 texture = ExtResource("17_s7f8i")
 centered = false
 
-[node name="灰色蒙版2" type="TextureRect" parent="." unique_id=835803430]
-modulate = Color(0.15294118, 0.23921569, 0.6117647, 0.6745098)
-z_index = -3
+[node name="灰色蒙版2" type="TextureRect" parent="." unique_id=1850334277]
+visible = false
+z_index = 4
+material = SubResource("ShaderMaterial_py8oa")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -56.0
-offset_top = -226.0
+offset_top = -397.0
 offset_right = 7006.0
-offset_bottom = 214.0
+offset_bottom = 604.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture1D_plojj")
@@ -1232,7 +1272,7 @@ texture = ExtResource("20_1eao8")
 centered = false
 
 [node name="连体背景树4" type="Sprite2D" parent="02森林远景2" unique_id=963484489]
-position = Vector2(2630, -118)
+position = Vector2(2628, -107)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("21_rmxpl")
 centered = false
@@ -1429,11 +1469,12 @@ process_material = SubResource("ParticleProcessMaterial_pbke7")
 
 [node name="呼吸光晕" type="PointLight2D" parent="04道路及路边物品/油灯" unique_id=223930672]
 position = Vector2(7, -5)
-color = Color(0.60515666, 0.48588556, 0.30061007, 1)
-energy = 1.5
+color = Color(0.6039216, 0.4862745, 0.3019608, 1)
+energy = 1.7
 texture = ExtResource("47_syt5b")
 script = ExtResource("34_cet1n")
-base_energy = 1.5
+base_energy = 3.0
+flicker_speed = 0.0
 
 [node name="石头1" type="Sprite2D" parent="04道路及路边物品" unique_id=358256396]
 position = Vector2(70, 104)
@@ -1488,13 +1529,14 @@ randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_pbke7")
 
 [node name="呼吸光晕" type="PointLight2D" parent="04道路及路边物品/油灯2" unique_id=2021128291]
-position = Vector2(7, -5)
+position = Vector2(4, -1)
 color = Color(0.60515666, 0.48588556, 0.30061007, 1)
-energy = 1.5
+energy = 1.7
 blend_mode = 2
 texture = ExtResource("47_syt5b")
 script = ExtResource("34_cet1n")
-base_energy = 1.5
+base_energy = 3.0
+flicker_speed = 0.0
 
 [node name="坏栅栏" type="Sprite2D" parent="04道路及路边物品" unique_id=2460419]
 position = Vector2(398, 110)
@@ -1625,6 +1667,24 @@ centered = false
 position = Vector2(2319, 10)
 texture = ExtResource("40_vue4o")
 centered = false
+
+[node name="蜡烛组合" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=1637029690]
+modulate = Color(0.6136515, 0.6136515, 0.6136515, 1)
+z_index = 2
+position = Vector2(2370, 66)
+scale = Vector2(0.13, 0.13)
+sprite_frames = SubResource("SpriteFrames_1eyr2")
+autoplay = "default"
+
+[node name="呼吸光晕" type="PointLight2D" parent="04道路及路边物品" unique_id=1792537493]
+z_index = 1
+position = Vector2(2368, 41)
+scale = Vector2(0.6, 0.6)
+color = Color(0.60515666, 0.48588556, 0.30061007, 1)
+texture = ExtResource("47_syt5b")
+texture_scale = 1.5
+script = ExtResource("34_cet1n")
+base_energy = 1.5
 
 [node name="石头6" type="Sprite2D" parent="04道路及路边物品" unique_id=80572460]
 position = Vector2(2459, 53)
@@ -1906,6 +1966,14 @@ centered = false
 
 [node name="PointLight2D9" type="PointLight2D" parent="04道路及路边物品" unique_id=1848117106]
 position = Vector2(355, 86)
+color = Color(0.42352942, 0.33333334, 0.19215687, 1)
+energy = 5.0
+blend_mode = 2
+texture = ExtResource("47_syt5b")
+texture_scale = 0.79
+
+[node name="PointLight2D10" type="PointLight2D" parent="04道路及路边物品" unique_id=1245720147]
+position = Vector2(82, 129)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
@@ -3059,17 +3127,17 @@ rotation = 1.5707964
 texture = ExtResource("49_cdxqe")
 centered = false
 
-[node name="下滑拐角倒刺1" type="Sprite2D" parent="洞穴前景" unique_id=711914383]
+[node name="带紫色反向尖刺组合" type="Sprite2D" parent="洞穴前景" unique_id=711914383]
 position = Vector2(3104, 238)
 rotation = 1.5707964
-texture = ExtResource("42_0utj8")
+texture = ExtResource("50_op4gl")
 centered = false
 flip_v = true
 
-[node name="下滑拐角倒刺2" type="Sprite2D" parent="洞穴前景" unique_id=426905682]
+[node name="带紫色同向尖刺组合2" type="Sprite2D" parent="洞穴前景" unique_id=426905682]
 position = Vector2(3108, 237)
 rotation = 1.5707964
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("49_cdxqe")
 centered = false
 flip_h = true
 flip_v = true
@@ -3489,7 +3557,8 @@ unique_name_in_owner = true
 visible = true
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-position = Vector2(4536, 28)
+z_index = 2
+position = Vector2(59, 80)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
@@ -3666,11 +3735,16 @@ scale = Vector2(-1, 1)
 [node name="ClimbArea26" parent="ClimbArea" unique_id=771131148 instance=ExtResource("57_f1dpv")]
 position = Vector2(5037, 73)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=969604519]
-z_index = 1
-position = Vector2(2370, 64)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("76_6y87w")
+[node name="洞穴调色" type="CanvasLayer" parent="." unique_id=1663543890]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=601252728]
-libraries/ = SubResource("AnimationLibrary_41qyj")
+[node name="BackBufferCopy" type="BackBufferCopy" parent="洞穴调色" unique_id=580876333]
+copy_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="洞穴调色" unique_id=150432265]
+material = SubResource("ShaderMaterial_hkify")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
