@@ -5,22 +5,39 @@ class_name AreaOfEffect
 var is_debug:bool = Global.AreaOfEffect_Debug
 ##################################
 
-var can_hit_beacons:bool = false                             #是否允许命中 Faction.CrystalBeacon
-var deal_attached_hit_automatically:bool = true              #自动造成附加命中
-var start_detecting_automatically:bool = false               #自动开始检测,是否在 Awake 后自动开始检测
-var extra_grace_if_perfect_blocked_recently:bool = false     #如果目标是 Fjor 且最近 1 秒完美格挡过，则跳过
-var delay_before_auto_detect:float = 0                       #自动检测延迟
-var hit_continuously:bool = false                            #是否持续命中同一目标
-var call_on_applied_hit_only_once:bool = false               #命中回调只调一次
-var hit_by_ticks:bool = false                                #按 tick 命中
-var tick_duration:float = 0                                  #tick 时长
-var faction:Enums.Faction = Enums.Faction.Player             #阵营
-var max_results:int = 20                                     #最大攻击目标数
+##是否允许命中 Faction.CrystalBeacon
+@export var can_hit_beacons:bool = false
+##自动造成附加命中
+@export var deal_attached_hit_automatically:bool = true
+##自动开始检测,是否在 Awake 后自动开始检测
+@export var start_detecting_automatically:bool = false
+## 如果目标是 Player 且最近 1 秒完美格挡过，则跳过
+@export var extra_grace_if_perfect_blocked_recently:bool = false
+## 自动检测延迟
+@export var delay_before_auto_detect:float = 0
+## 是否持续命中同一目标
+@export var hit_continuously:bool = false
+## 命中回调只调一次
+@export var call_on_applied_hit_only_once:bool = false
+## 按 tick 命中
+@export var hit_by_ticks:bool = false
+## tick 时长
+@export var tick_duration:float = 0
+## 命中施加者
+@export var hit_dealer:Character          
+## 阵营
+@export var faction:Enums.Faction = Enums.Faction.Player
+## 掩码
+@export_flags_2d_physics var collision_mask:int = 0
+## 最大攻击目标数
+@export var max_results:int = 20
+## 形状
+@export var points:PackedVector2Array
 
-signal on_activated              #激活事件 BeginOverlapDetection 成功时
-signal on_deactivated    	     #失活事件 EndOverlapDetection 时
-signal on_perfect_blocked_hit    #完美格挡事件 命中结果为 PerfectBlocked 或 Ignored 时
-signal on_applied_hit            #命中生效事件 （非完美格挡/非忽略）时
+signal activated              #激活事件 BeginOverlapDetection 成功时
+signal deactivated    	      #失活事件 EndOverlapDetection 时
+signal perfect_blocked_hit    #完美格挡事件 命中结果为 PerfectBlocked 或 Ignored 时
+signal applied_hit            #命中生效事件 （非完美格挡/非忽略）时
 
 var _called_on_applied_hit:bool = false
 var _initial_enable:bool = false
@@ -28,12 +45,8 @@ var _initial_enable:bool = false
 var _cached_targets:HashSet = HashSet.new()      #本次激活内已命中的目标，用于去重
 #public Action<IHittable> overlapDetected; 在造成伤害之前调用，给外部一个“发现了目标”的钩子
 
-# —— 替换 Area2D 的物理属性 ——
-var query_collision_mask:int = 1
 var convex_shapes:Array[ConvexPolygonShape2D] = []
-
 var hit:Hit
-var hit_dealer:Character          #命中施加者
 
 var _active:bool = false
 var active:bool:
@@ -45,27 +58,27 @@ var active:bool:
 		
 var debug_shapes:Array[Polygon2D] = []
 
-func set_data(data:AreaOfEffectData) -> void:
-	can_hit_beacons = data.can_hit_beacons
-	deal_attached_hit_automatically = data.deal_attached_hit_automatically
-	start_detecting_automatically = data.start_detecting_automatically
-	extra_grace_if_perfect_blocked_recently = data.extra_grace_if_perfect_blocked_recently
-	delay_before_auto_detect = data.delay_before_auto_detect
-	hit_continuously = data.hit_continuously
-	call_on_applied_hit_only_once = data.call_on_applied_hit_only_once
-	hit_by_ticks = data.hit_by_ticks
-	tick_duration = data.tick_duration
-	faction = data.faction
-	max_results = data.max_results
-	
-	query_collision_mask = data.collision_mask
-
+#func set_data(data:AreaOfEffectData) -> void:
+	#can_hit_beacons = data.can_hit_beacons
+	#deal_attached_hit_automatically = data.deal_attached_hit_automatically
+	#start_detecting_automatically = data.start_detecting_automatically
+	#extra_grace_if_perfect_blocked_recently = data.extra_grace_if_perfect_blocked_recently
+	#delay_before_auto_detect = data.delay_before_auto_detect
+	#hit_continuously = data.hit_continuously
+	#call_on_applied_hit_only_once = data.call_on_applied_hit_only_once
+	#hit_by_ticks = data.hit_by_ticks
+	#tick_duration = data.tick_duration
+	#faction = data.faction
+	#max_results = data.max_results
+	#
+	#query_collision_mask = data.collision_mask
+func _ready() -> void:
 	# 凸分解一次，缓存形状，避免每次查询重复分解
 	convex_shapes.clear()
-	var decomposed:Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(data.points)
-	for points in decomposed:
+	var decomposed:Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(points)
+	for decompose_points in decomposed:
 		var shape := ConvexPolygonShape2D.new()
-		shape.points = points
+		shape.points = decompose_points
 		convex_shapes.append(shape)
 		
 		if is_debug:
@@ -76,7 +89,7 @@ func set_data(data:AreaOfEffectData) -> void:
 
 	if not hit:
 		hit = get_parent().get_node_or_null("Hit")
-		
+	
 	active = false
 
 ## 设置伤害源
@@ -103,7 +116,7 @@ func finish_after_one_frame() -> void:
 func end_overlap_detection() -> void:
 	if is_debug: print("end_overlap_detection()")
 	if _active:
-		on_deactivated.emit()
+		deactivated.emit()
 		_cached_targets.clear_all()
 		active = false
 		
@@ -115,7 +128,7 @@ func begin_overlap_detection() -> void:
 		return
 	_called_on_applied_hit = false
 	_cached_targets.clear_all()
-	on_activated.emit()
+	activated.emit()
 	active = true
 	
 	var space:PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
@@ -124,7 +137,7 @@ func begin_overlap_detection() -> void:
 		var query: = PhysicsShapeQueryParameters2D.new()
 		query.shape = shape
 		query.transform = global_transform
-		query.collision_mask = query_collision_mask
+		query.collision_mask = collision_mask
 		query.collide_with_bodies = true
 		query.collide_with_areas = false
 		var hits := space.intersect_shape(query, max_results)
@@ -152,9 +165,9 @@ func on_detected(target:Node2D) -> void:
 				else:
 					hit_result = hit.apply(target, self, self)
 		if hit_result == Enums.HitResult.PerfectBlocked or hit_result == Enums.HitResult.Ignored:
-			on_perfect_blocked_hit.emit()
+			perfect_blocked_hit.emit()
 		elif not call_on_applied_hit_only_once || not _called_on_applied_hit:
-			on_applied_hit.emit()
+			applied_hit.emit()
 			_called_on_applied_hit = true
 		#print("on_detected=>",target.name, " hit_result:",hit_result)
 			

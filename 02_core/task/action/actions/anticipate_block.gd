@@ -2,15 +2,14 @@ extends ActionTask
 class_name AnticipateBlock
 
 @export var continuous:bool = false
-@export var hit_override_data:HitData = null
+@export var hit_override_name:String
 
 var hit_override:Hit = null
 
 func set_data(_agent:Character) -> void:
 	super(_agent)
-	if hit_override_data:
-		hit_override = Hit.new()
-		hit_override.set_data(hit_override_data)
+	if hit_override_name:
+		hit_override = agent.get_node("Skills").get_node_or_null(hit_override_name).get_node("Hit") as Hit
 	
 func on_execute() -> void:
 	super()

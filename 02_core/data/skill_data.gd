@@ -30,9 +30,9 @@ class_name SkillData
 # 帧动作列表 按动画帧启动和停止的动作集合
 @export var action_list:Array[ActionTask] = []      
 
-@export_group("伤害数据")
-@export var area_of_effect_data:AreaOfEffectData
-@export var hit_data:HitData
+#@export_group("伤害数据")
+#@export var area_of_effect_data:AreaOfEffectData
+#@export var hit_data:HitData
 
 @export_group("切换判断条件")
 @export var conditionlist_list:Array[ConditionList] = []

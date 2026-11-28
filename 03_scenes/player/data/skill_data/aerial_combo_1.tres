@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="1_brmuo"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="3_003pl"]
-[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_r135l"]
-[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="12_dokch"]
+[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/废弃area_of_effect_data.gd" id="6_r135l"]
+[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/废弃hit_data.gd" id="12_dokch"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="13_yolm1"]
 
 [sub_resource type="Resource" id="Resource_m1sdb"]

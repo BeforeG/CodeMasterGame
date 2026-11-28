@@ -7,13 +7,10 @@
 [ext_resource type="Animation" uid="uid://4g66wtj2li1w" path="res://05_animation/Fallen/Fallen_Fall.res" id="4_6tiqw"]
 [ext_resource type="Animation" uid="uid://7u4dkuyab3vk" path="res://05_animation/Fallen/Fallen_Hit.res" id="4_ncqb3"]
 [ext_resource type="Animation" uid="uid://b80gsf3vo7xi8" path="res://05_animation/Fallen/Fallen_Idle.res" id="5_6tiqw"]
-[ext_resource type="Script" uid="uid://dwoxhwsaaiga3" path="res://02_core/data/enemy_skill_data.gd" id="5_6yk2q"]
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="5_m4d3q"]
 [ext_resource type="Script" uid="uid://bsrouvo6b6jma" path="res://02_core/task/condition/conditions/check_property.gd" id="6_3ba3m"]
 [ext_resource type="Animation" uid="uid://0hsue18dr1yk" path="res://05_animation/Fallen/Fallen_Move.res" id="6_ct2rn"]
-[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_jo155"]
 [ext_resource type="Script" uid="uid://cvw4coyjch1x7" path="res://02_core/task/condition/conditions/check_signal.gd" id="6_rs2a6"]
-[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="7_mkap3"]
 [ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="7_r2j1f"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="8_c4f7i"]
 [ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="9_lv1f1"]
@@ -29,6 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="25_2k4mo"]
 [ext_resource type="Texture2D" uid="uid://uyn3t5vyhhhw" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_0.png" id="26_8i1qe"]
 [ext_resource type="Script" uid="uid://bgjlits25a7y" path="res://02_core/effect/random_effect.gd" id="26_ksvfv"]
+[ext_resource type="Script" uid="uid://b2ex37mt7bj5g" path="res://02_core/combat/hit.gd" id="26_ny85o"]
+[ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="27_c3gkm"]
 [ext_resource type="Script" uid="uid://dm0efqtc0mrwv" path="res://02_core/effect/minimal_animation.gd" id="27_krm4f"]
 [ext_resource type="Texture2D" uid="uid://c62fjlkvv6l5x" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_1.png" id="27_pc0xg"]
 [ext_resource type="Texture2D" uid="uid://6vv6ah6qkgon" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_2.png" id="28_ksvfv"]
@@ -169,27 +168,6 @@ lib_anim_name = &"Fallen_Hit"
 finish_on_anim_end = false
 conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_qon3l")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
-
-[sub_resource type="Resource" id="Resource_rehiv"]
-script = ExtResource("6_jo155")
-faction = 1
-collision_mask = 2
-points = PackedVector2Array(53.955, -27.047, 46.33, -34.798, 19.477, -36.972, -7.053, -33.302, -25.584, -23.111, -29.286, -14.01, -27.777, -7.98, -0.23, -15.995, 22.877, -7.704, 46.247, -16.937)
-max_results = 1
-metadata/_custom_type_script = "uid://ddj0tuo2h757g"
-
-[sub_resource type="Resource" id="Resource_pbpu5"]
-script = ExtResource("7_mkap3")
-knockback = Vector2(250, -80)
-knockback_proximity_multiplier = 0.5
-metadata/_custom_type_script = "uid://bueepg34fwv0x"
-
-[sub_resource type="Resource" id="Resource_1lid7"]
-script = ExtResource("5_6yk2q")
-skill_name = &"MainHit"
-area_of_effect_data = SubResource("Resource_rehiv")
-hit_data = SubResource("Resource_pbpu5")
-metadata/_custom_type_script = "uid://dwoxhwsaaiga3"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vl2v3"]
 shader = ExtResource("14_fjxbq")
@@ -372,7 +350,6 @@ collision_layer = 4
 script = ExtResource("1_o3drm")
 speed = 50
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
-skill_data_list = Array[ExtResource("5_6yk2q")]([SubResource("Resource_1lid7")])
 max_hp = 28
 max_poise = 11
 damp_time = 0.39
@@ -448,6 +425,24 @@ metadata/_custom_type_script = "uid://cwm6tm45f2lww"
 
 [node name="Skills" type="Node2D" parent="." unique_id=1006723576]
 unique_name_in_owner = true
+visible = false
+
+[node name="MainHit" type="Node2D" parent="Skills" unique_id=538301460]
+
+[node name="Hit" type="Node" parent="Skills/MainHit" unique_id=266764324]
+script = ExtResource("26_ny85o")
+knockback = Vector2(250, -80)
+knockback_proximity_multiplier = 0.5
+metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
+
+[node name="AreaOfEffect" type="Node2D" parent="Skills/MainHit" unique_id=1909240836 node_paths=PackedStringArray("hit_dealer")]
+script = ExtResource("27_c3gkm")
+hit_dealer = NodePath("../../..")
+faction = 1
+collision_mask = 2
+max_results = 5
+points = PackedVector2Array(53.955, -27.047, 46.33, -34.798, 19.477, -36.972, -7.053, -33.302, -25.584, -23.111, -29.286, -14.01, -27.777, -7.98, -0.23, -15.995, 22.877, -7.704, 46.247, -16.937)
+metadata/_custom_type_script = "uid://c600apic2busm"
 
 [node name="Triggers" type="Node2D" parent="." unique_id=387193552]
 unique_name_in_owner = true

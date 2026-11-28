@@ -1,12 +1,11 @@
 extends ActionTask
 class_name PlayFX
 
+@export var effect_name:StringName = &""
 @export var conditional:bool = false
 @export_multiline() var condition_string: String = ""
 @export var condition_50px_above_ground:bool = false
-
 @export var is_continious_and_stop_on_action_end:bool
-@export var effect_name:StringName = &""
 
 var _effect:EffectBase
 var at_position:Vector2

@@ -19,26 +19,13 @@ var ground_detected: = false       #地面边缘检测
 
 @export_group("动画状态数据")
 @export var state_list:Array[AnimationStateData] = []
-
-@export_group("技能数据")
-@export var skill_data_list:Array[EnemySkillData] = []
 		 
 func _ready() -> void:
 	
 	faction = Enums.Faction.Enemy
 	center = %Center
 	direction = 1 if randi() % 10 > 5 else -1
-	
-	for skill_data in skill_data_list:
-		var skill_node2d:Node2D = Global.Skill.instantiate()
-		skill_node2d.name = skill_data.skill_name
-		
-		var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
-		area_of_effect.set_data(skill_data.area_of_effect_data)
-		area_of_effect.hit.set_data(skill_data.hit_data)
-		area_of_effect.set_hit_dealer(self)
-		skills.add_child(skill_node2d)
-	
+
 	for state_data in state_list:	
 		var state := AnimationState.new()
 		state_machine.register(state_data.id, state, self)

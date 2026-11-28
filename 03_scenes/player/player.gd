@@ -105,17 +105,7 @@ func _ready() -> void:
 	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
 	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
 		
-	for skill_data in Skill_Data_List:
-		if skill_data.area_of_effect_data and skill_data.hit_data:
-			var skill_node2d:Node2D = Global.Skill.instantiate()
-			skill_node2d.name = skill_data.id
-			
-			var area_of_effect := skill_node2d.get_node_or_null("AreaOfEffect") as AreaOfEffect
-			area_of_effect.set_data(skill_data.area_of_effect_data)
-			area_of_effect.hit.set_data(skill_data.hit_data)
-			area_of_effect.set_hit_dealer(self)
-			skills.add_child(skill_node2d)
-		
+	for skill_data in Skill_Data_List:		
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)

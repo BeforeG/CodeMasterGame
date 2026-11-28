@@ -3,10 +3,10 @@ extends Node
 const State_Debug:bool = true
 const Action_Debug:bool = false
 const Condition_Debug:bool = false
-const AreaOfEffect_Debug:bool = false
+const AreaOfEffect_Debug:bool = true
 
 # 预加载技能场景 res://02_core/combat/skill.tscn
-const Skill = preload("uid://cd5y5ehgrsvio")
+#const Skill = preload("uid://cd5y5ehgrsvio")
 
 func compare_float(a:float, b:float, op:ConditionTask.CompareMethod, threshold:float) -> bool:
 	match op:

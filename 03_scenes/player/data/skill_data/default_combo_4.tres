@@ -5,10 +5,8 @@
 [ext_resource type="Script" uid="uid://c2a3p7pyg8fio" path="res://02_core/task/action/actions/player_catchup_melee.gd" id="3_0pgve"]
 [ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="4_ixrpq"]
 [ext_resource type="Script" uid="uid://dv4v7nhdfnldk" path="res://02_core/task/action/actions/modify_character_shadow.gd" id="5_phr0m"]
-[ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_mxkq4"]
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="6_n2vxq"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_247gt"]
-[ext_resource type="Script" uid="uid://bueepg34fwv0x" path="res://02_core/data/hit_data.gd" id="12_h61vn"]
 [ext_resource type="Script" uid="uid://fck8uohuemrv" path="res://02_core/data/skill_data.gd" id="13_tqu4c"]
 
 [sub_resource type="Resource" id="Resource_15sv4"]
@@ -67,22 +65,6 @@ effect_name = &"VFX_Sparks"
 frame_number = Vector2i(3, 3)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
-[sub_resource type="Resource" id="Resource_m1sdb"]
-script = ExtResource("6_mxkq4")
-collision_mask = 4
-points = PackedVector2Array(19.656, -0.552, -3.043, -0.997, -10.36, -34.034, -5.349, -42.648, 11.77, -52.302, 31.915, -51.613, 50.501, -37.505, 56.247, -20.736, 57.066, 0.065)
-metadata/_custom_type_script = "uid://ddj0tuo2h757g"
-
-[sub_resource type="Resource" id="Resource_gwsty"]
-script = ExtResource("12_h61vn")
-damage = 9
-poise_damage_multiplier = 1.2
-knockback = Vector2(240, -125)
-knockback_proximity_multiplier = 0.45
-knockback_proximity_max_distance = 55.0
-knockback_type = 2
-metadata/_custom_type_script = "uid://bueepg34fwv0x"
-
 [resource]
 script = ExtResource("13_tqu4c")
 id = &"DefaultCombo4"
@@ -92,6 +74,4 @@ lib_anim_name = &"DefaultCombo/DefaultCombo4"
 interruptable_until_frame = 2
 allowed_exit_frame = 11
 action_list = Array[ExtResource("1_e7wdv")]([SubResource("Resource_15sv4"), SubResource("Resource_8knv5"), SubResource("Resource_255kf"), SubResource("Resource_65c4v"), SubResource("Resource_li8nj"), SubResource("Resource_f63i5"), SubResource("Resource_k7045"), SubResource("Resource_0licn"), SubResource("Resource_mkm60")])
-area_of_effect_data = SubResource("Resource_m1sdb")
-hit_data = SubResource("Resource_gwsty")
 metadata/_custom_type_script = "uid://fck8uohuemrv"
