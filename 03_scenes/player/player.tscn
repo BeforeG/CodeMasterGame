@@ -2399,6 +2399,21 @@ group = SubResource("Resource_g0x0h")
 clips = Array[AudioStream]([ExtResource("54_ndjf5")])
 volume = 0.34
 
+[node name="PlayerLightMask" type="ColorRect" parent="." unique_id=2073241792]
+z_index = 100
+material = SubResource("ShaderMaterial_r5tpi")
+offset_left = -800.0
+offset_top = -640.0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=550998282]
+position = Vector2(1, 26)
+scale = Vector2(1.1406249, 1)
+color = Color(0.35686275, 0.52156866, 1, 0.7490196)
+texture = SubResource("GradientTexture2D_qdjm7")
+
 [node name="Health" type="Node" parent="." unique_id=948613999]
 script = ExtResource("55_6jcl5")
 current_value = 100
@@ -2422,18 +2437,3 @@ metadata/_custom_type_script = "uid://dp7cyk63fi57a"
 script = ExtResource("59_r5tpi")
 current_value = 100
 metadata/_custom_type_script = "uid://cd6hggq6pnlsj"
-
-[node name="PlayerLightMask" type="ColorRect" parent="." unique_id=2073241792]
-z_index = 100
-material = SubResource("ShaderMaterial_r5tpi")
-offset_left = -800.0
-offset_top = -640.0
-offset_right = 800.0
-offset_bottom = 600.0
-mouse_filter = 2
-
-[node name="PlayerLight" type="PointLight2D" parent="." unique_id=550998282]
-position = Vector2(1, 26)
-scale = Vector2(1.1406249, 1)
-color = Color(0.35686275, 0.52156866, 1, 0.7490196)
-texture = SubResource("GradientTexture2D_qdjm7")
