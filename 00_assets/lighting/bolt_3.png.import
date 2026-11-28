@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqkpwpdkpyijc"
-path="res://.godot/imported/蜡烛.png-37879ebf0b4cb6c781b5929d5043ecf4.ctex"
+uid="uid://bxvvwfiqu1vhi"
+path="res://.godot/imported/bolt_3.png-3530a99281041c640852786bec54e744.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/02_EnvCatacombs/SceneProps/蜡烛.png"
-dest_files=["res://.godot/imported/蜡烛.png-37879ebf0b4cb6c781b5929d5043ecf4.ctex"]
+source_file="res://00_assets/lighting/bolt_3.png"
+dest_files=["res://.godot/imported/bolt_3.png-3530a99281041c640852786bec54e744.ctex"]
 
 [params]
 
