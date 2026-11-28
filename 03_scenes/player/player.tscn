@@ -2471,3 +2471,8 @@ script = ExtResource("45_jknjd")
 group = SubResource("Resource_g0x0h")
 clips = Array[AudioStream]([ExtResource("54_ndjf5")])
 volume = 0.34
+
+[connection signal="activated" from="Skills/DefaultCombo1/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo3/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="activated" from="Skills/DefaultCombo4/AreaOfEffect" to="." method="send_attacked_event"]

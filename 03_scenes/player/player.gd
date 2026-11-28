@@ -434,7 +434,10 @@ func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 	if (npc.global_position.x < global_position.x and facing_direction > 0) \
 	or (npc.global_position.x > global_position.x and facing_direction < 0):
 		flip()	
-		
+
+func send_attacked_event() -> void:
+	EventBus.player_used_attack_event.emit()
+	
 #endregion
 
 #region	debug函数	

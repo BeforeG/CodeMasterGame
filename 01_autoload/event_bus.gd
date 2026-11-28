@@ -14,9 +14,13 @@ signal enemy_stunned(character:Character)
 @warning_ignore("UNUSED_SIGNAL")
 signal player_perfect_blocked
 
-## 摄像机激活
+## 摄像机激活信号
 @warning_ignore("UNUSED_SIGNAL")
 signal camera_activated(camera:Camera2D)
-## 敌人死亡
+## 敌人死亡信号
 @warning_ignore("UNUSED_SIGNAL")
 signal enemy_died
+
+## 玩家攻击信号
+@warning_ignore("UNUSED_SIGNAL")
+signal player_used_attack_event
