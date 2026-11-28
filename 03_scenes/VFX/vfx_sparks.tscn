@@ -1,22 +1,44 @@
 [gd_scene format=3 uid="uid://cmffv8uygy3uw"]
 
+[ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="1_0ddkd"]
+
+[sub_resource type="Gradient" id="Gradient_0ddkd"]
+offsets = PackedFloat32Array(0, 0.28, 0.903, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.8972, 0.2406, 1, 0.8868, 0.1485, 0.0544, 1, 0.8868, 0.1485, 0.0544, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0ddkd"]
+gradient = SubResource("Gradient_0ddkd")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
 particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 4.0
 direction = Vector3(0, -1, 0)
 spread = 30.0
-initial_velocity_min = 100.0
-initial_velocity_max = 120.0
-gravity = Vector3(0, 200, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 200.0
+angular_velocity_min = -1200.0
+angular_velocity_max = 1200.0
+gravity = Vector3(0, 500, 0)
+color_ramp = SubResource("GradientTexture1D_0ddkd")
 collision_mode = 1
 collision_friction = 0.0
-collision_bounce = 0.7
+collision_bounce = 0.4
 
-[node name="VFX_Sparks" type="GPUParticles2D" unique_id=1866399660]
+[node name="VFX_Sparks" type="Node2D" unique_id=1676462966]
+script = ExtResource("1_0ddkd")
+inherit_scale = false
+inherit_rotation = false
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=812722336]
 emitting = false
 amount = 5
-lifetime = 1.2
+lifetime = 1.5
+one_shot = true
 explosiveness = 1.0
-fixed_fps = 60
-visibility_rect = Rect2(-50, -50, 50, 50)
+randomness = 0.5
+trail_enabled = true
 trail_lifetime = 0.03
 process_material = SubResource("ParticleProcessMaterial_4bu10")
+
+[connection signal="effect_play" from="." to="GPUParticles2D" method="restart"]

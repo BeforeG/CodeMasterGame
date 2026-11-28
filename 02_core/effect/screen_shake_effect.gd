@@ -1,41 +1,15 @@
 extends EffectBase
 class_name ScreenShakeEffect
 
+@export var scale_with_force:bool = true
+const max_multiplier:float = 3.0
+@export var play_on_ready:bool = false
+@export var settings:Screenshake
+
+func on_play() -> void:
+	if scale_with_force:
+		settings.intensity_multiplier *= minf(max_multiplier, multiplier)
+	ScreenUtility.shake(settings)
+
 func on_stop() -> void:
 	pass
-	
-func on_play() -> void:
-	pass
-#private const float maxMultiplier = 3f;
-#
-#[SerializeField]
-#private bool scaleWithForce = true;
-#
-#[FormerlySerializedAs("playOnAwake")]
-#[SerializeField]
-#private bool playOnEnable;
-#
-#[SerializeField]
-#private Screenshake settings;
-#
-#private void OnEnable()
-#{
-	#if (playOnEnable)
-	#{
-		#Play();
-	#}
-#}
-#
-#protected override void OnPlay()
-#{
-	#Screenshake screenshake = settings;
-	#if (scaleWithForce)
-	#{
-		#screenshake.intensityMultiplier *= Mathf.Min(3f, base.Multiplier);
-	#}
-	#ScreenUtility.Shake(screenshake);
-#}
-#
-#protected override void OnStop()
-#{
-#}

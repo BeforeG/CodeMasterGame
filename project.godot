@@ -29,6 +29,8 @@ SkillSystem="*uid://im3xmqc03mjp"
 InputProvider="*uid://dx4y7q6wucam2"
 GameplayInputHandler="*uid://bexfr40ixw0tq"
 LevelManager="*uid://b377kphir00re"
+ScreenUtility="*uid://dmu3ubn0ckmen"
+PlayerPreferences="*uid://dab2quyi6gda0"
 
 [display]
 
@@ -48,11 +50,7 @@ enabled=PackedStringArray()
 
 folder_colors={
 "res://02_core/": "red",
-"res://03_scenes/": "green",
 "res://03_scenes/levels/level_01/": "orange",
-"res://03_scenes/player/": "purple",
-"res://04_shader/": "yellow",
-"res://05_animation/": "purple",
 "res://addons/": "gray",
 "res://build/": "gray",
 "res://export/": "gray"
@@ -255,6 +253,7 @@ firestorm={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=630.0
 2d/default_linear_damp=0.0
 2d/default_angular_damp=0.0
 
@@ -262,4 +261,3 @@ firestorm={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="gl_compatibility"

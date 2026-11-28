@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bhlm6pmwbtroq"]
 
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_bcqx4"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_bcqx4"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_mgwk0"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_286nf"]
 [ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/new_rain.gdshader" id="2_mp4mw"]

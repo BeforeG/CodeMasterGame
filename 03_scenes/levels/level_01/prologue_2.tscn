@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bsfpapsym2qad"]
 
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="1_leleo"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_leleo"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_qpp22"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_gypnp"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_rr8bm"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="15_1l3aq"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
 [ext_resource type="Script" uid="uid://dkuvesqcch0kt" path="res://03_scenes/levels/level_01/light.gd" id="16_de85h"]
+[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="16_fnfhu"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="17_5otdt"]
 [ext_resource type="Texture2D" uid="uid://qgrhlxdxxg4j" path="res://00_assets/02_EnvCaves/StaticBackground/light1.png" id="17_86ftu"]
 [ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="17_g0sva"]
@@ -361,6 +362,7 @@ editor_draw_drag_margin = true
 script = ExtResource("1_leleo")
 
 [node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=1998692273]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -590,13 +592,23 @@ position = Vector2(1704.0001, -175)
 scale = Vector2(3, 3)
 texture = ExtResource("13_rr8bm")
 
+[node name="EnemyNode" type="Node2D" parent="." unique_id=1455894346]
+
+[node name="Fallen1" parent="EnemyNode" unique_id=459143825 instance=ExtResource("16_fnfhu")]
+visible = true
+position = Vector2(1533, 209)
+
+[node name="Fallen2" parent="EnemyNode" unique_id=1304428184 instance=ExtResource("16_fnfhu")]
+visible = true
+position = Vector2(1647, 233)
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1293459946]
 z_index = 1
 
 [node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_1l3aq")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
-position = Vector2(1324, 196)
+position = Vector2(1494, 194)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 

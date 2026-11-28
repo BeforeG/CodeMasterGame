@@ -4,7 +4,7 @@
 
 [sub_resource type="Gradient" id="Gradient_7eei0"]
 offsets = PackedFloat32Array(0, 0.04, 0.51, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0.6156863, 0.2509804, 0.2784314, 1, 0.05490196, 0.7176471, 0.8862745, 1, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0, 0.8078, 0.0667, 0.0667, 0.80784, 0.4851, 0.5924, 0.04504, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_7eei0"]
 gradient = SubResource("Gradient_7eei0")
@@ -13,9 +13,12 @@ gradient = SubResource("Gradient_7eei0")
 particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 7.0
+direction = Vector3(1, -0.25, 0)
 spread = 12.0
+flatness = 1.0
 initial_velocity_min = 50.0
 initial_velocity_max = 400.0
+gravity = Vector3(0, 980, 0)
 color_ramp = SubResource("GradientTexture1D_7eei0")
 
 [node name="VFX_BloodHitPixels" type="Node2D" unique_id=383286752]
@@ -24,11 +27,14 @@ script = ExtResource("1_7eei0")
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=899376501]
 emitting = false
 amount = 5
-lifetime = 0.7
+lifetime = 0.55
 one_shot = true
 explosiveness = 1.0
+randomness = 0.28
+fixed_fps = 0
 trail_enabled = true
 trail_lifetime = 0.06
+trail_section_subdivisions = 2
 process_material = SubResource("ParticleProcessMaterial_7eei0")
 
 [connection signal="effect_play" from="." to="GPUParticles2D" method="restart"]

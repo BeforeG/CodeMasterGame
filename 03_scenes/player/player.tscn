@@ -44,6 +44,20 @@
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="38_y4nxl"]
 [ext_resource type="PackedScene" uid="uid://cmffv8uygy3uw" path="res://03_scenes/VFX/vfx_sparks.tscn" id="41_e0s0p"]
+[ext_resource type="PackedScene" uid="uid://bj0bt4xxiaiqs" path="res://03_scenes/VFX/screenshake_great.tscn" id="44_6qg7x"]
+[ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="45_jknjd"]
+[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="46_t371n"]
+[ext_resource type="AudioStream" uid="uid://ok7tticm50jx" path="res://00_assets/audio/_SFX_PlayerFireAttackTest3.wav" id="47_jknjd"]
+[ext_resource type="AudioStream" uid="uid://bgig32f8lhj5a" path="res://00_assets/audio/swosh-sword-swing.wav" id="48_c85wp"]
+[ext_resource type="AudioStream" uid="uid://cmkhj6eqp5xs" path="res://00_assets/audio/fast-sword-swing-sound.wav" id="49_f6llo"]
+[ext_resource type="AudioStream" uid="uid://b0naw2n2td6me" path="res://00_assets/audio/swipe-whoosh.wav" id="50_k7045"]
+[ext_resource type="AudioStream" uid="uid://ct2lv5shjsons" path="res://00_assets/audio/SFX_LiquidExplosion_01.ogg" id="51_f6llo"]
+[ext_resource type="AudioStream" uid="uid://6o2h6aci03uk" path="res://00_assets/audio/SFX_PlayerFireAttack10.wav" id="54_ndjf5"]
+[ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="55_6jcl5"]
+[ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="56_gn8dq"]
+[ext_resource type="Script" uid="uid://co12aw8peler7" path="res://02_core/combat/stat/ward.gd" id="57_gn8dq"]
+[ext_resource type="Script" uid="uid://dp7cyk63fi57a" path="res://02_core/combat/stat/fury.gd" id="58_fidg1"]
+[ext_resource type="Script" uid="uid://cd6hggq6pnlsj" path="res://02_core/combat/stat/rage.gd" id="59_r5tpi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -2224,6 +2238,26 @@ _data = {
 &"ClingLoop": SubResource("Animation_y4nxl")
 }
 
+[sub_resource type="Resource" id="Resource_4bu10"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_g4y6t"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_ysidu"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
+[sub_resource type="Resource" id="Resource_g0x0h"]
+script = ExtResource("46_t371n")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
 collision_layer = 2
 platform_floor_layers = 4294901761
@@ -2304,6 +2338,64 @@ libraries/Wall = SubResource("AnimationLibrary_1nmi5")
 unique_name_in_owner = true
 
 [node name="VFX" type="Node2D" parent="." unique_id=1553192055]
+unique_name_in_owner = true
 
-[node name="VFX_Sparks" parent="VFX" unique_id=1866399660 instance=ExtResource("41_e0s0p")]
+[node name="Screenshake_Great" parent="VFX" unique_id=935164736 instance=ExtResource("44_6qg7x")]
+
+[node name="VFX_Sparks" parent="VFX" unique_id=1676462966 instance=ExtResource("41_e0s0p")]
 position = Vector2(38, -2)
+
+[node name="SFX" type="Node2D" parent="." unique_id=61046239]
+
+[node name="SFX_PlayerSwordAttack_15" type="Node2D" parent="SFX" unique_id=862140429]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_4bu10")
+clips = Array[AudioStream]([ExtResource("47_jknjd")])
+spatialize = false
+volume = 0.64
+
+[node name="SFX_PL_Sword_Whoosh" type="Node2D" parent="SFX" unique_id=1123913791]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_g4y6t")
+clips = Array[AudioStream]([ExtResource("48_c85wp"), ExtResource("49_f6llo"), ExtResource("50_k7045")])
+spatialize = false
+volume = 0.5
+
+[node name="SFX_ExplosionLiquid" type="Node2D" parent="SFX" unique_id=1705339610]
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_ysidu")
+clips = Array[AudioStream]([ExtResource("51_f6llo")])
+min_pitch = 0.8
+max_pitch = 0.9
+volume = 0.86
+
+[node name="SFX_PlayerSwordAttack_10" type="Node2D" parent="SFX" unique_id=1952352896]
+visible = false
+script = ExtResource("45_jknjd")
+group = SubResource("Resource_g0x0h")
+clips = Array[AudioStream]([ExtResource("54_ndjf5")])
+volume = 0.34
+
+[node name="Health" type="Node" parent="." unique_id=948613999]
+script = ExtResource("55_6jcl5")
+current_value = 100
+metadata/_custom_type_script = "uid://64q7g3u0c2kt"
+
+[node name="Poise" type="Node" parent="." unique_id=259488619]
+script = ExtResource("56_gn8dq")
+current_value = 100
+metadata/_custom_type_script = "uid://kv12a1yppqt6"
+
+[node name="Ward" type="Node" parent="." unique_id=2052363213]
+script = ExtResource("57_gn8dq")
+current_value = 100
+metadata/_custom_type_script = "uid://co12aw8peler7"
+
+[node name="Fury" type="Node" parent="." unique_id=126731864]
+script = ExtResource("58_fidg1")
+metadata/_custom_type_script = "uid://dp7cyk63fi57a"
+
+[node name="Rage" type="Node" parent="." unique_id=2145672983]
+script = ExtResource("59_r5tpi")
+current_value = 100
+metadata/_custom_type_script = "uid://cd6hggq6pnlsj"

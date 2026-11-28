@@ -70,18 +70,13 @@ var dodge_chance:int:
 	get:
 		return 20 if is_on_floor() else 40
 	
-## 属性组件
-## 怒气属性组件
-var rage:Rage
-
-var fury:Fury
-
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
 @onready var shadow_raycast: RayCast2D = %ShadowRaycast
 
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
+@onready var vfx: Node2D = %VFX
 
 const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"),  #default_combo_1.tres
@@ -124,21 +119,7 @@ func _ready() -> void:
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
-		
-	if not rage:
-		rage = Rage.new()
-		rage.name = &"Rage"
-		rage.max_value = 100
-		rage.start()
-		add_child(rage)
-	
-	if not fury:
-		fury = Fury.new()
-		fury.name = &"Fury"
-		fury.max_value = 100
-		fury.start()
-		add_child(fury)
-		
+			
 	super()
 	#测试状态机所有transition的函数()
 
@@ -232,6 +213,7 @@ func flip() -> void:
 	wall_raycast_face.target_position.x *= -1
 	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
+	vfx.scale.x *= -1
 	if shadow: shadow.scale.x *= -1
 	
 
@@ -406,6 +388,7 @@ func perfect_block_window_turn_off_after_block(generation:int) -> void:
 	is_just_performed_perfect_block = false
 	
 ## 尝试反弹投射物
+@warning_ignore("unused_parameter")
 func _try_reflect_if_proj(hit:Hit) -> void:
 	pass
 #private void TryReflectIfProj(Hit hit)

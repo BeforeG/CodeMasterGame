@@ -14,9 +14,9 @@ signal restored
 signal become_full                             
 
 ## 初始化是否为满
-var start_with_full: bool = true
+@export var start_with_full: bool = true
 ## 属性最大值
-var max_value: int = 100:
+@export var max_value: int = 100:
 	set(value):
 		var new_max = maxi(1, value) # 最大不能小于1
 		if new_max != max_value:
@@ -26,7 +26,7 @@ var max_value: int = 100:
 			_notify_proportion_change()
 
 ## 属性当前值
-var current_value: int = -1:
+@export var current_value: int = -1:
 	set(value):
 		var safe_value = clampi(value, 0, max_value)
 		if safe_value != current_value:

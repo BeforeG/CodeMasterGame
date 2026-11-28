@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="4_hh2y3"]
 [ext_resource type="Script" uid="uid://dv4v7nhdfnldk" path="res://02_core/task/action/actions/modify_character_shadow.gd" id="5_uco1h"]
 [ext_resource type="Script" uid="uid://ddj0tuo2h757g" path="res://02_core/data/area_of_effect_data.gd" id="6_hh2y3"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="6_p4xff"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_dgk73"]
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="8_14glv"]
 [ext_resource type="Script" uid="uid://baaek7l16j8y6" path="res://02_core/task/condition/conditions/check_int.gd" id="9_s1cyq"]
@@ -40,6 +41,12 @@ size_change = Vector2(6, 0)
 frame_number = Vector2i(2, 14)
 metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
 
+[sub_resource type="Resource" id="Resource_7ep6u"]
+script = ExtResource("6_p4xff")
+effect_name = &"SFX_PlayerSwordAttack_10"
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
 [sub_resource type="Resource" id="Resource_m1sdb"]
 script = ExtResource("6_hh2y3")
 collision_mask = 4
@@ -59,7 +66,7 @@ compare_method = 4
 value = 7
 metadata/_custom_type_script = "uid://baaek7l16j8y6"
 
-[sub_resource type="Resource" id="Resource_7ep6u"]
+[sub_resource type="Resource" id="Resource_smoq2"]
 script = ExtResource("11_d2tf1")
 axis = &"primary_attack"
 metadata/_custom_type_script = "uid://dqrgajygm4lq6"
@@ -67,7 +74,7 @@ metadata/_custom_type_script = "uid://dqrgajygm4lq6"
 [sub_resource type="Resource" id="Resource_yaffq"]
 script = ExtResource("7_dgk73")
 next_state = &"DefaultCombo3"
-conditions = Array[ExtResource("8_14glv")]([SubResource("Resource_cin0b"), SubResource("Resource_e1gyg"), SubResource("Resource_7ep6u")])
+conditions = Array[ExtResource("8_14glv")]([SubResource("Resource_cin0b"), SubResource("Resource_e1gyg"), SubResource("Resource_smoq2")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_gwsty"]
@@ -85,7 +92,7 @@ anim_name = &"DefaultCombo2"
 lib_anim_name = &"DefaultCombo/DefaultCombo2"
 interruptable_until_frame = -1
 allowed_exit_frame = 7
-action_list = Array[ExtResource("1_34wfh")]([SubResource("Resource_aqm0u"), SubResource("Resource_pttal"), SubResource("Resource_mjovp"), SubResource("Resource_sa00d")])
+action_list = Array[ExtResource("1_34wfh")]([SubResource("Resource_aqm0u"), SubResource("Resource_pttal"), SubResource("Resource_mjovp"), SubResource("Resource_sa00d"), SubResource("Resource_7ep6u")])
 area_of_effect_data = SubResource("Resource_m1sdb")
 hit_data = SubResource("Resource_gwsty")
 conditionlist_list = Array[ExtResource("7_dgk73")]([SubResource("Resource_yaffq")])

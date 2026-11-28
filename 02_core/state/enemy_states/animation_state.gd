@@ -24,14 +24,14 @@ func set_data(data: AnimationStateData):
 	# 初始化action_list
 	_action_list = FrameTimedActionList.new()
 	if anim_data.action_list and anim_data.action_list.size() > 0:
-		_action_list.actions = anim_data.action_list
+		_action_list.actions = anim_data.action_list.duplicate_deep() #深拷贝
 		for action in _action_list.actions:
 			action.set_data(character)           		
 			_action_list.frame_numbers.append(action.frame_number)
 				
 	# 初始化conditionlist_list
 	if anim_data.conditionlist_list and anim_data.conditionlist_list.size() > 0:
-		_conditionlist_list = anim_data.conditionlist_list
+		_conditionlist_list = anim_data.conditionlist_list.duplicate_deep() #深拷贝
 		for condition_list in _conditionlist_list:
 			for condition in condition_list.conditions:
 				condition.enable(character, self)

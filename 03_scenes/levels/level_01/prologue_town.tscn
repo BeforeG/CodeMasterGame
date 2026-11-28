@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0qatk6guwkmw" path="res://03_scenes/levels/level_01/prologue_town.gd" id="1_h5obe"]
 [ext_resource type="Script" uid="uid://ch7e58xhke8hj" path="res://03_scenes/npc/data/npc_data.gd" id="2_4b7wx"]
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/base_camera.gd" id="2_rgnas"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="2_rgnas"]
 [ext_resource type="Resource" uid="uid://cmqbft1tllpxq" path="res://03_scenes/npc/data/village_brother.tres" id="3_w8x50"]
 [ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="4_6s6ir"]
 [ext_resource type="Resource" uid="uid://d763v2imyh6n" path="res://03_scenes/npc/data/village_girl.tres" id="4_haevq"]
