@@ -3549,6 +3549,14 @@ z_index = 1
 position = Vector2(113, 90)
 max_hp = 0
 
+[node name="Fallen2" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_05q1x")]
+position = Vector2(252, 85)
+max_hp = 0
+
+[node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
+position = Vector2(168, 87)
+max_hp = 0
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
 

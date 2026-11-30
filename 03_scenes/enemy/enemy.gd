@@ -61,8 +61,7 @@ func flip() -> void:
 	collision.position.x *= -1
 	skills.scale.x *= -1
 	triggers.scale.x *= -1
-	$VFX/VFX_GenericHitAnimSparkRandom.scale.x *= -1
-	$VFX/VFX_DeathSpriteSpark.scale.x *= -1
+	$VFX/Filp.scale.x *= -1
 	#if shadow: shadow.scale.x *= -1
 	
 ## 播放动画	

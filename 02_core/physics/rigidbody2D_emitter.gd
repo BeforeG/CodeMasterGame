@@ -107,4 +107,3 @@ func emit_corpse(hit:Hit) -> void:
 		corpse.apply_impulse(vector2)
 		var torque:float = randf_range(-vector2.x, vector2.x)
 		corpse.apply_torque_impulse(torque)
-		print(vector2, torque)

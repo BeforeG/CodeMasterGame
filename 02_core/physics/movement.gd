@@ -104,6 +104,13 @@ func _update_forces(delta: float) -> void:
 	gravity_force.apply_collision_force(_character)
 	
 	if _character.is_on_floor():
+		#float nativeFriction = 0f;
+		#if ((bool)base.Body.sharedMaterial)
+		#{
+			#nativeFriction = base.Body.sharedMaterial.friction;
+		#}
+		#externalForce.ApplyGroundFriction(nativeFriction);
+		
 		time_mid_air = 0
 		fall_begin_position_y = _character.global_position.y
 		if external_force.y > gravity:
@@ -246,3 +253,15 @@ class Force:
 			if facing:
 				if ((facing == -1 and value.x < 0) or (facing == 1 and value.x > 0)):
 					value.x *= 0.95
+					
+	func apply_ground_friction(native_friction:float) -> void:
+		#TODO
+		pass
+	#public void ApplyGroundFriction(float nativeFriction)
+	#{
+		#if ((bool)_collision.Below && (bool)_collision.Below.collider)
+		#{
+			#float t = _collision.Below.collider.friction * nativeFriction;
+			#value.x = Mathf.Lerp(value.x, 0f, t);
+		#}
+	#}

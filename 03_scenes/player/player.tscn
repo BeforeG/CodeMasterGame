@@ -64,6 +64,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(9, 34)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
 
@@ -2313,9 +2316,18 @@ position = Vector2(0, -23)
 unique_name_in_owner = true
 target_position = Vector2(0, 500)
 
+[node name="FrictionArea2D" type="Area2D" parent="." unique_id=1034454484]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrictionArea2D" unique_id=1101146934]
+position = Vector2(0.5, -17)
+shape = SubResource("RectangleShape2D_4bu10")
+debug_color = Color(0.912353, 0.048353292, 0.7077128, 0.41960785)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true
-visible = false
 position = Vector2(0.5, -17)
 shape = SubResource("RectangleShape2D_m1sdb")
 script = ExtResource("4_ychrw")

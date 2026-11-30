@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://2xkg47lf28np"
+path="res://.godot/imported/Bug Moving.wav-35d87210ece78c66a675ec5fc454789a.sample"
+
+[deps]
+
+source_file="res://00_assets/audio/Bug Moving.wav"
+dest_files=["res://.godot/imported/Bug Moving.wav-35d87210ece78c66a675ec5fc454789a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
