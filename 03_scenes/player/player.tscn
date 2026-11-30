@@ -2268,8 +2268,8 @@ metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 shader = ExtResource("59_fidg1")
 shader_parameter/radius = 110.000004845
 shader_parameter/falloff = 1.3
-shader_parameter/darkness = 0.450000021375
-shader_parameter/dark_color = Color(0.012920001, 0.025840001, 0.11774104, 1)
+shader_parameter/darkness = 0.6000000285
+shader_parameter/dark_color = Color(0.011764706, 0.02745098, 0.11764706, 0.7921569)
 shader_parameter/dither = 0.5
 shader_parameter/mask_size = Vector2(1600, 1240)
 shader_parameter/center = Vector2(0.5, 0.5)
@@ -2517,10 +2517,11 @@ offset_bottom = 600.0
 mouse_filter = 2
 
 [node name="PlayerLight" type="PointLight2D" parent="." unique_id=550998282]
-position = Vector2(1, 26)
-scale = Vector2(1.1406249, 1)
-color = Color(0.35686275, 0.52156866, 1, 0.7490196)
+position = Vector2(1, 1)
+color = Color(1, 0.92156863, 0.70980394, 1)
+energy = 0.8
 texture = SubResource("GradientTexture2D_qdjm7")
+texture_scale = 0.8
 
 [connection signal="activated" from="Skills/DefaultCombo1/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]
