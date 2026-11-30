@@ -1,21 +1,21 @@
 extends Character
 class_name Enemy
 
-@export var idle_time:float = 1.0
+#@export var idle_time:float = 1.0
 
-@onready var wall_ray_cast: RayCast2D = %WallRayCast
-@onready var ground_ray_cast: RayCast2D = %GroundRayCast
-@onready var target_ray_cast: RayCast2D = %TargetRayCast
+#@onready var wall_ray_cast: RayCast2D = %WallRayCast
+#@onready var ground_ray_cast: RayCast2D = %GroundRayCast
+#@onready var target_ray_cast: RayCast2D = %TargetRayCast
 
 @onready var skills:Node2D = %Skills
 @onready var triggers: Node2D = %Triggers
 @onready var vfx: Node2D = $VFX
 
-var wall_detected: = false         #墙体检测
-var ground_detected: = false       #地面边缘检测
-
-@export_group("基础数据")
-@export var speed:int
+#var wall_detected: = false         #墙体检测
+#var ground_detected: = false       #地面边缘检测
+#
+#@export_group("基础数据")
+#@export var speed:int
 
 @export_group("动画状态数据")
 @export var state_list:Array[AnimationStateData] = []
@@ -36,21 +36,21 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super(delta)
 	
-#目标检测	
-func target_detected() -> bool:	
-	#get_collider()返回射线相交的第一个物体
-	return target_ray_cast.is_colliding() and target_ray_cast.get_collider() is Player
+##目标检测	
+#func target_detected() -> bool:	
+	##get_collider()返回射线相交的第一个物体
+	#return target_ray_cast.is_colliding() and target_ray_cast.get_collider() is Player
 
-#如果检测到目标返回目标对象	
-func get_target_reference() -> Object:
-	if target == null && target_detected():
-		target = target_ray_cast.get_collider() as Player	
-	return target	
+##如果检测到目标返回目标对象	
+#func get_target_reference() -> Object:
+	#if target == null && target_detected():
+		#target = target_ray_cast.get_collider() as Player	
+	#return target	
 	
-#override
-func _collision_detection() -> void:
-	wall_detected = wall_ray_cast.is_colliding()
-	ground_detected = ground_ray_cast.is_colliding()
+##override
+#func _collision_detection() -> void:
+	#wall_detected = wall_ray_cast.is_colliding()
+	#ground_detected = ground_ray_cast.is_colliding()
 
 #override	
 func flip() -> void:
@@ -61,7 +61,7 @@ func flip() -> void:
 	collision.position.x *= -1
 	skills.scale.x *= -1
 	triggers.scale.x *= -1
-	$VFX/Filp.scale.x *= -1
+	$VFX/Flip.scale.x *= -1
 	#if shadow: shadow.scale.x *= -1
 	
 ## 播放动画	

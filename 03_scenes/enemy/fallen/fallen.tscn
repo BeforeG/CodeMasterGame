@@ -459,7 +459,6 @@ metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825]
 collision_layer = 4
 script = ExtResource("1_o3drm")
-speed = 50
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
 max_hp = 28
 max_poise = 11
@@ -478,29 +477,11 @@ centered = false
 offset = Vector2(-56, -47)
 hframes = 20
 
-[node name="TargetRayCast" type="RayCast2D" parent="." unique_id=1333488776]
-unique_name_in_owner = true
-visible = false
-position = Vector2(0, -19)
-target_position = Vector2(300, 0)
-collision_mask = 3
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
 unique_name_in_owner = true
 position = Vector2(-1, -21)
 shape = SubResource("RectangleShape2D_plojj")
 debug_color = Color(0, 0.6, 0.69803923, 0.14901961)
-
-[node name="WallRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1283706038]
-unique_name_in_owner = true
-visible = false
-target_position = Vector2(40, 0)
-
-[node name="GroundRayCast" type="RayCast2D" parent="CollisionShape2D" unique_id=1986127186]
-unique_name_in_owner = true
-visible = false
-position = Vector2(28, 24)
-target_position = Vector2(0, 33)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=328358441]
 callback_mode_process = 0
@@ -579,14 +560,14 @@ debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.09411765)
 
 [node name="VFX" type="Node2D" parent="." unique_id=878724651]
 
-[node name="Filp" type="Node2D" parent="VFX" unique_id=1051303217]
+[node name="Flip" type="Node2D" parent="VFX" unique_id=1051303217]
 position = Vector2(0, -25)
 
-[node name="VFX_UltimateDeathFX_Small" type="Node2D" parent="VFX/Filp" unique_id=1995152809]
+[node name="VFX_UltimateDeathFX_Small" type="Node2D" parent="VFX/Flip" unique_id=1995152809]
 script = ExtResource("41_twlv1")
 metadata/_custom_type_script = "uid://dqucayho7w3ay"
 
-[node name="VFX_StunSparks" type="GPUParticles2D" parent="VFX/Filp/VFX_UltimateDeathFX_Small" unique_id=1792228845]
+[node name="VFX_StunSparks" type="GPUParticles2D" parent="VFX/Flip/VFX_UltimateDeathFX_Small" unique_id=1792228845]
 emitting = false
 amount = 5
 one_shot = true
@@ -595,56 +576,56 @@ trail_enabled = true
 trail_lifetime = 0.06
 process_material = SubResource("ParticleProcessMaterial_4bu10")
 
-[node name="VFX_Smoke" type="GPUParticles2D" parent="VFX/Filp/VFX_UltimateDeathFX_Small" unique_id=398330672]
+[node name="VFX_Smoke" type="GPUParticles2D" parent="VFX/Flip/VFX_UltimateDeathFX_Small" unique_id=398330672]
 modulate = Color(0.8, 0.74509805, 0.68235296, 0.2)
 emitting = false
 texture = ExtResource("42_rnm3f")
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_f34xd")
 
-[node name="VFX_DeathSpriteSpark" type="Node2D" parent="VFX/Filp" unique_id=636941947]
+[node name="VFX_DeathSpriteSpark" type="Node2D" parent="VFX/Flip" unique_id=636941947]
 modulate = Color(0.80784315, 0.06666667, 0.06666667, 0.80784315)
 script = ExtResource("27_krm4f")
 metadata/_custom_type_script = "uid://dm0efqtc0mrwv"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Filp/VFX_DeathSpriteSpark" unique_id=37886306]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Flip/VFX_DeathSpriteSpark" unique_id=37886306]
 visible = false
 sprite_frames = SubResource("SpriteFrames_g0x0h")
 
-[node name="VFX_GenericHitAnimSparkRandom" type="Node2D" parent="VFX/Filp" unique_id=1844705083]
+[node name="VFX_GenericHitAnimSparkRandom" type="Node2D" parent="VFX/Flip" unique_id=1844705083]
 modulate = Color(0.80784315, 0.06666667, 0.06666667, 0.80784315)
 z_index = 1
 script = ExtResource("26_ksvfv")
 
-[node name="VFX_GenericHitAnimSpark1" type="Node2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom" unique_id=1637553853 node_paths=PackedStringArray("animated_sprite")]
+[node name="VFX_GenericHitAnimSpark1" type="Node2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom" unique_id=1637553853 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("27_krm4f")
 animated_sprite = NodePath("AnimatedSprite2D")
 inherit_scale = false
 inherit_rotation = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark1" unique_id=2108451284]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark1" unique_id=2108451284]
 visible = false
 sprite_frames = SubResource("SpriteFrames_4bu10")
 frame = 2
 frame_progress = 1.0
 
-[node name="VFX_GenericHitAnimSpark2" type="Node2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom" unique_id=224127261 node_paths=PackedStringArray("animated_sprite")]
+[node name="VFX_GenericHitAnimSpark2" type="Node2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom" unique_id=224127261 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("27_krm4f")
 animated_sprite = NodePath("AnimatedSprite2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark2" unique_id=1730999208]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark2" unique_id=1730999208]
 visible = false
 sprite_frames = SubResource("SpriteFrames_g4y6t")
 
-[node name="VFX_GenericHitAnimSpark3" type="Node2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom" unique_id=1149291160 node_paths=PackedStringArray("animated_sprite")]
+[node name="VFX_GenericHitAnimSpark3" type="Node2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom" unique_id=1149291160 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("27_krm4f")
 animated_sprite = NodePath("AnimatedSprite2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Filp/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark3" unique_id=1692059224]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Flip/VFX_GenericHitAnimSparkRandom/VFX_GenericHitAnimSpark3" unique_id=1692059224]
 visible = false
 sprite_frames = SubResource("SpriteFrames_ysidu")
 
-[node name="VFX_SpriteOffset" type="Node2D" parent="VFX/Filp" unique_id=1959112656 node_paths=PackedStringArray("sprite", "character", "outline_obj")]
+[node name="VFX_SpriteOffset" type="Node2D" parent="VFX/Flip" unique_id=1959112656 node_paths=PackedStringArray("sprite", "character", "outline_obj")]
 script = ExtResource("45_agyrf")
 sprite = NodePath("../../../Sprite2D")
 character = NodePath("../../..")
@@ -652,7 +633,7 @@ outline_obj = NodePath("../../../Sprite2D")
 strength = 0.8
 metadata/_custom_type_script = "uid://0yov8biry60j"
 
-[node name="Rigidbody2DEmitter" type="Node2D" parent="VFX/Filp" unique_id=1616865936 node_paths=PackedStringArray("corpse_group", "look_for_last_hit_received")]
+[node name="Rigidbody2DEmitter" type="Node2D" parent="VFX/Flip" unique_id=1616865936 node_paths=PackedStringArray("corpse_group", "look_for_last_hit_received")]
 process_mode = 4
 visible = false
 z_index = 2
@@ -666,96 +647,96 @@ corpse_group = NodePath(".")
 look_for_last_hit_received = NodePath("../../..")
 metadata/_custom_type_script = "uid://cwhan4vsp8ib3"
 
-[node name="Pauldron" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=1891153519]
+[node name="Pauldron" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=1891153519]
 position = Vector2(-3, -7)
 collision_layer = 0
 mass = 0.4
 physics_material_override = SubResource("PhysicsMaterial_unto7")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Pauldron" unique_id=764605646]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Pauldron" unique_id=764605646]
 texture = ExtResource("58_unto7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Pauldron" unique_id=2093719866]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Pauldron" unique_id=2093719866]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_ysidu")
 
-[node name="Bone1" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=489191830]
+[node name="Bone1" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=489191830]
 position = Vector2(-5, 6)
 collision_layer = 0
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_nnsyy")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone1" unique_id=1094662529]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone1" unique_id=1094662529]
 texture = ExtResource("59_nnsyy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone1" unique_id=65352776]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone1" unique_id=65352776]
 shape = SubResource("ConvexPolygonShape2D_g4y6t")
 
-[node name="Bone1_1" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=506139068]
+[node name="Bone1_1" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=506139068]
 position = Vector2(5, 3)
 collision_layer = 0
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_nnsyy")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone1_1" unique_id=1797987891]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone1_1" unique_id=1797987891]
 texture = ExtResource("59_nnsyy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone1_1" unique_id=1333701295]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone1_1" unique_id=1333701295]
 shape = SubResource("ConvexPolygonShape2D_g4y6t")
 
-[node name="Bone2" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=493027030]
+[node name="Bone2" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=493027030]
 position = Vector2(5, -8)
 collision_layer = 0
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_4c0fj")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone2" unique_id=1314159827]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone2" unique_id=1314159827]
 texture = ExtResource("60_4c0fj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone2" unique_id=982441768]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone2" unique_id=982441768]
 shape = SubResource("ConvexPolygonShape2D_4bu10")
 
-[node name="Bone2_2" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=1573165090]
+[node name="Bone2_2" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=1573165090]
 position = Vector2(-3, -11)
 collision_layer = 0
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_4c0fj")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone2_2" unique_id=369057087]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone2_2" unique_id=369057087]
 texture = ExtResource("60_4c0fj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Bone2_2" unique_id=1841649586]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Bone2_2" unique_id=1841649586]
 shape = SubResource("ConvexPolygonShape2D_4bu10")
 
-[node name="Skull" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=118890870]
+[node name="Skull" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=118890870]
 position = Vector2(5, -13)
 collision_layer = 0
 physics_material_override = SubResource("PhysicsMaterial_ny85o")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Skull" unique_id=53200398]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Skull" unique_id=53200398]
 texture = ExtResource("61_ny85o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Skull" unique_id=1821678930]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Skull" unique_id=1821678930]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_4c0fj")
 
-[node name="Ribs" type="RigidBody2D" parent="VFX/Filp/Rigidbody2DEmitter" unique_id=945690613]
+[node name="Ribs" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=945690613]
 position = Vector2(3, -6)
 collision_layer = 0
 mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_c3gkm")
 gravity_scale = 0.5
 
-[node name="Sprite2D" type="Sprite2D" parent="VFX/Filp/Rigidbody2DEmitter/Ribs" unique_id=1836510337]
+[node name="Sprite2D" type="Sprite2D" parent="VFX/Flip/Rigidbody2DEmitter/Ribs" unique_id=1836510337]
 texture = ExtResource("62_c3gkm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Filp/Rigidbody2DEmitter/Ribs" unique_id=913296897]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VFX/Flip/Rigidbody2DEmitter/Ribs" unique_id=913296897]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g0x0h")
 
@@ -859,8 +840,8 @@ min_pitch = 0.6
 max_pitch = 0.7
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
-[connection signal="death" from="." to="VFX/Filp/VFX_UltimateDeathFX_Small" method="play"]
-[connection signal="death" from="." to="VFX/Filp/Rigidbody2DEmitter" method="emit_corpse"]
+[connection signal="death" from="." to="VFX/Flip/VFX_UltimateDeathFX_Small" method="play"]
+[connection signal="death" from="." to="VFX/Flip/Rigidbody2DEmitter" method="emit_corpse"]
 [connection signal="death" from="." to="VFX/VFX_GenericHitSmash" method="play"]
 [connection signal="death" from="." to="VFX/Screenshake_Great" method="play"]
 [connection signal="death" from="." to="SFX/SFX_BugHurtMetal" method="play"]
@@ -870,9 +851,9 @@ metadata/_custom_type_script = "uid://b1bngjgb8220g"
 [connection signal="hit_received" from="." to="VFX/VFX_GenericHitSmash" method="play"]
 [connection signal="hit_received" from="." to="SFX/SFX_DarkSoulHit" method="play"]
 [connection signal="hit_received" from="." to="SFX/SFX_BugHurtMetal" method="play"]
-[connection signal="effect_play" from="VFX/Filp/VFX_UltimateDeathFX_Small" to="VFX/Filp/VFX_UltimateDeathFX_Small/VFX_StunSparks" method="restart"]
-[connection signal="effect_play" from="VFX/Filp/VFX_UltimateDeathFX_Small" to="VFX/Filp/VFX_UltimateDeathFX_Small/VFX_Smoke" method="restart"]
-[connection signal="effect_play" from="VFX/Filp/VFX_UltimateDeathFX_Small" to="VFX/Filp/VFX_DeathSpriteSpark" method="play"]
-[connection signal="effect_play" from="VFX/Filp/VFX_UltimateDeathFX_Small" to="VFX/VFX_LightFlash" method="play"]
-[connection signal="effect_play" from="VFX/Filp/VFX_UltimateDeathFX_Small" to="SFX/SFX_KillImpact" method="play"]
-[connection signal="effect_play" from="VFX/VFX_GenericHitSmash" to="VFX/Filp/VFX_GenericHitAnimSparkRandom" method="play"]
+[connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_UltimateDeathFX_Small/VFX_StunSparks" method="restart"]
+[connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_UltimateDeathFX_Small/VFX_Smoke" method="restart"]
+[connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_DeathSpriteSpark" method="play"]
+[connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/VFX_LightFlash" method="play"]
+[connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="SFX/SFX_KillImpact" method="play"]
+[connection signal="effect_play" from="VFX/VFX_GenericHitSmash" to="VFX/Flip/VFX_GenericHitAnimSparkRandom" method="play"]

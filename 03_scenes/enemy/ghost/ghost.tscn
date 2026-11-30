@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://b07fp8m372bf7"]
+
+[ext_resource type="Script" uid="uid://bemyw2o0t34v5" path="res://03_scenes/enemy/enemy.gd" id="1_4yome"]
+[ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="2_86jom"]
+[ext_resource type="Animation" uid="uid://chnlviha55ahd" path="res://05_animation/Ghost/Ghost_Attack.res" id="3_m6i14"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="3_tjbk1"]
+[ext_resource type="Texture2D" uid="uid://if62ilec7v3r" path="res://00_assets/enemy/ghost/GhostAttack.png" id="3_xbesd"]
+[ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="4_1suix"]
+[ext_resource type="Animation" uid="uid://c1rxlwy53nrvt" path="res://05_animation/Ghost/Ghost_Idle.res" id="4_3f7t0"]
+[ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="5_xbesd"]
+[ext_resource type="Script" uid="uid://cwm6tm45f2lww" path="res://02_core/combat/knockback_gravity_damper.gd" id="6_m6i14"]
+[ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/pixel_fire.tscn" id="8_1suix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
+size = Vector2(22, 38)
+
+[sub_resource type="Animation" id="Animation_tjbk1"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tjbk1"]
+_data = {
+&"Ghost_Attack": ExtResource("3_m6i14"),
+&"Ghost_Idle": ExtResource("4_3f7t0"),
+&"RESET": SubResource("Animation_tjbk1")
+}
+
+[node name="Ghost" type="CharacterBody2D" unique_id=1664944425]
+script = ExtResource("1_4yome")
+metadata/_custom_type_script = "uid://bemyw2o0t34v5"
+
+[node name="Center" type="Marker2D" parent="." unique_id=394267219]
+position = Vector2(0, -28)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010782618]
+texture = ExtResource("3_xbesd")
+centered = false
+offset = Vector2(-25, -62)
+hframes = 14
+frame = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767371849]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_4bu10")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1801897713]
+libraries/ = SubResource("AnimationLibrary_tjbk1")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2035413232]
+script = ExtResource("2_86jom")
+metadata/_custom_type_script = "uid://cxmdp17y41tos"
+
+[node name="Movement" type="Node" parent="." unique_id=1198928723]
+script = ExtResource("3_tjbk1")
+metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
+
+[node name="Health" type="Node" parent="." unique_id=282386735]
+script = ExtResource("4_1suix")
+metadata/_custom_type_script = "uid://64q7g3u0c2kt"
+
+[node name="Poise" type="Node" parent="." unique_id=1616825789]
+script = ExtResource("5_xbesd")
+metadata/_custom_type_script = "uid://kv12a1yppqt6"
+
+[node name="KnockbackGravityDamper" type="Node" parent="." unique_id=883587136]
+script = ExtResource("6_m6i14")
+metadata/_custom_type_script = "uid://cwm6tm45f2lww"
+
+[node name="Skills" type="Node2D" parent="." unique_id=1365411828]
+
+[node name="Triggers" type="Node2D" parent="." unique_id=619216406]
+
+[node name="MotionProbe" type="Node2D" parent="." unique_id=2129348602]
+
+[node name="VFX" type="Node2D" parent="." unique_id=1446939059]
+position = Vector2(0, -28)
+
+[node name="Flip" type="Node2D" parent="VFX" unique_id=1703550945]
+
+[node name="PFX_SOULFIRE_STATIC" parent="VFX/Flip" unique_id=615247724 instance=ExtResource("8_1suix")]
+modulate = Color(0.28707156, 1, 1, 1)
+position = Vector2(-7, -20.5)
+
+[node name="SFX" type="Node2D" parent="." unique_id=1310807606]

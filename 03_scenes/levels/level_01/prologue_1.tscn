@@ -76,7 +76,7 @@
 [ext_resource type="Texture2D" uid="uid://di48d1kiggc8y" path="res://00_assets/Texture2D/黄树叶.png" id="73_op4gl"]
 [ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="74_6y87w"]
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
-[ext_resource type="PackedScene" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
+[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
 [ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/rain_splash.gd" id="80_4s7es"]
 [ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/lightning.gd" id="81_41qyj"]

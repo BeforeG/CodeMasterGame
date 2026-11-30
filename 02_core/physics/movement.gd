@@ -4,7 +4,7 @@ extends Node
 # ================= 物理参数 =================
 @export_group("基础移动参数")
 @export var speed: float = 134.0
-@export_range(0.0, 1.0) var friction: float = 0.2
+@export_range(0.0, 1.0) var friction: float = 0
 @export var gravity: float = 10.5
 @export var prevent_falling_from_root_motion:bool = true
 @export var affected_by_gravity: bool = true
@@ -104,12 +104,8 @@ func _update_forces(delta: float) -> void:
 	gravity_force.apply_collision_force(_character)
 	
 	if _character.is_on_floor():
-		#float nativeFriction = 0f;
-		#if ((bool)base.Body.sharedMaterial)
-		#{
-			#nativeFriction = base.Body.sharedMaterial.friction;
-		#}
-		#externalForce.ApplyGroundFriction(nativeFriction);
+
+		external_force.apply_ground_friction(friction)
 		
 		time_mid_air = 0
 		fall_begin_position_y = _character.global_position.y

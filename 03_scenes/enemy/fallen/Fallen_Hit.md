@@ -60,16 +60,16 @@ MonoBehaviour:
   hitDealer: {fileID: 22246}
   faction: 1
   onAppliedHit:
-    _PersistentCalls: []
+	_PersistentCalls: []
   onPerfectBlockedHit:
-    _PersistentCalls: []
+	_PersistentCalls: []
   onActivated:
-    _PersistentCalls: []
+	_PersistentCalls: []
   onDeactivated:
-    _PersistentCalls: []
+	_PersistentCalls: []
   targetLayers:
-    serializedVersion: 2
-    m_Bits: 755201
+	serializedVersion: 2
+	m_Bits: 755201
 
 --- !u!60 &9520
 PolygonCollider2D:
@@ -82,49 +82,49 @@ PolygonCollider2D:
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
+	serializedVersion: 2
+	m_Bits: 0
   m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
+	serializedVersion: 2
+	m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+	serializedVersion: 2
+	m_Bits: 4294967295
   m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+	serializedVersion: 2
+	m_Bits: 4294967295
   m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+	serializedVersion: 2
+	m_Bits: 4294967295
   m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+	serializedVersion: 2
+	m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
+	border: {x: 0, y: 0, z: 0, w: 0}
+	pivot: {x: 0, y: 0}
+	oldSize: {x: 0, y: 0}
+	newSize: {x: 0, y: 0}
+	adaptiveTilingThreshold: 0
+	drawMode: 0
+	adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
-    m_Paths:
-    - - {x: 53.954884, y: 27.047077}
-      - {x: 46.33001, y: 34.79793}
-      - {x: 19.47718, y: 36.97181}
-      - {x: -7.0526733, y: 33.301697}
-      - {x: -25.584106, y: 23.111053}
-      - {x: -29.286438, y: 14.009796}
-      - {x: -27.777466, y: 7.980438}
-      - {x: -0.2296009, y: 15.994566}
-      - {x: 22.876587, y: 7.703766}
-      - {x: 46.2472, y: 16.937439}
+	m_Paths:
+	- - {x: 53.954884, y: 27.047077}
+	  - {x: 46.33001, y: 34.79793}
+	  - {x: 19.47718, y: 36.97181}
+	  - {x: -7.0526733, y: 33.301697}
+	  - {x: -25.584106, y: 23.111053}
+	  - {x: -29.286438, y: 14.009796}
+	  - {x: -27.777466, y: 7.980438}
+	  - {x: -0.2296009, y: 15.994566}
+	  - {x: 22.876587, y: 7.703766}
+	  - {x: 46.2472, y: 16.937439}
   m_UseDelaunayMesh: 0
 
 
