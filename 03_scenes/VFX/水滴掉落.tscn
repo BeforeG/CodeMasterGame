@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bihtgs433i82u"]
+
+[ext_resource type="Script" uid="uid://dufun55d8yxgu" path="res://03_scenes/levels/level_01/water_drop.gd" id="1_u8u1b"]
+[ext_resource type="Shader" uid="uid://cb6yrnebphrti" path="res://04_shader/水滴.gdshader" id="2_6n5d1"]
+[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="3_y6fyq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4xpo"]
+shader = ExtResource("2_6n5d1")
+shader_parameter/color_top = Color(0.55, 0.8, 1, 0.9)
+shader_parameter/color_bottom = Color(0.22, 0.52, 0.9, 0.95)
+shader_parameter/highlight_color = Color(1, 1, 1, 0.85)
+shader_parameter/grid = 8.0
+
+[sub_resource type="Gradient" id="Gradient_eth0l"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uo6iu"]
+gradient = SubResource("Gradient_eth0l")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qi6dy"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 50.0
+initial_velocity_min = 90.0
+initial_velocity_max = 180.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.25
+scale_max = 0.39999998
+color_ramp = SubResource("GradientTexture1D_uo6iu")
+
+[node name="水滴掉落" type="Node2D" unique_id=701352190]
+script = ExtResource("1_u8u1b")
+start_scale = 0.5
+
+[node name="Drop" type="Sprite2D" parent="." unique_id=2088552831]
+material = SubResource("ShaderMaterial_m4xpo")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_y6fyq")
+
+[node name="Splash" type="GPUParticles2D" parent="." unique_id=343113370]
+emitting = false
+amount = 6
+texture = ExtResource("3_y6fyq")
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qi6dy")
+
+[node name="Timer" type="Timer" parent="." unique_id=2006706929]
+wait_time = 1.5
+autostart = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=762898362]
+target_position = Vector2(0, 500)
+collision_mask = 3

@@ -426,7 +426,7 @@ texture = ExtResource("1_mkm60")
 21:17/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_dfgj8")
 21:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-21, 11, -15, -6, 15, -6, 24, 16, 14, 24, -19, 24, -22, 22)
 1:12/size_in_atlas = Vector2i(2, 2)
-1:12/next_alternative_id = 2
+1:12/next_alternative_id = 3
 1:12/0 = 0
 1:12/0/texture_origin = Vector2i(0, 1)
 1:12/0/z_index = -3
@@ -533,9 +533,11 @@ texture = ExtResource("1_mkm60")
 3:21/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_cskxq")
 3:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -1, 6, -1, 6, 23, -10, 23)
 22:4/size_in_atlas = Vector2i(2, 2)
+22:4/next_alternative_id = 2
 22:4/0 = 0
 22:4/0/z_index = -1
 22:4/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_guugt")
+22:4/1 = 1
 
 [resource]
 occlusion_layer_0/light_mask = 1
