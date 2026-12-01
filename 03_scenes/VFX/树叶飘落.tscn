@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dhpldry2p7sf7"]
+
+[ext_resource type="Texture2D" uid="uid://di48d1kiggc8y" path="res://00_assets/Texture2D/黄树叶.png" id="1_ttqci"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6cqxv"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 10, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 80, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.29999998
+scale_max = 0.5
+collision_use_scale = true
+
+[node name="树叶飘落" type="GPUParticles2D" unique_id=231974680]
+modulate = Color(0.01704405, 0.16884567, 0.032729063, 0.96862745)
+scale = Vector2(1.5, 1.5)
+amount = 100
+texture = ExtResource("1_ttqci")
+lifetime = 10.0
+interp_to_end = 1.0
+preprocess = 10.0
+speed_scale = 0.5
+randomness = 0.2
+visibility_rect = Rect2(-900, -500, 1800, 1400)
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_6cqxv")

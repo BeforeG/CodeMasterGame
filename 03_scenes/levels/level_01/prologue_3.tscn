@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_bcqx4"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_mgwk0"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_286nf"]
-[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/new_rain.gdshader" id="2_mp4mw"]
+[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/下雨效果.gdshader" id="2_mp4mw"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_xd7pb"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="3_qp31b"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="4_gn14u"]
@@ -86,7 +86,7 @@
 [ext_resource type="Texture2D" uid="uid://b1htfvhd0shom" path="res://00_assets/02_EnvForest/StaticBackground/Fightwall_Tree_M1.png" id="63_2dby3"]
 [ext_resource type="Texture2D" uid="uid://670twn6s00og" path="res://00_assets/02_EnvForest/StaticBackground/Fightwall_Tree_B2.png" id="64_wgpi7"]
 [ext_resource type="Texture2D" uid="uid://qkhq47adnn74" path="res://00_assets/02_EnvForest/MapTiles/带横木板道路.png" id="65_8u08k"]
-[ext_resource type="Texture2D" uid="uid://dqkpwpdkpyijc" path="res://00_assets/02_EnvCatacombs/SceneProps/蜡烛.png" id="66_2dby3"]
+[ext_resource type="Texture2D" path="res://00_assets/02_EnvCatacombs/SceneProps/蜡烛.png" id="66_2dby3"]
 [ext_resource type="Texture2D" uid="uid://dw86lsppo2ch" path="res://00_assets/02_EnvCoast/SceneProps/三角架吊锅.png" id="87_1u1c1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51sj8"]

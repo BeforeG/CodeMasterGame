@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cnikwn4v2irjl"]
+
+[ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/雨滴落地溅射.gd" id="1_x45dl"]
+
+[node name="雨滴落地溅射" type="Node2D" unique_id=547725329]
+z_index = 2
+script = ExtResource("1_x45dl")
+splashes_per_second = 10.0
+drops_per_splash_max = 3
+drop_speed_up_min = 40.0
+drop_speed_up_max = 85.0
+drop_life = 0.4
+gravity = 160.0
+color = Color(0.72156864, 0.8392157, 0.9490196, 0.7058824)
+max_drops = 150
