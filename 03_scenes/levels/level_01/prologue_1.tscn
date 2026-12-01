@@ -78,6 +78,7 @@
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
 [ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
+[ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="79_fcfun"]
 [ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/rain_splash.gd" id="80_4s7es"]
 [ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/lightning.gd" id="81_41qyj"]
 [ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/lightning_flash.gdshader" id="81_fcfun"]
@@ -3556,6 +3557,9 @@ max_hp = 0
 [node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
 position = Vector2(168, 87)
 max_hp = 0
+
+[node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
+position = Vector2(224, 84)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1

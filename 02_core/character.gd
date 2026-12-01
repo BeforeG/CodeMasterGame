@@ -46,8 +46,6 @@ signal damage_received_amount(amount:int)
 
 # 角色参数
 @export_group("角色参数")
-@export var max_hp:int
-@export var max_poise:int
 @export var damp_time:float
 ## 清理距离
 @export var distance:float

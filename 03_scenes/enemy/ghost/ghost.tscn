@@ -2,20 +2,59 @@
 
 [ext_resource type="Script" uid="uid://bemyw2o0t34v5" path="res://03_scenes/enemy/enemy.gd" id="1_4yome"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="2_86jom"]
+[ext_resource type="Script" uid="uid://d4fh8j6qx7iff" path="res://02_core/data/animation_state_data.gd" id="2_k8cll"]
+[ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="3_ch5sk"]
 [ext_resource type="Animation" uid="uid://chnlviha55ahd" path="res://05_animation/Ghost/Ghost_Attack.res" id="3_m6i14"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="3_tjbk1"]
-[ext_resource type="Texture2D" uid="uid://if62ilec7v3r" path="res://00_assets/enemy/ghost/GhostAttack.png" id="3_xbesd"]
+[ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="4_1chfl"]
 [ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="4_1suix"]
 [ext_resource type="Animation" uid="uid://c1rxlwy53nrvt" path="res://05_animation/Ghost/Ghost_Idle.res" id="4_3f7t0"]
+[ext_resource type="Texture2D" uid="uid://if62ilec7v3r" path="res://00_assets/enemy/ghost/GhostAttack.png" id="5_ch5sk"]
 [ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="5_xbesd"]
-[ext_resource type="Script" uid="uid://cwm6tm45f2lww" path="res://02_core/combat/knockback_gravity_damper.gd" id="6_m6i14"]
-[ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/pixel_fire.tscn" id="8_1suix"]
+[ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="9_3f7t0"]
+[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="10_0xk7a"]
+[ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="10_nl0x4"]
+[ext_resource type="AudioStream" uid="uid://brlf5tjf1kdgp" path="res://00_assets/audio/hitfx_1.ogg" id="11_mly5t"]
+[ext_resource type="Texture2D" uid="uid://5n8y8qd6knv5" path="res://00_assets/Texture2D/ParticleFireworkPixel43px.png" id="12_ch5sk"]
+[ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
+[ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]
+
+[sub_resource type="Resource" id="Resource_0xk7a"]
+script = ExtResource("2_k8cll")
+id = &"Idle"
+anim_name = &"Ghost_Idle"
+lib_anim_name = &"Ghost_Idle"
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(22, 38)
 
 [sub_resource type="Animation" id="Animation_tjbk1"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8.5, -24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tjbk1"]
 _data = {
@@ -24,23 +63,116 @@ _data = {
 &"RESET": SubResource("Animation_tjbk1")
 }
 
+[sub_resource type="Gradient" id="Gradient_mly5t"]
+offsets = PackedFloat32Array(0, 0.616, 0.997)
+colors = PackedColorArray(1, 1, 1, 1, 0.155, 0.947, 0.604, 1, 0, 0.63, 0.571, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nl0x4"]
+gradient = SubResource("Gradient_mly5t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.31
+scale_max = 0.31
+color_ramp = SubResource("GradientTexture1D_nl0x4")
+turbulence_enabled = true
+turbulence_noise_strength = 0.7
+turbulence_noise_scale = 0.01
+turbulence_noise_speed = Vector3(0, 50, 0)
+turbulence_noise_speed_random = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_luu44"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_luu44"]
+offsets = PackedFloat32Array(0, 0.147, 0.15, 0.609, 0.631, 0.913, 1)
+colors = PackedColorArray(0.9726153, 0.8660377, 1, 0, 0.9726153, 0.8660377, 1, 1, 0.9726153, 0.8660377, 1, 1, 0.6, 0.95385456, 1, 1, 0.5771, 0.9379, 1, 1, 0.2941177, 0.7408645, 1, 0.236, 0.2941177, 0.7408645, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_luu44"]
+gradient = SubResource("Gradient_luu44")
+
+[sub_resource type="Curve" id="Curve_c5qy4"]
+_data = [Vector2(0, 1), 0.0, 4.221, 0, 0, Vector2(1, 1), -3.742, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ydlxo"]
+curve = SubResource("Curve_c5qy4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g4y6t"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+angular_velocity_min = 359.99997
+angular_velocity_max = 359.99997
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.25
+scale_curve = SubResource("CurveTexture_ydlxo")
+color_ramp = SubResource("GradientTexture1D_luu44")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ydlxo"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ydlxo"]
+offsets = PackedFloat32Array(0, 0.129, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.011, 0.602, 0.792, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rmha7"]
+gradient = SubResource("Gradient_ydlxo")
+
+[sub_resource type="Curve" id="Curve_luu44"]
+_data = [Vector2(0, 0.503), 0.0, 0.0, 0, 0, Vector2(0.282, 0.985), 0.0, 0.0, 0, 0, Vector2(1, 0.596), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_c5qy4"]
+curve = SubResource("Curve_luu44")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ysidu"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.8
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+spread = 25.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.16
+scale_max = 0.16
+scale_curve = SubResource("CurveTexture_c5qy4")
+color = Color(0.32941175, 1, 0.8513458, 0.8)
+color_ramp = SubResource("GradientTexture1D_rmha7")
+
+[sub_resource type="Resource" id="Resource_4bu10"]
+script = ExtResource("10_0xk7a")
+bus = &"Sound"
+metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
+
 [node name="Ghost" type="CharacterBody2D" unique_id=1664944425]
+collision_layer = 4
 script = ExtResource("1_4yome")
+state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a")])
 metadata/_custom_type_script = "uid://bemyw2o0t34v5"
 
 [node name="Center" type="Marker2D" parent="." unique_id=394267219]
+unique_name_in_owner = true
 position = Vector2(0, -28)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010782618]
-texture = ExtResource("3_xbesd")
+texture = ExtResource("5_ch5sk")
 centered = false
-offset = Vector2(-25, -62)
+offset = Vector2(-31, -48)
 hframes = 14
-frame = 13
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767371849]
 unique_name_in_owner = true
-visible = false
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_4bu10")
 
@@ -53,33 +185,74 @@ metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
 [node name="Movement" type="Node" parent="." unique_id=1198928723]
 script = ExtResource("3_tjbk1")
+affected_by_gravity = false
 metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
 
 [node name="Health" type="Node" parent="." unique_id=282386735]
 script = ExtResource("4_1suix")
+max_value = 40
+current_value = 40
 metadata/_custom_type_script = "uid://64q7g3u0c2kt"
 
 [node name="Poise" type="Node" parent="." unique_id=1616825789]
 script = ExtResource("5_xbesd")
+max_value = 22
+current_value = 22
 metadata/_custom_type_script = "uid://kv12a1yppqt6"
 
-[node name="KnockbackGravityDamper" type="Node" parent="." unique_id=883587136]
-script = ExtResource("6_m6i14")
-metadata/_custom_type_script = "uid://cwm6tm45f2lww"
-
 [node name="Skills" type="Node2D" parent="." unique_id=1365411828]
+unique_name_in_owner = true
 
 [node name="Triggers" type="Node2D" parent="." unique_id=619216406]
+unique_name_in_owner = true
 
 [node name="MotionProbe" type="Node2D" parent="." unique_id=2129348602]
 
 [node name="VFX" type="Node2D" parent="." unique_id=1446939059]
-position = Vector2(0, -28)
+position = Vector2(0, -12)
 
 [node name="Flip" type="Node2D" parent="VFX" unique_id=1703550945]
 
-[node name="PFX_SOULFIRE_STATIC" parent="VFX/Flip" unique_id=615247724 instance=ExtResource("8_1suix")]
-modulate = Color(0.28707156, 1, 1, 1)
-position = Vector2(-7, -20.5)
+[node name="PFX_SOULFIRE_STATIC" type="Node2D" parent="VFX/Flip" unique_id=2139322080]
+position = Vector2(-8.5, -24)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=2140907160]
+amount = 5
+texture = ExtResource("12_ch5sk")
+lifetime = 0.7
+randomness = 0.77
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_4bu10")
+
+[node name="VFX_ItemShineRays" type="Node2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=749508705]
+script = ExtResource("10_nl0x4")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="1" type="GPUParticles2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" unique_id=1426784634]
+material = SubResource("CanvasItemMaterial_luu44")
+amount = 1
+texture = ExtResource("14_ydlxo")
+lifetime = 0.9
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_g4y6t")
+
+[node name="Glow" type="GPUParticles2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" unique_id=678711089]
+material = SubResource("CanvasItemMaterial_ydlxo")
+amount = 1
+texture = ExtResource("15_luu44")
+lifetime = 1.4000000000000001
+explosiveness = 1.0
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_ysidu")
 
 [node name="SFX" type="Node2D" parent="." unique_id=1310807606]
+
+[node name="SFX_VeilHitImpact" type="Node2D" parent="SFX" unique_id=572760039]
+script = ExtResource("9_3f7t0")
+group = SubResource("Resource_4bu10")
+clips = Array[AudioStream]([ExtResource("11_mly5t")])
+min_pitch = 1.3
+max_pitch = 1.5
+volume = 0.6
+metadata/_custom_type_script = "uid://b1bngjgb8220g"

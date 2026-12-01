@@ -424,7 +424,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 2.4358966
+shader_parameter/y_zoom = 1.4641001
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -545,7 +545,7 @@ process_material = SubResource("ParticleProcessMaterial_5wdse")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=214234678]
 z_index = 99
-offset = Vector2(0, -6)
+offset = Vector2(0, -22)
 limit_left = 0
 limit_top = -300
 limit_right = 3500
@@ -800,7 +800,7 @@ z_index = 1
 [node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_1l3aq")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
-position = Vector2(106, 105)
+position = Vector2(397, 137)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 
