@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bkcfxkb86fob0"]
+
+[ext_resource type="Shader" uid="uid://vi6etx4vvv7e" path="res://04_shader/water_stream.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("1_shader")
+shader_parameter/quad_size = Vector2(20, 96)
+shader_parameter/column_width = 5.5
+shader_parameter/taper = 1.4
+shader_parameter/flow_speed = 90.0
+shader_parameter/bend_amount = 1.6
+shader_parameter/bend_speed = 0.5
+shader_parameter/wobble = 0.14
+shader_parameter/strand_gap = 1.8
+shader_parameter/strand_life = 0.5
+shader_parameter/refract_amount = 2.2
+shader_parameter/refract_lens = 0.55
+shader_parameter/brighten = 0.04
+shader_parameter/water_color = Color(0.46, 0.68, 0.84, 1)
+shader_parameter/foam_color = Color(0.88, 0.95, 1, 1)
+shader_parameter/foam_mix = 0.55
+shader_parameter/alpha_body = 0.18
+shader_parameter/alpha_streak = 0.38
+shader_parameter/fade_top = 7.0
+shader_parameter/fade_bottom = 8.0
+shader_parameter/seed = 3.0
+
+[sub_resource type="Gradient" id="Gradient_white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture2D_px"]
+gradient = SubResource("Gradient_white")
+width = 1
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[node name="水流柱" type="Node2D" unique_id=366036192]
+
+[node name="水流" type="Sprite2D" parent="." unique_id=1726496327]
+material = SubResource("ShaderMaterial_water")
+position = Vector2(-10, 0)
+scale = Vector2(20, 96)
+texture = SubResource("Texture2D_px")
+centered = false
+
+[node name="水花" type="CPUParticles2D" parent="." unique_id=1847725701]
+z_index = 2
+position = Vector2(0, 96)
+amount = 16
+texture = SubResource("Texture2D_px")
+lifetime = 0.38
+direction = Vector2(0, -1)
+spread = 62.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+color = Color(0.86, 0.95, 1, 0.85)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="水雾" type="CPUParticles2D" parent="." unique_id=69907172]
+z_index = 2
+position = Vector2(0, 92)
+texture = SubResource("Texture2D_px")
+lifetime = 1.1
+direction = Vector2(0, -1)
+spread = 55.0
+gravity = Vector2(0, -8)
+initial_velocity_min = 4.0
+initial_velocity_max = 16.0
+scale_amount_max = 2.0
+color = Color(0.78, 0.9, 1, 0.3)
+color_ramp = SubResource("Gradient_fade")

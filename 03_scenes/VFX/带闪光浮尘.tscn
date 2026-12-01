@@ -28,6 +28,7 @@ scale_max = 0.39999998
 color_ramp = SubResource("GradientTexture1D_nd3jr")
 
 [node name="浮尘" type="GPUParticles2D" unique_id=145276371]
+scale = Vector2(0.8, 0.8)
 amount = 20
 texture = ExtResource("1_bam1g")
 lifetime = 4.0
