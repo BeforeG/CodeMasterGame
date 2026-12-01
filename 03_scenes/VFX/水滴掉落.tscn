@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bihtgs433i82u"]
 
-[ext_resource type="Script" uid="uid://dufun55d8yxgu" path="res://03_scenes/levels/level_01/water_drop.gd" id="1_u8u1b"]
+[ext_resource type="Script" uid="uid://dufun55d8yxgu" path="res://03_scenes/levels/level_01/水滴掉落.gd" id="1_u8u1b"]
 [ext_resource type="Shader" uid="uid://cb6yrnebphrti" path="res://04_shader/水滴.gdshader" id="2_6n5d1"]
 [ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="3_y6fyq"]
 

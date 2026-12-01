@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dxpajd3acrdk0"]
+
+[ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="1_vimga"]
+[ext_resource type="Script" uid="uid://bbqlpkvb8fcta" path="res://03_scenes/levels/level_01/倒影.gd" id="2_crd1d"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fnfhu"]
+noise_type = 0
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_c6njm"]
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_fnfhu")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
+shader = ExtResource("1_vimga")
+shader_parameter/CAST_COLOR = Color(0, 0, 0, 0.3)
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
+shader_parameter/speed = Vector2(0.02, 0.03)
+shader_parameter/wave_strength = 0.2
+shader_parameter/scale_y = 1.0
+shader_parameter/y_zoom = 0.79999995
+shader_parameter/edge_fade = 0.08
+shader_parameter/vertical_wave = 0.25
+shader_parameter/rolling_bands = 5.0
+shader_parameter/rolling_speed = 0.3
+shader_parameter/rolling_amount = 1.0
+shader_parameter/rolling_noise = 1.0
+shader_parameter/rolling_curve = 1.0
+shader_parameter/rolling_vertical = 0.0
+shader_parameter/crest_color = Color(0.72156864, 0.7607843, 0.8, 1)
+shader_parameter/crest_strength = 0.22
+shader_parameter/crest_sharpness = 10.0
+shader_parameter/crest_scale = 1.6
+shader_parameter/crest_soft = 0.3
+shader_parameter/swell_amount = 2.0
+shader_parameter/swell_speed = 0.7
+shader_parameter/swell_depth = 1.5
+shader_parameter/flow_dir = 1.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1eyr2"]
+
+[node name="水面倒影" type="Sprite2D" unique_id=646955366]
+z_index = 2
+material = SubResource("ShaderMaterial_hkify")
+scale = Vector2(-805.9522, 75.70304)
+texture = SubResource("CanvasTexture_1eyr2")
+centered = false
+script = ExtResource("2_crd1d")

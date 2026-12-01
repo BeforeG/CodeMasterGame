@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_g0e1y"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_np307"]
-[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/new_rain.gdshader" id="2_05q1x"]
+[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/下雨效果.gdshader" id="2_05q1x"]
+[ext_resource type="PackedScene" uid="uid://dhpldry2p7sf7" path="res://03_scenes/VFX/树叶飘落.tscn" id="2_fcfun"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_plojj"]
 [ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="3_plojj"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
+[ext_resource type="PackedScene" uid="uid://cnikwn4v2irjl" path="res://03_scenes/VFX/雨滴落地溅射.tscn" id="4_30hsa"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="5_s7f8i"]
 [ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="6_0v20m"]
@@ -29,7 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="22_f2406"]
 [ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/高火把台.png" id="22_jft40"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="22_rhp1h"]
-[ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/cave_tone_grade.gdshader" id="23_py8oa"]
+[ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/洞穴场景色调分级.gdshader" id="23_py8oa"]
 [ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="23_r28ek"]
 [ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="23_vvvok"]
 [ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/大草团.png" id="25_30ipf"]
@@ -46,7 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="32_xgki8"]
 [ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="33_0f2xx"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="34_0f2xx"]
-[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/point_light_2d.gd" id="34_cet1n"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="34_cet1n"]
 [ext_resource type="Texture2D" uid="uid://dtehvd40b3xor" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_12.png" id="36_lkf28"]
 [ext_resource type="Texture2D" uid="uid://cxfu7qgpbmnqt" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口大石.png" id="39_50rj6"]
 [ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="40_s1sdm"]
@@ -67,35 +69,20 @@
 [ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="50_wq5tf"]
 [ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/大块阴影.png" id="51_61dk1"]
 [ext_resource type="Texture2D" uid="uid://bg4h45ac7w76l" path="res://00_assets/main_menu/SPR_Bird_Idle.png" id="52_3qxf3"]
+[ext_resource type="PackedScene" uid="uid://bvxvhir5nhrxn" path="res://03_scenes/VFX/呼吸光晕.tscn" id="52_fcfun"]
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="52_wbqhx"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="58_a6p4q"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="60_mjdsn"]
 [ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="63_05q1x"]
-[ext_resource type="Texture2D" uid="uid://di48d1kiggc8y" path="res://00_assets/Texture2D/黄树叶.png" id="73_op4gl"]
 [ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="74_6y87w"]
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
-[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
+[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
 [ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="79_fcfun"]
-[ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/rain_splash.gd" id="80_4s7es"]
-[ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/lightning.gd" id="81_41qyj"]
-[ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/lightning_flash.gdshader" id="81_fcfun"]
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6cqxv"]
-particle_flag_rotate_y = true
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(800, 10, 0)
-initial_velocity_min = 50.0
-initial_velocity_max = 80.0
-gravity = Vector3(0, 80, 0)
-damping_min = 5.0
-damping_max = 5.0
-scale_min = 0.29999998
-scale_max = 0.5
-collision_use_scale = true
+[ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/闪电.gd" id="81_41qyj"]
+[ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/闪电.gdshader" id="81_fcfun"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_plojj"]
 blend_mode = 1
@@ -617,20 +604,8 @@ shader_parameter/vignette_radius = 0.85
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
 
-[node name="树叶飘落" type="GPUParticles2D" parent="." unique_id=1520772409]
-modulate = Color(0.01704405, 0.16884567, 0.032729063, 0.96862745)
+[node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("2_fcfun")]
 position = Vector2(1048, -37.000008)
-scale = Vector2(1.5, 1.5)
-amount = 100
-texture = ExtResource("73_op4gl")
-lifetime = 10.0
-interp_to_end = 1.0
-preprocess = 10.0
-speed_scale = 0.5
-randomness = 0.2
-visibility_rect = Rect2(-900, -500, 1800, 1400)
-draw_order = 0
-process_material = SubResource("ParticleProcessMaterial_6cqxv")
 
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=1709951367]
 modulate = Color(0.9960334, 0.9804042, 1, 0.20500001)
@@ -645,20 +620,9 @@ fixed_fps = 0
 visibility_rect = Rect2(-3600, -400, 7200, 1000)
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
 
-[node name="雨滴溅射" type="Node2D" parent="." unique_id=108767964 node_paths=PackedStringArray("rain_visual")]
-z_index = 2
-script = ExtResource("80_4s7es")
-rain_visual = NodePath("../WeatherCanvas/雨")
-splashes_per_second = 10.0
-drops_per_splash_max = 3
-drop_speed_up_min = 40.0
-drop_speed_up_max = 85.0
-drop_life = 0.4
-gravity = 160.0
-color = Color(0.72156864, 0.8392157, 0.9490196, 0.7058824)
-max_drops = 150
+[node name="雨滴落地溅射" parent="." unique_id=547725329 instance=ExtResource("4_30hsa")]
 
-[node name="Lightning" type="CanvasLayer" parent="." unique_id=965007768 node_paths=PackedStringArray("rain_visual")]
+[node name="闪电" type="CanvasLayer" parent="." unique_id=965007768 node_paths=PackedStringArray("rain_visual")]
 layer = 2
 script = ExtResource("81_41qyj")
 rain_visual = NodePath("../WeatherCanvas/雨")
@@ -666,7 +630,7 @@ flash_color = Color(0.79595864, 0.86663747, 0.9776916, 1)
 interval_max = 15.0
 max_alpha = 0.15
 
-[node name="Flash" type="ColorRect" parent="Lightning" unique_id=488206242]
+[node name="Flash" type="ColorRect" parent="闪电" unique_id=488206242]
 material = SubResource("ShaderMaterial_7lewm")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1677,15 +1641,8 @@ scale = Vector2(0.13, 0.13)
 sprite_frames = SubResource("SpriteFrames_1eyr2")
 autoplay = "default"
 
-[node name="呼吸光晕" type="PointLight2D" parent="04道路及路边物品" unique_id=1792537493]
-z_index = 1
+[node name="呼吸光晕" parent="04道路及路边物品" unique_id=1483280442 instance=ExtResource("52_fcfun")]
 position = Vector2(2368, 41)
-scale = Vector2(0.6, 0.6)
-color = Color(0.60515666, 0.48588556, 0.30061007, 1)
-texture = ExtResource("47_syt5b")
-texture_scale = 1.5
-script = ExtResource("34_cet1n")
-base_energy = 1.5
 
 [node name="石头6" type="Sprite2D" parent="04道路及路边物品" unique_id=80572460]
 position = Vector2(2459, 53)

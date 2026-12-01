@@ -60,11 +60,11 @@
 [ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="39_335vw"]
 [ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="41_rgoo1"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="42_gbgcg"]
-[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/point_light_2d.gd" id="57_6br6v"]
-[ext_resource type="PackedScene" path="res://03_scenes/VFX/torch_smoke.tscn" id="58_7p8g5"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="57_6br6v"]
+[ext_resource type="PackedScene" path="res://03_scenes/VFX/火把烟雾.tscn" id="58_7p8g5"]
 [ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="58_eg14s"]
 [ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="59_7p8g5"]
-[ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/pixel_fire.tscn" id="60_lpdxv"]
+[ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/跳动火焰.tscn" id="60_lpdxv"]
 [ext_resource type="Texture2D" uid="uid://ctd0bu27p7a2c" path="res://00_assets/main_menu/LeafSingle.png" id="62_3lwso"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="63_eg14s"]
 
@@ -1056,7 +1056,7 @@ lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_d7lpa")
 
-[node name="浮沉" type="GPUParticles2D" parent="06道路及路边物品" unique_id=1776334041]
+[node name="浮尘" type="GPUParticles2D" parent="06道路及路边物品" unique_id=1776334041]
 position = Vector2(1552, 141)
 amount = 10
 texture = ExtResource("59_7p8g5")

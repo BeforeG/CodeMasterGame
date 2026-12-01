@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://u814ioaqatq0" path="res://03_scenes/levels/level_01/candle_group.gd" id="3_script"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="4_light"]
 
-[node name="CandleGroup" type="Node2D" unique_id=1749155368]
+[node name="CandleGroup" type="Node2D" unique_id=1165530439]
 z_index = 1
 script = ExtResource("3_script")
 
-[node name="Light" type="PointLight2D" parent="." unique_id=557757236]
+[node name="Light" type="PointLight2D" parent="." unique_id=187433621]
 position = Vector2(0, -12)
 color = Color(1, 0.72, 0.38, 1)
 energy = 0.9

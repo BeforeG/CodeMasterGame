@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bl7jrol7ax1m7"]
+
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="1_bmb40"]
+
+[sub_resource type="Curve" id="Curve_nd3jr"]
+_data = [Vector2(0.01530613, 0.9821429), 0.0, 0.0, 0, 0, Vector2(1, 0.32142866), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fnfhu"]
+curve = SubResource("Curve_nd3jr")
+
+[sub_resource type="Gradient" id="Gradient_fnfhu"]
+offsets = PackedFloat32Array(0, 0.9939516)
+colors = PackedColorArray(0.38109186, 0.38109186, 0.38109186, 0.33800003, 1, 1, 1, 0.060000002)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ckaxd"]
+gradient = SubResource("Gradient_fnfhu")
+
+[sub_resource type="Curve" id="Curve_fnfhu"]
+_data = [Vector2(0, 0.6607143), 0.0, 1.4, 0, 0, Vector2(0.51245546, 0.88392854), 0.0, 0.0, 0, 0, Vector2(1, 0.5289855), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1pile"]
+curve = SubResource("Curve_fnfhu")
+
+[sub_resource type="Curve" id="Curve_v14vc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gr4cs"]
+curve = SubResource("Curve_v14vc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_arpbs"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(12, 8, 0)
+angle_curve = SubResource("CurveTexture_fnfhu")
+spread = 5.0
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+angular_velocity_min = -25.000015
+angular_velocity_max = 24.999983
+gravity = Vector3(0, 0, 0)
+linear_accel_curve = SubResource("CurveTexture_1pile")
+scale_min = 0.59999996
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_gr4cs")
+color_ramp = SubResource("GradientTexture1D_ckaxd")
+
+[node name="门口烟雾团" type="GPUParticles2D" unique_id=2108415893]
+modulate = Color(0.5898988, 0.706064, 1, 0.7254902)
+z_index = -2
+amount = 10
+texture = ExtResource("1_bmb40")
+lifetime = 13.0
+preprocess = 15.0
+speed_scale = 0.5
+fixed_fps = 20
+visibility_rect = Rect2(-900, -300, 1800, 600)
+process_material = SubResource("ParticleProcessMaterial_arpbs")

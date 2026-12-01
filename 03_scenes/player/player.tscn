@@ -59,7 +59,7 @@
 [ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="56_gn8dq"]
 [ext_resource type="Script" uid="uid://co12aw8peler7" path="res://02_core/combat/stat/ward.gd" id="57_gn8dq"]
 [ext_resource type="Script" uid="uid://dp7cyk63fi57a" path="res://02_core/combat/stat/fury.gd" id="58_fidg1"]
-[ext_resource type="Shader" uid="uid://bd71jdsfvn8ft" path="res://04_shader/player_darkness.gdshader" id="59_fidg1"]
+[ext_resource type="Shader" uid="uid://bd71jdsfvn8ft" path="res://04_shader/玩家相关的黑暗效果.gdshader" id="59_fidg1"]
 [ext_resource type="Script" uid="uid://cd6hggq6pnlsj" path="res://02_core/combat/stat/rage.gd" id="59_r5tpi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://17d2t0v5flab"]
+
+[ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="1_bam1g"]
+
+[sub_resource type="Gradient" id="Gradient_nd3jr"]
+colors = PackedColorArray(0.33333334, 0.33333334, 0.33333334, 1, 0.33333334, 0.33333334, 0.33333334, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nd3jr"]
+gradient = SubResource("Gradient_nd3jr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hkify"]
+lifetime_randomness = 0.3
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 100, 1)
+angle_min = 1.0728835e-05
+angle_max = 5.000011
+direction = Vector3(1, 0, 1)
+spread = 130.0
+initial_velocity_min = 10.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, 2, 0)
+damping_min = 1.0
+damping_max = 3.0000002
+scale_min = 0.29999998
+scale_max = 0.39999998
+color_ramp = SubResource("GradientTexture1D_nd3jr")
+
+[node name="浮尘" type="GPUParticles2D" unique_id=145276371]
+amount = 20
+texture = ExtResource("1_bam1g")
+lifetime = 4.0
+local_coords = true
+draw_order = 2
+process_material = SubResource("ParticleProcessMaterial_hkify")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bp3nk51m62hch"]
+
+[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="1_sudpg"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="2_1pnld"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="3_0242g"]
+
+[sub_resource type="Curve" id="Curve_eth0l"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0.003703706, -245.10638), 0.0, 0.0, 0, 0, Vector2(1, 344.68085), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_15qb8"]
+curve = SubResource("Curve_eth0l")
+
+[sub_resource type="Gradient" id="Gradient_uo6iu"]
+offsets = PackedFloat32Array(0, 0.4778481, 0.971519)
+colors = PackedColorArray(1, 0.9647059, 0.57254905, 1, 1, 0.41568628, 0, 1, 1, 0.31764707, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_33ct4"]
+gradient = SubResource("Gradient_uo6iu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxi33"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+angle_min = -119.99999
+angle_max = 120.000015
+angle_curve = SubResource("CurveTexture_15qb8")
+direction = Vector3(0, -1, 0)
+spread = 25.0
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+angular_velocity_min = 49.99998
+angular_velocity_max = 49.99998
+gravity = Vector3(0, 180, 0)
+damping_min = 8.0
+damping_max = 10.0
+scale_min = 0.39999998
+scale_max = 0.55
+color_ramp = SubResource("GradientTexture1D_33ct4")
+
+[node name="喷射火星" type="GPUParticles2D" unique_id=445220521]
+amount = 5
+texture = ExtResource("1_sudpg")
+lifetime = 0.6
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_bxi33")
+
+[node name="呼吸光晕" type="PointLight2D" parent="." unique_id=1159952823]
+z_index = 1
+position = Vector2(0, 2)
+scale = Vector2(0.6, 0.6)
+color = Color(0.5641781, 0.41135576, 0.2200023, 1)
+energy = 4.0
+blend_mode = 2
+texture = ExtResource("2_1pnld")
+texture_scale = 3.0
+script = ExtResource("3_0242g")
+base_energy = 3.5
+flicker_strength = 1.0
