@@ -110,7 +110,6 @@ func _count_exited(other:Node2D) -> void:
 	on_exited(other)
 	every_exit.emit(other)
 
-	
 @warning_ignore("unused_parameter")	
 func on_entered(other:Node2D)-> void:pass
 @warning_ignore("unused_parameter")

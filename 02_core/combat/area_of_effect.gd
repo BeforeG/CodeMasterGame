@@ -140,8 +140,7 @@ func begin_overlap_detection() -> void:
 		query.collision_mask = collision_mask
 		query.collide_with_bodies = true
 		query.collide_with_areas = false
-		var hits := space.intersect_shape(query, max_results)
-		for h in hits:
+		for h in space.intersect_shape(query, max_results):
 			if not seen.has(h.collider):
 				seen[h.collider] = true
 				on_detected(h.collider)

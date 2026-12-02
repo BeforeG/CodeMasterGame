@@ -866,13 +866,14 @@ func _aggro_around() -> void:
 
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = shape
-	query.collision_mask = collision_mask
+	query.collision_mask = collision_layer
 	query.collide_with_bodies = true
 	query.collide_with_areas = false
 	query.exclude = [get_rid()] # 排除自己
-
+	query.transform = global_transform
+	
 	for item in space.intersect_shape(query):
-		if item.collider is Character:
+		if item.collider is Character and not item.collider.target:
 			item.collider.target = target
 
 ## 播放动画	
@@ -950,10 +951,14 @@ func face_target(_target:Node2D, inverse:bool = false) -> void:
 					and ((target_direction > 0 && facing_direction < 0) or (target_direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
+
+func clear_target() -> void:
+	target = null
+	print("[%s]clear_target[%s]================" % [name, target])
 	
 func set_target(_target:Node2D) -> void:
 	target = _target
-	print(name, target)
+	print("[%s]set_target[%s]================" % [name, target.name])
 # =========================================================
 # 信号回调
 # =========================================================

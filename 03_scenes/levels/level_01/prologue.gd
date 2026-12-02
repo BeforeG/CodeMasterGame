@@ -25,11 +25,6 @@ func _ready() -> void:
 	set_camera_target()	
 	set_player_shadow()
 	
-	#if enemy_node:
-		#for enemy in enemy_node.get_children():
-			#if enemy is Enemy and player:
-				#enemy.target = player
-	
 func _physics_process(_delta: float) -> void:
 	pass
 					

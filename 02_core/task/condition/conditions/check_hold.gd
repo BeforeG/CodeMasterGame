@@ -18,5 +18,5 @@ func on_check() -> bool:
 	if not super(): return false
 	if GameplayInputHandler.active:
 		return Global.compare_float(axis.time_since_pressed(), value, check_type, threshold);
-	return false;
+	return false
 	
