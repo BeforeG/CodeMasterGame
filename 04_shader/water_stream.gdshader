@@ -143,10 +143,10 @@ void fragment() {
 	vec3 bg = texture(screen_texture, suv).rgb;
 	bg += brighten * body * radial;
 
-	// ===== 7. 合成 =====
-	vec3 col = mix(wcol, foam_color.rgb, clamp(streak * foam_mix + hi * 0.2, 0.0, 1.0));
-	// 只在水柱像素上写入，留白处 alpha = 0：
-	// 否则整块包围盒会把背景重画一遍，遇到场景压暗/调色层就会露出一个矩形。
-	// 上下淡入淡出靠 alpha = shape 实现。
-	COLOR = vec4(mix(bg, col, a), shape);
+	// ===== 7. 合成：暗水（乘性压暗 + 冷色偏移，而不是往亮色混）=====
+	// water_color 当“吸收色”：a 越大，背景被乘得越暗
+	vec3 outc = bg * mix(vec3(1.0), water_color.rgb * 2.5, clamp(a, 0.0, 1.0));
+	// 亮丝：只在 streak 处出现的一点青灰高光
+	outc += foam_color.rgb * (streak * foam_mix + hi * 0.25) * a;
+	COLOR = vec4(outc, shape);
 }
