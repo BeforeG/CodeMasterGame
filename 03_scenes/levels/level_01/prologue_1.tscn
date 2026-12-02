@@ -78,7 +78,7 @@
 [ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="63_05q1x"]
 [ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="74_6y87w"]
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
-[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
+[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
 [ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="79_fcfun"]
 [ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/闪电.gd" id="81_41qyj"]
@@ -621,6 +621,7 @@ visibility_rect = Rect2(-3600, -400, 7200, 1000)
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
 
 [node name="雨滴落地溅射" parent="." unique_id=547725329 instance=ExtResource("4_30hsa")]
+script = null
 
 [node name="闪电" type="CanvasLayer" parent="." unique_id=965007768 node_paths=PackedStringArray("rain_visual")]
 layer = 2
@@ -1643,6 +1644,7 @@ autoplay = "default"
 
 [node name="呼吸光晕" parent="04道路及路边物品" unique_id=1483280442 instance=ExtResource("52_fcfun")]
 position = Vector2(2368, 41)
+script = null
 
 [node name="石头6" type="Sprite2D" parent="04道路及路边物品" unique_id=80572460]
 position = Vector2(2459, 53)
@@ -3504,19 +3506,19 @@ centered = false
 z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
+process_mode = 4
 position = Vector2(113, 90)
-max_hp = 0
 
 [node name="Fallen2" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_05q1x")]
+process_mode = 4
 position = Vector2(252, 85)
-max_hp = 0
 
 [node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
+process_mode = 4
 position = Vector2(168, 87)
-max_hp = 0
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
-position = Vector2(224, 84)
+position = Vector2(483, 28)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1

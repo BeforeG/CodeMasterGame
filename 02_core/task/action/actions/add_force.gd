@@ -57,12 +57,12 @@ func _do() -> void:
 		vector = Vector2(x, force_y)
 	else:
 		if not _target and target_vector == null:
-			return
-		vector = target_vector + offset - agent.position.normalized() * force \
-		if not _target else (_target.position + offset - agent.position).normalized() * force  
+			_target = agent.target
+			if not _target: return
+		vector = target_vector + offset - agent.global_position.normalized() * force \
+		if not _target else (_target.global_position + offset - agent.global_position).normalized() * force  
 	if x_only: vector.y = 0
 	if random: vector += _random_force_vector
 	if not once:
 		vector /= Engine.physics_ticks_per_second
-		
 	agent.movement.add_force(vector)

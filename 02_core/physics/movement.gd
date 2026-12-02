@@ -89,18 +89,18 @@ func _update_forces(delta: float) -> void:
 		if external_force.x > 1.5: external_force.value.x -= 1.5
 		elif external_force.x < -1.5: external_force.value.x += 1.5
 		else: external_force.value.x = 0
-
+	
 	if y_drag_enabled and abs(external_force.y) > 0:
 		var b2:float = external_force.value.y * _drag_multiplier() * _DRAG
 		if external_force.y < 0:
 			var num3:float = maxf(_drag_cap(), b2)
-			if external_force.value.y < num3: external_force.value.y = 0
+			if external_force.y < num3: external_force.value.y = 0
 			else: external_force.value.y -= num3
 		else:
 			var num4:float = min(-_drag_cap(), b2)
-			if external_force.value.y > num4: external_force.value.y = 0
+			if external_force.y > num4: external_force.value.y = 0
 			else: external_force.value.y -= num4
-
+	
 	gravity_force.apply_collision_force(_character)
 	
 	if _character.is_on_floor():
@@ -127,6 +127,7 @@ func _apply_forces_and_input_movement() -> void:
 		_character.velocity.x = (controlled_movement.x + total_force.x + _char_push_force.x)
 	_character.velocity.y = (controlled_movement.y + total_force.y + _char_push_force.y) 
 	# 注意：朝向更新交由 Character 处理
+	
 
 func _drag_multiplier() -> float:
 	if _character.is_on_floor(): return 0.04

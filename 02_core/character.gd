@@ -192,6 +192,8 @@ var target:Node2D = null:
 		else:
 			_target_center = null
 			target_changed.emit(null)
+			
+
 ## 是否为boss
 var is_boss:bool = false
 
@@ -948,6 +950,10 @@ func face_target(_target:Node2D, inverse:bool = false) -> void:
 					and ((target_direction > 0 && facing_direction < 0) or (target_direction < 0 && facing_direction > 0))
 	if inverse:flag = not flag
 	if flag:flip()
+	
+func set_target(_target:Node2D) -> void:
+	target = _target
+	print(name, target)
 # =========================================================
 # 信号回调
 # =========================================================
