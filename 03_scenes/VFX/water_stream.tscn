@@ -2,10 +2,11 @@
 
 [ext_resource type="Shader" uid="uid://vi6etx4vvv7e" path="res://04_shader/water_stream.gdshader" id="1_shader"]
 [ext_resource type="Shader" uid="uid://dj14d0cr7aa88" path="res://04_shader/涟漪.gdshader" id="2_4h4kx"]
+[ext_resource type="Texture2D" uid="uid://ebkkooavxj4m" path="res://00_assets/Texture2D/水花.png" id="3_w2mnu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w2mnu"]
 shader = ExtResource("1_shader")
-shader_parameter/quad_size = Vector2(20, 144)
+shader_parameter/quad_size = Vector2(25, 160)
 shader_parameter/column_width = 5.0
 shader_parameter/taper = 1.75
 shader_parameter/flow_speed = 170.0
@@ -36,7 +37,7 @@ height = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uo6iu"]
 shader = ExtResource("2_4h4kx")
-shader_parameter/quad_size = Vector2(96, 32)
+shader_parameter/quad_size = Vector2(140, 40)
 shader_parameter/max_radius = 24.0
 shader_parameter/squash = 0.34
 shader_parameter/ring_count = 3
@@ -56,40 +57,24 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
 
 [node name="水流" type="Sprite2D" parent="." unique_id=1726496327]
 material = SubResource("ShaderMaterial_w2mnu")
-position = Vector2(-10, 0)
-scale = Vector2(20, 144)
+position = Vector2(-8.999999, -16)
+scale = Vector2(25, 160)
 texture = SubResource("Texture2D_px")
 centered = false
 
 [node name="涟漪" type="Sprite2D" parent="." unique_id=29218151]
 z_index = 2
 material = SubResource("ShaderMaterial_uo6iu")
-position = Vector2(-49, 126)
-scale = Vector2(96, 32)
+position = Vector2(-67, 122)
+scale = Vector2(140, 40)
 texture = SubResource("Texture2D_px")
 centered = false
 
-[node name="水花" type="CPUParticles2D" parent="." unique_id=1847725701]
-visible = false
-z_index = 2
-position = Vector2(0, 96)
-amount = 5
-texture = SubResource("Texture2D_px")
-lifetime = 1.5
-speed_scale = 0.7
-direction = Vector2(0, -1)
-gravity = Vector2(0, 55)
-initial_velocity_min = 10.0
-initial_velocity_max = 40.0
-color = Color(0.86, 0.95, 1, 0.85)
-color_ramp = SubResource("Gradient_fade")
-
 [node name="水花2" type="CPUParticles2D" parent="." unique_id=745721746]
 z_index = 2
-position = Vector2(0, 144)
-amount = 5
-texture = SubResource("Texture2D_px")
-lifetime = 0.7
+position = Vector2(0, 142)
+amount = 4
+texture = ExtResource("3_w2mnu")
 direction = Vector2(0, -1)
 gravity = Vector2(0, 20)
 initial_velocity_min = 20.0
