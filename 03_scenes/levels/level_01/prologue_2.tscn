@@ -314,8 +314,9 @@ fill_to = Vector2(0.5, 0)
 script = ExtResource("1_qpp22")
 
 [node name="水流柱" parent="." unique_id=1540877390 instance=ExtResource("2_uo6iu")]
+z_index = 2
 material = SubResource("ShaderMaterial_uo6iu")
-position = Vector2(1746, 167)
+position = Vector2(1675, 185)
 
 [node name="灰色蒙版" type="TextureRect" parent="." unique_id=1187524071]
 modulate = Color(0.8983909, 0.898391, 0.8983909, 1)
@@ -2735,11 +2736,13 @@ flip_h = true
 flip_v = true
 
 [node name="路边平头短石头" type="Sprite2D" parent="04道路下方" unique_id=183523289]
+z_index = -1
 position = Vector2(1509, 289)
 texture = ExtResource("17_5otdt")
 centered = false
 
 [node name="路边平头短石头3" type="Sprite2D" parent="04道路下方" unique_id=572762851]
+z_index = -1
 position = Vector2(1623, 291)
 texture = ExtResource("17_5otdt")
 centered = false
@@ -2879,6 +2882,7 @@ centered = false
 flip_h = true
 
 [node name="路边平头短石头2" type="Sprite2D" parent="04道路下方" unique_id=1036496160]
+z_index = -1
 position = Vector2(1947, 289)
 texture = ExtResource("17_5otdt")
 centered = false
@@ -2904,6 +2908,7 @@ texture = ExtResource("24_ywd7v")
 centered = false
 
 [node name="同向尖刺组合8" type="Sprite2D" parent="04道路下方" unique_id=1196197227]
+z_index = -1
 position = Vector2(2015.9999, 252.99998)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("33_br3w7")
@@ -3136,7 +3141,7 @@ position = Vector2(186, 99)
 position = Vector2(1129, 181)
 
 [node name="水面倒影" parent="." unique_id=646955366 instance=ExtResource("66_gr4cs")]
-position = Vector2(2124, 281)
+position = Vector2(2125, 280)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1260744338]
 visible = false

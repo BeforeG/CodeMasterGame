@@ -5,25 +5,25 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
 shader = ExtResource("1_shader")
 shader_parameter/quad_size = Vector2(20, 96)
-shader_parameter/column_width = 5.5
+shader_parameter/column_width = 4.0
 shader_parameter/taper = 1.4
-shader_parameter/flow_speed = 90.0
+shader_parameter/flow_speed = 95.0
 shader_parameter/bend_amount = 1.6
 shader_parameter/bend_speed = 0.5
 shader_parameter/wobble = 0.14
 shader_parameter/strand_gap = 1.8
 shader_parameter/strand_life = 0.5
-shader_parameter/refract_amount = 2.2
+shader_parameter/refract_amount = 1.8
 shader_parameter/refract_lens = 0.55
 shader_parameter/brighten = 0.04
 shader_parameter/water_color = Color(0.46, 0.68, 0.84, 1)
 shader_parameter/foam_color = Color(0.88, 0.95, 1, 1)
 shader_parameter/foam_mix = 0.55
-shader_parameter/alpha_body = 0.18
-shader_parameter/alpha_streak = 0.38
+shader_parameter/alpha_body = 0.1200000057
+shader_parameter/alpha_streak = 0.2000000095
 shader_parameter/fade_top = 7.0
 shader_parameter/fade_bottom = 8.0
-shader_parameter/seed = 3.0
+shader_parameter/seed = 1.0
 
 [sub_resource type="Gradient" id="Gradient_white"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
