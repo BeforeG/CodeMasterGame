@@ -2518,7 +2518,7 @@ mouse_filter = 2
 
 [node name="PlayerLight" type="PointLight2D" parent="." unique_id=550998282]
 position = Vector2(1, 1)
-color = Color(1, 0.92156863, 0.70980394, 1)
+color = Color(1, 0.9489452, 0.81096226, 1)
 energy = 0.8
 texture = SubResource("GradientTexture2D_qdjm7")
 texture_scale = 0.8

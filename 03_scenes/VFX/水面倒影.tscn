@@ -14,7 +14,7 @@ seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
 shader = ExtResource("1_vimga")
-shader_parameter/CAST_COLOR = Color(0, 0, 0, 0.3)
+shader_parameter/CAST_COLOR = Color(0, 0, 0, 0.2627451)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2

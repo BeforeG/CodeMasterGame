@@ -27,37 +27,9 @@ extends Node2D
 @onready var light23: Sprite2D = $Light23
 @onready var light20: Sprite2D = $Light20
 @onready var light21: Sprite2D = $Light21
+@onready var light24: Sprite2D = $Light24
 
 func _ready() -> void:
-	# 强制重置为纯白
-	var pure_white = Color(1.0, 1.0, 1.0, 1.0)
-	light1.modulate = pure_white
-	light2.modulate = pure_white
-	light3.modulate = pure_white
-	
-	light4.modulate = pure_white
-	light5.modulate = pure_white
-	light6.modulate = pure_white
-	light7.modulate = pure_white
-	
-	light8.modulate = pure_white
-	light9.modulate = pure_white
-	light12.modulate = pure_white
-	light10.modulate = pure_white
-	light11.modulate = pure_white
-	
-	light13.modulate = pure_white
-	light15.modulate = pure_white
-	light16.modulate = pure_white
-	light14.modulate = pure_white
-	light17.modulate = pure_white
-	
-	light18.modulate = pure_white
-	light22.modulate = pure_white
-	light19.modulate = pure_white
-	light23.modulate = pure_white
-	light20.modulate = pure_white
-	light21.modulate = pure_white
 	
 	# 启动呼吸动画，缩短错开的延迟时间，让交替更紧凑
 	_start_breathing(light1, 0.0)
@@ -87,9 +59,17 @@ func _ready() -> void:
 	_start_breathing(light23, 0.0)
 	_start_breathing(light20, 0.5) # 原来是1.5，改快
 	_start_breathing(light21, 1.0) # 原来是3.0，改快
-
+	_start_breathing(light24, 0.0)
+	
 func _start_breathing(sprite: Sprite2D, initial_delay: float) -> void:
-	var tween = sprite.create_tween().set_loops()
+	
+	#1. 安全校验：如果场景里找不到这个节点，直接返回，避免报错
+	if sprite == null:
+		print("警告：某个灯泡节点未找到，请检查场景树！")
+		return
+		
+	# 2. 修复：使用 create_tween() 来创建 Tween 并设置循环
+	var tween = create_tween().set_loops()
 	
 	tween.tween_interval(initial_delay)
 	
