@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://ct7gdq2gpmdjq"]
+
+[ext_resource type="Script" uid="uid://cljrwoe3vrfqc" path="res://02_core/combat/proj/projectile_simple.gd" id="1_046nh"]
+[ext_resource type="Texture2D" uid="uid://blee7jxnshxva" path="res://00_assets/Texture2D/Circle4px.png" id="1_l5ekg"]
+[ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="2_8lv4i"]
+[ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="4_cdkqc"]
+[ext_resource type="Script" uid="uid://b2ex37mt7bj5g" path="res://02_core/combat/hit.gd" id="5_0id23"]
+[ext_resource type="Script" uid="uid://bug0tskh77roe" path="res://02_core/combat/proj/projectile_reflectable_mod.gd" id="6_0id23"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="7_kkjlf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4y6t"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4bu10"]
+radius = 2.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[node name="PROJ_SoulFireballIgniting" type="Node2D" unique_id=1213187698]
+script = ExtResource("1_046nh")
+metadata/_custom_type_script = "uid://cljrwoe3vrfqc"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=117411577]
+process_mode = 4
+modulate = Color(0.72264147, 1, 0.776838, 0)
+texture = ExtResource("1_l5ekg")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=688593259]
+collision_layer = 0
+collision_mask = 3
+gravity_scale = 0.25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1702794367]
+shape = SubResource("CircleShape2D_g4y6t")
+
+[node name="Trigger" parent="." unique_id=924842039 instance=ExtResource("2_8lv4i")]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+react_to = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=421849548]
+shape = SubResource("CircleShape2D_4bu10")
+
+[node name="AreaOfEffect" type="Node2D" parent="." unique_id=512265720]
+script = ExtResource("4_cdkqc")
+start_detecting_automatically = true
+faction = 1
+metadata/_custom_type_script = "uid://c600apic2busm"
+
+[node name="Hit" type="Node" parent="." unique_id=1666163917]
+script = ExtResource("5_0id23")
+metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
+
+[node name="ProjectileReflectableMod" type="Node" parent="." unique_id=1114880251]
+script = ExtResource("6_0id23")
+metadata/_custom_type_script = "uid://bug0tskh77roe"
+
+[node name="AutoDestroy" type="Node" parent="." unique_id=2057260696]
+script = ExtResource("7_kkjlf")
+metadata/_custom_type_script = "uid://ciln3nnhkibtw"
+
+[node name="Timer" type="Timer" parent="." unique_id=1759218362]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="PFX_SOULFIREBALL" type="Node2D" parent="." unique_id=89122296]
+
+[node name="PFX_WITCH_FIREBALL_EXPLODE" type="Node2D" parent="PFX_SOULFIREBALL" unique_id=1807074909]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PFX_SOULFIREBALL/PFX_WITCH_FIREBALL_EXPLODE" unique_id=393730767]
+process_material = SubResource("ParticleProcessMaterial_4bu10")

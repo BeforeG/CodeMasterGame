@@ -69,6 +69,8 @@ var _perfect_block_window_generation:int = 0
 var dodge_chance:int:
 	get:
 		return 20 if is_on_floor() else 40
+
+static var any_hittable_nearby:bool #TODO
 	
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack

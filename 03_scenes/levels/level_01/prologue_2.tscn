@@ -659,7 +659,6 @@ z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
 position = Vector2(1440, 230)
-motion_mode = 1
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 

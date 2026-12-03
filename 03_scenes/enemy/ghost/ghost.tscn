@@ -16,10 +16,13 @@
 [ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="7_iycjq"]
 [ext_resource type="Script" uid="uid://bsrouvo6b6jma" path="res://02_core/task/condition/conditions/check_property.gd" id="8_674fs"]
 [ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="8_iycjq"]
+[ext_resource type="PackedScene" uid="uid://ct7gdq2gpmdjq" path="res://03_scenes/PROJ/proj_soul_fireball_igniting.tscn" id="9_0a1h4"]
+[ext_resource type="Script" uid="uid://6p0wo8h6dkvo" path="res://02_core/task/action/actions/shoot_projectile.gd" id="9_2skrc"]
 [ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="9_3f7t0"]
 [ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="10_0xk7a"]
 [ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="10_nl0x4"]
 [ext_resource type="AudioStream" uid="uid://brlf5tjf1kdgp" path="res://00_assets/audio/hitfx_1.ogg" id="11_mly5t"]
+[ext_resource type="Script" uid="uid://xqfmqeoptyxu" path="res://02_core/task/action/actions/set_meta.gd" id="11_oeepp"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="12_luu44"]
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="12_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
@@ -82,6 +85,25 @@ mode = 1
 frame_number = Vector2i(6, 6)
 metadata/_custom_type_script = "uid://dmuprpm51x72m"
 
+[sub_resource type="Resource" id="Resource_kkjlf"]
+script = ExtResource("9_2skrc")
+source_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC")
+target_vector_meta = "aim"
+projectile_base = ExtResource("9_0a1h4")
+override_projectile_speed = 240.0
+distance_factor_against_gravity = 0.004
+damp_distance_factor = 0.2
+damp_shooting_down = true
+frame_number = Vector2i(9, 9)
+metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
+
+[sub_resource type="Resource" id="Resource_30hsa"]
+script = ExtResource("11_oeepp")
+meta_name = "aim"
+property_path = "target.global_position"
+frame_number = Vector2i(3, 3)
+metadata/_custom_type_script = "uid://xqfmqeoptyxu"
+
 [sub_resource type="Resource" id="Resource_fol2o"]
 script = ExtResource("4_1chfl")
 next_state = &"Idle"
@@ -92,7 +114,7 @@ script = ExtResource("2_k8cll")
 id = &"Attack"
 anim_name = &"Ghost_Attack"
 lib_anim_name = &"Ghost_Attack"
-action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7")])
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7"), SubResource("Resource_kkjlf"), SubResource("Resource_30hsa")])
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_fol2o")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
@@ -113,7 +135,7 @@ check_value = 0.2
 threshold = 0.0
 metadata/_custom_type_script = "uid://bsrouvo6b6jma"
 
-[sub_resource type="Resource" id="Resource_30hsa"]
+[sub_resource type="Resource" id="Resource_afn2b"]
 script = ExtResource("4_1chfl")
 next_state = &"Attack"
 conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_g4h4g")])
@@ -125,7 +147,7 @@ id = &"ComeCloser"
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
 action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8")])
-conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_30hsa")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_afn2b")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
@@ -285,7 +307,7 @@ hframes = 14
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767371849]
 unique_name_in_owner = true
-position = Vector2(0, -14)
+position = Vector2(-1, -19)
 shape = SubResource("RectangleShape2D_4bu10")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1801897713]

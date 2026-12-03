@@ -21,7 +21,9 @@ func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
 
 func on_check() -> bool:
 	if not super(): return false
-	if not target: return false
+	if not target: 
+		target = agent.target
+		if not target: return false
 	var position:Vector2 = target.global_position
 	var position2:Vector2 = agent.global_position
 	var num:float

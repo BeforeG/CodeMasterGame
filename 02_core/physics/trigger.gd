@@ -43,6 +43,9 @@ func _ready() -> void:
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	
+func set_enabled() -> void:
+	set_deferred("monitoring", true)
+	
 func on_body_entered(other:Node2D) -> void:
 	if collision_shape.disabled:
 		return	
