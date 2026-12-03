@@ -83,13 +83,12 @@ func _update_forces(delta: float) -> void:
 			if external_force.x < num: external_force.value.x = 0
 			else: external_force.value.x -= num
 		else:                    
-			var num2:float = minf(-_drag_cap(), b)
+			var num2:float = maxf(-_drag_cap(), b)
 			if external_force.x > num2: external_force.value.x = 0
 			else: external_force.value.x -= num2
 		if external_force.x > 1.5: external_force.value.x -= 1.5
 		elif external_force.x < -1.5: external_force.value.x += 1.5
 		else: external_force.value.x = 0
-	
 	if y_drag_enabled and abs(external_force.y) > 0:
 		var b2:float = external_force.value.y * _drag_multiplier() * _DRAG
 		if external_force.y < 0:
@@ -97,7 +96,7 @@ func _update_forces(delta: float) -> void:
 			if external_force.y < num3: external_force.value.y = 0
 			else: external_force.value.y -= num3
 		else:
-			var num4:float = min(-_drag_cap(), b2)
+			var num4:float = minf(-_drag_cap(), b2)
 			if external_force.y > num4: external_force.value.y = 0
 			else: external_force.value.y -= num4
 	

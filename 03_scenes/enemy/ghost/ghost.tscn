@@ -12,8 +12,10 @@
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="5_cbxk7"]
 [ext_resource type="Texture2D" uid="uid://if62ilec7v3r" path="res://00_assets/enemy/ghost/GhostAttack.png" id="5_ch5sk"]
 [ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="5_xbesd"]
-[ext_resource type="Script" uid="uid://cvw4coyjch1x7" path="res://02_core/task/condition/conditions/check_signal.gd" id="6_674fs"]
+[ext_resource type="Script" uid="uid://cpv5gddym0aqj" path="res://02_core/task/condition/conditions/check_vector_to_transform.gd" id="7_674fs"]
 [ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="7_iycjq"]
+[ext_resource type="Script" uid="uid://bsrouvo6b6jma" path="res://02_core/task/condition/conditions/check_property.gd" id="8_674fs"]
+[ext_resource type="Script" uid="uid://dmuprpm51x72m" path="res://02_core/task/action/actions/face_target.gd" id="8_iycjq"]
 [ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="9_3f7t0"]
 [ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="10_0xk7a"]
 [ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="10_nl0x4"]
@@ -23,15 +25,47 @@
 [ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]
 
-[sub_resource type="Resource" id="Resource_s2q7a"]
-script = ExtResource("6_674fs")
-signal_name = &"target_changed"
-metadata/_custom_type_script = "uid://cvw4coyjch1x7"
+[sub_resource type="Resource" id="Resource_0a1h4"]
+script = ExtResource("8_674fs")
+compare_method = 2
+target_path = NodePath("Triggers/TargetAcquiredDetector")
+method_name = &"target_inside_time"
+check_value = 0.2
+threshold = 0.0
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
 
-[sub_resource type="Resource" id="Resource_hlf30"]
+[sub_resource type="Resource" id="Resource_oeepp"]
+script = ExtResource("4_1chfl")
+next_state = &"Attack"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_0a1h4")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_674fs"]
+script = ExtResource("7_674fs")
+comparison = 2
+distance = 180.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_iycjq"]
+script = ExtResource("7_674fs")
+mode = 1
+comparison = 2
+distance = 120.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_2skrc"]
+script = ExtResource("7_674fs")
+mode = 1
+check_y_abs = false
+comparison = 3
+distance = -50.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_cbxk7"]
 script = ExtResource("4_1chfl")
 next_state = &"ComeCloser"
-conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_s2q7a")])
+check_mode = 1
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_674fs"), SubResource("Resource_iycjq"), SubResource("Resource_2skrc")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_0xk7a"]
@@ -39,23 +73,51 @@ script = ExtResource("2_k8cll")
 id = &"Idle"
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
-conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_hlf30")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_oeepp"), SubResource("Resource_cbxk7")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_4ymv7"]
+script = ExtResource("8_iycjq")
+mode = 1
+frame_number = Vector2i(6, 6)
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_fol2o"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_luu44"]
 script = ExtResource("2_k8cll")
 id = &"Attack"
 anim_name = &"Ghost_Attack"
 lib_anim_name = &"Ghost_Attack"
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_fol2o")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="Resource" id="Resource_c7lu8"]
 script = ExtResource("7_iycjq")
 type = 1
-offset = Vector2(0, 25)
+offset = Vector2(0, -25)
 force = 350.0
 frame_number = Vector2i(0, 99)
 metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
+
+[sub_resource type="Resource" id="Resource_g4h4g"]
+script = ExtResource("8_674fs")
+compare_method = 2
+target_path = NodePath("Triggers/TargetAcquiredDetector")
+method_name = &"target_inside_time"
+check_value = 0.2
+threshold = 0.0
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
+
+[sub_resource type="Resource" id="Resource_30hsa"]
+script = ExtResource("4_1chfl")
+next_state = &"Attack"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_g4h4g")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_tvr43"]
 script = ExtResource("2_k8cll")
@@ -63,6 +125,7 @@ id = &"ComeCloser"
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
 action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_30hsa")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
@@ -262,14 +325,16 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetAcquiredDetector" unique_id=1702039195]
 shape = SubResource("RectangleShape2D_g4y6t")
-debug_color = Color(0.94362974, 8.374751e-06, 0.60300183, 0.41960785)
+debug_color = Color(0.94385463, 0, 0.6029493, 0.20300001)
 
 [node name="TargetLostDetector" parent="Triggers" unique_id=1461141511 instance=ExtResource("12_luu44")]
 position = Vector2(11, 7)
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetLostDetector" unique_id=742437436]
 shape = SubResource("RectangleShape2D_ysidu")
-debug_color = Color(0, 0.6293931, 0.48618942, 0.41960785)
+debug_color = Color(0, 0.6294428, 0.48565158, 0.136)
 
 [node name="MotionProbe" type="Node2D" parent="." unique_id=2129348602]
 
@@ -287,7 +352,7 @@ texture = ExtResource("12_ydlxo")
 lifetime = 0.7
 randomness = 0.3
 fixed_fps = 60
-trail_lifetime = 0.09999999999999999
+trail_lifetime = 0.1
 trail_sections = 2
 trail_section_subdivisions = 1
 process_material = SubResource("ParticleProcessMaterial_4bu10")
@@ -344,9 +409,8 @@ max_pitch = 1.5
 volume = 0.6
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
-[connection signal="hit_received" from="." to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" method="play"]
 [connection signal="every_enter" from="Triggers/TargetAcquiredDetector" to="." method="set_target"]
-[connection signal="every_exit" from="Triggers/TargetLostDetector" to="." method="set_target" unbinds=1]
+[connection signal="every_exit" from="Triggers/TargetLostDetector" to="." method="clear_target" unbinds=1]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/1" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/2" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/Glow" method="restart"]

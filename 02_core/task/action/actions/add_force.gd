@@ -56,7 +56,7 @@ func _do() -> void:
 		var x:float = force_x * agent.facing_direction if relative_to_faced_direction else force_x
 		vector = Vector2(x, force_y)
 	else:
-		if not _target and target_vector == null:
+		if not _target and target_vector == Vector2.ZERO:
 			_target = agent.target
 			if not _target: return
 		vector = target_vector + offset - agent.global_position.normalized() * force \
@@ -64,5 +64,6 @@ func _do() -> void:
 	if x_only: vector.y = 0
 	if random: vector += _random_force_vector
 	if not once:
-		vector /= Engine.physics_ticks_per_second
+		vector *= agent.get_physics_process_delta_time()
+	#print(vector)
 	agent.movement.add_force(vector)
