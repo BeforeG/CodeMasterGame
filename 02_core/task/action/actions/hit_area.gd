@@ -6,8 +6,8 @@ class_name HitArea
 
 var area_of_effect:AreaOfEffect
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 	if agent.skills:
 		var skill_node:Node2D = agent.skills.get_node_or_null(skill_id)
 		if skill_node:

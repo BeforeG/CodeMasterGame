@@ -5,8 +5,8 @@ class_name ModifyCharacterShadow
 @export var size_change:Vector2
 @export var restore_on_stop:bool = true
 	
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 
 func on_execute() -> void:
 	super()

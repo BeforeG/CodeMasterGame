@@ -17,7 +17,8 @@ enum Status {
 
 @export var frame_number:Vector2i = Vector2i(0,0)  
 
-var agent:Character
+var agent:Character  = null
+var state: BaseState = null
 var status:Status = Status.Resting
 var time_started:float = 0
 var latch:bool = false     #作用是允许该动作重新响应当前帧调度
@@ -27,8 +28,9 @@ var is_running:bool:       #是否运行
 var is_paused:bool = false #是否被暂停
 var is_user_enabled:bool = true
 
-func set_data(_agent:Character) -> void:
+func set_data(_agent:Character,_state:BaseState = null) -> void:
 	agent = _agent
+	state = _state
 
 func execute() -> Status:	
 	if not is_user_enabled:

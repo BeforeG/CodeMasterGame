@@ -26,7 +26,7 @@ func set_data(data: AnimationStateData):
 	if anim_data.action_list and anim_data.action_list.size() > 0:
 		_action_list.actions = anim_data.action_list.duplicate_deep() #深拷贝
 		for action in _action_list.actions:
-			action.set_data(character)           		
+			action.set_data(character, self)
 			_action_list.frame_numbers.append(action.frame_number)
 				
 	# 初始化conditionlist_list

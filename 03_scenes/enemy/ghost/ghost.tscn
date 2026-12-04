@@ -100,7 +100,7 @@ metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
 [sub_resource type="Resource" id="Resource_30hsa"]
 script = ExtResource("11_oeepp")
 meta_name = "aim"
-property_path = "target.global_position"
+property_path = "target:global_position"
 frame_number = Vector2i(3, 3)
 metadata/_custom_type_script = "uid://xqfmqeoptyxu"
 

@@ -6,8 +6,8 @@ class_name AnticipateBlock
 
 var hit_override:Hit = null
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 	if hit_override_name:
 		hit_override = agent.get_node("Skills").get_node_or_null(hit_override_name).get_node("Hit") as Hit
 	

@@ -3514,7 +3514,6 @@ process_mode = 4
 position = Vector2(252, 85)
 
 [node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
-process_mode = 4
 position = Vector2(168, 87)
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]

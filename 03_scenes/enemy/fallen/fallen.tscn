@@ -641,8 +641,14 @@ min_base_force_x = 5.0
 max_base_force_x = 30.0
 min_base_force_y = -6.0
 max_base_force_y = -35.0
+max_damage_factor = null
 corpse_group = NodePath(".")
+emission_chance = null
 look_for_last_hit_received = NodePath("../../..")
+override_count = null
+reusable = null
+override_count_min = null
+override_count_max = null
 metadata/_custom_type_script = "uid://cwhan4vsp8ib3"
 
 [node name="Pauldron" type="RigidBody2D" parent="VFX/Flip/Rigidbody2DEmitter" unique_id=1891153519]

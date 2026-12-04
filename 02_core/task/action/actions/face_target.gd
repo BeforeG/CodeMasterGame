@@ -11,8 +11,8 @@ enum FaceTargetMode {
 @export var invert:bool = false
 @export var repeat:bool = false
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 
 func on_execute() -> void:
 	super()	

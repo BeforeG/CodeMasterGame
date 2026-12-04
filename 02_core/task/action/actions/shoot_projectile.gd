@@ -51,18 +51,16 @@ var target_vector:Vector2
 ## 是否朝移动向量方向旋转
 @export var rotate_towards_movement_vector:bool
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 	if source_path:
 		source_node = agent.get_node_or_null(source_path)
 
 func on_execute() -> void:
 	super()	
 	if target_vector_meta:
-		var state:BaseState = agent.state_machine.current_state
 		if state:
 			target_vector = state.get_meta(target_vector_meta)
-			print("target_vector", target_vector)
 	_shoot()
 	end_action(Status.Success)
 
@@ -101,7 +99,7 @@ func _shoot() -> void:
 					vector2.x = 1.0
 				vector2.x *= agent.facing_direction
 			elif not target or target_vector != Vector2.ZERO:	 
-				var vector4:Vector2 = (target_vector if target_direction != Vector2.ZERO else (Vector2.ZERO if target_direction == Vector2.ZERO else target.global_position)) - source_position
+				var vector4:Vector2 = (target_vector if target_vector != Vector2.ZERO else (Vector2.ZERO if not target else target.global_position)) - source_position
 				var vector5:Vector2 = offset_from_target
 				if distance_factor_against_gravity != 0:
 					vector5.y += vector4.x * vector4.x * distance_factor_against_gravity
@@ -112,7 +110,7 @@ func _shoot() -> void:
 			vector2.y += randf_range(-spread_intensity, spread_intensity)
 		if target:
 			projectile.set_target(target.center if target is Character else target)
-		vector2 = rotation * num * vector2
+		#vector2 = rotation * num * vector2 ## TODO
 		projectile.set_direction(vector2, snap_angle)
 		projectile.source = agent.center as Node2D if (agent is Character) else agent
 		projectile.caster = agent

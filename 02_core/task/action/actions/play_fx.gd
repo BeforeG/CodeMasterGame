@@ -12,8 +12,8 @@ var at_position:Vector2
 ## 缓存 Expression 实例，避免每次检查都重新创建
 var _expression: Expression 
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 	_expression = Expression.new()
 	var error: int =_expression.parse(condition_string)
 	if error != OK:

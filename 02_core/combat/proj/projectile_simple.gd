@@ -15,7 +15,15 @@ var _timer:float
 
 
 func move(delta:float) -> void:
+	#print("target_object:%s _target_point:%s _diff:%s direction_to_target:%s" % [target_object, _target_point, _diff, direction_to_target])
 	_timer += delta
+	var vector:Vector2 = velocity + acceleration * sign(-1) * _timer * local_forward_vector 
+	#velocity = vector.limit_length(max_velocity) #NOTE 限制向量长度函数
+	position.y += cos(_timer * wobble_y_speed) * wobble_y_amplitude if wobble_y else 0.0
+	#if vector.length() > 0:
+		#print(velocity, position)
+		
+		
 	#_timer += Time.deltaTime;
 	#Vector2 vector = base.Velocity + acceleration * Mathf.Sign(base.transform.localScale.x) * Time.deltaTime * base.LocalForwardVector;
 	#base.Velocity = Vector2.ClampMagnitude(vector, maxVelocity);

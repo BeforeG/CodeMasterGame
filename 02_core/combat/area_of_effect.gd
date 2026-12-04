@@ -9,7 +9,7 @@ var is_debug:bool = Global.AreaOfEffect_Debug
 @export var can_hit_beacons:bool = false
 ##自动造成附加命中
 @export var deal_attached_hit_automatically:bool = true
-##自动开始检测,是否在 Awake 后自动开始检测
+##自动开始检测,是否在 ready 后自动开始检测
 @export var start_detecting_automatically:bool = false
 ## 如果目标是 Player 且最近 1 秒完美格挡过，则跳过
 @export var extra_grace_if_perfect_blocked_recently:bool = false
@@ -33,6 +33,8 @@ var is_debug:bool = Global.AreaOfEffect_Debug
 @export var max_results:int = 20
 ## 形状
 @export var points:PackedVector2Array
+## 指定形状
+@export var collision_shape:CollisionShape2D
 
 signal activated              #激活事件 BeginOverlapDetection 成功时
 signal deactivated    	      #失活事件 EndOverlapDetection 时
@@ -45,9 +47,9 @@ var _called_on_applied_hit:bool = false
 var _cached_targets:HashSet = HashSet.new()      #本次激活内已命中的目标，用于去重
 #public Action<IHittable> overlapDetected; 在造成伤害之前调用，给外部一个“发现了目标”的钩子
 
-var convex_shapes:Array[ConvexPolygonShape2D] = []
+var convex_shapes:Array[Shape2D] = []
 var hit:Hit
-
+var area2D:Area2D
 var _active:bool = false
 var active:bool:
 	get:
@@ -58,39 +60,31 @@ var active:bool:
 		
 var debug_shapes:Array[Polygon2D] = []
 
-#func set_data(data:AreaOfEffectData) -> void:
-	#can_hit_beacons = data.can_hit_beacons
-	#deal_attached_hit_automatically = data.deal_attached_hit_automatically
-	#start_detecting_automatically = data.start_detecting_automatically
-	#extra_grace_if_perfect_blocked_recently = data.extra_grace_if_perfect_blocked_recently
-	#delay_before_auto_detect = data.delay_before_auto_detect
-	#hit_continuously = data.hit_continuously
-	#call_on_applied_hit_only_once = data.call_on_applied_hit_only_once
-	#hit_by_ticks = data.hit_by_ticks
-	#tick_duration = data.tick_duration
-	#faction = data.faction
-	#max_results = data.max_results
-	#
-	#query_collision_mask = data.collision_mask
 func _ready() -> void:
 	# 凸分解一次，缓存形状，避免每次查询重复分解
 	convex_shapes.clear()
-	var decomposed:Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(points)
-	for decompose_points in decomposed:
-		var shape := ConvexPolygonShape2D.new()
-		shape.points = decompose_points
-		convex_shapes.append(shape)
-		
-		if is_debug:
-			var polygon_2D: = Polygon2D.new()
-			polygon_2D.polygon = points
-			polygon_2D.color = Color(0.851, 0.0, 0.008, 0.412)
-			add_child(polygon_2D)
-
+	if points.size() > 0:
+		var decomposed:Array[PackedVector2Array] = Geometry2D.decompose_polygon_in_convex(points)
+		for decompose_points in decomposed:
+			var shape := ConvexPolygonShape2D.new()
+			shape.points = decompose_points
+			convex_shapes.append(shape)
+			
+			if is_debug:
+				var polygon_2D: = Polygon2D.new()
+				polygon_2D.polygon = decompose_points
+				polygon_2D.color = Color(0.851, 0.0, 0.008, 0.412)
+				add_child(polygon_2D)
+	elif collision_shape:
+		convex_shapes.append(collision_shape.shape)
 	if not hit:
 		hit = get_parent().get_node_or_null("Hit")
-	
 	active = false
+	
+	if start_detecting_automatically:
+		if delay_before_auto_detect > 0:
+			await get_tree().create_timer(delay_before_auto_detect).timeout
+		begin_overlap_detection.call_deferred()
 
 ## 设置伤害源
 func set_hit_dealer(c:Character) -> void:
@@ -104,36 +98,16 @@ func set_hit_dealer(c:Character) -> void:
 		
 ## one_frame检测
 func detect_overlaps_one_frame() -> void:
-	begin_overlap_detection()	
-	finish_after_one_frame()
-
-## one_frame检测结束		
-func finish_after_one_frame() -> void:
-	#await get_tree().physics_frame
-	end_overlap_detection()
-
-## 关闭检测
-func end_overlap_detection() -> void:
-	if is_debug: print("end_overlap_detection()")
-	if _active:
-		deactivated.emit()
-		_cached_targets.clear_all()
-		active = false
-		
-		
-## 开始检测 TODO 需要修改成持续的
-func begin_overlap_detection() -> void:
-	if is_debug: print("begin_overlap_detection()")
+	if is_debug: print("detect_overlaps_one_frame()")
 	if _active:
 		return
 	_called_on_applied_hit = false
 	_cached_targets.clear_all()
 	activated.emit()
 	active = true
-	
 	var space:PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var seen:Dictionary = {}
-	for shape in convex_shapes:
+	for shape in convex_shapes: ##TODO 可以改成先初始化好
 		var query: = PhysicsShapeQueryParameters2D.new()
 		query.shape = shape
 		query.transform = global_transform
@@ -143,8 +117,56 @@ func begin_overlap_detection() -> void:
 		for h in space.intersect_shape(query, max_results):
 			if not seen.has(h.collider):
 				seen[h.collider] = true
-				on_detected(h.collider)
+				on_detected(h.collider)			
+	end_overlap_detection()
 
+## 开始持续的检测
+func begin_overlap_detection() -> void:
+	if is_debug: print("begin_overlap_detection()")
+	if _active:
+		return
+	_called_on_applied_hit = false
+	_cached_targets.clear_all()
+	activated.emit()
+	active = true
+	if not area2D:
+		area2D = Area2D.new()
+		area2D.name = "OverlapArea"
+		area2D.monitorable = false        # 自己是检测方，不需要被别人检测
+		area2D.collision_layer = 0        # 自己不属于任何层
+		area2D.collision_mask = collision_mask
+
+		# 把之前分解好的 shape 全部挂上去（一个 Area2D 可以有多个 CollisionShape2D）
+		for shape in convex_shapes:
+			var cs := CollisionShape2D.new()
+			cs.shape = shape
+			cs.debug_color = Color(0.851, 0.0, 0.008, 0.412)
+			area2D.add_child(cs)
+
+		# ---- 进出信号：用于缓存 target，进入/退出时能及时响应 ----
+		area2D.body_entered.connect(on_detected)
+		add_child(area2D)
+		
+	area2D.monitoring = true 
+	#_apply_hit_to_overlapping.call_deferred() 
+	
+#func _apply_hit_to_overlapping() -> void: ##TODO 是不是也可以改成即时调用
+	#print("_apply_hit_to_overlapping")
+	#if not is_instance_valid(area2D):
+		#return
+	## 目标可能是 PhysicsBody2D（CharacterBody2D / RigidBody2D）
+	#for body in area2D.get_overlapping_bodies():
+		#on_detected(body)
+			
+## 关闭检测
+func end_overlap_detection() -> void:
+	if is_debug: print("end_overlap_detection()")
+	if _active:
+		deactivated.emit()
+		_cached_targets.clear_all()
+		active = false
+		if area2D:
+			area2D.set_deferred("monitoring", false) 
 
 func on_detected(target:Node2D) -> void:
 	if not target or not active: return
@@ -168,6 +190,6 @@ func on_detected(target:Node2D) -> void:
 		elif not call_on_applied_hit_only_once || not _called_on_applied_hit:
 			applied_hit.emit()
 			_called_on_applied_hit = true
-		#print("on_detected=>",target.name, " hit_result:",hit_result)
+		if is_debug: print("on_detected=>",target.name, " hit_result:",hit_result)
 			
 			

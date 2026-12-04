@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://b2ex37mt7bj5g" path="res://02_core/combat/hit.gd" id="5_0id23"]
 [ext_resource type="Script" uid="uid://bug0tskh77roe" path="res://02_core/combat/proj/projectile_reflectable_mod.gd" id="6_0id23"]
 [ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="7_kkjlf"]
+[ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="8_gbxvl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kkjlf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4y6t"]
 radius = 2.0
@@ -14,26 +17,58 @@ radius = 2.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_4bu10"]
 radius = 2.0
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
-particle_flag_disable_z = true
-gravity = Vector3(0, 98, 0)
+[sub_resource type="Gradient" id="Gradient_7vtwk"]
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.20285092, 0.97269243, 0.6864975, 0.8, 0.012920001, 0.6748467, 0.6155507, 0.4)
 
-[node name="PROJ_SoulFireballIgniting" type="Node2D" unique_id=1213187698]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nl0x4"]
+gradient = SubResource("Gradient_7vtwk")
+
+[sub_resource type="Curve" id="Curve_gbxvl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.7), -0.8918912, -0.8918912, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gbxvl"]
+curve = SubResource("Curve_gbxvl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6d4ca"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 1, 0)
+emission_shape = 1
+emission_sphere_radius = 2.5
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 49.999996
+linear_accel_max = 99.99999
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_gbxvl")
+color_ramp = SubResource("GradientTexture1D_nl0x4")
+turbulence_noise_scale = 0.0
+turbulence_noise_speed = Vector3(0, -1, 0)
+turbulence_noise_speed_random = 0.35
+turbulence_influence_min = 0.34
+turbulence_influence_max = 0.72400004
+
+[node name="PROJ_SoulFireballIgniting" type="RigidBody2D" unique_id=1944746881]
+z_index = 1
+collision_layer = 256
+physics_material_override = SubResource("PhysicsMaterial_kkjlf")
+gravity_scale = 0.1
 script = ExtResource("1_046nh")
 metadata/_custom_type_script = "uid://cljrwoe3vrfqc"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=117411577]
-process_mode = 4
-modulate = Color(0.72264147, 1, 0.776838, 0)
-texture = ExtResource("1_l5ekg")
-
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=688593259]
-collision_layer = 0
-collision_mask = 3
-gravity_scale = 0.25
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1702794367]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1702794367]
 shape = SubResource("CircleShape2D_g4y6t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=117411577]
+texture = ExtResource("1_l5ekg")
 
 [node name="Trigger" parent="." unique_id=924842039 instance=ExtResource("2_8lv4i")]
 collision_layer = 0
@@ -43,11 +78,15 @@ react_to = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=421849548]
 shape = SubResource("CircleShape2D_4bu10")
+debug_color = Color(0.9303743, 0.16311848, 0.52355653, 0.41960785)
 
-[node name="AreaOfEffect" type="Node2D" parent="." unique_id=512265720]
+[node name="AreaOfEffect" type="Node2D" parent="." unique_id=512265720 node_paths=PackedStringArray("collision_shape")]
+visible = false
 script = ExtResource("4_cdkqc")
 start_detecting_automatically = true
 faction = 1
+collision_mask = 2
+collision_shape = NodePath("../CollisionShape2D")
 metadata/_custom_type_script = "uid://c600apic2busm"
 
 [node name="Hit" type="Node" parent="." unique_id=1666163917]
@@ -58,8 +97,10 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 script = ExtResource("6_0id23")
 metadata/_custom_type_script = "uid://bug0tskh77roe"
 
-[node name="AutoDestroy" type="Node" parent="." unique_id=2057260696]
+[node name="AutoDestroy" type="Node" parent="." unique_id=2057260696 node_paths=PackedStringArray("destroy_node")]
 script = ExtResource("7_kkjlf")
+activate_timer_on_ready = false
+destroy_node = NodePath("..")
 metadata/_custom_type_script = "uid://ciln3nnhkibtw"
 
 [node name="Timer" type="Timer" parent="." unique_id=1759218362]
@@ -72,5 +113,16 @@ autostart = true
 
 [node name="PFX_WITCH_FIREBALL_EXPLODE" type="Node2D" parent="PFX_SOULFIREBALL" unique_id=1807074909]
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="PFX_SOULFIREBALL/PFX_WITCH_FIREBALL_EXPLODE" unique_id=393730767]
-process_material = SubResource("ParticleProcessMaterial_4bu10")
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PFX_SOULFIREBALL/PFX_WITCH_FIREBALL_EXPLODE" unique_id=570688426]
+amount = 200
+texture = ExtResource("8_gbxvl")
+lifetime = 0.7
+randomness = 0.3
+fixed_fps = 60
+trail_lifetime = 0.1
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_6d4ca")
+
+[connection signal="first_enter" from="Trigger" to="AutoDestroy" method="activate_immediately" unbinds=1]
+[connection signal="timeout" from="Timer" to="Trigger" method="set_enabled"]

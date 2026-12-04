@@ -954,11 +954,11 @@ func face_target(_target:Node2D, inverse:bool = false) -> void:
 
 func clear_target() -> void:
 	target = null
-	print("[%s]clear_target[%s]================" % [name, target])
+	print("[%s]clear_target================[%s]" % [name, target])
 	
 func set_target(_target:Node2D) -> void:
 	target = _target
-	print("[%s]set_target[%s]================" % [name, target.name])
+	print("[%s]set_target================[%s]" % [name, target.name])
 # =========================================================
 # 信号回调
 # =========================================================

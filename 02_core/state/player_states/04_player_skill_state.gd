@@ -26,7 +26,7 @@ func set_data(data: SkillData):
 	if skill_data.action_list and skill_data.action_list.size() > 0:
 		_action_list.actions = skill_data.action_list
 		for action in _action_list.actions:
-			action.set_data(character)           		
+			action.set_data(character, self)           		
 			_action_list.frame_numbers.append(action.frame_number)
 				
 	# 初始化conditionlist_list

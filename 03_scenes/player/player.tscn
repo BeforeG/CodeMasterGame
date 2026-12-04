@@ -2344,6 +2344,7 @@ enabled = false
 target_position = Vector2(-10, 0)
 
 [node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
+process_mode = 4
 
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
@@ -2358,7 +2359,8 @@ metadata/_custom_type_script = "uid://64q7g3u0c2kt"
 
 [node name="Poise" type="Node" parent="." unique_id=259488619]
 script = ExtResource("56_gn8dq")
-current_value = 100
+max_value = 1
+current_value = 1
 metadata/_custom_type_script = "uid://kv12a1yppqt6"
 
 [node name="Ward" type="Node" parent="." unique_id=2052363213]

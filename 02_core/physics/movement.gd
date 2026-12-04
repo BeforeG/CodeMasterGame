@@ -250,6 +250,7 @@ class Force:
 				if ((facing == -1 and value.x < 0) or (facing == 1 and value.x > 0)):
 					value.x *= 0.95
 					
+	@warning_ignore("unused_parameter")
 	func apply_ground_friction(native_friction:float) -> void:
 		#TODO
 		pass

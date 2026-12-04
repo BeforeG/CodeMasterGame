@@ -4,8 +4,8 @@ class_name CharacterDampGravity
 @export var only_if_aerial:bool = false
 @export var stop_y_forces:bool = true
 
-func set_data(_agent:Character) -> void:
-	super(_agent)
+func set_data(_agent:Character,_state:BaseState = null) -> void:
+	super(_agent, _state)
 	
 func on_execute() -> void:
 	super()

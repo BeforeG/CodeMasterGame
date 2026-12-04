@@ -90,7 +90,11 @@ func emit_corpse(hit:Hit) -> void:
 		#}
 	#}
 	corpse_group_node.process_mode = Node.PROCESS_MODE_PAUSABLE
-	corpse_group_node.reparent(get_tree().current_scene)
+	var scene := get_tree().current_scene
+	if scene == null:
+		scene = get_tree().root
+	corpse_group_node.call_deferred("reparent", scene)
+	#corpse_group_node.reparent(get_tree().current_scene)
 	corpse_group_node.show()
 	for corpse in _corpses:
 		var vector2:Vector2 = Vector2(randf_range(min_base_force_x, max_base_force_x), randf_range(min_base_force_y, max_base_force_y))

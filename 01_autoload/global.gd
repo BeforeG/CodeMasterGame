@@ -1,6 +1,6 @@
 extends Node
 
-const State_Debug:bool = true
+const State_Debug:bool = false
 const Action_Debug:bool = false
 const Condition_Debug:bool = false
 const AreaOfEffect_Debug:bool = false
