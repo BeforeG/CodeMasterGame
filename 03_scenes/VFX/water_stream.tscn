@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bkcfxkb86fob0"]
 
-[ext_resource type="Shader" uid="uid://vi6etx4vvv7e" path="res://04_shader/water_stream.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://vi6etx4vvv7e" path="res://04_shader/水流.gdshader" id="1_shader"]
 [ext_resource type="Shader" uid="uid://dj14d0cr7aa88" path="res://04_shader/涟漪.gdshader" id="2_4h4kx"]
 [ext_resource type="Texture2D" uid="uid://ebkkooavxj4m" path="res://00_assets/Texture2D/水花.png" id="3_w2mnu"]
 
