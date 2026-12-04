@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bq3mxhfl006th"]
+
+[ext_resource type="Texture2D" uid="uid://bm5pkgxwn8ahd" path="res://00_assets/02_EnvCaves/StaticBackground/发光背景.png" id="1_0lv1u"]
+[ext_resource type="Shader" uid="uid://de7gw43t4dndx" path="res://04_shader/符文流光效果.gdshader" id="1_8vv4t"]
+[ext_resource type="Texture2D" uid="uid://cxv8bvtx0kpdd" path="res://00_assets/02_EnvForest/SceneProps/界碑.png" id="3_gaj4q"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="4_0lv1u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8vv4t"]
+shader = ExtResource("1_8vv4t")
+shader_parameter/rune_core_color = Color(1, 0.25, 0, 1)
+shader_parameter/rune_glow_color = Color(0.6, 0.05, 0, 1)
+shader_parameter/stone_tint = Color(0.3, 0.05, 0.02, 1)
+shader_parameter/flow_speed = 2.0
+shader_parameter/flow_scale = 6.0
+shader_parameter/breath_speed = 2.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1eyr2"]
+blend_mode = 1
+
+[node name="界碑组" type="Node2D" unique_id=1209716175]
+
+[node name="发光背景" type="Sprite2D" parent="." unique_id=1384696689]
+material = SubResource("ShaderMaterial_8vv4t")
+position = Vector2(30.999878, 11.999985)
+rotation = 0.26179937
+scale = Vector2(1.050002, 1.5312502)
+texture = ExtResource("1_0lv1u")
+centered = false
+
+[node name="界碑" type="Sprite2D" parent="." unique_id=1876077577]
+texture = ExtResource("3_gaj4q")
+centered = false
+flip_h = true
+
+[node name="界碑光晕" type="PointLight2D" parent="." unique_id=1967458574]
+visible = false
+position = Vector2(40, -0.9999995)
+scale = Vector2(1.5, 1.5)
+color = Color(0.70980394, 0.09803922, 0, 1)
+energy = 4.2
+texture = ExtResource("4_0lv1u")
+texture_scale = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=897527604]
+modulate = Color(0.70975083, 0.09985284, 0, 0.42900002)
+texture_filter = 2
+material = SubResource("CanvasItemMaterial_1eyr2")
+position = Vector2(34, 36)
+scale = Vector2(2, 2)
+texture = ExtResource("4_0lv1u")
