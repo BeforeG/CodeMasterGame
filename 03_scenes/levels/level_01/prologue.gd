@@ -39,8 +39,8 @@ func set_player_shadow() -> void:
 	player.original_shadow_position = shadow.position
 	player.original_shadow_size = shadow.size
 
-#TODO 这个函数要放到更高一层
-func _show_level_title() -> void:
+
+func _show_level_title() -> void: #TODO 这个函数要放到更高一层
 	var tween:Tween = create_tween()
 	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0 ,1.0), 1.0)
 	tween.tween_interval(1.0)

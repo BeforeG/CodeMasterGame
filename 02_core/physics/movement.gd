@@ -8,9 +8,39 @@ extends Node
 @export var gravity: float = 10.5
 @export var prevent_falling_from_root_motion:bool = true
 @export var affected_by_gravity: bool = true
+## 角色推力
+@export var character_push_force_base:float
 # ================= 内部状态 =================
-var external_force: Force = Force.new(Vector2(1000.0, 1000.0))
-var gravity_force: Force = Force.new(Vector2(350.0, 350.0))
+@export var max_external_force:Vector2 = Vector2(1000.0, 1000.0)
+@export var max_gravity_force:Vector2 = Vector2(350.0, 350.0)
+## 动画根运动系数
+@export var root_motion_multiplier:float = 1.0
+## 禁用重力时不清除作用力
+@export var dont_stop_forces_on_gravity_disable:bool
+@export var doesnt_push_other_characters:bool = false
+## 阻力系数
+@export var drag: float = 1.0
+var LINEAR_DRAG_CAP_AIR:float = 8.0 * drag
+var LINEAR_DRAG_CAP_GROUNDED:float = 20.0 * drag
+# 宿主引用
+var _character: CharacterBody2D
+
+var drag_cap:float:
+	get:
+		if _character.is_on_floor():
+			return LINEAR_DRAG_CAP_GROUNDED
+		else:
+			return LINEAR_DRAG_CAP_AIR
+			
+var drag_multiplier:float:
+	get: 
+		if _character.is_on_floor(): 
+			return 0.1
+		else: 
+			return 0.04
+
+var external_force: Force = Force.new(max_external_force)
+var gravity_force: Force = Force.new(max_gravity_force)
 var total_force: Vector2:
 	get: return external_force.value + gravity_force.value
 	
@@ -27,17 +57,13 @@ var gravity_damping: bool = false       #重力阻尼开关
 var lock_position_x: bool = false
 ## Y轴上是否衰减，给冲刺的状态标记       
 var y_drag_enabled: bool = false       
-var _DRAG: float = 1.0
-## 动画根运动系数
-var root_motion_multiplier:float = 1.0
 
+## 忽略角色碰撞
+var ignore_characters:bool 
 ## catchup距离
 var catchup_remaining:Vector2 = Vector2.ZERO
 # catchup每秒最大移动量
 const _max_catchup_per_second:Vector2 = Vector2(1900, 1300)
-
-# 宿主引用
-var _character: CharacterBody2D
 
 func setup(character: CharacterBody2D) -> void:
 	_character = character
@@ -66,6 +92,12 @@ func physics_update(delta: float) -> Vector2:
 	_apply_forces_and_input_movement()
 	_apply_root_motion_movement()
 	return _character.velocity
+	
+func set_character_push_dir(dir:Vector2) -> void:
+	if ignore_characters:
+		_char_push_force = Vector2.ZERO
+	else:
+		_char_push_force.x = dir.x * character_push_force_base
 
 func _update_forces(delta: float) -> void:
 	if disable_gravity_ticks > 0: 
@@ -77,26 +109,26 @@ func _update_forces(delta: float) -> void:
 	external_force.apply_collision_force(_character)
 	
 	if abs(external_force.x) > 0:
-		var b:float = external_force.value.x * _drag_multiplier()
+		var b:float = external_force.value.x * drag_multiplier
 		if external_force.x > 0: 
-			var num:float = minf(_drag_cap(), b)
+			var num:float = minf(drag_cap, b)
 			if external_force.x < num: external_force.value.x = 0
 			else: external_force.value.x -= num
 		else:                    
-			var num2:float = maxf(-_drag_cap(), b)
+			var num2:float = maxf(-drag_cap, b)
 			if external_force.x > num2: external_force.value.x = 0
 			else: external_force.value.x -= num2
 		if external_force.x > 1.5: external_force.value.x -= 1.5
 		elif external_force.x < -1.5: external_force.value.x += 1.5
 		else: external_force.value.x = 0
 	if y_drag_enabled and abs(external_force.y) > 0:
-		var b2:float = external_force.value.y * _drag_multiplier() * _DRAG
+		var b2:float = external_force.value.y * drag_multiplier * drag
 		if external_force.y < 0:
-			var num3:float = maxf(_drag_cap(), b2)
+			var num3:float = maxf(drag_cap, b2)
 			if external_force.y < num3: external_force.value.y = 0
 			else: external_force.value.y -= num3
 		else:
-			var num4:float = minf(-_drag_cap(), b2)
+			var num4:float = minf(-drag_cap, b2)
 			if external_force.y > num4: external_force.value.y = 0
 			else: external_force.value.y -= num4
 	
@@ -125,16 +157,6 @@ func _apply_forces_and_input_movement() -> void:
 	if not lock_position_x:
 		_character.velocity.x = (controlled_movement.x + total_force.x + _char_push_force.x)
 	_character.velocity.y = (controlled_movement.y + total_force.y + _char_push_force.y) 
-	# 注意：朝向更新交由 Character 处理
-	
-
-func _drag_multiplier() -> float:
-	if _character.is_on_floor(): return 0.04
-	else: return 0.1
-
-func _drag_cap() -> float:
-	if _character.is_on_floor(): return 8.0
-	else: return 20.0
 
 func _get_catchup() -> Vector2:
 	if abs(catchup_remaining.x) < 0.1: catchup_remaining.x = 0.0

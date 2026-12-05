@@ -35,6 +35,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	print("velocity:", velocity)
 	
 ##目标检测	
 #func target_detected() -> bool:	

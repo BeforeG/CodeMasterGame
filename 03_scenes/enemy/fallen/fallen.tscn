@@ -151,8 +151,8 @@ metadata/_custom_type_script = "uid://cfj7oa05j32c3"
 
 [sub_resource type="Resource" id="Resource_30bx7"]
 script = ExtResource("10_twlv1")
-force_x = 170.0
 once = true
+force_x = 170.0
 relative_to_faced_direction = true
 frame_number = Vector2i(13, 13)
 metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
@@ -457,7 +457,7 @@ bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825]
-collision_layer = 4
+collision_layer = 516
 script = ExtResource("1_o3drm")
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
 damp_time = 0.39
@@ -491,7 +491,11 @@ metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
 [node name="Movement" type="Node" parent="." unique_id=2089313596]
 script = ExtResource("14_2nxiy")
+gravity = 9.8
 prevent_falling_from_root_motion = false
+character_push_force_base = 10.0
+max_external_force = Vector2(1500, 1500)
+max_gravity_force = Vector2(300, 300)
 metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
 
 [node name="Poise" type="Node" parent="." unique_id=1237398499]

@@ -110,7 +110,7 @@ func _shoot() -> void:
 			vector2.y += randf_range(-spread_intensity, spread_intensity)
 		if target:
 			projectile.set_target(target.center if target is Character else target)
-		#vector2 = rotation * num * vector2 ## TODO
+		vector2 = vector2.rotated(deg_to_rad(rotation * num)) # 旋转向量
 		projectile.set_direction(vector2, snap_angle)
 		projectile.source = agent.center as Node2D if (agent is Character) else agent
 		projectile.caster = agent

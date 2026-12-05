@@ -64,9 +64,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
-size = Vector2(9, 34)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
 
@@ -2287,7 +2284,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
-collision_layer = 2
+collision_layer = 258
+collision_mask = 32769
 platform_floor_layers = 4294901761
 script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
@@ -2316,16 +2314,6 @@ position = Vector2(0, -23)
 unique_name_in_owner = true
 target_position = Vector2(0, 500)
 
-[node name="FrictionArea2D" type="Area2D" parent="." unique_id=1034454484]
-collision_layer = 0
-collision_mask = 4
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FrictionArea2D" unique_id=1101146934]
-position = Vector2(0.5, -17)
-shape = SubResource("RectangleShape2D_4bu10")
-debug_color = Color(0.912353, 0.048353292, 0.7077128, 0.41960785)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true
 position = Vector2(0.5, -17)
@@ -2351,6 +2339,8 @@ script = ExtResource("6_u4p2n")
 
 [node name="Movement" type="Node" parent="." unique_id=1661669698]
 script = ExtResource("38_y4nxl")
+character_push_force_base = 125.0
+max_external_force = Vector2(1000, 1500)
 
 [node name="Health" type="Node" parent="." unique_id=948613999]
 script = ExtResource("55_6jcl5")

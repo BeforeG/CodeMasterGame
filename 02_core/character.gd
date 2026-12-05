@@ -49,6 +49,7 @@ signal damage_received_amount(amount:int)
 @export var damp_time:float
 ## 清理距离
 @export var distance:float
+@export var pushable_by_aerial_chars:bool = true
 
 # 节点初始化
 # 精灵图
@@ -239,11 +240,16 @@ func _ready() -> void:
 	#_pushFilter = default;
 	#_pushFilter.SetLayerMask(LevelManager.LayerDamageable);
 	#_pushFilter.useTriggers = false;
+	if parry_hit:
+		parry_hit.source_center = center
+		parry_hit.target = null
 	#if ((bool)parryHit)
 	#{
 		#parryHit.SourceCenter = base.transform;
 		#parryHit.Target = null;
 	#}
+	
+		
 	
 ## ready中调用函数 初始化组件	
 func _init_components():
@@ -274,15 +280,40 @@ func _init_fx_list() -> void:
 			fx_list[child.name] = child
 		
 func _physics_process(delta: float) -> void:
+	if movement:
+		_handle_enemy_collision()
 	_update_timer(delta)
 	#处理状态机当前状态
 	state_machine.physics_update(delta)
 	#由组件计算当前应该拥有的速度
 	movement.physics_update(delta)
-	#更新朝向 
-	#_update_facing_direction()
 	#应用最终移动
 	move_and_slide()
+
+func _handle_enemy_collision() -> void:
+	if movement.ignore_characters:
+		movement.set_character_push_dir(Vector2.ZERO)
+		return
+	var space := get_world_2d().direct_space_state
+	var shape := collision.shape	
+	var query: = PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = global_transform
+	#query.collision_mask = LevelManager.LayerDamageable
+	query.collision_mask = 1 << 3 | 1 << 2 #TODO 碰撞层调整
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	var items:Array[Dictionary] = space.intersect_shape(query, 3)
+	if items.size() <= 0:
+		movement.set_character_push_dir(Vector2.ZERO)
+		return
+	var push_dir:Vector2 = Vector2.ZERO
+	for item in items:
+		var body_movement:Movement = item.collider.movement
+		if not body_movement: continue
+		if pushable_by_aerial_chars and not body_movement.doesnt_push_other_characters:
+			push_dir += (global_position - item.collider.global_position).normalized()
+	movement.set_character_push_dir(push_dir)
 	
 func _update_timer(delta) -> void:
 	#1、更新保护时间计时器
@@ -923,22 +954,10 @@ func on_anim_event(event_name: String) -> void:
 	if state.has_method("on_anim_event"):
 		state.on_anim_event(event_name)	
 	
-## 更新朝向 TODO player有bug ，更新朝向 不能直接以direction为准
-#func _update_facing_direction() -> void:
-	#if signf(direction) != 0:
-		#if(direction > 0 && facing_direction < 0) || (direction < 0 && facing_direction > 0):
-			#flip()
-
 ## 需要子类自行处理	
 func flip() -> void:
 	pass
-	
-#func face(inverse:bool = false) -> void:
-	#var flag:bool = not is_zero_approx(direction) \
-					#and ((direction > 0 && facing_direction < 0) or (direction < 0 && facing_direction > 0))
-	#if inverse:flag = not flag
-	#if flag:flip()
-	
+		
 func face_direction(x_direction:float, inverse:bool = false) -> void:
 	var flag:bool = not is_zero_approx(x_direction) \
 					and ((x_direction > 0 && facing_direction < 0) or (x_direction < 0 && facing_direction > 0))

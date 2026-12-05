@@ -738,7 +738,7 @@ z_index = 1
 [node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_1l3aq")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
-position = Vector2(2600, 140)
+position = Vector2(1444, 202)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 visible = false

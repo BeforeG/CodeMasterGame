@@ -290,7 +290,7 @@ bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
 [node name="Ghost" type="CharacterBody2D" unique_id=1664944425]
-collision_layer = 4
+collision_layer = 516
 script = ExtResource("1_4yome")
 state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_luu44"), SubResource("Resource_tvr43")])
 metadata/_custom_type_script = "uid://bemyw2o0t34v5"
@@ -320,6 +320,7 @@ metadata/_custom_type_script = "uid://cxmdp17y41tos"
 [node name="Movement" type="Node" parent="." unique_id=1198928723]
 script = ExtResource("3_tjbk1")
 affected_by_gravity = false
+character_push_force_base = 140.0
 metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
 
 [node name="Health" type="Node" parent="." unique_id=282386735]

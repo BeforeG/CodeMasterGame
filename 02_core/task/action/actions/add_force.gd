@@ -6,13 +6,13 @@ enum ForceType {
 	AtDirection = 1
 }
 
-@export var force_x:float = 0
-@export var force_y:float = 0
 @export var once:bool
 
 @export_group("ForceType")
 @export var type:AddForce.ForceType
 @export_subgroup("type=Manual")
+@export var force_x:float = 0
+@export var force_y:float = 0
 @export var relative_to_faced_direction:bool 
 @export var only_if_aerial:bool 
 @export var only_if_grounded:bool 
@@ -56,14 +56,14 @@ func _do() -> void:
 		var x:float = force_x * agent.facing_direction if relative_to_faced_direction else force_x
 		vector = Vector2(x, force_y)
 	else:
+		_target = agent.target
 		if not _target and target_vector == Vector2.ZERO:
-			_target = agent.target
-			if not _target: return
+			return
 		vector = target_vector + offset - agent.global_position.normalized() * force \
 		if not _target else (_target.global_position + offset - agent.global_position).normalized() * force  
 	if x_only: vector.y = 0
 	if random: vector += _random_force_vector
 	if not once:
 		vector *= agent.get_physics_process_delta_time()
-	#print(vector)
+	print("AddForce:", vector)
 	agent.movement.add_force(vector)

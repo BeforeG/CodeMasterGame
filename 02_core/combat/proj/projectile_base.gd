@@ -13,23 +13,23 @@ const REACH_THRESHOLD_SQR:int = 64
 const REACH_VEL_FACTOR_SQR:float = 0.0001
 
 ## 范围效果对象
-var aoe:AreaOfEffect
+@export var aoe:AreaOfEffect
 ## 目标对象
-var target_object:Node2D
+@export var target_object:Node2D
 ## 到达距离阈值倍数
-var reach_distance_threshold_multiplier:float = 1
+@export var reach_distance_threshold_multiplier:float = 1
 ## 是否正在主动移动
-var actively_moving:bool
+@export var actively_moving:bool
 ## 是否朝方向旋转
-var rotate_towards_direction:bool
+@export var rotate_towards_direction:bool
 ## 是否朝方向翻转
-var flip_towards_direction:bool
+@export var flip_towards_direction:bool
 ## 发射时触发效果的概率
-var chance_of_on_launch_effect:float = 100.0
+@export var chance_of_on_launch_effect:float = 100.0
 ## 最小初始速度
-var min_initial_velocity:float = 0
+@export var min_initial_velocity:float = 0
 ## 最大初始速度
-var max_initial_velocity:float = 2000.0
+@export var max_initial_velocity:float = 2000.0
 ## 目标点
 var _target_point:Vector2
 ## 目标偏移

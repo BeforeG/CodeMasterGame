@@ -239,19 +239,19 @@ firestorm={
 
 [layer_names]
 
-2d_physics/layer_1="Barrier"
+2d_physics/layer_1="Default"
 2d_physics/layer_2="PlayerBody"
 2d_physics/layer_3="EnemyBody"
-2d_physics/layer_4="PlayerHitBox"
-2d_physics/layer_5="PlayerHurtBox"
-2d_physics/layer_6="EnemyHitBox"
-2d_physics/layer_7="EnemyHurtBox"
 2d_physics/layer_8="ClimbArea"
-2d_physics/layer_9="Projectile"
+2d_physics/layer_9="Player"
+2d_physics/layer_10="Damageable"
+2d_physics/layer_16="Foreground"
+2d_physics/layer_19="Projectile"
 2d_physics/stretch/scale_mode="integer"
 
 [physics]
 
+2d/physics_engine="GodotPhysics2D"
 3d/physics_engine="Jolt Physics"
 2d/default_gravity=630.0
 2d/default_linear_damp=0.0
@@ -261,4 +261,3 @@ firestorm={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="gl_compatibility"

@@ -3506,11 +3506,9 @@ centered = false
 z_index = 1
 
 [node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
-process_mode = 4
 position = Vector2(113, 90)
 
 [node name="Fallen2" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_05q1x")]
-process_mode = 4
 position = Vector2(252, 85)
 
 [node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
