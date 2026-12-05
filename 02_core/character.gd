@@ -64,7 +64,7 @@ signal damage_received_amount(amount:int)
 # 状态机
 @onready var state_machine: StateMachine = $StateMachine
 # 运动组件
-var movement:Movement
+var movement:CharacterMovement
 
 # 属性组件
 ## 护盾属性组件
@@ -194,7 +194,6 @@ var target:Node2D = null:
 			_target_center = null
 			target_changed.emit(null)
 			
-
 ## 是否为boss
 var is_boss:bool = false
 
@@ -249,15 +248,10 @@ func _ready() -> void:
 		#parryHit.Target = null;
 	#}
 	
-		
-	
 ## ready中调用函数 初始化组件	
 func _init_components():
 	# 运动组件
-	movement = get_node_or_null("Movement")
-	if movement:	
-		movement.setup(self) # 注入宿主节点
-		
+	movement = get_node_or_null("Movement")		
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)
@@ -287,8 +281,6 @@ func _physics_process(delta: float) -> void:
 	state_machine.physics_update(delta)
 	#由组件计算当前应该拥有的速度
 	movement.physics_update(delta)
-	#应用最终移动
-	move_and_slide()
 
 func _handle_enemy_collision() -> void:
 	if movement.ignore_characters:
@@ -309,9 +301,13 @@ func _handle_enemy_collision() -> void:
 		return
 	var push_dir:Vector2 = Vector2.ZERO
 	for item in items:
-		var body_movement:Movement = item.collider.movement
+		var body_movement:CharacterMovement = item.collider.movement
 		if not body_movement: continue
-		if pushable_by_aerial_chars and not body_movement.doesnt_push_other_characters:
+		#if ((_pushableByAerialChars || !(component is CharacterMovementNative)) && !component.Collision.DoesntPushOtherCharacters)
+		#{
+			#zero += (Vector2)(base.transform.position - collider2D.transform.position).normalized;
+		#}
+		if (pushable_by_aerial_chars or not body_movement is CharacterMovementNative) and not body_movement.doesnt_push_other_characters:
 			push_dir += (global_position - item.collider.global_position).normalized()
 	movement.set_character_push_dir(push_dir)
 	

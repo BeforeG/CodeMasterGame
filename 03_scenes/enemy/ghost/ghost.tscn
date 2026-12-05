@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://d4fh8j6qx7iff" path="res://02_core/data/animation_state_data.gd" id="2_k8cll"]
 [ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="3_ch5sk"]
 [ext_resource type="Animation" uid="uid://chnlviha55ahd" path="res://05_animation/Ghost/Ghost_Attack.res" id="3_m6i14"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="3_tjbk1"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="4_1chfl"]
 [ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="4_1suix"]
 [ext_resource type="Animation" uid="uid://c1rxlwy53nrvt" path="res://05_animation/Ghost/Ghost_Idle.res" id="4_3f7t0"]
@@ -27,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="12_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]
+[ext_resource type="Script" uid="uid://cixfnue25y4t8" path="res://02_core/physics/movement/character_movement_native.gd" id="17_fol2o"]
 
 [sub_resource type="Resource" id="Resource_0a1h4"]
 script = ExtResource("8_674fs")
@@ -317,11 +317,14 @@ libraries/ = SubResource("AnimationLibrary_tjbk1")
 script = ExtResource("2_86jom")
 metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
-[node name="Movement" type="Node" parent="." unique_id=1198928723]
-script = ExtResource("3_tjbk1")
-affected_by_gravity = false
+[node name="Movement" type="Node" parent="." unique_id=608344253 node_paths=PackedStringArray("character")]
+script = ExtResource("17_fol2o")
+linear_drag = 3.0
+angular_drag = 0.05
+character = NodePath("..")
 character_push_force_base = 140.0
-metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
+affected_by_gravity = false
+metadata/_custom_type_script = "uid://cixfnue25y4t8"
 
 [node name="Health" type="Node" parent="." unique_id=282386735]
 script = ExtResource("4_1suix")

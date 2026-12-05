@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="11_l5l5n"]
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="11_nnsyy"]
 [ext_resource type="Texture2D" uid="uid://clroifd063hf5" path="res://00_assets/enemy/fallen/SPR_FallenAttack.png" id="13_4c0fj"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="14_2nxiy"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement/character_movement_custom.gd" id="14_2nxiy"]
 [ext_resource type="Shader" uid="uid://ce3vmuryw6q1b" path="res://04_shader/sprite_flash.gdshader" id="14_fjxbq"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
 [ext_resource type="Script" uid="uid://cwm6tm45f2lww" path="res://02_core/combat/knockback_gravity_damper.gd" id="22_xi40t"]
@@ -489,13 +489,13 @@ libraries/ = SubResource("AnimationLibrary_iwk34")
 script = ExtResource("8_c4f7i")
 metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
-[node name="Movement" type="Node" parent="." unique_id=2089313596]
+[node name="Movement" type="Node" parent="." unique_id=2089313596 node_paths=PackedStringArray("character")]
 script = ExtResource("14_2nxiy")
-gravity = 9.8
 prevent_falling_from_root_motion = false
-character_push_force_base = 10.0
 max_external_force = Vector2(1500, 1500)
 max_gravity_force = Vector2(300, 300)
+character = NodePath("..")
+gravity = 9.8
 metadata/_custom_type_script = "uid://bmsao1ou7w8s1"
 
 [node name="Poise" type="Node" parent="." unique_id=1237398499]

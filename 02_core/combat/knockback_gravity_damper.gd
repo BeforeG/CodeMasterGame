@@ -6,13 +6,13 @@ class_name KnockbackGravityDamper
 @export var damp_time:float = 0.4
 
 var _cached_gravity:float
-var _movement:Movement
+var _movement:CharacterMovement
 var _character:Character
 var _reduce_generation:int = 0
 
 func _ready() -> void:
 	_character = get_parent()
-	_movement = _character.get_node_or_null("Movement") as Movement
+	_movement = _character.get_node_or_null("Movement") as CharacterMovement
 	_character.knocked_back.connect(_do)
 	_cached_gravity = _movement.gravity
 

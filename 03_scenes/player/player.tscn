@@ -42,7 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://d1mj3xora7vgt" path="res://00_assets/player/wall/PlayerClimb.png" id="35_ychrw"]
 [ext_resource type="Texture2D" uid="uid://cjhth54uxunq5" path="res://00_assets/player/wall/SPR_Plr_ClingNew.png" id="36_1nmi5"]
 [ext_resource type="Texture2D" uid="uid://cahlobxu4sb8t" path="res://00_assets/player/jump/PlayerLandingEasy.png" id="36_m1sdb"]
-[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement.gd" id="38_y4nxl"]
+[ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement/character_movement_custom.gd" id="38_y4nxl"]
 [ext_resource type="PackedScene" uid="uid://cmffv8uygy3uw" path="res://03_scenes/VFX/vfx_sparks.tscn" id="41_e0s0p"]
 [ext_resource type="PackedScene" uid="uid://bj0bt4xxiaiqs" path="res://03_scenes/VFX/screenshake_great.tscn" id="44_6qg7x"]
 [ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="44_r5tpi"]
@@ -2337,10 +2337,11 @@ process_mode = 4
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
 
-[node name="Movement" type="Node" parent="." unique_id=1661669698]
+[node name="Movement" type="Node" parent="." unique_id=1661669698 node_paths=PackedStringArray("character")]
 script = ExtResource("38_y4nxl")
-character_push_force_base = 125.0
 max_external_force = Vector2(1000, 1500)
+character = NodePath("..")
+character_push_force_base = 125.0
 
 [node name="Health" type="Node" parent="." unique_id=948613999]
 script = ExtResource("55_6jcl5")
