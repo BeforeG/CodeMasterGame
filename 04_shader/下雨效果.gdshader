@@ -35,7 +35,7 @@ void fragment() {
 
     // 加长雨丝：从 0.03 到 0.09（约 16~49 px）
     float min_len = 0.03;
-    float max_len = 0.06;
+    float max_len = 0.07;
     float rain_length = mix(min_len, max_len, pow(rand_length, 3.0));
 
     // 每根雨丝速度恒定，只和 rand_speed 有关
