@@ -61,7 +61,9 @@ z_index = 1
 collision_layer = 262144
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_kkjlf")
-gravity_scale = 0.1
+gravity_scale = 0.25
+linear_damp = 0.4
+angular_damp = 0.05
 script = ExtResource("1_046nh")
 max_velocity = 120.0
 min_initial_velocity = 320.0
@@ -76,7 +78,7 @@ texture = ExtResource("1_l5ekg")
 
 [node name="Trigger" parent="." unique_id=924842039 instance=ExtResource("2_8lv4i")]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 33025
 monitoring = false
 react_to = 4
 
@@ -89,7 +91,7 @@ visible = false
 script = ExtResource("4_cdkqc")
 start_detecting_automatically = true
 faction = 1
-collision_mask = 2
+collision_mask = 256
 collision_shape = NodePath("../CollisionShape2D")
 metadata/_custom_type_script = "uid://c600apic2busm"
 

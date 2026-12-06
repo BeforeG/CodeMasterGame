@@ -55,10 +55,11 @@ var velocity:Vector2:
 	set(value):
 		linear_velocity = value
 ## 本地前向向量
-var local_forward_vector:Vector2:
+var local_forward_vector: Vector2:
 	get:
+		if _rotation_steer:
+			return _rotation_steer.global_transform.y.normalized()
 		return direction_to_target
-#public Vector2 LocalForwardVector => _rotationSteer.up;
 ## 源节点
 var source:Node2D
 ## 施法者角色
@@ -84,28 +85,26 @@ func _ready() -> void:
 
 func _decide_on_launch_event() -> void:
 	if chance_of_on_launch_effect != 0:
-		if chance_of_on_launch_effect > 100.0:
+		if chance_of_on_launch_effect >= 100.0:
 			launch.emit()
 		elif randf_range(0, 100.0) <= chance_of_on_launch_effect:
 			launch.emit()
 
 func _physics_process(delta: float) -> void:
 	if rotate_towards_direction:
-		if velocity.normalized() != Vector2.ZERO:
-			pass
-	#if (rotateTowardsDirection)
-	#{
-		#if (Velocity.normalized != Vector2.zero)
-		#{
-			#base.transform.up = Velocity.normalized;
-		#}
-		#_rotationSteer.up = base.transform.up;
-	#}
+		var direction := velocity.normalized()
+		if direction != Vector2.ZERO:
+			set_local_y_direction(self, direction)
+			if _rotation_steer:
+				_rotation_steer.global_rotation = global_rotation
+				
 	if not actively_moving:
 		return
-	#if gravity_scale > 0: ##TODO 这是是不是要调整符号
-		#actively_moving = false
-		#return
+		
+	if gravity_scale > 0:
+		actively_moving = false
+		return
+		
 	_diff = _target_point - global_position
 	_evaluate_direction_to_target_and_apply_offset()
 	if _diff.length_squared() < 64.0 * reach_distance_threshold_multiplier + velocity.length_squared() * 0.0001:
@@ -113,8 +112,12 @@ func _physics_process(delta: float) -> void:
 	if actively_moving:
 		move(delta)
 		if flip_towards_direction:
-			#base.transform.localScale = base.transform.localScale.WithX((!(Velocity.x < -0.1f)) ? 1 : (-1));
-			pass
+			scale.x *= 1 if velocity.x >= -0.1 else -1
+			
+func set_local_y_direction(node:Node2D, direction:Vector2) -> void:
+	if direction == Vector2.ZERO:
+		return
+	node.global_rotation = direction.angle() - PI / 2.0
 
 func _evaluate_direction_to_target_and_apply_offset() -> void:
 	if target_object:
@@ -133,32 +136,12 @@ func set_target(_target:Node2D) -> void:
 	_evaluate_direction_to_target_and_apply_offset()
 	set_direction(direction_to_target)
 	
-#public void SetTarget(Transform target)
-#{
-	#targetObject = target;
-	#if ((bool)target)
-	#{
-		#targetObjectCombatant = target.GetComponent<Combatant>();
-	#}
-	#EvaluateDirectionToTargetAndApplyOffset();
-	#SetDirection(_directionToTarget);
-#}
-#
-#public void SetTarget(Vector2 target)
-#{
-	#_targetPoint = target;
-	#EvaluateDirectionToTargetAndApplyOffset();
-	#SetDirection(_directionToTarget);
-#}
-#
-#public void SetTarget(Combatant target)
-#{
-	#targetObject = ((target != null) ? target.Center : null);
-	#targetObjectCombatant = target;
-	#EvaluateDirectionToTargetAndApplyOffset();
-	#SetDirection(_directionToTarget);
-#}
-#
+func set_target_point(point: Vector2) -> void:
+	_target_point = point
+	target_object = null
+	_evaluate_direction_to_target_and_apply_offset()
+	set_direction(direction_to_target)
+		
 func activate(delay:float = 0) -> void:
 	if not actively_moving and is_instance_valid(self):
 		if delay > 0:
@@ -204,9 +187,9 @@ func set_direction(dir: Vector2, snap_angle_deg: float = 0.0) -> void:
 		add_child(_rotation_steer)
 	direction_to_target = _snap_to_angle(dir.normalized(), snap_angle_deg)
 	if rotate_towards_direction:
-		rotation = direction_to_target.angle()
-	_rotation_steer.global_rotation = direction_to_target.angle()
-	
+		set_local_y_direction(self, direction_to_target)
+	_rotation_steer.global_rotation = direction_to_target.angle() - PI / 2.0
+		
 func _snap_to_angle(dir: Vector2, snap_angle_deg: float) -> Vector2:
 	if snap_angle_deg <= 0.0:
 		return dir

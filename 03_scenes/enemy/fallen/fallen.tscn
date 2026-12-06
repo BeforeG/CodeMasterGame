@@ -532,7 +532,7 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 script = ExtResource("27_c3gkm")
 hit_dealer = NodePath("../../..")
 faction = 1
-collision_mask = 2
+collision_mask = 256
 max_results = 5
 points = PackedVector2Array(53.955, -27.047, 46.33, -34.798, 19.477, -36.972, -7.053, -33.302, -25.584, -23.111, -29.286, -14.01, -27.777, -7.98, -0.23, -15.995, 22.877, -7.704, 46.247, -16.937)
 metadata/_custom_type_script = "uid://c600apic2busm"
@@ -542,7 +542,7 @@ unique_name_in_owner = true
 
 [node name="AttackDetectorAdaptive" parent="Triggers" unique_id=924842039 instance=ExtResource("19_m4d3q")]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorAdaptive" unique_id=733212641]
 position = Vector2(41, -19)
@@ -551,7 +551,7 @@ debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.11372549)
 
 [node name="AttackDetectorFixed" parent="Triggers" unique_id=1441187590 instance=ExtResource("19_m4d3q")]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorFixed" unique_id=538291145]
 position = Vector2(27, -19)

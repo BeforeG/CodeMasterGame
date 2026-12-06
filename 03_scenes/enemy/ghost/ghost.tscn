@@ -89,9 +89,9 @@ metadata/_custom_type_script = "uid://dmuprpm51x72m"
 script = ExtResource("9_2skrc")
 source_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC")
 target_vector_meta = "aim"
+offset_from_target = Vector2(0, -30)
 projectile_base = ExtResource("9_0a1h4")
 override_projectile_speed = 240.0
-distance_factor_against_gravity = 0.004
 damp_distance_factor = 0.2
 damp_shooting_down = true
 frame_number = Vector2i(9, 9)
@@ -347,7 +347,7 @@ unique_name_in_owner = true
 [node name="TargetAcquiredDetector" parent="Triggers" unique_id=924842039 instance=ExtResource("12_luu44")]
 position = Vector2(43, -12)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetAcquiredDetector" unique_id=1702039195]
 shape = SubResource("RectangleShape2D_g4y6t")
@@ -356,7 +356,7 @@ debug_color = Color(0.94385463, 0, 0.6029493, 0.20300001)
 [node name="TargetLostDetector" parent="Triggers" unique_id=1461141511 instance=ExtResource("12_luu44")]
 position = Vector2(11, 7)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetLostDetector" unique_id=742437436]
 shape = SubResource("RectangleShape2D_ysidu")

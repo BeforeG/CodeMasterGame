@@ -65,5 +65,5 @@ func _do() -> void:
 	if random: vector += _random_force_vector
 	if not once:
 		vector *= agent.get_physics_process_delta_time()
-	print("AddForce:", vector)
+	#print("AddForce:", vector)
 	agent.movement.add_force(vector)

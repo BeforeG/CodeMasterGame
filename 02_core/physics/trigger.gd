@@ -40,16 +40,17 @@ var target_inside_time:float:
 		return Time.get_ticks_msec() - _last_entered_time	
 
 func _ready() -> void:
-	body_entered.connect(on_body_entered)
-	body_exited.connect(on_body_exited)
+	body_entered.connect(on_trigger_entered)
+	body_exited.connect(on_trigger_exited)
+	#area_entered.connect(on_trigger_entered)
+	#area_exited.connect(on_trigger_exited)
 	
 func set_enabled() -> void:
 	set_deferred("monitoring", true)
 	
-func on_body_entered(other:Node2D) -> void:
+func on_trigger_entered(other:Node2D) -> void:
 	if collision_shape.disabled:
 		return	
-
 	match react_to:
 		TriggerTargets.Player:
 			if other is Player:
@@ -64,9 +65,11 @@ func on_body_entered(other:Node2D) -> void:
 			if other == specific_object or specific_object.is_ancestor_of(other):
 				_count_entered(specific_object)
 		TriggerTargets.LayerMask:
-			# 注意：Godot 里 Area2D 的 collision_mask 已经过滤了；这里额外判断对象的 collision_layer
-			if (other.collision_layer & collision_mask) != 0:
-				_count_entered(other)
+			if other is CollisionObject2D:
+				if (other.collision_layer & collision_mask) != 0:
+					_count_entered(other)
+			elif other is TileMapLayer:
+					_count_entered(other)
 		TriggerTargets.Tag:
 			if other.is_in_group(tag):
 				_count_entered(other)
@@ -81,7 +84,7 @@ func _count_entered(other:Node2D) -> void:
 	on_entered(other)
 	every_enter.emit(other)
 
-func on_body_exited(other:Node2D) -> void:
+func on_trigger_exited(other:Node2D) -> void:
 	if collision_shape.disabled:
 		return	
 
@@ -99,8 +102,11 @@ func on_body_exited(other:Node2D) -> void:
 			if other == specific_object:
 				_count_exited(specific_object)
 		TriggerTargets.LayerMask:
-			if (other.collision_layer & collision_mask) != 0:
-				_count_exited(other)
+			if other is CollisionObject2D:
+				if (other.collision_layer & collision_mask) != 0:
+					_count_exited(other)
+			elif other is TileMapLayer:
+				_count_entered(other)
 		TriggerTargets.Tag:
 			if other.is_in_group(tag):
 				_count_exited(other)

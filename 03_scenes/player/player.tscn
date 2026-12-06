@@ -2284,9 +2284,9 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
-collision_layer = 258
+collision_layer = 256
 collision_mask = 32769
-platform_floor_layers = 4294901761
+platform_floor_layers = 32769
 script = ExtResource("1_knhyv")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
@@ -2396,7 +2396,7 @@ unique_name_in_owner = true
 [node name="AreaOfEffect" type="Node2D" parent="Skills/DefaultCombo1" unique_id=734090533 node_paths=PackedStringArray("hit_dealer")]
 script = ExtResource("44_r5tpi")
 hit_dealer = NodePath("../../..")
-collision_mask = 4
+collision_mask = 512
 points = PackedVector2Array(19.822, -44.886, 36.66, -34.418, 45.137, -24.383, 45.053, -13.029, 36.869, -3.954, 14.122, -2.376, -16.08, -6.792, -2.487, -22.812, -8.538, -49.189)
 metadata/_custom_type_script = "uid://c600apic2busm"
 
@@ -2412,7 +2412,7 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 [node name="AreaOfEffect" type="Node2D" parent="Skills/DefaultCombo2" unique_id=981246180 node_paths=PackedStringArray("hit_dealer")]
 script = ExtResource("44_r5tpi")
 hit_dealer = NodePath("../../..")
-collision_mask = 4
+collision_mask = 512
 points = PackedVector2Array(45.941, -17.697, 45.185, -25.668, 35.599, -30.558, 11.791, -32.423, -4.501, -26.118, -13.705, -18.457, 5.23, -11.306, 40.642, -10.218)
 metadata/_custom_type_script = "uid://c600apic2busm"
 
@@ -2428,7 +2428,7 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 [node name="AreaOfEffect" type="Node2D" parent="Skills/DefaultCombo3" unique_id=811219412 node_paths=PackedStringArray("hit_dealer")]
 script = ExtResource("44_r5tpi")
 hit_dealer = NodePath("../../..")
-collision_mask = 4
+collision_mask = 512
 points = PackedVector2Array(32.664, -48.019, 16.053, -52.948, 2.429, -52.863, -5.905, -50.988, -4.632, -37.441, -10.363, -16.913, 13.708, -3.112, 33.02, -3.196, 39.547, -7.655, 45.571, -14.394, 48.186, -25.986, 46.521, -38.124, 40.008, -44.154)
 metadata/_custom_type_script = "uid://c600apic2busm"
 
@@ -2444,7 +2444,7 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 [node name="AreaOfEffect" type="Node2D" parent="Skills/DefaultCombo4" unique_id=1250972624 node_paths=PackedStringArray("hit_dealer")]
 script = ExtResource("44_r5tpi")
 hit_dealer = NodePath("../../..")
-collision_mask = 4
+collision_mask = 512
 points = PackedVector2Array(19.656, -0.552, -3.043, -0.997, -10.36, -34.034, -5.349, -42.648, 11.77, -52.302, 31.915, -51.613, 50.501, -37.505, 56.247, -20.736, 57.066, 0.065)
 metadata/_custom_type_script = "uid://c600apic2busm"
 

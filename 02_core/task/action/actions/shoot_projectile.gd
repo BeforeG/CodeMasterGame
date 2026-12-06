@@ -16,10 +16,10 @@ var target:Node2D
 ## 发射数量
 @export var amount:int = 1
 ## 目标方向
-var target_direction:Vector2
+var target_direction:Variant = null
 @export var target_vector_meta:String
 ## 目标向量
-var target_vector:Vector2
+var target_vector:Variant = null
 ## 相对目标的偏移量
 @export var offset_from_target:Vector2
 ## 抛射物基础场景
@@ -93,17 +93,19 @@ func _shoot() -> void:
 			if fire_toward_facing:
 				if (vector2.x < 0 and agent.facing_direction > 0) or (vector2.x > 0 and agent.facing_direction < 0):
 					vector2.x *= -1
-		elif target_direction == Vector2.ZERO:
+		elif not target_direction:
 			if fire_toward_facing:
 				if vector2.x == 0: 
 					vector2.x = 1.0
 				vector2.x *= agent.facing_direction
 			elif not target or target_vector != Vector2.ZERO:	 
-				var vector4:Vector2 = (target_vector if target_vector != Vector2.ZERO else (Vector2.ZERO if not target else target.global_position)) - source_position
+				var vector4:Vector2 = (target_vector as Vector2 if target_vector else (Vector2.ZERO if not target else target.global_position)) - source_position
 				var vector5:Vector2 = offset_from_target
+				#print("Before====vector4:%s vector5:%s" % [vector4, vector5])
 				if distance_factor_against_gravity != 0:
 					vector5.y += vector4.x * vector4.x * distance_factor_against_gravity
 					vector5.y -= damp_distance_factor * vector5.y
+				#print("After=====vector4:%s vector5:%s" % [vector4, vector5])
 				vector2 = (vector4 + vector5).normalized()
 		if spread:
 			vector2.x += randf_range(-spread_intensity, spread_intensity)
@@ -115,7 +117,7 @@ func _shoot() -> void:
 		projectile.source = agent.center as Node2D if (agent is Character) else agent
 		projectile.caster = agent
 		if do_override_initial_speed:
-			var vector6:Vector2 = (target_vector if target_vector != Vector2.ZERO else (Vector2.ZERO if not target else target.global_position)) - source_position
+			var vector6:Vector2 = (target_vector if target_vector else (Vector2.ZERO if not target else target.global_position)) - source_position
 			var num2:float = override_projectile_speed + vector6.length_squared() * extra_speed_from_distance_factor
 			if damp_shooting_down:
 				num2 = lerpf(num2, num2*0.6, -vector2.y)
@@ -123,7 +125,6 @@ func _shoot() -> void:
 			projectile.max_initial_velocity = num2
 			
 		agent.get_tree().current_scene.add_child(projectile)
-		
 		projectile.activate()
 	
 ## 随机生成圆周向量	
