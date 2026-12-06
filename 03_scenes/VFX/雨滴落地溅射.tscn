@@ -5,11 +5,17 @@
 [node name="雨滴落地溅射" type="Node2D" unique_id=547725329]
 z_index = 2
 script = ExtResource("1_x45dl")
+collision_mask = null
 splashes_per_second = 10.0
+drops_per_splash_min = null
 drops_per_splash_max = 3
+drop_speed_x = null
 drop_speed_up_min = 40.0
 drop_speed_up_max = 85.0
 drop_life = 0.4
 gravity = 160.0
 color = Color(0.72156864, 0.8392157, 0.9490196, 0.7058824)
+pixel_size = null
+spawn_margin = null
 max_drops = 150
+enabled = null

@@ -91,14 +91,14 @@ blend_mode = 1
 offsets = PackedFloat32Array(0, 0.51008064, 0.9939516)
 colors = PackedColorArray(0.38109186, 0.38109186, 0.38109186, 0.2, 0.9018106, 0.9018106, 0.9804042, 0.5, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgki8"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_30hsa"]
 gradient = SubResource("Gradient_05q1x")
 
 [sub_resource type="Curve" id="Curve_a6p4q"]
 _data = [Vector2(0, 0.6607143), 0.0, 1.4, 0, 0, Vector2(0.51245546, 0.88392854), 0.0, 0.0, 0, 0, Vector2(1, 0.5289855), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_cet1n"]
+[sub_resource type="CurveTexture" id="CurveTexture_g4h4g"]
 curve = SubResource("Curve_a6p4q")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3qxf3"]
@@ -110,10 +110,10 @@ spread = 50.0
 initial_velocity_min = 50.0
 initial_velocity_max = 50.0
 gravity = Vector3(0, 2, 0)
-linear_accel_curve = SubResource("CurveTexture_cet1n")
+linear_accel_curve = SubResource("CurveTexture_g4h4g")
 scale_min = 0.39999998
 scale_max = 0.5
-color_ramp = SubResource("GradientTexture1D_xgki8")
+color_ramp = SubResource("GradientTexture1D_30hsa")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7lewm"]
 shader = ExtResource("81_fcfun")
@@ -662,7 +662,6 @@ player = NodePath("../PlayerNode/Player")
 rain_effect = NodePath("../WeatherCanvas/雨")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CaveZone" unique_id=1369627226]
-visible = false
 position = Vector2(3351.5, 318.25)
 shape = SubResource("RectangleShape2D_1eyr2")
 debug_color = Color(0.28235295, 0.6313726, 0, 0.23921569)
@@ -928,7 +927,6 @@ texture = ExtResource("16_61dk1")
 centered = false
 
 [node name="01森林远景1" type="Parallax2D" parent="." unique_id=1568639930]
-modulate = Color(1.0627335, 1.0627335, 1.0627335, 0.8392157)
 z_index = -4
 scroll_scale = Vector2(0.3, 1)
 repeat_times = 5
