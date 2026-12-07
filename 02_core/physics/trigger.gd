@@ -1,6 +1,6 @@
 extends Area2D
-
-@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+class_name Trigger
+#@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 enum TriggerTargets {
 	Player = 0,
@@ -49,8 +49,8 @@ func set_enabled() -> void:
 	set_deferred("monitoring", true)
 	
 func on_trigger_entered(other:Node2D) -> void:
-	if collision_shape.disabled:
-		return	
+	#if collision_shape.disabled:
+		#return	
 	match react_to:
 		TriggerTargets.Player:
 			if other is Player:
@@ -85,8 +85,8 @@ func _count_entered(other:Node2D) -> void:
 	every_enter.emit(other)
 
 func on_trigger_exited(other:Node2D) -> void:
-	if collision_shape.disabled:
-		return	
+	#if collision_shape.disabled:
+		#return	
 
 	match react_to:
 		TriggerTargets.Player:

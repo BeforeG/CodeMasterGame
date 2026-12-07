@@ -28,6 +28,8 @@ var is_debug:bool = Global.AreaOfEffect_Debug
 ## 阵营
 @export var faction:Enums.Faction = Enums.Faction.Player
 ## 掩码
+@export_flags_2d_physics var collision_layer:int = 0
+## 掩码
 @export_flags_2d_physics var collision_mask:int = 0
 ## 最大攻击目标数
 @export var max_results:int = 20
@@ -169,6 +171,7 @@ func end_overlap_detection() -> void:
 			area2D.set_deferred("monitoring", false) 
 
 func on_detected(target:Node2D) -> void:
+	if is_debug: print("on_detected=>",target.name)
 	if not target or not active: return
 	var hit_result: = Enums.HitResult.Ignored
 	if target.has_method("receive_hit") and target.faction != faction  \
@@ -179,8 +182,10 @@ func on_detected(target:Node2D) -> void:
 		or not target.last_perfect_block_timer < 1.0):
 		if deal_attached_hit_automatically:
 			if hit_dealer:
+				# 如果hit_dealer不为空，由hit_dealer调用deal_hit
 				hit_result = hit_dealer.deal_hit(hit, target)
 			else:
+				# 如果hit_dealer为空，由hit用target的receive_hit
 				if hit.source:
 					hit_result = hit.apply(target)
 				else:

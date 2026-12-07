@@ -243,6 +243,12 @@ point_count = 3
 _data = [Vector2(0, 1), 0.0, -0.003, 0, 0, Vector2(0.125, 0.1), 0.006, 0.006, 0, 0, Vector2(0.585, 0.367), 1.131, 1.131, 0, 0, Vector2(1, 1), 0.449, 0.0, 0, 0]
 point_count = 4
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x85ed"]
+size = Vector2(220, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2411n"]
+size = Vector2(757, 307)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(81, 38)
 
@@ -540,14 +546,32 @@ metadata/_custom_type_script = "uid://c600apic2busm"
 [node name="Triggers" type="Node2D" parent="." unique_id=387193552]
 unique_name_in_owner = true
 
-[node name="AttackDetectorAdaptive" parent="Triggers" unique_id=924842039 instance=ExtResource("19_m4d3q")]
+[node name="TargetAcquiredDetector" parent="Triggers" unique_id=924842039 instance=ExtResource("19_m4d3q")]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetAcquiredDetector" unique_id=2039348036]
+position = Vector2(98, -38)
+shape = SubResource("RectangleShape2D_x85ed")
+debug_color = Color(0, 0.135, 0, 0.133)
+
+[node name="TargetLostDetector" parent="Triggers" unique_id=1894480129 instance=ExtResource("19_m4d3q")]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetLostDetector" unique_id=1515443397]
+position = Vector2(0, -29.5)
+shape = SubResource("RectangleShape2D_2411n")
+debug_color = Color(0, 0.8, 1, 0.032)
+
+[node name="AttackDetectorAdaptive" parent="Triggers" unique_id=259266961 instance=ExtResource("19_m4d3q")]
 collision_layer = 0
 collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorAdaptive" unique_id=733212641]
-position = Vector2(41, -19)
+position = Vector2(42, -19)
 shape = SubResource("RectangleShape2D_4bu10")
-debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.11372549)
+debug_color = Color(0.2, 0.8, 1, 0.25)
 
 [node name="AttackDetectorFixed" parent="Triggers" unique_id=1441187590 instance=ExtResource("19_m4d3q")]
 collision_layer = 0
@@ -556,7 +580,7 @@ collision_mask = 256
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/AttackDetectorFixed" unique_id=538291145]
 position = Vector2(27, -19)
 shape = SubResource("RectangleShape2D_g4y6t")
-debug_color = Color(0.94509804, 0.09019608, 0.53333336, 0.09411765)
+debug_color = Color(0.2, 0.8, 1, 0.2509804)
 
 [node name="MotionProbe" type="Node2D" parent="." unique_id=35501286]
 
@@ -859,6 +883,8 @@ metadata/_custom_type_script = "uid://b1bngjgb8220g"
 [connection signal="hit_received" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_DarkSoulHit" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_BugHurtMetal" method="play" unbinds=1]
+[connection signal="every_enter" from="Triggers/TargetAcquiredDetector" to="." method="set_target"]
+[connection signal="every_exit" from="Triggers/TargetLostDetector" to="." method="clear_target" unbinds=1]
 [connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_UltimateDeathFX_Small/VFX_StunSparks" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_UltimateDeathFX_Small/VFX_Smoke" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX_Small" to="VFX/Flip/VFX_DeathSpriteSpark" method="play"]

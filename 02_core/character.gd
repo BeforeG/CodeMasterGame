@@ -50,6 +50,9 @@ signal damage_received_amount(amount:int)
 ## 清理距离
 @export var distance:float
 @export var pushable_by_aerial_chars:bool = true
+## 格挡伤害
+@export var parry_hit:Hit
+@export var blocking_hit:Hit
 
 # 节点初始化
 # 精灵图
@@ -123,8 +126,7 @@ var grace_duration_timer:float = 0
 
 ## 仅朝向目标时才可弹反 
 var _parry_only_if_facing_target:bool = true  
-## 格挡伤害
-var parry_hit:Hit 
+
 ## 是否处于预格挡  
 var is_anticipating_parry:bool = false 
 ## 预格挡携程计数器

@@ -36,5 +36,5 @@ func on_check() -> bool:
 				num *= -1
 		DistanceCheckMode.XY:
 			num = position2.distance_to(position)
-	print("%s[mode:%s, check_y_abs:%s, comparison:%s, distance:%d, result:%s]" % [agent.name, mode, check_y_abs, comparison, distance, Global.compare_float(num, distance, comparison, 0)])
+	#print("%s[mode:%s, check_y_abs:%s, comparison:%s, distance:%d, result:%s]" % [agent.name, mode, check_y_abs, comparison, distance, Global.compare_float(num, distance, comparison, 0)])
 	return Global.compare_float(num, distance, comparison, 0)

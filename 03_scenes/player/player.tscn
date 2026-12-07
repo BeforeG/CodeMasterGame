@@ -2283,11 +2283,12 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[node name="Player" type="CharacterBody2D" unique_id=845597894 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=845597894 node_paths=PackedStringArray("blocking_hit") groups=["Player"]]
 collision_layer = 256
 collision_mask = 32769
 platform_floor_layers = 32769
 script = ExtResource("1_knhyv")
+blocking_hit = NodePath("Hit/BlockingHit")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]
@@ -2515,6 +2516,15 @@ color = Color(1, 0.9489452, 0.81096226, 1)
 energy = 0.4
 texture = SubResource("GradientTexture2D_qdjm7")
 texture_scale = 0.6
+
+[node name="Hit" type="Node" parent="." unique_id=754832335]
+
+[node name="BlockingHit" type="Node" parent="Hit" unique_id=1009225411]
+script = ExtResource("45_qdjm7")
+damage = 6
+knockback = Vector2(60, -22)
+knockback_proximity_multiplier = 0.0
+metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 
 [connection signal="activated" from="Skills/DefaultCombo1/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]

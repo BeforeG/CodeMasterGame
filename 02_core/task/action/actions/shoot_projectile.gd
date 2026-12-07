@@ -69,7 +69,8 @@ func _shoot() -> void:
 	for i in amount:
 		var projectile:ProjectileBase = projectile_base.instantiate()
 		projectile.global_position = source_position + random_point_in_circle(randomize_position_amount) if randomize_position else source_position
-	
+		agent.get_tree().current_scene.add_child(projectile)
+		
 		if agent is Character:
 			if projectile.aoe:
 				projectile.aoe.set_hit_dealer(agent)
@@ -123,8 +124,7 @@ func _shoot() -> void:
 				num2 = lerpf(num2, num2*0.6, -vector2.y)
 			projectile.min_initial_velocity = num2
 			projectile.max_initial_velocity = num2
-			
-		agent.get_tree().current_scene.add_child(projectile)
+
 		projectile.activate()
 	
 ## 随机生成圆周向量	

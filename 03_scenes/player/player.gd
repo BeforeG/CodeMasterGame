@@ -359,7 +359,7 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 		
 ## 完美格挡成功
 func _perfect_block_success(hit:Hit) -> void:
-	print(name,":>>>>>>>>>>>>>>>>>>>>_perfect_block_success")
+	print(name,":>>>>>>>>>>>>>>>>>>>>_perfect_block_success()")
 	last_perfect_block_time = Time.get_ticks_msec()
 	is_perfect_block_window = false
 	_perfect_block_window_generation += 1
@@ -380,9 +380,12 @@ func perfect_block_window_turn_off_after_block(generation:int) -> void:
 	is_just_performed_perfect_block = false
 	
 ## 尝试反弹投射物
-@warning_ignore("unused_parameter")
 func _try_reflect_if_proj(hit:Hit) -> void:
-	pass
+	var component:ProjectileReflectableMod = hit.get_parent().get_node_or_null("ProjectileReflectableMod")
+	print("_try_reflect_if_proj:", hit, " ", hit.get_parent()," ", component, " ",hit.dealer)
+	if component and hit.dealer:
+		blocking_hit.target = hit.dealer
+		component.reflect(blocking_hit, blocking_hit.target.center.global_position - component.get_parent().global_position)
 #private void TryReflectIfProj(Hit hit)
 #{
 	#ProjectileReflectableMod component = hit.GetComponent<ProjectileReflectableMod>();
