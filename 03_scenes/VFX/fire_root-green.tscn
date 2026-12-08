@@ -42,10 +42,10 @@ shader_parameter/glint_contrast = 0.2
 shader_parameter/glint_intensity = 0.0
 shader_parameter/glint_color = Color(1, 1, 1, 1)
 shader_parameter/tint_color = Color(1, 1, 1, 1)
-shader_parameter/brightness = 0.400000019
+shader_parameter/brightness = 0.50000002375
 
 [sub_resource type="Gradient" id="Gradient_wqrra"]
-offsets = PackedFloat32Array(0, 0.3, 1)
+offsets = PackedFloat32Array(0, 0.064417176, 1)
 colors = PackedColorArray(1.0832684, 1.353256, 1.0832684, 1, 0.3491902, 0.95468724, 0.3491902, 1, 0, 0.58383155, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_30bx7"]
@@ -64,10 +64,10 @@ particle_flag_disable_z = true
 emission_shape = 3
 emission_box_extents = Vector3(0.9, 0, 1)
 direction = Vector3(0, -1, 0)
-spread = 5.0
-initial_velocity_min = 20.0
+spread = 3.0
+initial_velocity_min = 10.0
 initial_velocity_max = 30.0
-gravity = Vector3(0, 0, 0)
+gravity = Vector3(0, -40, 0)
 damping_min = 0.3
 damping_max = 0.3
 scale_min = 5.0
@@ -81,7 +81,7 @@ turbulence_noise_scale = 5.0
 blend_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_fvyfd"]
-offsets = PackedFloat32Array(0, 0.5, 1)
+offsets = PackedFloat32Array(0, 0.07668712, 1)
 colors = PackedColorArray(0.7977378, 1, 0.7977378, 1, 0.3491902, 0.95468724, 0.3491902, 0.70000005, 0, 0.58383155, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fvyfd"]
@@ -111,8 +111,8 @@ turbulence_influence_max = 1.0
 
 [node name="SoftFlame" type="GPUParticles2D" parent="." unique_id=786707623]
 material = SubResource("ShaderMaterial_6a0re")
-amount = 100
-lifetime = 0.6
+amount = 90
+lifetime = 0.5
 speed_scale = 0.6
 process_material = SubResource("ParticleProcessMaterial_1eyr2")
 
