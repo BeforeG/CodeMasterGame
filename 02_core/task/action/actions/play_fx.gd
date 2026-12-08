@@ -2,6 +2,7 @@ extends ActionTask
 class_name PlayFX
 
 @export var effect_name:StringName = &""
+@export var effect_path:NodePath
 @export var conditional:bool = false
 @export_multiline() var condition_string: String = ""
 @export var condition_50px_above_ground:bool = false
@@ -21,7 +22,8 @@ func set_data(_agent:Character,_state:BaseState = null) -> void:
 
 func on_execute() -> void:
 	super()	
-	_effect = agent.fx_list.get(effect_name)
+	#_effect = agent.fx_list.get(effect_name)
+	_effect = agent.get_node(effect_path)
 	if conditional:
 		if condition_50px_above_ground:
 			var space_state = agent.get_world_2d().direct_space_state

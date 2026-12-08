@@ -20,9 +20,7 @@ class_name Enemy
 @export_group("动画状态数据")
 @export var state_list:Array[AnimationStateData] = []
 		 
-func _ready() -> void:
-	faction = Enums.Faction.Enemy
-		
+func _ready() -> void:		
 	for state_data in state_list:	
 		var state := AnimationState.new()
 		state_machine.register(state_data.id, state, self)

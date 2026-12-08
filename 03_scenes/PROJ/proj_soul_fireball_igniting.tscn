@@ -134,4 +134,5 @@ trail_section_subdivisions = 1
 process_material = SubResource("ParticleProcessMaterial_6d4ca")
 
 [connection signal="first_enter" from="Trigger" to="AutoDestroy" method="activate_immediately" unbinds=1]
+[connection signal="applied_hit" from="AreaOfEffect" to="." method="queue_free"]
 [connection signal="timeout" from="Timer" to="Trigger" method="set_enabled"]

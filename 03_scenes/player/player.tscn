@@ -2283,12 +2283,14 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[node name="Player" type="CharacterBody2D" unique_id=845597894 node_paths=PackedStringArray("blocking_hit") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=845597894 node_paths=PackedStringArray("blocking_hit", "center") groups=["Player"]]
 collision_layer = 256
 collision_mask = 32769
 platform_floor_layers = 32769
 script = ExtResource("1_knhyv")
 blocking_hit = NodePath("Hit/BlockingHit")
+center = NodePath("Center")
+faction = 0
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]

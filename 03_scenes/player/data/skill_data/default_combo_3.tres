@@ -23,6 +23,7 @@ metadata/_custom_type_script = "uid://c2a3p7pyg8fio"
 [sub_resource type="Resource" id="Resource_wjpws"]
 script = ExtResource("3_p08tq")
 effect_name = &"SFX_PlayerSwordAttack_15"
+effect_path = NodePath("SFX/SFX_PlayerSwordAttack_15")
 frame_number = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 

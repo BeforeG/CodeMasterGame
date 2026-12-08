@@ -96,7 +96,6 @@ const Skill_Data_List:Array[SkillData] = [
 ]
 
 func _ready() -> void:	
-	faction = Enums.Faction.Player
 	EventBus.dialog_start.connect(on_dialog_start)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)

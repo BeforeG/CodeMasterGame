@@ -108,6 +108,7 @@ metadata/_custom_type_script = "uid://dmuprpm51x72m"
 [sub_resource type="Resource" id="Resource_4wiph"]
 script = ExtResource("11_nnsyy")
 effect_name = &"SFX_InsectMoving"
+effect_path = NodePath("SFX/SFX_InsectMoving")
 frame_number = Vector2i(1, 1)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
@@ -160,12 +161,14 @@ metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
 [sub_resource type="Resource" id="Resource_nnsyy"]
 script = ExtResource("11_nnsyy")
 effect_name = &"SFX_Undead_SwordRaise"
+effect_path = NodePath("SFX/SFX_Undead_SwordRaise")
 frame_number = Vector2i(9, 9)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_itmoi"]
 script = ExtResource("11_nnsyy")
 effect_name = &"SFX_Undead_SwordSwing"
+effect_path = NodePath("SFX/SFX_Undead_SwordSwing")
 frame_number = Vector2i(11, 11)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
@@ -462,12 +465,13 @@ script = ExtResource("39_81mc2")
 bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
-[node name="Fallen" type="CharacterBody2D" unique_id=459143825]
+[node name="Fallen" type="CharacterBody2D" unique_id=459143825 node_paths=PackedStringArray("center")]
 collision_layer = 516
 script = ExtResource("1_o3drm")
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
 damp_time = 0.39
 distance = 500.0
+center = NodePath("Center")
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Center" type="Marker2D" parent="." unique_id=1493456788]

@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="12_luu44"]
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="12_ydlxo"]
 [ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="13_4ymv7"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="13_afn2b"]
 [ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://rbb4v8bwjff1" path="res://00_assets/enemy/ghost/SPR_GhostFlip.png" id="15_4ymv7"]
 [ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]
@@ -81,45 +82,6 @@ lib_anim_name = &"Ghost_Idle"
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_oeepp"), SubResource("Resource_cbxk7")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
-[sub_resource type="Resource" id="Resource_4ymv7"]
-script = ExtResource("8_iycjq")
-mode = 1
-frame_number = Vector2i(6, 6)
-metadata/_custom_type_script = "uid://dmuprpm51x72m"
-
-[sub_resource type="Resource" id="Resource_kkjlf"]
-script = ExtResource("9_2skrc")
-source_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC")
-target_vector_meta = "aim"
-offset_from_target = Vector2(0, -30)
-projectile_base = ExtResource("9_0a1h4")
-override_projectile_speed = 240.0
-damp_distance_factor = 0.2
-damp_shooting_down = true
-frame_number = Vector2i(9, 9)
-metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
-
-[sub_resource type="Resource" id="Resource_30hsa"]
-script = ExtResource("11_oeepp")
-meta_name = "aim"
-property_path = "target:global_position"
-frame_number = Vector2i(3, 3)
-metadata/_custom_type_script = "uid://xqfmqeoptyxu"
-
-[sub_resource type="Resource" id="Resource_fol2o"]
-script = ExtResource("4_1chfl")
-next_state = &"Idle"
-metadata/_custom_type_script = "uid://cw7ichd1covp5"
-
-[sub_resource type="Resource" id="Resource_luu44"]
-script = ExtResource("2_k8cll")
-id = &"Attack"
-anim_name = &"Ghost_Attack"
-lib_anim_name = &"Ghost_Attack"
-action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7"), SubResource("Resource_kkjlf"), SubResource("Resource_30hsa")])
-conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_fol2o")])
-metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
-
 [sub_resource type="Resource" id="Resource_c7lu8"]
 script = ExtResource("7_iycjq")
 type = 1
@@ -150,6 +112,51 @@ anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
 action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8")])
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_afn2b")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_4ymv7"]
+script = ExtResource("8_iycjq")
+mode = 1
+frame_number = Vector2i(6, 6)
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_kkjlf"]
+script = ExtResource("9_2skrc")
+source_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC")
+target_vector_meta = "aim"
+offset_from_target = Vector2(0, -30)
+projectile_base = ExtResource("9_0a1h4")
+override_projectile_speed = 240.0
+damp_distance_factor = 0.2
+damp_shooting_down = true
+frame_number = Vector2i(9, 9)
+metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
+
+[sub_resource type="Resource" id="Resource_30hsa"]
+script = ExtResource("11_oeepp")
+meta_name = "aim"
+property_path = "target:global_position"
+frame_number = Vector2i(3, 3)
+metadata/_custom_type_script = "uid://xqfmqeoptyxu"
+
+[sub_resource type="Resource" id="Resource_dsilw"]
+script = ExtResource("13_afn2b")
+effect_name = &"VFX_ItemShineRays"
+effect_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays")
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_fol2o"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_luu44"]
+script = ExtResource("2_k8cll")
+id = &"Attack"
+anim_name = &"Ghost_Attack"
+lib_anim_name = &"Ghost_Attack"
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7"), SubResource("Resource_kkjlf"), SubResource("Resource_30hsa"), SubResource("Resource_dsilw")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_fol2o")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="Resource" id="Resource_v5b70"]
@@ -389,10 +396,16 @@ script = ExtResource("10_0xk7a")
 bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
-[node name="Ghost" type="CharacterBody2D" unique_id=1664944425]
+[node name="Ghost" type="CharacterBody2D" unique_id=1664944425 node_paths=PackedStringArray("center")]
 collision_layer = 512
 script = ExtResource("1_4yome")
-state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_luu44"), SubResource("Resource_tvr43"), SubResource("Resource_ssgrn")])
+state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_tvr43"), SubResource("Resource_luu44"), SubResource("Resource_ssgrn")])
+center = NodePath("Center")
+is_flying = true
+_knockback_taken_multi = Vector2(1, 0.6)
+minimum_knockback = Vector2(0, 0)
+stun_duration = 2.8
+_parry_only_if_facing_target = false
 metadata/_custom_type_script = "uid://bemyw2o0t34v5"
 
 [node name="Center" type="Marker2D" parent="." unique_id=394267219]
@@ -542,6 +555,10 @@ max_pitch = 1.5
 volume = 0.6
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
+[node name="SFX_PL_Harvest_WeakRelease" type="Node2D" parent="SFX" unique_id=1058251230]
+position = Vector2(0, -12)
+
+[connection signal="stunned" from="." to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" method="stop"]
 [connection signal="every_enter" from="Triggers/TargetAcquiredDetector" to="." method="set_target"]
 [connection signal="every_exit" from="Triggers/TargetLostDetector" to="." method="clear_target" unbinds=1]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/1" method="restart"]

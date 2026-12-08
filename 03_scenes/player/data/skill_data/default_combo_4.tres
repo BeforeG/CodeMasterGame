@@ -38,30 +38,35 @@ metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
 [sub_resource type="Resource" id="Resource_li8nj"]
 script = ExtResource("6_n2vxq")
 effect_name = &"SFX_PlayerSwordAttack_15"
+effect_path = NodePath("SFX/SFX_PlayerSwordAttack_15")
 frame_number = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_f63i5"]
 script = ExtResource("6_n2vxq")
 effect_name = &"SFX_PL_Sword_Whoosh"
+effect_path = NodePath("SFX/SFX_PL_Sword_Whoosh")
 frame_number = Vector2i(1, 1)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_k7045"]
 script = ExtResource("6_n2vxq")
 effect_name = &"SFX_ExplosionLiquid"
+effect_path = NodePath("SFX/SFX_ExplosionLiquid")
 frame_number = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_0licn"]
 script = ExtResource("6_n2vxq")
 effect_name = &"Screenshake_Great"
+effect_path = NodePath("VFX/Screenshake_Great")
 frame_number = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_mkm60"]
 script = ExtResource("6_n2vxq")
 effect_name = &"VFX_Sparks"
+effect_path = NodePath("VFX/VFX_Sparks")
 frame_number = Vector2i(3, 3)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 

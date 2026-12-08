@@ -53,23 +53,35 @@ signal damage_received_amount(amount:int)
 ## 格挡伤害
 @export var parry_hit:Hit
 @export var blocking_hit:Hit
+@export var center:Marker2D
+## 角色是否飞
+@export var is_flying:bool = false  
+## 是否为boss
+@export var is_boss:bool = false
+## 阵营
+@export var faction:Enums.Faction = Enums.Faction.Enemy
+## 击退倍率
+@export var _knockback_taken_multi:Vector2 = Vector2.ONE
+## 处于眩晕状态时，所受击退倍率
+@export var _knockback_taken_multi_stunned:Vector2 = Vector2.ONE
+## 最小击退向量
+@export var minimum_knockback:Vector2 = Vector2(1, -1)
+## 眩晕时长
+@export var stun_duration:float = 1.2 
+## 保护时间
+@export var grace_period:float = 0.1 
+## 角色免疫
+@export var is_immune:bool  = false
+## 仅朝向目标时才可弹反 
+@export var _parry_only_if_facing_target:bool = true  
+## 被格挡时削减的韧性百分比
+@export var _poise_reduced_percent_on_got_blocked:float = 0.2
+## 不允许失去目标
+@export var does_not_lose_target:bool = false
 
-# 节点初始化
-# 精灵图
-@warning_ignore("unused_private_class_variable")
-@onready var _sprite:Node2D = $Sprite2D
-@onready var collision: CollisionShape2D = %CollisionShape2D
 
-# 动画
-@onready var _animation_tree:AnimationTree
-@onready var _animation_state_machine:AnimationNodeStateMachinePlayback
-@onready var animation_player:AnimationPlayer = $AnimationPlayer
-# 状态机
-@onready var state_machine: StateMachine = $StateMachine
-# 运动组件
+## 运动组件
 var movement:CharacterMovement
-
-# 属性组件
 ## 护盾属性组件
 var ward:Ward
 ## 生命属性组件
@@ -80,26 +92,14 @@ var poise:Poise
 var fury:Fury
 ##
 var rage:Rage
-## 阵营
-var faction:Enums.Faction = Enums.Faction.Enemy
 
-var center:Marker2D                     # 中心点
 var current_animation: String = ""      # 当前动画名称
 var facing_direction:int = 1            # 朝向
 var direction: float = 0                # 水平方向向量
 
-## 处于眩晕状态时，所受击退倍率
-var _knockback_taken_multi_stunned:Vector2 = Vector2.ONE
-## 击退倍率
-var _knockback_taken_multi:Vector2 = Vector2.ONE
-## 最小击退向量
-var minimum_knockback:Vector2 = Vector2(1, -1)
 ## 角色是否死亡
 var is_dead:bool = false   
-## 角色是否飞
-var is_flying:bool = false            
-## 角色免疫
-var is_immune:bool  = false
+
 ## 角色被击晕                
 var is_stunned:bool = false 
 ## 处于灵体状态
@@ -118,15 +118,9 @@ var _stun_duration_left:float = 0
 var _stun_generation:int = 0  
 ## 未被击晕时的伤害倍数
 var damage_taken_multi_unstunned:float = 1.0 
-	  
-## 保护时间
-var grace_period:float = 0.1            
+	  		   
 ## 保护时间Timer
 var grace_duration_timer:float = 0      
-
-## 仅朝向目标时才可弹反 
-var _parry_only_if_facing_target:bool = true  
-
 ## 是否处于预格挡  
 var is_anticipating_parry:bool = false 
 ## 预格挡携程计数器
@@ -135,14 +129,12 @@ var _parry_generation:int = 0
 var _last_time_hit_by_hazard:float = 0       
 ## 最近一次被完美格挡时间
 var _last_time_got_perfect_blocked:float = 0 
-## 被格挡时削减的韧性百分比
-var _poise_reduced_percent_on_got_blocked:float = 0.2
+
 ## 最近一次受击
 var last_hit_received:Hit = null 
 ## 最近一次受击清理计时器          
 var last_hit_received_timer:float = 0  
-## 眩晕时长
-var stun_duration:float = 1.2       
+	  
 ## 上一次连续眩晕开始的时间点
 var last_time_continuous_stun_began:float = 0    
 ## 被blink攻击次数
@@ -164,8 +156,7 @@ var sqr_distance_to_player:float = 0:
 		return 0
 ## 是否免疫击退
 var immune_to_knockback:bool = false
-## 不允许失去目标
-var does_not_lose_target:bool = false
+
 		
 ## 目标中心
 var _target_center:Node2D = null
@@ -195,16 +186,24 @@ var target:Node2D = null:
 		else:
 			_target_center = null
 			target_changed.emit(null)
-			
-## 是否为boss
-var is_boss:bool = false
 
 ## 保存所有fx
-var fx_list:Dictionary = {}
+#@export var fx_list:Dictionary = {}
+# 节点初始化
+# 精灵图
+@warning_ignore("unused_private_class_variable")
+@onready var _sprite:Node2D = $Sprite2D
+@onready var collision: CollisionShape2D = %CollisionShape2D
 
-## override _ready()
+# 动画
+@onready var _animation_tree:AnimationTree
+@onready var _animation_state_machine:AnimationNodeStateMachinePlayback
+@onready var animation_player:AnimationPlayer = $AnimationPlayer
+# 状态机
+@onready var state_machine: StateMachine = $StateMachine
+
 func _ready() -> void:
-	center = %Center
+
 	_animation_tree = get_node_or_null("AnimationTree")
 	if _animation_tree:
 		_animation_state_machine = _animation_tree.get("parameters/playback")
@@ -213,7 +212,7 @@ func _ready() -> void:
 	else:
 		animation_player.active = true
 	_init_components()
-	_init_fx_list()
+	#_init_fx_list()
 	
 	## 信号连接#########################
 	# 韧性耗尽眩晕
@@ -265,16 +264,16 @@ func _init_components():
 	fury = get_node_or_null("Fury")
 	rage = get_node_or_null("Rage")
 			
-func _init_fx_list() -> void:
-	var vfx_node:Node = get_node_or_null("VFX")
-	if vfx_node:
-		for child in vfx_node.get_children():
-			fx_list[child.name] = child
-			
-	var sfx_node:Node = get_node_or_null("SFX")
-	if sfx_node:
-		for child in sfx_node.get_children():
-			fx_list[child.name] = child
+#func _init_fx_list() -> void:
+	#var vfx_node:Node = get_node_or_null("VFX")
+	#if vfx_node:
+		#for child in vfx_node.get_children():
+			#fx_list[child.name] = child
+	#####	
+	#var sfx_node:Node = get_node_or_null("SFX")
+	#if sfx_node:
+		#for child in sfx_node.get_children():
+			#fx_list[child.name] = child
 		
 func _physics_process(delta: float) -> void:
 	if movement:
