@@ -6,6 +6,8 @@ var player:Player
 static var DBG_OverrideDamage:int = -1
 
 static var LayerDamageable:int 
+static var LayerProjectile:int
 
 func _ready() -> void:
-	LayerDamageable = 1 << 10
+	LayerDamageable = 1 << 9
+	LayerProjectile = 1 << 18

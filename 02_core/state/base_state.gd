@@ -99,4 +99,4 @@ func _update_animation_parameters() -> void:
 func _debug(debug_str: String) -> void:
 	if not is_debug:
 		return
-	print(character.name + "[State] " + id + ": " + debug_str)
+	print("[%s]State:%s => %s" % [character.name, id ,debug_str])

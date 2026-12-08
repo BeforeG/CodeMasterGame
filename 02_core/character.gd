@@ -204,6 +204,7 @@ var fx_list:Dictionary = {}
 
 ## override _ready()
 func _ready() -> void:
+	center = %Center
 	_animation_tree = get_node_or_null("AnimationTree")
 	if _animation_tree:
 		_animation_state_machine = _animation_tree.get("parameters/playback")
@@ -293,8 +294,7 @@ func _handle_enemy_collision() -> void:
 	var query: = PhysicsShapeQueryParameters2D.new()
 	query.shape = shape
 	query.transform = global_transform
-	#query.collision_mask = LevelManager.LayerDamageable
-	query.collision_mask = 1 << 3 | 1 << 2 #TODO 碰撞层调整
+	query.collision_mask = LevelManager.LayerDamageable
 	query.collide_with_bodies = true
 	query.collide_with_areas = false
 	var items:Array[Dictionary] = space.intersect_shape(query, 3)
@@ -305,10 +305,6 @@ func _handle_enemy_collision() -> void:
 	for item in items:
 		var body_movement:CharacterMovement = item.collider.movement
 		if not body_movement: continue
-		#if ((_pushableByAerialChars || !(component is CharacterMovementNative)) && !component.Collision.DoesntPushOtherCharacters)
-		#{
-			#zero += (Vector2)(base.transform.position - collider2D.transform.position).normalized;
-		#}
 		if (pushable_by_aerial_chars or not body_movement is CharacterMovementNative) and not body_movement.doesnt_push_other_characters:
 			push_dir += (global_position - item.collider.global_position).normalized()
 	movement.set_character_push_dir(push_dir)
@@ -561,7 +557,8 @@ func take_damage(hit:Hit, dmg_added:int = 0) -> void:
 			start_grace_period(num6)
 	elif not hit.doesnt_cause_grace_period:
 		start_grace_period(num6 / 2.4)
-	print(self.name, ":hit_damage=", hit.damage, " apply_damage=", num3, " health:", health.current_value)
+	if Global.AreaOfEffect_Debug:
+		print("[%s]:hit_damage=%s apply_damage=%s  health=%d" % [self.name, hit.damage, num3, health.current_value])
 
 func die(hit:Hit) -> void:
 	if is_dead or not is_inside_tree() or is_queued_for_deletion():

@@ -62,7 +62,8 @@ func _ready() -> void:
 		aoe = get_parent().get_node("AreaOfEffect")
 		
 func reflect(reflecting_hit:Hit, direction:Vector2) -> void:
-	print("reflect:%s %s" % [reflecting_hit, direction])
+	if Global.AreaOfEffect_Debug:	
+		print("reflect:%s => %s" % [reflecting_hit, direction])
 	if _reflected: return
 	_reflected = true
 	var flag:bool = spawn_other_on_reflect_with_resonator
@@ -90,9 +91,9 @@ func reflect(reflecting_hit:Hit, direction:Vector2) -> void:
 			_aoe.hit.hit_source_type = Enums.HitSourceType.BypassBlock
 			_aoe.hit.bypass_grace_period = true
 			_aoe.hit.damage = roundi(_aoe.hit.damage * damage_multi)
-			#if toggle_aoe_detection:
-				#_aoe.end_overlap_detection()
-				#_aoe.begin_overlap_detection()
+			if toggle_aoe_detection:
+				_aoe.end_overlap_detection()
+				_aoe.begin_overlap_detection()
 		_aoe.set_hit_dealer(LevelManager.player)	
 	if override_layer_mask_trigger:
 		override_layer_mask_trigger.collision_mask = override_layer_mask

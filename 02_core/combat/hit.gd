@@ -51,7 +51,7 @@ var _effects:Array[HitEffectBase] = []
 ## 是否为投射物
 var is_projectile:bool:
 	get:
-		return get_parent().get_node("AreaOfEffect").collision_layer == 1 << 18 #"Projectile"
+		return get_parent().get_node("AreaOfEffect").collision_layer == LevelManager.LayerProjectile
 var source:Node2D
 var original_source:String
 var source_center:Node2D
