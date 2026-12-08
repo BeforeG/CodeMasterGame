@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm3prigtxc2kk"
-path="res://.godot/imported/FireworkQuarterGlow512px.png-5b5f1cf7a512a00887ea2fffdfc2ec27.ctex"
+path="res://.godot/imported/fire_glow.png-8d6e83c73d5998e71cdf9a0dc59dc971.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/Texture2D/FireworkQuarterGlow512px.png"
-dest_files=["res://.godot/imported/FireworkQuarterGlow512px.png-5b5f1cf7a512a00887ea2fffdfc2ec27.ctex"]
+source_file="res://00_assets/Texture2D/fire_glow.png"
+dest_files=["res://.godot/imported/fire_glow.png-8d6e83c73d5998e71cdf9a0dc59dc971.ctex"]
 
 [params]
 
