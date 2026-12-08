@@ -96,7 +96,6 @@ const Skill_Data_List:Array[SkillData] = [
 ]
 
 func _ready() -> void:	
-	center = %Center
 	faction = Enums.Faction.Player
 	EventBus.dialog_start.connect(on_dialog_start)
 	
@@ -359,7 +358,8 @@ func receive_hit(hit:Hit) -> Enums.HitResult:
 		
 ## 完美格挡成功
 func _perfect_block_success(hit:Hit) -> void:
-	print(name,":>>>>>>>>>>>>>>>>>>>>_perfect_block_success")
+	if Global.AreaOfEffect_Debug:
+		print("[%s]:>>>>>>>>>>>>>>>>>>>>_perfect_block_success()" % name)
 	last_perfect_block_time = Time.get_ticks_msec()
 	is_perfect_block_window = false
 	_perfect_block_window_generation += 1
@@ -373,6 +373,7 @@ func _perfect_block_success(hit:Hit) -> void:
 	start_grace_period(0.25)
 	_try_reflect_if_proj(hit)
 
+## 关闭完美格挡窗口
 func perfect_block_window_turn_off_after_block(generation:int) -> void:
 	await get_tree().create_timer(0.25, false).timeout	
 	if generation != _perfect_block_window_generation:
@@ -380,21 +381,19 @@ func perfect_block_window_turn_off_after_block(generation:int) -> void:
 	is_just_performed_perfect_block = false
 	
 ## 尝试反弹投射物
-@warning_ignore("unused_parameter")
 func _try_reflect_if_proj(hit:Hit) -> void:
-	pass
-#private void TryReflectIfProj(Hit hit)
-#{
-	#ProjectileReflectableMod component = hit.GetComponent<ProjectileReflectableMod>();
-	#if ((bool)component && hit.Dealer != null)
-	#{
-		#blockingHit.Target = hit.Dealer;
-		#component.Reflect(blockingHit, blockingHit.Target.Center.position - component.transform.position);
-	#}
-#}
+	var component:ProjectileReflectableMod = hit.get_parent().get_node_or_null("ProjectileReflectableMod")
+	if Global.AreaOfEffect_Debug:
+		print("[%s]_try_reflect_if_proj:%s => %s" % [name, hit.get_parent().name, hit.dealer])
+	
+	if component and hit.dealer:
+		blocking_hit.target = hit.dealer
+		component.reflect(blocking_hit, blocking_hit.target.center.global_position - component.get_parent().global_position)
 
+## 格挡成功
 func block_success(hit:Hit) -> void:
-	print(name,":block_success")
+	if Global.AreaOfEffect_Debug:
+		print(name,"[%s]:block_success => %s" % [name, hit.get_parent().name])
 	last_hit_received = hit
 	#if (_resetLastHitReceivedCor != null)
 	#{

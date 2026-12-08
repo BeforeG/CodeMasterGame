@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://64q7g3u0c2kt" path="res://02_core/combat/stat/health.gd" id="4_1suix"]
 [ext_resource type="Animation" uid="uid://c1rxlwy53nrvt" path="res://05_animation/Ghost/Ghost_Idle.res" id="4_3f7t0"]
 [ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="5_cbxk7"]
-[ext_resource type="Texture2D" uid="uid://if62ilec7v3r" path="res://00_assets/enemy/ghost/GhostAttack.png" id="5_ch5sk"]
 [ext_resource type="Script" uid="uid://kv12a1yppqt6" path="res://02_core/combat/stat/poise.gd" id="5_xbesd"]
 [ext_resource type="Script" uid="uid://cpv5gddym0aqj" path="res://02_core/task/condition/conditions/check_vector_to_transform.gd" id="7_674fs"]
 [ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="7_iycjq"]
@@ -24,14 +23,17 @@
 [ext_resource type="Script" uid="uid://xqfmqeoptyxu" path="res://02_core/task/action/actions/set_meta.gd" id="11_oeepp"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="12_luu44"]
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="12_ydlxo"]
+[ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="13_4ymv7"]
 [ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
+[ext_resource type="Texture2D" uid="uid://rbb4v8bwjff1" path="res://00_assets/enemy/ghost/SPR_GhostFlip.png" id="15_4ymv7"]
 [ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]
+[ext_resource type="Animation" uid="uid://b733262a1riho" path="res://05_animation/Ghost/Ghost_Stun.res" id="16_fol2o"]
 [ext_resource type="Script" uid="uid://cixfnue25y4t8" path="res://02_core/physics/movement/character_movement_native.gd" id="17_fol2o"]
 
 [sub_resource type="Resource" id="Resource_0a1h4"]
 script = ExtResource("8_674fs")
 compare_method = 2
-target_path = NodePath("Triggers/TargetAcquiredDetector")
+target_path = NodePath("Triggers/Main")
 method_name = &"target_inside_time"
 check_value = 0.2
 threshold = 0.0
@@ -129,7 +131,7 @@ metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
 [sub_resource type="Resource" id="Resource_g4h4g"]
 script = ExtResource("8_674fs")
 compare_method = 2
-target_path = NodePath("Triggers/TargetAcquiredDetector")
+target_path = NodePath("Triggers/Main")
 method_name = &"target_inside_time"
 check_value = 0.2
 threshold = 0.0
@@ -150,8 +152,92 @@ action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8")])
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_afn2b")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
+[sub_resource type="Resource" id="Resource_v5b70"]
+script = ExtResource("13_4ymv7")
+expression_string = "not is_stunned"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_l06yf"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_v5b70")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_ssgrn"]
+script = ExtResource("2_k8cll")
+id = &"Hit"
+anim_name = &"Ghost_Stun"
+lib_anim_name = &"Ghost_Stun"
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_l06yf")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(22, 38)
+
+[sub_resource type="Animation" id="Animation_afn2b"]
+resource_name = "Ghost_Filp"
+length = 0.14285715
+step = 0.071428575
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("15_4ymv7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-21.5, -42)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.071428575),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-7, -23)]
+}
 
 [sub_resource type="Animation" id="Animation_tjbk1"]
 length = 0.001
@@ -179,11 +265,25 @@ tracks/1/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-24, -41)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tjbk1"]
 _data = {
 &"Ghost_Attack": ExtResource("3_m6i14"),
+&"Ghost_Filp": SubResource("Animation_afn2b"),
 &"Ghost_Idle": ExtResource("4_3f7t0"),
+&"Ghost_Stun": ExtResource("16_fol2o"),
 &"RESET": SubResource("Animation_tjbk1")
 }
 
@@ -290,9 +390,9 @@ bus = &"Sound"
 metadata/_custom_type_script = "uid://ciw7tpur3gdt0"
 
 [node name="Ghost" type="CharacterBody2D" unique_id=1664944425]
-collision_layer = 516
+collision_layer = 512
 script = ExtResource("1_4yome")
-state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_luu44"), SubResource("Resource_tvr43")])
+state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_luu44"), SubResource("Resource_tvr43"), SubResource("Resource_ssgrn")])
 metadata/_custom_type_script = "uid://bemyw2o0t34v5"
 
 [node name="Center" type="Marker2D" parent="." unique_id=394267219]
@@ -300,10 +400,9 @@ unique_name_in_owner = true
 position = Vector2(0, -22)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010782618]
-texture = ExtResource("5_ch5sk")
+texture = ExtResource("15_4ymv7")
 centered = false
-offset = Vector2(-31, -48)
-hframes = 14
+offset = Vector2(-24, -41)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767371849]
 unique_name_in_owner = true
@@ -344,6 +443,14 @@ unique_name_in_owner = true
 [node name="Triggers" type="Node2D" parent="." unique_id=619216406]
 unique_name_in_owner = true
 
+[node name="Main" parent="Triggers" unique_id=522386499 instance=ExtResource("12_luu44")]
+position = Vector2(0, -18)
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Triggers/Main" unique_id=1845632824]
+polygon = PackedVector2Array(138.672, -45.523, 77.39, -64.537, 25.569, -50.564, 0.239, -22.717, -11.57, 25.475, -3.121, 65.143, 68.39, 65.194, 126.062, 58.878, 165.782, 49.12, 170.23, 5.023)
+
 [node name="TargetAcquiredDetector" parent="Triggers" unique_id=924842039 instance=ExtResource("12_luu44")]
 position = Vector2(43, -12)
 collision_layer = 0
@@ -351,7 +458,7 @@ collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetAcquiredDetector" unique_id=1702039195]
 shape = SubResource("RectangleShape2D_g4y6t")
-debug_color = Color(0.94385463, 0, 0.6029493, 0.20300001)
+debug_color = Color(1, 0.135, 0, 0.133)
 
 [node name="TargetLostDetector" parent="Triggers" unique_id=1461141511 instance=ExtResource("12_luu44")]
 position = Vector2(11, 7)
@@ -360,7 +467,7 @@ collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TargetLostDetector" unique_id=742437436]
 shape = SubResource("RectangleShape2D_ysidu")
-debug_color = Color(0, 0.6294428, 0.48565158, 0.136)
+debug_color = Color(0, 0.81, 1, 0.0352)
 
 [node name="MotionProbe" type="Node2D" parent="." unique_id=2129348602]
 

@@ -28,6 +28,8 @@ var is_debug:bool = Global.AreaOfEffect_Debug
 ## 阵营
 @export var faction:Enums.Faction = Enums.Faction.Player
 ## 掩码
+@export_flags_2d_physics var collision_layer:int = 0
+## 掩码
 @export_flags_2d_physics var collision_mask:int = 0
 ## 最大攻击目标数
 @export var max_results:int = 20
@@ -98,8 +100,8 @@ func set_hit_dealer(c:Character) -> void:
 		
 ## one_frame检测
 func detect_overlaps_one_frame() -> void:
-	if is_debug: print("detect_overlaps_one_frame()")
-	if _active:
+	if is_debug: print("[%s]detect_overlaps_one_frame(%s)" % [hit_dealer.name, active])
+	if active:
 		return
 	_called_on_applied_hit = false
 	_cached_targets.clear_all()
@@ -122,8 +124,8 @@ func detect_overlaps_one_frame() -> void:
 
 ## 开始持续的检测
 func begin_overlap_detection() -> void:
-	if is_debug: print("begin_overlap_detection()")
-	if _active:
+	if is_debug: print("[%s]begin_overlap_detection(%s)" % [hit_dealer.name, active])
+	if active:
 		return
 	_called_on_applied_hit = false
 	_cached_targets.clear_all()
@@ -147,7 +149,8 @@ func begin_overlap_detection() -> void:
 		area2D.body_entered.connect(on_detected)
 		add_child(area2D)
 		
-	area2D.monitoring = true 
+	#area2D.monitoring = true 
+	area2D.set_deferred("monitoring", true) 
 	#_apply_hit_to_overlapping.call_deferred() 
 	
 #func _apply_hit_to_overlapping() -> void: ##TODO 是不是也可以改成即时调用
@@ -160,8 +163,8 @@ func begin_overlap_detection() -> void:
 			
 ## 关闭检测
 func end_overlap_detection() -> void:
-	if is_debug: print("end_overlap_detection()")
-	if _active:
+	if is_debug: print("[%s]end_overlap_detection(%s)" % [hit_dealer.name, active])
+	if active:
 		deactivated.emit()
 		_cached_targets.clear_all()
 		active = false
@@ -179,8 +182,10 @@ func on_detected(target:Node2D) -> void:
 		or not target.last_perfect_block_timer < 1.0):
 		if deal_attached_hit_automatically:
 			if hit_dealer:
+				# 如果hit_dealer不为空，由hit_dealer调用deal_hit
 				hit_result = hit_dealer.deal_hit(hit, target)
 			else:
+				# 如果hit_dealer为空，由hit用target的receive_hit
 				if hit.source:
 					hit_result = hit.apply(target)
 				else:
@@ -190,6 +195,6 @@ func on_detected(target:Node2D) -> void:
 		elif not call_on_applied_hit_only_once || not _called_on_applied_hit:
 			applied_hit.emit()
 			_called_on_applied_hit = true
-		if is_debug: print("on_detected=>",target.name, " hit_result:",hit_result)
+		if is_debug: print("[%s]on_detected=>hit_result:[%s]" % [target.name, hit_result])
 			
 			

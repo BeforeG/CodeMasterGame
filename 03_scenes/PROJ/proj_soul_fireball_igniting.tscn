@@ -58,7 +58,7 @@ turbulence_influence_max = 0.72400004
 
 [node name="PROJ_SoulFireballIgniting" type="RigidBody2D" unique_id=1944746881]
 z_index = 1
-collision_layer = 262144
+collision_layer = 0
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_kkjlf")
 gravity_scale = 0.25
@@ -78,7 +78,7 @@ texture = ExtResource("1_l5ekg")
 
 [node name="Trigger" parent="." unique_id=924842039 instance=ExtResource("2_8lv4i")]
 collision_layer = 0
-collision_mask = 33025
+collision_mask = 32769
 monitoring = false
 react_to = 4
 
@@ -91,7 +91,8 @@ visible = false
 script = ExtResource("4_cdkqc")
 start_detecting_automatically = true
 faction = 1
-collision_mask = 256
+collision_layer = 262144
+collision_mask = 768
 collision_shape = NodePath("../CollisionShape2D")
 metadata/_custom_type_script = "uid://c600apic2busm"
 
@@ -101,6 +102,8 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 
 [node name="ProjectileReflectableMod" type="Node" parent="." unique_id=1114880251]
 script = ExtResource("6_0id23")
+damage_multi = 12.0
+delay_before_reflectable = 0.3
 metadata/_custom_type_script = "uid://bug0tskh77roe"
 
 [node name="AutoDestroy" type="Node" parent="." unique_id=2057260696 node_paths=PackedStringArray("destroy_node")]
