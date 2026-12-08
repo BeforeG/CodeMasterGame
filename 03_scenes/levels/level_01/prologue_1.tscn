@@ -605,7 +605,7 @@ shader_parameter/vignette_radius = 0.85
 script = ExtResource("1_np307")
 
 [node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("2_fcfun")]
-position = Vector2(1048, -37.000008)
+position = Vector2(1044, -88)
 
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=1709951367]
 modulate = Color(0.9960334, 0.9804042, 1, 0.20500001)

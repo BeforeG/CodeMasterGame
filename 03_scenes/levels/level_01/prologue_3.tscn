@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_xd7pb"]
 [ext_resource type="PackedScene" uid="uid://cnikwn4v2irjl" path="res://03_scenes/VFX/雨滴落地溅射.tscn" id="3_bb182"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="3_qp31b"]
+[ext_resource type="PackedScene" uid="uid://dhpldry2p7sf7" path="res://03_scenes/VFX/树叶飘落.tscn" id="3_s3rek"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="4_gn14u"]
 [ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="5_w2ig5"]
 [ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="6_8sski"]
@@ -94,6 +95,7 @@
 [ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="91_80qhn"]
 [ext_resource type="PackedScene" uid="uid://dxpajd3acrdk0" path="res://03_scenes/VFX/水面倒影.tscn" id="92_ldhfa"]
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="93_c2kf1"]
+[ext_resource type="Texture2D" uid="uid://c1skbkpyv8gk" path="res://00_assets/Texture2D/green_flame_sheet.png" id="96_y28cs"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1u1c1"]
 blend_mode = 1
@@ -308,7 +310,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.01, -0.03)
 shader_parameter/wave_strength = 0.3
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 0.9391434
+shader_parameter/y_zoom = 2.4358966
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -327,11 +329,81 @@ shader_parameter/swell_speed = 0.5
 shader_parameter/swell_depth = 1.2
 shader_parameter/flow_dir = 1.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c7v6"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(0, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88a3p"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(36, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76xqq"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(72, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp7er"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(108, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frgpd"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(144, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avyej"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(180, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq338"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(216, 0, 36, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crk2j"]
+atlas = ExtResource("96_y28cs")
+region = Rect2(252, 0, 36, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hkify"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c7v6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88a3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76xqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp7er")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frgpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avyej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq338")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crk2j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Prologue3" type="Node2D" unique_id=1339231163]
 script = ExtResource("1_mgwk0")
 
 [node name="浮尘" parent="." unique_id=145276371 instance=ExtResource("89_gkroh")]
 position = Vector2(80.99999, 107.99999)
+
+[node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("3_s3rek")]
+position = Vector2(1048, -37.000008)
+
+[node name="树叶飘落2" parent="." unique_id=1850942900 instance=ExtResource("3_s3rek")]
+position = Vector2(4842, -139)
 
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=2061848792]
 modulate = Color(0.9960334, 0.9804042, 1, 0.3)
@@ -3291,3 +3363,10 @@ z_index = 3
 material = SubResource("ShaderMaterial_nsra2")
 position = Vector2(1221, 170)
 scale = Vector2(-206.4561, 53.027058)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2001448066]
+position = Vector2(3334, 22)
+scale = Vector2(0.6, 0.4)
+sprite_frames = SubResource("SpriteFrames_hkify")
+autoplay = "default"
+frame_progress = 0.7055503
