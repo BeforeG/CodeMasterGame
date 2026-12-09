@@ -12,6 +12,13 @@ class_name CharacterMovementNative
 # ================= 核心更新逻辑 =================
 @warning_ignore("unused_parameter")
 func physics_update(delta: float) -> void:
+	
+	var flag:bool = character.is_on_floor()
+	if flag and not is_grounded:
+		is_grounded = true
+	elif not flag and is_grounded:
+		is_grounded = false
+	
 	if _frames_left_to_add_force > 0:
 		add_force(_force_to_add_over_time)
 		_frames_left_to_add_force -= 1

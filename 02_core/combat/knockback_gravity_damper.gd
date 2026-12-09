@@ -27,7 +27,7 @@ func _do(kb:Vector2) -> void:
 	var generation:int = _reduce_generation
 	if kb.y <= -150.0:
 		reduce_gravity_uppercut(generation)		
-	elif not _character.is_on_floor() and kb.y <= -10:
+	elif not _character.is_grounded and kb.y <= -10:
 		reduce_gravity_aerial(generation)
 	
 func reduce_gravity_aerial(generation) -> void:

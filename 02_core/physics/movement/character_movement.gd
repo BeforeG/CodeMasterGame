@@ -7,9 +7,9 @@ const PIXELS_PER_METER:int = 22
 const FIXED_DELTA_TIME_ENEMY:float = 0.016
 var FIXED_DELTA_TIME_OPTIMIZED_IF_ENEMY:float = 0.016
 
-@warning_ignore("unused_signal")
+
 signal grounded
-@warning_ignore("unused_signal")
+
 signal ungrounded
 
 # 宿主引用
@@ -36,8 +36,17 @@ var _frames_left_to_add_force:float = 0
 @warning_ignore("unused_private_class_variable")
 var _over_time_force_ended_callback:Callable
 
+var is_grounded:bool:
+	get:
+		return is_grounded
+	set(value):
+		if value:
+			grounded.emit()
+		else:
+			ungrounded.emit()
+		is_grounded = value
 
-static var Ground_Layer:int
+static var Ground_Layer:int #TODO
 
 ## 忽略角色碰撞
 var ignore_characters:bool 
@@ -231,10 +240,9 @@ class Force:
 	func add(force: Vector2) -> void: 
 		value = (value + force).clamp(-_max_absolute_value, _max_absolute_value)
 	
-	func apply_collision_force(host: CharacterBody2D) -> void:
+	func apply_collision_force(host: CharacterBody2D) -> void: #TODO TODO 
 		if host.is_on_floor() and value.y > 0: value.y = 0
 		if host.is_on_ceiling() and value.y < 0: value.y *= 0.25
-		#TODO TODO 这里不应该用 host.is_on_wall(): 应该是和怪物碰撞减速用的
 		if host.is_on_wall():
 			# 假设宿主有 facing_direction 变量
 			var facing:int = host.get("facing_direction") 
@@ -243,8 +251,8 @@ class Force:
 					value.x *= 0.95
 					
 	@warning_ignore("unused_parameter")
-	func apply_ground_friction(native_friction:float) -> void:
-		#TODO
+	func apply_ground_friction(native_friction:float) -> void: #TODO
+		
 		pass
 	#public void ApplyGroundFriction(float nativeFriction)
 	#{

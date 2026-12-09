@@ -3515,7 +3515,7 @@ position = Vector2(252, 85)
 position = Vector2(168, 87)
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
-position = Vector2(347, 47)
+position = Vector2(345, 78)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1

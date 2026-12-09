@@ -16,13 +16,13 @@ var LINEAR_DRAG_CAP_AIR:float = 8.0 * drag
 var LINEAR_DRAG_CAP_GROUNDED:float = 20.0 * drag
 var drag_cap:float:
 	get:
-		if character.is_on_floor():
+		if character.is_grounded:
 			return LINEAR_DRAG_CAP_GROUNDED
 		else:
 			return LINEAR_DRAG_CAP_AIR			
 var drag_multiplier:float:
 	get: 
-		if character.is_on_floor(): 
+		if character.is_grounded: 
 			return 0.1
 		else: 
 			return 0.04
@@ -39,13 +39,63 @@ var catchup_remaining:Vector2 = Vector2.ZERO
 const _max_catchup_per_second:Vector2 = Vector2(1900, 1300)
 var _next_position:Vector2
 
+var ready_to_ground:bool:
+	get:
+		if not is_grounded and character.is_on_floor() and not character.is_on_ceiling():
+			return (controlled_movement + total_force).y >= 0
+		return false		
+
+var ready_to_unground:bool:
+	get:
+		if is_grounded:
+			return not character.is_on_floor()
+		return false
+
 # ================= 核心更新逻辑 =================
 func physics_update(delta: float) -> void:
+	_update_grounded()
 	_update_forces(delta)
 	_apply_forces_and_input_movement()
 	_apply_root_motion_movement()
 	#应用最终移动
 	character.move_and_slide()
+
+func _update_grounded() -> void:
+	if ready_to_ground:
+		_ground()
+	if ready_to_unground:
+		_unground()
+
+func _ground() -> void:
+	external_force.value.y = 0
+	gravity_force.value.y = 0
+	#AlignWithGround();
+	time_mid_air = 0
+	#FallHeight = FallBeginY - _currentPosition.y;
+	#UpdateMovingPlatformRef();
+	is_grounded = true
+
+#private void AlignWithGround()
+#{
+	#_currentPosition = _currentPosition.WithY(base.Collision.Below.point.y);
+	#base.Collision.Update(_currentPosition);
+	#_currentPosition = _currentPosition.WithY(base.Collision.Below.point.y);
+	#_transformPosCached = _currentPosition;
+	#_nextPosition.y = _currentPosition.y;
+#}
+#private void UpdateMovingPlatformRef()
+#{
+	#movingPlatform = base.Collision.Below.collider.GetComponent<MovingObject>();
+#}
+func _unground() -> void:
+	#if ((bool)movingPlatform)
+	#{
+		#StartCoroutine(DisableCollisionWith(movingPlatform.Collider, 0.3f));
+		#movingPlatform = null;
+	#}
+	#FallHeight = 0f;
+	is_grounded = false
+
 
 #region 属性 getter/setter
 func get_total_force() -> Vector2:	

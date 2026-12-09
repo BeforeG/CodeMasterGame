@@ -98,8 +98,13 @@ var facing_direction:int = 1            # 朝向
 var direction: float = 0                # 水平方向向量
 
 ## 角色是否死亡
-var is_dead:bool = false   
-
+var is_dead:bool = false  
+## 角色是否在地面上
+var is_grounded:bool:
+	get:
+		return movement.is_grounded
+	set(value):
+		movement.is_grounded = value
 ## 角色被击晕                
 var is_stunned:bool = false 
 ## 处于灵体状态

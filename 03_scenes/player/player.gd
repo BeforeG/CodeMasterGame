@@ -428,6 +428,13 @@ func block_success(hit:Hit) -> void:
 		
 	did_non_perfect_block.emit(hit)
 
+func die(hit:Hit) -> void:
+	if fury.is_fury_effect_active(Fury.ModeEffect.CannotDie):
+		health.set_value(1)
+		return
+	is_dead = true
+	death.emit(hit)
+
 #endregion
 #region	信号回调函数
 func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
