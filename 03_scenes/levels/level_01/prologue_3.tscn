@@ -96,6 +96,7 @@
 [ext_resource type="PackedScene" uid="uid://dxpajd3acrdk0" path="res://03_scenes/VFX/水面倒影.tscn" id="92_ldhfa"]
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="93_c2kf1"]
 [ext_resource type="Texture2D" uid="uid://c1skbkpyv8gk" path="res://00_assets/Texture2D/green_flame_sheet.png" id="96_y28cs"]
+[ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/fire_root-green.tscn" id="97_6c7v6"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1u1c1"]
 blend_mode = 1
@@ -310,7 +311,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.01, -0.03)
 shader_parameter/wave_strength = 0.3
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 2.4358966
+shader_parameter/y_zoom = 6.949899
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -2577,8 +2578,7 @@ texture = ExtResource("20_l8i3w")
 centered = false
 
 [node name="高火把台" type="Sprite2D" parent="道路下方" unique_id=1283443147]
-position = Vector2(3363.0002, -24.999998)
-scale = Vector2(0.64, 0.8)
+position = Vector2(3358, -38)
 texture = ExtResource("38_o66q2")
 centered = false
 
@@ -3365,8 +3365,14 @@ position = Vector2(1221, 170)
 scale = Vector2(-206.4561, 53.027058)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2001448066]
+visible = false
 position = Vector2(3334, 22)
 scale = Vector2(0.6, 0.4)
 sprite_frames = SubResource("SpriteFrames_hkify")
 autoplay = "default"
 frame_progress = 0.7055503
+
+[node name="FireRoot-green" parent="." unique_id=693380208 instance=ExtResource("97_6c7v6")]
+z_index = 1
+position = Vector2(3330, 20)
+scale = Vector2(1.5, 2)
