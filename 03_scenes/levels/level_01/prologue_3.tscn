@@ -90,13 +90,12 @@
 [ext_resource type="Texture2D" uid="uid://670twn6s00og" path="res://00_assets/02_EnvForest/StaticBackground/Fightwall_Tree_B2.png" id="64_wgpi7"]
 [ext_resource type="Texture2D" uid="uid://qkhq47adnn74" path="res://00_assets/02_EnvForest/MapTiles/带横木板道路.png" id="65_8u08k"]
 [ext_resource type="Texture2D" uid="uid://dw86lsppo2ch" path="res://00_assets/02_EnvCoast/SceneProps/三角架吊锅.png" id="87_1u1c1"]
-[ext_resource type="PackedScene" path="res://03_scenes/VFX/火把烟雾.tscn" id="88_s3rek"]
 [ext_resource type="PackedScene" uid="uid://17d2t0v5flab" path="res://03_scenes/VFX/带闪光浮尘.tscn" id="89_gkroh"]
 [ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="91_80qhn"]
 [ext_resource type="PackedScene" uid="uid://dxpajd3acrdk0" path="res://03_scenes/VFX/水面倒影.tscn" id="92_ldhfa"]
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="93_c2kf1"]
 [ext_resource type="Texture2D" uid="uid://c1skbkpyv8gk" path="res://00_assets/Texture2D/green_flame_sheet.png" id="96_y28cs"]
-[ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/fire_root-green.tscn" id="97_6c7v6"]
+[ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/火苗(绿色).tscn" id="97_6c7v6"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1u1c1"]
 blend_mode = 1
@@ -262,40 +261,6 @@ animations = [{
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1eyr2"]
 
-[sub_resource type="Curve" id="Curve_6c7v6"]
-_limits = [-360.0, 360.0, 0.0, 1.0]
-_data = [Vector2(0.003703706, -245.10638), 0.0, 0.0, 0, 0, Vector2(1, 344.68085), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_15qb8"]
-curve = SubResource("Curve_6c7v6")
-
-[sub_resource type="Gradient" id="Gradient_88a3p"]
-offsets = PackedFloat32Array(0, 0.4778481, 0.971519)
-colors = PackedColorArray(1, 0.9647059, 0.57254905, 1, 1, 0.41568628, 0, 1, 1, 0.31764707, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_33ct4"]
-gradient = SubResource("Gradient_88a3p")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_76xqq"]
-particle_flag_rotate_y = true
-particle_flag_disable_z = true
-angle_min = -119.99999
-angle_max = 120.000015
-angle_curve = SubResource("CurveTexture_15qb8")
-direction = Vector3(0, -1, 0)
-spread = 25.0
-initial_velocity_min = 80.0
-initial_velocity_max = 160.0
-angular_velocity_min = 49.99998
-angular_velocity_max = 49.99998
-gravity = Vector3(0, 180, 0)
-damping_min = 8.0
-damping_max = 10.0
-scale_min = 0.39999998
-scale_max = 0.55
-color_ramp = SubResource("GradientTexture1D_33ct4")
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fnfhu"]
 noise_type = 0
 
@@ -311,7 +276,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.01, -0.03)
 shader_parameter/wave_strength = 0.3
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 6.949899
+shader_parameter/y_zoom = 2.9474351
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -2582,30 +2547,30 @@ position = Vector2(3358, -38)
 texture = ExtResource("38_o66q2")
 centered = false
 
-[node name="火把烟雾" parent="道路下方/高火把台" unique_id=484889580 instance=ExtResource("88_s3rek")]
-visible = false
-position = Vector2(5, 13)
+[node name="FireRoot-green" parent="道路下方/高火把台" unique_id=693380208 instance=ExtResource("97_6c7v6")]
+z_index = 1
+position = Vector2(4, 14)
+scale = Vector2(2, 2)
 
-[node name="喷射火星" type="GPUParticles2D" parent="道路下方/高火把台" unique_id=470011565]
-visible = false
-position = Vector2(4, 10)
-amount = 5
-texture = ExtResource("33_mp4mw")
-lifetime = 0.6
-randomness = 0.2
-process_material = SubResource("ParticleProcessMaterial_76xqq")
-
-[node name="高火把台2" type="Sprite2D" parent="道路下方" unique_id=2101940998]
-position = Vector2(3624.0002, -24.999998)
-scale = Vector2(0.64, 0.8)
+[node name="高火把台2" type="Sprite2D" parent="道路下方" unique_id=686607514]
+position = Vector2(3615, -38)
 texture = ExtResource("38_o66q2")
 centered = false
 
-[node name="高火把台3" type="Sprite2D" parent="道路下方" unique_id=2081833602]
-position = Vector2(3864, -23.999998)
-scale = Vector2(0.64, 0.8)
+[node name="FireRoot-green" parent="道路下方/高火把台2" unique_id=727440690 instance=ExtResource("97_6c7v6")]
+z_index = 1
+position = Vector2(4, 14)
+scale = Vector2(2, 2)
+
+[node name="高火把台6" type="Sprite2D" parent="道路下方" unique_id=591741407]
+position = Vector2(3873, -38)
 texture = ExtResource("38_o66q2")
 centered = false
+
+[node name="FireRoot-green" parent="道路下方/高火把台6" unique_id=1480760152 instance=ExtResource("97_6c7v6")]
+z_index = 1
+position = Vector2(4, 14)
+scale = Vector2(2, 2)
 
 [node name="黑色阴影尖刺组合9" type="Sprite2D" parent="道路下方" unique_id=628121149]
 modulate = Color(0, 0, 0, 1)
@@ -3371,8 +3336,3 @@ scale = Vector2(0.6, 0.4)
 sprite_frames = SubResource("SpriteFrames_hkify")
 autoplay = "default"
 frame_progress = 0.7055503
-
-[node name="FireRoot-green" parent="." unique_id=693380208 instance=ExtResource("97_6c7v6")]
-z_index = 1
-position = Vector2(3330, 20)
-scale = Vector2(1.5, 2)

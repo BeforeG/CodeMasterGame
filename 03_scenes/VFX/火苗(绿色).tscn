@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://b1151dai0pd08"]
+
+[ext_resource type="Texture2D" uid="uid://cm3prigtxc2kk" path="res://00_assets/Texture2D/fire_glow.png" id="1_e4nia"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_oukmb"]
+[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="3_xyscn"]
+
+[sub_resource type="Environment" id="Environment_1eyr2"]
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.4
+glow_hdr_threshold = 0.6
+
+[sub_resource type="Gradient" id="Gradient_xyscn"]
+offsets = PackedFloat32Array(0, 0.18, 0.65, 1)
+colors = PackedColorArray(0.16, 0.15, 0.14, 0, 0.3, 0.29, 0.28, 0.42, 0.44, 0.44, 0.45, 0.26, 0.6, 0.6, 0.62, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4jedh"]
+gradient = SubResource("Gradient_xyscn")
+
+[sub_resource type="Curve" id="Curve_hl5wl"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.55, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_328ls"]
+curve = SubResource("Curve_hl5wl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xat4c"]
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 12.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+gravity = Vector3(0, -20, 0)
+damping_min = 2.0
+damping_max = 5.0
+scale_min = 0.03
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_328ls")
+color_ramp = SubResource("GradientTexture1D_4jedh")
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 1.5
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.08
+
+[sub_resource type="Gradient" id="Gradient_wqrra"]
+offsets = PackedFloat32Array(0, 0.07668712, 0.23619632, 0.5245399, 1)
+colors = PackedColorArray(0.7730678, 1.3532547, 0.79805285, 1, 0.74509805, 0.8666667, 0.4392157, 1, 0.35686275, 0.8627451, 0.15686275, 1, 0.23961964, 0.576537, 0.11523757, 1, 0, 0.58383155, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_30bx7"]
+gradient = SubResource("Gradient_wqrra")
+
+[sub_resource type="Curve" id="Curve_ebos1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(0.2959184, 0.8125001), -1.007576, -1.007576, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_mkm60"]
+curve = SubResource("Curve_ebos1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1eyr2"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(0.8, 0, 1)
+direction = Vector3(0, -1, 0)
+spread = 3.0
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, -60, 0)
+damping_min = 0.1
+damping_max = 0.2
+scale_min = 0.02
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_mkm60")
+color_ramp = SubResource("GradientTexture1D_30bx7")
+turbulence_enabled = true
+turbulence_noise_scale = 5.0
+
+[sub_resource type="Gradient" id="Gradient_e4nia"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hkify"]
+gradient = SubResource("Gradient_e4nia")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8822526, 0.14846416)
+
+[sub_resource type="Curve" id="Curve_4jedh"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0.003703706, -245.10638), 0.0, 0.0, 0, 0, Vector2(1, 344.68085), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_15qb8"]
+curve = SubResource("Curve_4jedh")
+
+[sub_resource type="Gradient" id="Gradient_hl5wl"]
+offsets = PackedFloat32Array(0, 0.971519)
+colors = PackedColorArray(0.5372549, 0.94509804, 0.33333334, 1, 0.19804418, 0.38422954, 0.08146801, 0.99500006)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_33ct4"]
+gradient = SubResource("Gradient_hl5wl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_328ls"]
+lifetime_randomness = 0.2
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+angle_curve = SubResource("CurveTexture_15qb8")
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_min = 15.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, -5, 0)
+damping_min = 8.0
+damping_max = 10.0
+scale_min = 0.19999999
+scale_max = 0.39999998
+color_ramp = SubResource("GradientTexture1D_33ct4")
+
+[node name="火苗-green" type="Node2D" unique_id=693380208]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=497000045]
+environment = SubResource("Environment_1eyr2")
+
+[node name="火把烟雾" type="GPUParticles2D" parent="." unique_id=1615698742]
+position = Vector2(0, -3)
+amount = 4
+texture = ExtResource("2_oukmb")
+lifetime = 0.8
+preprocess = 2.2
+randomness = 0.2
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_xat4c")
+
+[node name="SoftFlame" type="GPUParticles2D" parent="." unique_id=786707623]
+amount = 100
+texture = ExtResource("1_e4nia")
+lifetime = 0.6
+speed_scale = 0.8
+process_material = SubResource("ParticleProcessMaterial_1eyr2")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=637102369]
+z_index = 3
+color = Color(0.22352941, 1, 0.078431375, 1)
+energy = 2.0
+range_item_cull_mask = 3
+texture = SubResource("GradientTexture2D_hkify")
+texture_scale = 1.5
+
+[node name="喷射火星" type="GPUParticles2D" parent="." unique_id=1776848674]
+amount = 5
+texture = ExtResource("3_xyscn")
+lifetime = 0.6
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_328ls")
