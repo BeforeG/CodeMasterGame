@@ -39,7 +39,7 @@ func on_stun() -> void:
 	var extra_speed: float = 10.0 if not character.last_hit_received else character.last_hit_received.knockback.x / 4.0
 	var total_speed: float = speed + extra_speed
 	var target_position: Vector2 = ghost.global_position + Vector2(total_speed * direction, 0)
-	print("on_stun()",character.sprite.scale,"  ",ghost.scale)
+	#print("on_stun()",character.sprite.scale,"  ",ghost.scale)
 	# 并行执行:淡出 + 位移
 	var tween := ghost.create_tween()
 	tween.set_parallel(true)

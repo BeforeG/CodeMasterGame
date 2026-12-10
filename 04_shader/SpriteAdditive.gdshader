@@ -1,4 +1,4 @@
-//yang YellowGhostBase 场景使用的 shader
+//yang YellowGhostBase 场景使用的 shader Sprites_Additive.shader guid:6f614632fe4adc643b637d33fca21555
 shader_type canvas_item;
 render_mode unshaded, blend_add, world_vertex_coords;
 

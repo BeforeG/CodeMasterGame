@@ -44,11 +44,12 @@
 [ext_resource type="AudioStream" uid="uid://cfcthsctrged" path="res://00_assets/audio/Bloodseek2-lowpass.wav" id="32_xp7u8"]
 [ext_resource type="PackedScene" uid="uid://ca751qba13x4i" path="res://03_scenes/VFX/vfx_smoke.tscn" id="33_n5vwa"]
 [ext_resource type="AudioStream" uid="uid://dmraxp6n026ti" path="res://00_assets/audio/KillImpactAlt.wav" id="33_uwgra"]
-[ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/fire_root-green.tscn" id="37_dvoqc"]
+[ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/火苗(绿色).tscn" id="37_dvoqc"]
 [ext_resource type="PackedScene" uid="uid://ch1x578iyfbas" path="res://03_scenes/VFX/vfx_generic_hit_smash.tscn" id="37_n5vwa"]
 [ext_resource type="Script" uid="uid://bgjlits25a7y" path="res://02_core/effect/random_effect.gd" id="38_41ws5"]
 [ext_resource type="Texture2D" uid="uid://uyn3t5vyhhhw" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_0.png" id="39_p4boj"]
 [ext_resource type="Texture2D" uid="uid://c62fjlkvv6l5x" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_1.png" id="40_st8dn"]
+[ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="40_u3nk1"]
 [ext_resource type="Texture2D" uid="uid://6vv6ah6qkgon" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_2.png" id="41_v46o7"]
 [ext_resource type="Texture2D" uid="uid://bcbwdd3egeyv6" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_3.png" id="42_dvoqc"]
 [ext_resource type="Texture2D" uid="uid://bpl6d74pu88hg" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_4.png" id="43_bjyeq"]
@@ -61,6 +62,8 @@
 [ext_resource type="Script" uid="uid://fyfkm263g6lm" path="res://02_core/effect/stun_sprite_glint_effect.gd" id="50_v46o7"]
 [ext_resource type="Script" uid="uid://m6scpk57pg2p" path="res://02_core/effect/stun_ghost_effect.gd" id="54_lmaf7"]
 [ext_resource type="PackedScene" uid="uid://bua8ayn1dx8wj" path="res://03_scenes/effect/yellow_ghost_base.tscn" id="55_y3fxk"]
+[ext_resource type="Texture2D" uid="uid://5n8y8qd6knv5" path="res://00_assets/Texture2D/ParticleFireworkPixel43px.png" id="56_y3fxk"]
+[ext_resource type="Script" uid="uid://dd87knmbuk6ds" path="res://02_core/effect/sprite_shake_effect.gd" id="59_o8s7u"]
 
 [sub_resource type="Resource" id="Resource_0a1h4"]
 script = ExtResource("8_674fs")
@@ -396,7 +399,7 @@ width = 256
 height = 256
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 1)
+fill_to = Vector2(1, 0.5)
 metadata/_snap_count = 2
 
 [sub_resource type="Gradient" id="Gradient_mly5t"]
@@ -544,6 +547,47 @@ animations = [{
 [sub_resource type="Curve" id="Curve_st8dn"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_y3fxk"]
+offsets = PackedFloat32Array(0, 0.056, 0.282, 0.902, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 0.963, 0.363, 1, 0.055, 0.718, 0.886, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o8s7u"]
+gradient = SubResource("Gradient_y3fxk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2411n"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 13.0
+direction = Vector3(0, -1, 0)
+spread = 12.0
+initial_velocity_min = 80.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 600, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+color_ramp = SubResource("GradientTexture1D_o8s7u")
+collision_mode = 1
+collision_friction = 0.05
+collision_bounce = 0.5
+
+[sub_resource type="Curve" id="Curve_o8s7u"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 59.847, 0, 0, Vector2(0.017, 0.997), 59.847, 30.153, 0, 0, Vector2(0.033, 1.5), 30.153, 3.948, 0, 0, Vector2(0.117, 0.8), -7.059, -7.059, 0, 0, Vector2(0.267, 0), 0.242, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_o8s7u"]
+offsets = PackedFloat32Array(0, 0.097, 0.18, 0.4, 0.65, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.92, 1, 1, 1, 0.68, 1, 1, 1, 0.35, 1, 1, 1, 0.12, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o8s7u"]
+gradient = SubResource("Gradient_o8s7u")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Ghost" type="CharacterBody2D" unique_id=1664944425 node_paths=PackedStringArray("center")]
 collision_layer = 512
@@ -728,6 +772,12 @@ process_material = SubResource("ParticleProcessMaterial_ysidu")
 
 [node name="FireRoot-green" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=693380208 instance=ExtResource("37_dvoqc")]
 
+[node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 node_paths=PackedStringArray("agent") instance=ExtResource("40_u3nk1")]
+position = Vector2(-3, -17)
+flip_to_hit_direction = true
+multiply_particles_by_hit_damage = true
+agent = NodePath("../..")
+
 [node name="VFX_GenericHitSmash" parent="VFX" unique_id=1153169008 instance=ExtResource("37_n5vwa")]
 position = Vector2(0, -18)
 flip_to_hit_direction = true
@@ -789,8 +839,10 @@ position = Vector2(0, -15)
 script = ExtResource("10_nl0x4")
 metadata/_custom_type_script = "uid://dqucayho7w3ay"
 
-[node name="VFX_SpriteStunGlint" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=1943578694]
+[node name="VFX_SpriteStunGlint" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=1943578694 node_paths=PackedStringArray("character", "sprite")]
 script = ExtResource("50_v46o7")
+character = NodePath("../../..")
+sprite = NodePath("../../../Sprite2D")
 metadata/_custom_type_script = "uid://fyfkm263g6lm"
 
 [node name="VFX_StunGhost1" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=654426948 node_paths=PackedStringArray("character")]
@@ -806,6 +858,51 @@ speed = 32.0
 character = NodePath("../../..")
 ghost_prefab = ExtResource("55_y3fxk")
 metadata/_custom_type_script = "uid://m6scpk57pg2p"
+
+[node name="VFX_StunSparks" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=516173581]
+position = Vector2(5, -18)
+script = ExtResource("10_nl0x4")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="VFX/FX_Stun_Strong/VFX_StunSparks" unique_id=1488371607]
+emitting = false
+texture = ExtResource("56_y3fxk")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2411n")
+
+[node name="SFX_StunImpact" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=144753915]
+visible = false
+position = Vector2(0, 27)
+script = ExtResource("9_3f7t0")
+group = ExtResource("31_xp7u8")
+clips = Array[AudioStream]([ExtResource("11_mly5t")])
+min_pitch = 1.2
+max_pitch = 1.5
+volume = 0.63
+min_distance = 350.0
+max_distance = 350.0
+metadata/_custom_type_script = "uid://b1bngjgb8220g"
+
+[node name="VFX_SpriteShake" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=261074842 node_paths=PackedStringArray("character")]
+script = ExtResource("59_o8s7u")
+shake_on_character_stun = true
+character = NodePath("../../..")
+metadata/_custom_type_script = "uid://dd87knmbuk6ds"
+
+[node name="VFX_LightFlash" type="Node2D" parent="VFX/FX_Stun_Strong" unique_id=1058234779 node_paths=PackedStringArray("light2d")]
+position = Vector2(0, -18)
+script = ExtResource("31_fedmg")
+light2d = NodePath("PointLight2D")
+curve = SubResource("Curve_o8s7u")
+duration = 1.0
+metadata/_custom_type_script = "uid://c3kjyhf20eeka"
+
+[node name="PointLight2D" type="PointLight2D" parent="VFX/FX_Stun_Strong/VFX_LightFlash" unique_id=2079255524]
+color = Color(1, 0.88033, 0.37547, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_o8s7u")
 
 [node name="SFX" type="Node2D" parent="." unique_id=1310807606]
 
@@ -865,24 +962,17 @@ max_pitch = 1.5
 volume = 0.84
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
-[node name="SFX_StunImpact" type="Node2D" parent="SFX" unique_id=144753915]
-script = ExtResource("9_3f7t0")
-group = ExtResource("31_xp7u8")
-min_pitch = 1.2
-max_pitch = 1.5
-volume = 0.63
-min_distance = 350.0
-max_distance = 350.0
-metadata/_custom_type_script = "uid://b1bngjgb8220g"
-
 [connection signal="death" from="." to="VFX/Flip/VFX_UltimateDeathFX" method="play" unbinds=1]
 [connection signal="death" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
 [connection signal="death" from="." to="SFX/SFX_DarkSoulDeath" method="play" unbinds=1]
+[connection signal="death" from="." to="VFX/VFX_BloodHitPixels" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="VFX/VFX_SpriteFlash" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_VeilHitImpact" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_DarkSoulHit" method="play" unbinds=1]
+[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play" unbinds=1]
 [connection signal="stunned" from="." to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" method="stop"]
+[connection signal="stunned" from="." to="VFX/FX_Stun_Strong" method="play"]
 [connection signal="every_enter" from="Triggers/TargetAcquiredDetector" to="." method="set_target"]
 [connection signal="every_exit" from="Triggers/TargetLostDetector" to="." method="clear_target" unbinds=1]
 [connection signal="effect_play" from="VFX/Flip/VFX_UltimateDeathFX" to="VFX/Flip/VFX_UltimateDeathFX/VFX_DeathSpriteSpark" method="play"]
@@ -894,3 +984,7 @@ metadata/_custom_type_script = "uid://b1bngjgb8220g"
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/2" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/Glow" method="restart"]
 [connection signal="effect_play" from="VFX/VFX_GenericHitSmash" to="VFX/VFX_GenericHitSmash/VFX_GenericHitAnimSparkRandom" method="play"]
+[connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/VFX_StunSparks" method="play"]
+[connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/SFX_StunImpact" method="play"]
+[connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/VFX_LightFlash" method="play"]
+[connection signal="effect_play" from="VFX/FX_Stun_Strong/VFX_StunSparks" to="VFX/FX_Stun_Strong/VFX_StunSparks/GPUParticles2D" method="restart"]

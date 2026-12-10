@@ -29,7 +29,6 @@ func _notification(what: int) -> void:
 			_unsubscribe()
 			_stop_all_coroutines()
 
-
 func _subscribe() -> void:
 	if character == null or not is_instance_valid(character):
 		return
@@ -45,7 +44,6 @@ func _subscribe() -> void:
 			mv.ungrounded.connect(on_ungrounded)
 		if not mv.grounded.is_connected(on_grounded):
 			mv.grounded.connect(on_grounded)
-
 
 func _unsubscribe() -> void:
 	if character == null or not is_instance_valid(character):
@@ -63,14 +61,12 @@ func _unsubscribe() -> void:
 		if mv.grounded.is_connected(on_grounded):
 			mv.grounded.disconnect(on_grounded)
 
-
 # ------------------------------------------------------------------ #
 #  事件回调                                                           #
 # ------------------------------------------------------------------ #
 func on_unstun() -> void:
 	_stop_all_coroutines()
 	set_added_color(CLEAR)
-
 
 func on_stun() -> void:
 	if character.is_dead:
@@ -79,7 +75,6 @@ func on_stun() -> void:
 	set_added_color(STUN_COLOR)
 	if character.is_grounded:
 		_update_color()
-
 
 func on_death(_hit) -> void:
 	# 对应原版 OnDeath(Hit h) 直接转调 OnUnstun
@@ -91,14 +86,12 @@ func on_ungrounded() -> void:
 	_stop_all_coroutines()
 	set_added_color(STUN_COLOR)
 
-
 func on_grounded() -> void:
 	if character.is_dead or not character.is_stunned or character.is_flying:
 		return
 	_stop_all_coroutines()
 	_update_color()
 	set_added_color(STUN_COLOR)
-
 
 # ------------------------------------------------------------------ #
 #  闪烁协程（对应 UpdateColor）                                       #
@@ -139,7 +132,6 @@ func _update_color() -> void:
 
 	# 循环正常结束（眩晕快结束）
 	set_added_color(CLEAR)
-
 
 # ------------------------------------------------------------------ #
 #  协程管理                                                           #
