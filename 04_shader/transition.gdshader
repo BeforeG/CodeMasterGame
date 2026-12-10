@@ -1,4 +1,4 @@
-//yang
+//yang 场景切换的shader
 shader_type canvas_item;
 
 // Ranges from 0 to 1 over the course of the transition.

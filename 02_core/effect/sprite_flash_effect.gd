@@ -22,7 +22,7 @@ var _run_id: int = 0   # 用于取消 delay 期间的播放请求
 var _mat1:ShaderMaterial
 var _mat2:ShaderMaterial
 
-const OVERLAID_COLOR_PROPERTY:String = "overlaid_color"
+const PROP_OVERLAID_COLOR:String = "overlaid_color"
 
 var _tween:Tween
 
@@ -33,11 +33,13 @@ func _ready() -> void:
 		curve.add_point(Vector2(1, 1))
 		
 	if sprite and sprite.material:
-		_mat1 = sprite.material.duplicate() as ShaderMaterial
-		sprite.material = _mat1
+		#_mat1 = sprite.material.duplicate() as ShaderMaterial
+		#sprite.material = _mat1
+		_mat1 = sprite.material
 	if sprite2 and sprite2.material:
-		_mat2 = sprite2.material.duplicate() as ShaderMaterial
-		sprite2.material = _mat2
+		#_mat2 = sprite2.material.duplicate() as ShaderMaterial
+		#sprite2.material = _mat2
+		_mat2 = sprite2.material
 		
 func on_play() -> void:
 	if duration <= 0.0:
@@ -77,9 +79,9 @@ func _update_alpha(t: float) -> void:
 func _set_alpha(a: float) -> void:
 	var c := Color(color.r, color.g, color.b, a)
 	if _mat1:
-		_mat1.set_shader_parameter(OVERLAID_COLOR_PROPERTY, c)
+		_mat1.set_shader_parameter(PROP_OVERLAID_COLOR, c)
 	if _mat2:
-		_mat2.set_shader_parameter(OVERLAID_COLOR_PROPERTY, c)
+		_mat2.set_shader_parameter(PROP_OVERLAID_COLOR, c)
 		
 func _on_tween_finished() -> void:
 	_set_alpha(0.0)		

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bua8ayn1dx8wj"]
+
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="1_72krl"]
+[ext_resource type="Shader" uid="uid://2kwnjlsugyiw" path="res://04_shader/SpriteAdditive.gdshader" id="1_gccjn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lmaf7"]
+shader = ExtResource("1_gccjn")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/pixel_snap = false
+shader_parameter/show_texture = false
+
+[node name="YellowGhostBase" type="Sprite2D" unique_id=1277796798]
+material = SubResource("ShaderMaterial_lmaf7")
+centered = false
+
+[node name="AutoDestroy" type="Node" parent="." unique_id=78643672]
+script = ExtResource("1_72krl")
+min_duration = 3.0
+max_duration = 3.0
+metadata/_custom_type_script = "uid://ciln3nnhkibtw"

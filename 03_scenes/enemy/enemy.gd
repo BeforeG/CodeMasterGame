@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 
 #override	
 func flip() -> void:
-	_sprite.scale.x *= -1
+	sprite.scale.x *= -1
 	#_sprite.offset.x *= -1
 	center.position.x *= -1
 	facing_direction *= -1

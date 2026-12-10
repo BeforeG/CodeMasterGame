@@ -9,7 +9,7 @@ class_name SpriteOffsetEffect
 @export var auto_play_on_hit_and_stun:bool = true
 
 var _mat:ShaderMaterial
-const WORLD_OFFSET_PROPERTY:String = "world_offset"
+const PROP_WORLD_OFFSET:String = "world_offset"
 
 var _offset_from_shake_previous:Vector2
 var _offset_from_shake:Vector2
@@ -109,6 +109,6 @@ func _generate_shake_offset(radius: float) -> float:
 	return randf_range(-radius, radius)
 
 func _set_offset(offset: Vector2) -> void:
-	_mat.set_shader_parameter(WORLD_OFFSET_PROPERTY, Vector4(offset.x, offset.y, 0.0, 0.0))
+	_mat.set_shader_parameter(PROP_WORLD_OFFSET, Vector4(offset.x, offset.y, 0.0, 0.0))
 	if outline_obj != null:
 		outline_obj.position = total_offset

@@ -197,7 +197,7 @@ var target:Node2D = null:
 # 节点初始化
 # 精灵图
 @warning_ignore("unused_private_class_variable")
-@onready var _sprite:Node2D = $Sprite2D
+@onready var sprite:Node2D = $Sprite2D
 @onready var collision: CollisionShape2D = %CollisionShape2D
 
 # 动画
@@ -379,7 +379,7 @@ func stun(duration:float = stun_duration) -> void:
 			
 		stun_coroutine(generation)
 		if last_hit_received and absf(last_hit_received.knockback.x) > 50.0:
-			face_direction(last_hit_received.x_direction)
+			face_direction(-last_hit_received.x_direction)
 		stunned.emit()
 		
 ## 击晕协程函数，用来清理击晕状态、计时器、发信号		
@@ -387,20 +387,30 @@ func stun_coroutine(generation:int) -> void:
 	await get_tree().create_timer(_stun_duration_left, false).timeout
 	if generation != _stun_generation:
 		return   # 已被新的 stun 取消
-	if not is_on_floor() and not is_flying and not self is Player:
+	if not movement.is_grounded and not is_flying and not self is Player:
 		_stun_duration_left = 1.0
-		while not (is_on_floor() and movement.total_force.y < -10.0):
+		# 加入超时保护：最多等待 1 秒
+		# 防止掉入深渊、卡在墙里永远不落地
+		var timeout_frames := Engine.physics_ticks_per_second
+		while not (movement.is_grounded and movement.total_force.y > -10.0):
 			await get_tree().physics_frame
+			timeout_frames -= 1		
+			# 如果被新晕眩覆盖，立即退出
 			if generation != _stun_generation:
-				return   # 已被新的 stun 取消
+				return	
+			# 节点被释放（死亡等），退出
 			if not is_instance_valid(self) or not is_instance_valid(movement):
 				return
+			# 超时强制解晕，防止卡死
+			if timeout_frames <= 0:
+				break
 		_stun_duration_left = 0.0
 	if generation != _stun_generation:
-		return   # 已被新的 stun 取消	
+		return	
 	is_stunned = false
-	movement.stop_forces_y()
-	un_stun.emit()	
+	if is_instance_valid(movement):
+		movement.stop_forces_y()
+	un_stun.emit()
 	
 ## 开启受保护状态
 func start_grace_period(override_duration:float = 0) -> void:
@@ -598,7 +608,7 @@ func die(hit:Hit) -> void:
 		
 		if collision:
 			collision.set_deferred("disabled", true)	
-		_sprite.hide()	
+		sprite.hide()	
 
 		#if ((bool)extraCollider)
 		#{

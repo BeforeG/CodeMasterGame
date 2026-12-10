@@ -33,46 +33,46 @@ func _notification(what: int) -> void:
 func _subscribe() -> void:
 	if character == null or not is_instance_valid(character):
 		return
-	if not character.un_stun.is_connected(_on_unstun):
-		character.un_stun.connect(_on_unstun)
-	if not character.stunned.is_connected(_on_stun):
-		character.stunned.connect(_on_stun)
-	if not character.death.is_connected(_on_death):
-		character.death.connect(_on_death)
+	if not character.un_stun.is_connected(on_unstun):
+		character.un_stun.connect(on_unstun)
+	if not character.stunned.is_connected(on_stun):
+		character.stunned.connect(on_stun)
+	if not character.death.is_connected(on_death):
+		character.death.connect(on_death)
 	var mv := character.movement
 	if mv != null:
-		if not mv.on_ungrounded.is_connected(_on_ungrounded):
-			mv.on_ungrounded.connect(_on_ungrounded)
-		if not mv.on_grounded.is_connected(_on_grounded):
-			mv.on_grounded.connect(_on_grounded)
+		if not mv.ungrounded.is_connected(on_ungrounded):
+			mv.ungrounded.connect(on_ungrounded)
+		if not mv.grounded.is_connected(on_grounded):
+			mv.grounded.connect(on_grounded)
 
 
 func _unsubscribe() -> void:
 	if character == null or not is_instance_valid(character):
 		return
-	if character.on_unstun.is_connected(_on_unstun):
-		character.on_unstun.disconnect(_on_unstun)
-	if character.on_stun.is_connected(_on_stun):
-		character.on_stun.disconnect(_on_stun)
-	if character.on_death.is_connected(_on_death):
-		character.on_death.disconnect(_on_death)
+	if character.un_stun.is_connected(on_unstun):
+		character.un_stun.disconnect(on_unstun)
+	if character.stunned.is_connected(on_stun):
+		character.stunned.disconnect(on_stun)
+	if character.death.is_connected(on_death):
+		character.death.disconnect(on_death)
 	var mv := character.movement
 	if mv != null and is_instance_valid(mv):
-		if mv.ungrounded.is_connected(_on_ungrounded):
-			mv.ungrounded.disconnect(_on_ungrounded)
-		if mv.grounded.is_connected(_on_grounded):
-			mv.grounded.disconnect(_on_grounded)
+		if mv.ungrounded.is_connected(on_ungrounded):
+			mv.ungrounded.disconnect(on_ungrounded)
+		if mv.grounded.is_connected(on_grounded):
+			mv.grounded.disconnect(on_grounded)
 
 
 # ------------------------------------------------------------------ #
 #  事件回调                                                           #
 # ------------------------------------------------------------------ #
-func _on_unstun() -> void:
+func on_unstun() -> void:
 	_stop_all_coroutines()
 	set_added_color(CLEAR)
 
 
-func _on_stun() -> void:
+func on_stun() -> void:
 	if character.is_dead:
 		return
 	_stop_all_coroutines()
@@ -81,18 +81,18 @@ func _on_stun() -> void:
 		_update_color()
 
 
-func _on_death(_hit) -> void:
+func on_death(_hit) -> void:
 	# 对应原版 OnDeath(Hit h) 直接转调 OnUnstun
-	_on_unstun()
+	on_unstun()
 
-func _on_ungrounded() -> void:
+func on_ungrounded() -> void:
 	if character.is_dead or not character.is_stunned or character.is_flying:
 		return
 	_stop_all_coroutines()
 	set_added_color(STUN_COLOR)
 
 
-func _on_grounded() -> void:
+func on_grounded() -> void:
 	if character.is_dead or not character.is_stunned or character.is_flying:
 		return
 	_stop_all_coroutines()

@@ -71,12 +71,13 @@ var movement_forces_and_gravity_locked:bool
 ## 空中时间 应用重力阻尼系数的时候使用
 var time_mid_air: float = 0.0           
 
-@export var affected_by_gravity:bool = true:
+var _affected_by_gravity:bool = true
+@export var affected_by_gravity:bool:
 	get:
-		return affected_by_gravity
+		return _affected_by_gravity
 	set(value):
 		if not movement_forces_and_gravity_locked:
-			affected_by_gravity = value
+			_affected_by_gravity = value
 			if not value and not dont_stop_forces_on_gravity_disable:
 				stop_forces()
 
@@ -119,8 +120,10 @@ var total_velocity: Vector2:
 @abstract		
 func get_total_velocity() -> Vector2
 
+@warning_ignore("unused_private_class_variable")
+var _avg_velocity:Vector2
 ## 平均速度
-var avg_velocity: Vector2:
+var avg_velocity:Vector2:
 	get: 
 		return get_avg_velocity()
 	set(value):
@@ -130,8 +133,10 @@ func get_avg_velocity() -> Vector2
 @abstract		
 func set_avg_velocity(value:Vector2) -> void
 
+@warning_ignore("unused_private_class_variable")
+var _avg_velocity_5frames:Vector2
 ## 5 frames 的平均速度
-var avg_velocity_5frames: Vector2:
+var avg_velocity_5frames:Vector2:
 	get: 
 		return get_avg_velocity_5frames()
 	set(value):
@@ -141,6 +146,8 @@ func get_avg_velocity_5frames() -> Vector2
 @abstract		
 func set_avg_velocity_5frames(value:Vector2) -> void
 
+@warning_ignore("unused_private_class_variable")
+var _ticks_left_until_gravity_restores:int
 ## 5 frames 的平均速度
 var ticks_left_until_gravity_restores:int:
 	get: 
@@ -151,6 +158,7 @@ var ticks_left_until_gravity_restores:int:
 func get_ticks_left_until_gravity_restores() -> int
 @abstract		
 func set_ticks_left_until_gravity_restores(value:int) -> void
+
 @abstract
 func multiply_total_force(multi:float) -> void
 

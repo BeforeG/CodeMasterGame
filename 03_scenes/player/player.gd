@@ -196,8 +196,8 @@ func wants_to_jump() -> bool:
 
 #override		
 func flip() -> void:
-	_sprite.scale.x *= -1
-	_sprite.offset.x *= -1 ### TODO ????? enemy不能翻转，为什么player可以翻转
+	sprite.scale.x *= -1
+	sprite.offset.x *= -1 ### TODO ????? enemy不能翻转，为什么player可以翻转
 	facing_direction *= -1
 	collision.position.x *= -1
 	wall_raycast_face.target_position.x *= -1

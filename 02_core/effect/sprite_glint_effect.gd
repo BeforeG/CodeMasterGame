@@ -19,8 +19,9 @@ var _mat:ShaderMaterial
 
 func _ready() -> void:
 	if sprite and sprite.material:
-		_mat = sprite.material.duplicate() as ShaderMaterial
-		sprite.material = _mat
+		_mat = sprite.material
+		#_mat = sprite.material.duplicate() as ShaderMaterial
+		#sprite.material = _mat
 	if show_on_ready:
 		set_added_color(color_on_ready)
 		set_scroll_speed(speed_on_ready)

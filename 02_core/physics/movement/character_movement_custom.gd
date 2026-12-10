@@ -103,17 +103,17 @@ func get_total_force() -> Vector2:
 func get_total_velocity() -> Vector2:
 	return controlled_movement + external_force.value + gravity_force.value + _get_root_motion_delta()
 func get_avg_velocity() -> Vector2:
-	return avg_velocity
+	return _avg_velocity
 func set_avg_velocity(value:Vector2) -> void:
-	avg_velocity = value	
+	_avg_velocity = value	
 func get_avg_velocity_5frames() -> Vector2:
-	return avg_velocity_5frames
+	return _avg_velocity_5frames
 func set_avg_velocity_5frames(value:Vector2) -> void:
-	avg_velocity_5frames = value
+	_avg_velocity_5frames = value
 func get_ticks_left_until_gravity_restores() -> int:
-	return ticks_left_until_gravity_restores
+	return _ticks_left_until_gravity_restores
 func set_ticks_left_until_gravity_restores(value:int) -> void:
-	ticks_left_until_gravity_restores = value
+	_ticks_left_until_gravity_restores = value
 #endregion
 	
 #region override
