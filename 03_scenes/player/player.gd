@@ -48,8 +48,6 @@ var climb_area:ClimbArea = null                 #当前可攀爬区域
 var has_weapon:bool = true                      #是否持有武器
 var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
-## shadow
-var shadow: NinePatchRect
 var original_shadow_position:Vector2
 var original_shadow_size:Vector2
 
@@ -74,11 +72,14 @@ static var any_hittable_nearby:bool #TODO
 	
 @onready var wall_raycast_face:RayCast2D = %WallRaycastFace
 @onready var wall_raycast_back:RayCast2D = %WallRaycastBack
-@onready var shadow_raycast: RayCast2D = %ShadowRaycast
+#@onready var shadow_raycast: RayCast2D = %ShadowRaycast
 
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
 @onready var vfx: Node2D = %VFX
+
+## shadow
+@onready var shadow: CharacterShadow = %CharShadow
 
 const Skill_Data_List:Array[SkillData] = [
 	preload("uid://dc6x2nc5dx0tt"),  #default_combo_1.tres
@@ -109,13 +110,17 @@ func _ready() -> void:
 		var state := PlayerSkillState.new()	
 		state_machine.register(skill_data.id, state, self)
 		state.set_data(skill_data)
+		
+	if shadow:
+		original_shadow_position = shadow.position
+		original_shadow_size = shadow.size
 			
 	super()
 	#测试状态机所有transition的函数()
 
 func _physics_process(delta: float) -> void:
 	direction = InputProvider.horizontal.analog_value
-	if shadow: _update_shadow()
+	#if shadow: _update_shadow()
 	super(delta)
 
 func restore() -> void:
@@ -167,18 +172,18 @@ func stick_to_nearby_wall() -> void:
 	global_position.x = nearby_wall_position.x - facing_direction * 9.0 
 
 ## 更新shadow
-func _update_shadow() -> void:
-	if not is_on_floor() and shadow_raycast.is_colliding():
-		var hit_point = shadow_raycast.get_collision_point()
-		shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
-		shadow.global_position.y = floor(hit_point.y) + original_shadow_position.y
-		shadow.visible = true
-	elif is_on_floor():
-		shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
-		shadow.global_position.y = floor(global_position.y) + original_shadow_position.y
-		shadow.visible = true
-	else:
-		shadow.visible = false
+#func _update_shadow() -> void:
+	#if not is_on_floor() and shadow_raycast.is_colliding():
+		#var hit_point = shadow_raycast.get_collision_point()
+		#shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
+		#shadow.global_position.y = floor(hit_point.y) + original_shadow_position.y
+		#shadow.visible = true
+	#elif is_on_floor():
+		#shadow.global_position.x = global_position.x + facing_direction * original_shadow_position.x 
+		#shadow.global_position.y = floor(global_position.y) + original_shadow_position.y
+		#shadow.visible = true
+	#else:
+		#shadow.visible = false
 
 ## 检测是否朝向墙	
 func is_facing_wall() -> bool:

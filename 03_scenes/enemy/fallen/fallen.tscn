@@ -65,6 +65,8 @@
 [ext_resource type="AudioStream" uid="uid://doxtk5bjaea14" path="res://00_assets/audio/Bug Moving3.wav" id="53_agyrf"]
 [ext_resource type="AudioStream" uid="uid://co5a4mkp7412d" path="res://00_assets/audio/Bug Moving4.wav" id="54_sfv61"]
 [ext_resource type="AudioStream" uid="uid://b2q6nlta88tfg" path="res://00_assets/audio/Bug Moving5.wav" id="55_dp6md"]
+[ext_resource type="Script" uid="uid://bu68edglvn43a" path="res://02_core/effect/character_shadow.gd" id="55_l8m0b"]
+[ext_resource type="Texture2D" uid="uid://dgngnrm653i07" path="res://00_assets/Texture2D/CharacterShadow_20x3.png" id="56_4wiph"]
 [ext_resource type="AudioStream" uid="uid://cchbyqor74ct1" path="res://00_assets/audio/Bug Moving6.wav" id="56_l25d3"]
 [ext_resource type="Script" uid="uid://cwhan4vsp8ib3" path="res://02_core/physics/rigidbody2D_emitter.gd" id="57_02auo"]
 [ext_resource type="AudioStream" uid="uid://kaksvreta335" path="res://00_assets/audio/Bug Moving7.wav" id="57_puuht"]
@@ -401,18 +403,37 @@ format = 3
 mix_rate = 48000
 stereo = true
 
-[node name="Fallen" type="CharacterBody2D" unique_id=459143825 node_paths=PackedStringArray("center")]
+[node name="Fallen" type="CharacterBody2D" unique_id=459143825 node_paths=PackedStringArray("center", "disable_children_on_death")]
 collision_layer = 516
 script = ExtResource("1_o3drm")
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
 damp_time = 0.39
 distance = 500.0
 center = NodePath("Center")
+disable_children_on_death = [NodePath("CharShadow")]
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Center" type="Marker2D" parent="." unique_id=1493456788]
 unique_name_in_owner = true
 position = Vector2(-2, -24)
+
+[node name="CharShadow" type="NinePatchRect" parent="." unique_id=889460729 node_paths=PackedStringArray("raycast_origin")]
+unique_name_in_owner = true
+offset_left = -12.0
+offset_top = -2.0
+offset_right = 12.0
+offset_bottom = 1.0
+texture = ExtResource("56_4wiph")
+patch_margin_left = 3
+patch_margin_top = 1
+patch_margin_right = 3
+patch_margin_bottom = 1
+script = ExtResource("55_l8m0b")
+ground = 32769
+max_distance = 140.0
+max_alpha = 0.65
+raycast_origin = NodePath("..")
+metadata/_custom_type_script = "uid://bu68edglvn43a"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
 material = SubResource("ShaderMaterial_vl2v3")
@@ -423,6 +444,7 @@ hframes = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
 unique_name_in_owner = true
+visible = false
 position = Vector2(-1, -21)
 shape = SubResource("RectangleShape2D_plojj")
 debug_color = Color(0, 0.6, 0.69803923, 0.14901961)
@@ -485,6 +507,7 @@ metadata/_custom_type_script = "uid://c600apic2busm"
 
 [node name="Triggers" type="Node2D" parent="." unique_id=387193552]
 unique_name_in_owner = true
+visible = false
 
 [node name="TargetAcquiredDetector" parent="Triggers" unique_id=924842039 instance=ExtResource("19_m4d3q")]
 collision_layer = 0

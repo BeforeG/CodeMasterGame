@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cp06gkbjgorhb" path="res://03_scenes/player/player.gd" id="1_knhyv"]
 [ext_resource type="Texture2D" uid="uid://byguqpxjopwrl" path="res://00_assets/player/run/PlayerRunBeginAfterFall.png" id="2_2s68u"]
+[ext_resource type="Script" uid="uid://bu68edglvn43a" path="res://02_core/effect/character_shadow.gd" id="2_7lewm"]
 [ext_resource type="Texture2D" uid="uid://cw3vaqiv7auq6" path="res://00_assets/player/attack/land_strike/SPR_Plr_LandStrikeImpact_Metal.png" id="2_055ie"]
 [ext_resource type="Texture2D" uid="uid://do8joxehqpd2a" path="res://00_assets/player/wall/SPR_Plr_ClingLoopNew.png" id="2_akl50"]
+[ext_resource type="Texture2D" uid="uid://dgngnrm653i07" path="res://00_assets/Texture2D/CharacterShadow_20x3.png" id="2_d7d7e"]
 [ext_resource type="Texture2D" uid="uid://b5vfydk43d5bj" path="res://00_assets/player/attack/air/SPR_Plr_AerialCombo3_Metal.png" id="2_nqp34"]
 [ext_resource type="Texture2D" uid="uid://xlsmbc4pwnrs" path="res://00_assets/player/attack/air/SPR_Plr_AerialCombo4_Metal.png" id="2_q32cu"]
 [ext_resource type="Texture2D" uid="uid://d3l3651waqobr" path="res://00_assets/player/jump/SPR_Plr_FallbeginFromground.png" id="2_qk01u"]
@@ -2273,6 +2275,29 @@ center = NodePath("Center")
 faction = 0
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
+[node name="Center" type="Marker2D" parent="." unique_id=933765880]
+unique_name_in_owner = true
+position = Vector2(0, -23)
+
+[node name="CharShadow" type="NinePatchRect" parent="." unique_id=1082216618 node_paths=PackedStringArray("raycast_origin")]
+unique_name_in_owner = true
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 10.0
+offset_bottom = 1.0
+pivot_offset = Vector2(10, 2)
+texture = ExtResource("2_d7d7e")
+patch_margin_left = 3
+patch_margin_top = 1
+patch_margin_right = 3
+patch_margin_bottom = 1
+script = ExtResource("2_7lewm")
+ground = 32769
+max_distance = 140.0
+max_alpha = 0.65
+raycast_origin = NodePath("..")
+metadata/_custom_type_script = "uid://bu68edglvn43a"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244918432]
 texture = ExtResource("11_mmxp0")
 centered = false
@@ -2288,14 +2313,6 @@ shape = SubResource("RectangleShape2D_g4y6t")
 target_position = Vector2(0, 0)
 max_results = 5
 collision_mask = 4
-
-[node name="Center" type="Marker2D" parent="." unique_id=933765880]
-unique_name_in_owner = true
-position = Vector2(0, -23)
-
-[node name="ShadowRaycast" type="RayCast2D" parent="." unique_id=349408187]
-unique_name_in_owner = true
-target_position = Vector2(0, 500)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597686581]
 unique_name_in_owner = true

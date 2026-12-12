@@ -1,5 +1,5 @@
 extends Sprite2D
-class_name CharacterShadow
+class_name CharacterShadow2
 
 # 地面物理层掩码。注意这是“层掩码”，不是层编号。
 @export_flags_2d_physics var ground: int = 1

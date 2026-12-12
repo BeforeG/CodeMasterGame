@@ -59,7 +59,8 @@ func flip() -> void:
 	skills.scale.x *= -1
 	triggers.scale.x *= -1
 	$VFX/Flip.scale.x *= -1
-	#if shadow: shadow.scale.x *= -1
+	#if %CharShadow:
+		#%CharShadow.position.x *= -1
 	
 ## 播放动画	
 func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
