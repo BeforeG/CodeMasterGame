@@ -21,7 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_47k1v"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="15_47k1v"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_286nf"]
-[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="15_rkucv"]
 [ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口歪脖大树.png" id="16_qp31b"]
 [ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口长草石头.png" id="16_w2ig5"]
 [ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="17_a0mii"]
@@ -321,7 +320,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.04, -0.05)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 4.7468743
+shader_parameter/y_zoom = 1.9487174
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 3.0
@@ -668,8 +667,6 @@ centered = false
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1060737946]
 z_index = 1
-
-[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("15_rkucv")]
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_47k1v")]
 z_index = 2
