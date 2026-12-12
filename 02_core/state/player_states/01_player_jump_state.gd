@@ -45,7 +45,7 @@ func _physics_update(delta: float) -> void:
 	#if player.is_on_floor():
 		#state_machine.change_state(&"IdleState")
 	if player.velocity.y >= 0:
-		print("起跳最高高度：" , player.movement.fall_begin_position_y)
+		#print("起跳最高高度：" , player.movement.fall_begin_position_y)
 		state_machine.change_state(&"FallState")
 		return
 	

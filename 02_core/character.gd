@@ -78,7 +78,8 @@ signal damage_received_amount(amount:int)
 @export var _poise_reduced_percent_on_got_blocked:float = 0.2
 ## 不允许失去目标
 @export var does_not_lose_target:bool = false
-
+## 死亡时需要关闭的组件
+@export var disable_children_on_death: Array[Node] = []
 
 ## 运动组件
 var movement:CharacterMovement
@@ -162,15 +163,12 @@ var sqr_distance_to_player:float = 0:
 ## 是否免疫击退
 var immune_to_knockback:bool = false
 
-		
 ## 目标中心
 var _target_center:Node2D = null
 ## 目标同步其他同类查询半径
 var aggro_around_radius:float = 65.0
 ## 最近一次受击时间
 var last_time_anyone_got_hit:float
-## 死亡时需要关闭的组件
-var disable_children_on_death: Array[Node] = []
 
 var _summons:Array[Character] = []
 ## 目标
@@ -694,7 +692,7 @@ func receive_knockback_from(hit:Hit, dmg_after_absorption:float) -> void:
 
 ## 应用击退
 func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.Default) -> void:
-	print("[%s]>>>>>apply_knockback:%s type:%s" % [self.name, kb, type])
+	if Global.AreaOfEffect_Debug: print("[%s]>>>>>apply_knockback:%s type:%s" % [self.name, kb, type])
 	if immune_to_knockback: return
 	var flag:bool = (is_stunned and _stun_duration_left > 0.02) or is_dead
 	
@@ -745,7 +743,7 @@ func apply_knockback(kb:Vector2, type:Enums.KnockbackType = Enums.KnockbackType.
 		kb.y = 0
 	movement.add_force(kb)
 	if not is_zero_approx(kb.x) or not is_zero_approx(kb.y):
-		print("[%s]<<<<<apply_knockback:%s type:%s" % [self.name, kb, type])
+		if Global.AreaOfEffect_Debug: print("[%s]<<<<<apply_knockback:%s type:%s" % [self.name, kb, type])
 		knocked_back.emit(kb)
 
 ## 被弹反
@@ -881,6 +879,7 @@ func parry_success(hit:Hit) -> void:
 
 #检测是否朝向node2D
 func is_facing_node2D(node_2d:Node2D) -> bool:
+	if not node_2d:return false
 	return is_facing_point(node_2d.global_position)
 
 #检测是否朝向一个坐标点

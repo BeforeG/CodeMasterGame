@@ -31,6 +31,7 @@
 [ext_resource type="Animation" uid="uid://b733262a1riho" path="res://05_animation/Ghost/Ghost_Stun.res" id="16_fol2o"]
 [ext_resource type="Texture2D" uid="uid://bl4axwc0qu2y" path="res://00_assets/Texture2D/glint_3.png" id="16_mhalk"]
 [ext_resource type="Script" uid="uid://cixfnue25y4t8" path="res://02_core/physics/movement/character_movement_native.gd" id="17_fol2o"]
+[ext_resource type="Animation" uid="uid://bntjeahrxb7wk" path="res://05_animation/Ghost/Ghost_Flip.res" id="19_w3fku"]
 [ext_resource type="Script" uid="uid://dm0efqtc0mrwv" path="res://02_core/effect/minimal_animation.gd" id="25_bkuya"]
 [ext_resource type="Texture2D" uid="uid://dw317t2pdl08n" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX.png" id="26_gagnj"]
 [ext_resource type="Texture2D" uid="uid://3tjankrbxuru" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX_Frame_2.png" id="27_fedmg"]
@@ -48,6 +49,7 @@
 [ext_resource type="PackedScene" uid="uid://ch1x578iyfbas" path="res://03_scenes/VFX/vfx_generic_hit_smash.tscn" id="37_n5vwa"]
 [ext_resource type="Script" uid="uid://bgjlits25a7y" path="res://02_core/effect/random_effect.gd" id="38_41ws5"]
 [ext_resource type="Texture2D" uid="uid://uyn3t5vyhhhw" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_0.png" id="39_p4boj"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="40_3appu"]
 [ext_resource type="Texture2D" uid="uid://c62fjlkvv6l5x" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_1.png" id="40_st8dn"]
 [ext_resource type="PackedScene" uid="uid://c8h8scjwltbqh" path="res://03_scenes/VFX/vfx_blood_hit_pixels.tscn" id="40_u3nk1"]
 [ext_resource type="Texture2D" uid="uid://6vv6ah6qkgon" path="res://00_assets/Texture2D/HitGeneric/ASE_HitGenericFX_Frame_2.png" id="41_v46o7"]
@@ -64,6 +66,10 @@
 [ext_resource type="PackedScene" uid="uid://bua8ayn1dx8wj" path="res://03_scenes/effect/yellow_ghost_base.tscn" id="55_y3fxk"]
 [ext_resource type="Texture2D" uid="uid://5n8y8qd6knv5" path="res://00_assets/Texture2D/ParticleFireworkPixel43px.png" id="56_y3fxk"]
 [ext_resource type="Script" uid="uid://dd87knmbuk6ds" path="res://02_core/effect/sprite_shake_effect.gd" id="59_o8s7u"]
+[ext_resource type="Texture2D" uid="uid://ea1rjtai58by" path="res://00_assets/Texture2D/WhiteToAlphaGradientQuarter128px.png" id="63_kvmsn"]
+[ext_resource type="Shader" uid="uid://cfggwi5trg431" path="res://04_shader/SpriteUnlitDefault.gdshader" id="63_pbhn6"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="65_m6wuy"]
+[ext_resource type="Texture2D" uid="uid://c5t40cgj0leeg" path="res://00_assets/Texture2D/Circle128px.png" id="66_s0vpw"]
 
 [sub_resource type="Resource" id="Resource_0a1h4"]
 script = ExtResource("8_674fs")
@@ -78,6 +84,17 @@ metadata/_custom_type_script = "uid://bsrouvo6b6jma"
 script = ExtResource("4_1chfl")
 next_state = &"Attack"
 conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_0a1h4")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_w3fku"]
+script = ExtResource("13_4ymv7")
+expression_string = "target and (not is_facing_node2D(target))"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_s0vpw"]
+script = ExtResource("4_1chfl")
+next_state = &"Flip"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_w3fku")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_674fs"]
@@ -113,7 +130,7 @@ script = ExtResource("2_k8cll")
 id = &"Idle"
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
-conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_oeepp"), SubResource("Resource_cbxk7")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_oeepp"), SubResource("Resource_s0vpw"), SubResource("Resource_cbxk7")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="Resource" id="Resource_c7lu8"]
@@ -123,6 +140,11 @@ offset = Vector2(0, -25)
 force = 350.0
 frame_number = Vector2i(0, 99)
 metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
+
+[sub_resource type="Resource" id="Resource_30hsa"]
+script = ExtResource("8_iycjq")
+mode = 1
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
 
 [sub_resource type="Resource" id="Resource_g4h4g"]
 script = ExtResource("8_674fs")
@@ -144,7 +166,7 @@ script = ExtResource("2_k8cll")
 id = &"ComeCloser"
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
-action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8")])
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_c7lu8"), SubResource("Resource_30hsa")])
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_afn2b")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
@@ -166,7 +188,7 @@ damp_shooting_down = true
 frame_number = Vector2i(9, 9)
 metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
 
-[sub_resource type="Resource" id="Resource_30hsa"]
+[sub_resource type="Resource" id="Resource_lq66f"]
 script = ExtResource("11_oeepp")
 meta_name = "aim"
 property_path = "target:global_position"
@@ -195,7 +217,7 @@ script = ExtResource("2_k8cll")
 id = &"Attack"
 anim_name = &"Ghost_Attack"
 lib_anim_name = &"Ghost_Attack"
-action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7"), SubResource("Resource_kkjlf"), SubResource("Resource_30hsa"), SubResource("Resource_dsilw"), SubResource("Resource_uwgra")])
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_4ymv7"), SubResource("Resource_kkjlf"), SubResource("Resource_lq66f"), SubResource("Resource_dsilw"), SubResource("Resource_uwgra")])
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_fol2o")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
@@ -216,6 +238,25 @@ id = &"Hit"
 anim_name = &"Ghost_Stun"
 lib_anim_name = &"Ghost_Stun"
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_l06yf")])
+metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
+
+[sub_resource type="Resource" id="Resource_ffp5m"]
+script = ExtResource("8_iycjq")
+mode = 1
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_rrk8j"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_v4eux"]
+script = ExtResource("2_k8cll")
+id = &"Flip"
+anim_name = &"Ghost_Flip"
+lib_anim_name = &"Ghost_Flip"
+action_list = Array[ExtResource("3_ch5sk")]([SubResource("Resource_ffp5m")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_rrk8j")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4bu10"]
@@ -240,71 +281,6 @@ shader_parameter/scroll_speed = Vector2(0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(22, 38)
-
-[sub_resource type="Animation" id="Animation_afn2b"]
-resource_name = "Ghost_Filp"
-length = 0.14285715
-step = 0.071428575
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("15_4ymv7")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:offset")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-21.5, -42)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:hframes")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.071428575),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-7, -23)]
-}
 
 [sub_resource type="Animation" id="Animation_tjbk1"]
 length = 0.001
@@ -348,7 +324,7 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tjbk1"]
 _data = {
 &"Ghost_Attack": ExtResource("3_m6i14"),
-&"Ghost_Filp": SubResource("Animation_afn2b"),
+&"Ghost_Flip": ExtResource("19_w3fku"),
 &"Ghost_Idle": ExtResource("4_3f7t0"),
 &"Ghost_Stun": ExtResource("16_fol2o"),
 &"RESET": SubResource("Animation_tjbk1")
@@ -493,6 +469,50 @@ scale_curve = SubResource("CurveTexture_c5qy4")
 color = Color(0.32941175, 1, 0.8513458, 0.8)
 color_ramp = SubResource("GradientTexture1D_rmha7")
 
+[sub_resource type="Gradient" id="Gradient_3appu"]
+offsets = PackedFloat32Array(0, 0.075, 0.812, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.965, 0.435, 0.259, 0.522, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kvmsn"]
+gradient = SubResource("Gradient_3appu")
+
+[sub_resource type="Curve" id="Curve_3appu"]
+_data = [Vector2(0, 0.111), 0.0, 3.573569, 0, 0, Vector2(0.122, 0.542), 3.0034864, 3.0034864, 0, 0, Vector2(0.325, 0.938), 0.55897033, 0.55897033, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_mkm60"]
+curve = SubResource("Curve_3appu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u3nk1"]
+lifetime_randomness = 0.28
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, -1, 0)
+spread = 5.7
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+angular_velocity_min = -30.000015
+angular_velocity_max = 29.999983
+gravity = Vector3(0, -0.01, 0)
+scale_min = 0.099999994
+scale_max = 0.14999999
+scale_curve = SubResource("CurveTexture_mkm60")
+color = Color(0.313, 0.683, 0.574, 0.376)
+color_ramp = SubResource("GradientTexture1D_kvmsn")
+
+[sub_resource type="Gradient" id="Gradient_kvmsn"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.5, 1, 1, 1, 0.2, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4bu10"]
+gradient = SubResource("Gradient_kvmsn")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_o8s7u"]
 animations = [{
 "frames": [{
@@ -589,16 +609,149 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="Ghost" type="CharacterBody2D" unique_id=1664944425 node_paths=PackedStringArray("center")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kvmsn"]
+shader = ExtResource("63_pbhn6")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/pixel_snap = false
+
+[sub_resource type="Gradient" id="Gradient_s0vpw"]
+colors = PackedColorArray(0, 0.67058825, 0.23137255, 1, 0.051731378, 0.44822514, 0.15587336, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w3fku"]
+gradient = SubResource("Gradient_s0vpw")
+
+[sub_resource type="Curve" id="Curve_v4eux"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50119907, 0.8456789), -0.06600248, -0.06600248, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_nlleh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.51798564, 0.49999994), -1.4549116, -1.4549116, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_lq66f"]
+width = 32
+curve_x = SubResource("Curve_v4eux")
+curve_y = SubResource("Curve_nlleh")
+
+[sub_resource type="Curve" id="Curve_w3fku"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.266, 0.903), -0.5659089, -0.5659089, 0, 0, Vector2(1, 0), -1.2113286, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_m6wuy"]
+curve = SubResource("Curve_w3fku")
+
+[sub_resource type="Curve" id="Curve_lq66f"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 2.962963), 0.0, 0.0, 0, 0, Vector2(0.9976019, 0.8333335), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_r85iu"]
+curve = SubResource("Curve_lq66f")
+
+[sub_resource type="Curve" id="Curve_s0vpw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_s0vpw"]
+curve = SubResource("Curve_s0vpw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6wuy"]
+lifetime_randomness = 0.43
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 5.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+directional_velocity_min = -100.000015
+directional_velocity_max = 99.999985
+directional_velocity_curve = SubResource("CurveXYZTexture_lq66f")
+gravity = Vector3(0, 0, 0)
+damping_min = 2.0
+damping_max = 2.0
+use_scale_3d = true
+scale_3d_min = Vector3(0.02, 0.14, 1)
+scale_3d_max = Vector3(0.04, 0.28, 1)
+scale_min = 0.02
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_m6wuy")
+scale_over_velocity_curve = SubResource("CurveTexture_r85iu")
+color_ramp = SubResource("GradientTexture1D_w3fku")
+turbulence_noise_scale = 100.0
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.5
+turbulence_initial_displacement_min = 20.000002
+turbulence_initial_displacement_max = 50.000004
+turbulence_influence_over_life = SubResource("CurveTexture_s0vpw")
+
+[sub_resource type="Gradient" id="Gradient_w3fku"]
+offsets = PackedFloat32Array(0, 0.129, 0.8)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 0, 0.5321, 0.0433, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v4eux"]
+gradient = SubResource("Gradient_w3fku")
+
+[sub_resource type="Curve" id="Curve_ffp5m"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.692), 0.0, 0.0, 0, 0, Vector2(0.198, 0.985), 1.3636363, 1.3636363, 0, 0, Vector2(1, 0.596), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_w3fku"]
+curve = SubResource("Curve_ffp5m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s0vpw"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2.5, 0, 0)
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_w3fku")
+color = Color(0.7755, 0.7959, 1, 0.6863)
+color_ramp = SubResource("GradientTexture1D_v4eux")
+
+[sub_resource type="Gradient" id="Gradient_lq66f"]
+offsets = PackedFloat32Array(0, 0.148, 0.71, 0.748, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0.349, 0.36, 0.76, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s0vpw"]
+gradient = SubResource("Gradient_lq66f")
+
+[sub_resource type="Gradient" id="Gradient_v4eux"]
+offsets = PackedFloat32Array(0, 0.714, 0.752, 1)
+colors = PackedColorArray(0.722, 0.976, 0.815, 0.376, 0.05, 0.59, 0.32, 0.192, 0, 0.553, 0.279, 0.166, 0.353, 0.448, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ffp5m"]
+gradient = SubResource("Gradient_v4eux")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g0x0h"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 1.0
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 322.0
+initial_velocity_max = 322.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.099999994
+scale_max = 0.099999994
+color_ramp = SubResource("GradientTexture1D_ffp5m")
+color_initial_ramp = SubResource("GradientTexture1D_s0vpw")
+
+[node name="Ghost" type="CharacterBody2D" unique_id=1664944425 node_paths=PackedStringArray("center", "disable_children_on_death")]
 collision_layer = 512
 script = ExtResource("1_4yome")
-state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_tvr43"), SubResource("Resource_luu44"), SubResource("Resource_ssgrn")])
+state_list = Array[ExtResource("2_k8cll")]([SubResource("Resource_0xk7a"), SubResource("Resource_tvr43"), SubResource("Resource_luu44"), SubResource("Resource_ssgrn"), SubResource("Resource_v4eux")])
 center = NodePath("Center")
 is_flying = true
 _knockback_taken_multi = Vector2(1, 0.6)
 minimum_knockback = Vector2(0, 0)
 stun_duration = 2.8
 _parry_only_if_facing_target = false
+disable_children_on_death = [NodePath("VFX/Flip/Light"), NodePath("VFX/BGSpriteLightAdd_Normal"), NodePath("Skills"), NodePath("Triggers")]
 metadata/_custom_type_script = "uid://bemyw2o0t34v5"
 
 [node name="Center" type="Marker2D" parent="." unique_id=394267219]
@@ -648,7 +801,6 @@ unique_name_in_owner = true
 
 [node name="Triggers" type="Node2D" parent="." unique_id=619216406]
 unique_name_in_owner = true
-visible = false
 
 [node name="Main" parent="Triggers" unique_id=522386499 instance=ExtResource("12_luu44")]
 position = Vector2(0, -18)
@@ -717,6 +869,7 @@ texture = SubResource("GradientTexture2D_fedmg")
 position = Vector2(-8.5, -24)
 
 [node name="废弃GPUParticles2D" type="GPUParticles2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=2140907160]
+process_mode = 4
 visible = false
 emitting = false
 amount = 200
@@ -728,6 +881,8 @@ trail_lifetime = 0.1
 trail_sections = 2
 trail_section_subdivisions = 1
 process_material = SubResource("ParticleProcessMaterial_4bu10")
+
+[node name="FireRoot-green" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=693380208 instance=ExtResource("37_dvoqc")]
 
 [node name="VFX_ItemShineRays" type="Node2D" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=749508705]
 script = ExtResource("10_nl0x4")
@@ -770,7 +925,20 @@ fixed_fps = 0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_ysidu")
 
-[node name="FireRoot-green" parent="VFX/Flip/PFX_SOULFIRE_STATIC" unique_id=693380208 instance=ExtResource("37_dvoqc")]
+[node name="Smoke" type="GPUParticles2D" parent="VFX/Flip" unique_id=1568383633]
+position = Vector2(-10, -33)
+texture = ExtResource("40_3appu")
+lifetime = 1.8
+preprocess = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_u3nk1")
+
+[node name="Light" type="PointLight2D" parent="VFX/Flip" unique_id=1871359617]
+position = Vector2(2, -19)
+color = Color(0.0784, 0.8706, 0.6331, 1)
+energy = 0.7
+blend_mode = 1
+texture = SubResource("GradientTexture2D_4bu10")
 
 [node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 node_paths=PackedStringArray("agent") instance=ExtResource("40_u3nk1")]
 position = Vector2(-3, -17)
@@ -904,6 +1072,66 @@ color = Color(1, 0.88033, 0.37547, 1)
 energy = 0.0
 texture = SubResource("GradientTexture2D_o8s7u")
 
+[node name="BGSpriteLightAdd_Normal" type="Sprite2D" parent="VFX" unique_id=1815932165]
+modulate = Color(0.285, 1, 0.765, 0.2509804)
+light_mask = 0
+material = SubResource("ShaderMaterial_kvmsn")
+position = Vector2(-128, -145)
+scale = Vector2(2, 2)
+texture = ExtResource("63_kvmsn")
+centered = false
+
+[node name="VFX_SoulfireDeath" type="Node2D" parent="VFX" unique_id=180990193]
+position = Vector2(0, -19)
+script = ExtResource("10_nl0x4")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="AutoDestroy" type="Node" parent="VFX/VFX_SoulfireDeath" unique_id=1248929365 node_paths=PackedStringArray("destroy_node")]
+script = ExtResource("65_m6wuy")
+min_duration = 3.0
+max_duration = 3.0
+activate_timer_on_ready = false
+destroy_node = NodePath("..")
+metadata/_custom_type_script = "uid://ciln3nnhkibtw"
+
+[node name="PFX_MAIN" type="GPUParticles2D" parent="VFX/VFX_SoulfireDeath" unique_id=99714539]
+emitting = false
+amount = 15
+texture = ExtResource("66_s0vpw")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+trail_lifetime = 0.09
+trail_sections = 2
+process_material = SubResource("ParticleProcessMaterial_m6wuy")
+
+[node name="PFX_FLASH" type="GPUParticles2D" parent="VFX/VFX_SoulfireDeath" unique_id=1392050400]
+light_mask = 0
+z_index = 20
+emitting = false
+amount = 3
+texture = ExtResource("15_luu44")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 1442576709
+draw_order = 2
+process_material = SubResource("ParticleProcessMaterial_s0vpw")
+
+[node name="PFX_NOVA" type="GPUParticles2D" parent="VFX/VFX_SoulfireDeath" unique_id=1412066357]
+visible = false
+emitting = false
+amount = 396
+texture = ExtResource("66_s0vpw")
+lifetime = 0.22
+one_shot = true
+use_fixed_seed = true
+seed = 3135170316
+local_coords = true
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_g0x0h")
+
 [node name="SFX" type="Node2D" parent="." unique_id=1310807606]
 
 [node name="SFX_VeilHitImpact" type="Node2D" parent="SFX" unique_id=572760039]
@@ -963,14 +1191,17 @@ volume = 0.84
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
 [connection signal="death" from="." to="VFX/Flip/VFX_UltimateDeathFX" method="play" unbinds=1]
-[connection signal="death" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
-[connection signal="death" from="." to="SFX/SFX_DarkSoulDeath" method="play" unbinds=1]
+[connection signal="death" from="." to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" method="stop" unbinds=1]
 [connection signal="death" from="." to="VFX/VFX_BloodHitPixels" method="play" unbinds=1]
+[connection signal="death" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
+[connection signal="death" from="." to="VFX/VFX_SoulfireDeath" method="play" unbinds=1]
+[connection signal="death" from="." to="SFX/SFX_DarkSoulDeath" method="play" unbinds=1]
+[connection signal="death" from="." to="VFX/Flip/Smoke" method="set_emitting" unbinds=1 binds= [false]]
+[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="VFX/VFX_GenericHitSmash" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="VFX/VFX_SpriteFlash" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_VeilHitImpact" method="play" unbinds=1]
 [connection signal="hit_received" from="." to="SFX/SFX_DarkSoulHit" method="play" unbinds=1]
-[connection signal="hit_received" from="." to="VFX/VFX_BloodHitPixels" method="play" unbinds=1]
 [connection signal="stunned" from="." to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" method="stop"]
 [connection signal="stunned" from="." to="VFX/FX_Stun_Strong" method="play"]
 [connection signal="every_enter" from="Triggers/TargetAcquiredDetector" to="." method="set_target"]
@@ -983,8 +1214,15 @@ metadata/_custom_type_script = "uid://b1bngjgb8220g"
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/1" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/2" method="restart"]
 [connection signal="effect_play" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/Glow" method="restart"]
+[connection signal="effect_stop" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/1" method="set_emitting" binds= [false]]
+[connection signal="effect_stop" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/2" method="set_emitting" binds= [false]]
+[connection signal="effect_stop" from="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays" to="VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays/Glow" method="set_emitting" binds= [false]]
 [connection signal="effect_play" from="VFX/VFX_GenericHitSmash" to="VFX/VFX_GenericHitSmash/VFX_GenericHitAnimSparkRandom" method="play"]
 [connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/VFX_StunSparks" method="play"]
 [connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/SFX_StunImpact" method="play"]
 [connection signal="effect_play" from="VFX/FX_Stun_Strong" to="VFX/FX_Stun_Strong/VFX_LightFlash" method="play"]
 [connection signal="effect_play" from="VFX/FX_Stun_Strong/VFX_StunSparks" to="VFX/FX_Stun_Strong/VFX_StunSparks/GPUParticles2D" method="restart"]
+[connection signal="effect_play" from="VFX/VFX_SoulfireDeath" to="VFX/VFX_SoulfireDeath/AutoDestroy" method="activate"]
+[connection signal="effect_play" from="VFX/VFX_SoulfireDeath" to="VFX/VFX_SoulfireDeath/PFX_MAIN" method="restart"]
+[connection signal="effect_play" from="VFX/VFX_SoulfireDeath" to="VFX/VFX_SoulfireDeath/PFX_FLASH" method="restart"]
+[connection signal="effect_play" from="VFX/VFX_SoulfireDeath" to="VFX/VFX_SoulfireDeath/PFX_NOVA" method="restart"]

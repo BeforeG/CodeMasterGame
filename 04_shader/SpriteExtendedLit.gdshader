@@ -1,4 +1,4 @@
-//yang 生成的角色受击shader Shader Graphs_SHG_SpriteExtendedLit.shader guid: c870754ee92a9584e87c0135a70e5565
+//yang 角色受击 Shader Graphs_SHG_SpriteExtendedLit.shader guid: c870754ee92a9584e87c0135a70e5565
 shader_type canvas_item;
 render_mode blend_mix;
 

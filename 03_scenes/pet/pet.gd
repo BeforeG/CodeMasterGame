@@ -13,7 +13,7 @@ func _ready() -> void:
 func _update_facing_direction() -> void:
 	if signf(velocity.x) != 0:
 		if(velocity.x > 0 && facing_direction < 0) || (velocity.x < 0 && facing_direction > 0):
-			_sprite.scale.x *= -1
+			sprite.scale.x *= -1
 			facing_direction *= -1
 	
 func direction_to_target() -> float:
