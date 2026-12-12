@@ -31,7 +31,6 @@ func play_from_hit(hit:Hit) -> void:
 	_from_hit = true
 	play()
 
-
 func play() -> void:
 	if should_make_instance:
 		_make_instance().on_play()
@@ -86,7 +85,6 @@ func play_at_Node2D(node:Node2D) -> void:
 	var effect_base:EffectBase = _make_instance() if should_make_instance else self
 	effect_base.global_position = node.global_position
 	effect_base.on_play()
-
 
 func stop() -> void:
 	on_stop()

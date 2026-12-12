@@ -614,7 +614,7 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kvmsn"]
 shader = ExtResource("63_pbhn6")
 shader_parameter/tint = Color(1, 1, 1, 1)
-shader_parameter/pixel_snap = false
+shader_parameter/pixel_snap = true
 
 [sub_resource type="Gradient" id="Gradient_s0vpw"]
 colors = PackedColorArray(0, 0.67058825, 0.23137255, 1, 0.051731378, 0.44822514, 0.15587336, 1)
@@ -768,10 +768,11 @@ position = Vector2(0, -22)
 
 [node name="CharShadow" type="NinePatchRect" parent="." unique_id=1784157119 node_paths=PackedStringArray("raycast_origin")]
 unique_name_in_owner = true
-offset_left = -19.0
+offset_left = -18.0
 offset_top = -3.0
-offset_right = 19.0
+offset_right = 20.0
 offset_bottom = 1.0
+pivot_offset = Vector2(18, 3)
 texture = ExtResource("43_ffp5m")
 patch_margin_left = 3
 patch_margin_top = 1
@@ -963,7 +964,6 @@ process_material = SubResource("ParticleProcessMaterial_u3nk1")
 position = Vector2(2, -19)
 color = Color(0.0784, 0.8706, 0.6331, 1)
 energy = 0.7
-blend_mode = 1
 texture = SubResource("GradientTexture2D_4bu10")
 
 [node name="VFX_BloodHitPixels" parent="VFX" unique_id=383286752 node_paths=PackedStringArray("agent") instance=ExtResource("40_u3nk1")]

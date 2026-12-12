@@ -209,7 +209,7 @@ func flip() -> void:
 	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
 	vfx.scale.x *= -1
-	if shadow: shadow.scale.x *= -1
+	shadow.scale.x *= -1
 	
 
 #region	攻击相关函数	

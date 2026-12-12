@@ -10,6 +10,8 @@ class_name Enemy
 @onready var skills:Node2D = %Skills
 @onready var triggers: Node2D = %Triggers
 @onready var vfx: Node2D = $VFX
+## shadow
+@onready var shadow: CharacterShadow = %CharShadow
 
 #var wall_detected: = false         #墙体检测
 #var ground_detected: = false       #地面边缘检测
@@ -59,8 +61,7 @@ func flip() -> void:
 	skills.scale.x *= -1
 	triggers.scale.x *= -1
 	$VFX/Flip.scale.x *= -1
-	#if %CharShadow:
-		#%CharShadow.position.x *= -1
+	shadow.scale.x *= -1
 	
 ## 播放动画	
 func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
