@@ -42,9 +42,9 @@ func _on_raised(_obj:Object = null) -> void:
 		_satisfied = true	
 
 #销毁时断开，不依赖基类钩子
-func _notification(what: int) -> void:        
-	if what == NOTIFICATION_PREDELETE:
-		_disconnect_signal()
+#func _notification(what: int) -> void:        
+#	if what == NOTIFICATION_PREDELETE:
+#		_disconnect_signal()
 		
 func _disconnect_signal() -> void:
 	if _conn.is_valid() and is_instance_valid(agent) and agent.has_signal(signal_name):

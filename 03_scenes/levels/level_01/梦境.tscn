@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="11_awc7g"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="12_yje21"]
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="13_vxivd"]
-[ext_resource type="PackedScene" uid="uid://dr1yc553fkhb8" path="res://03_scenes/player/shadow.tscn" id="14_o432g"]
 [ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="15_kbyaw"]
 [ext_resource type="Texture2D" uid="uid://cfnut0kvoiqfj" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_22.png" id="17_5jvbc"]
 [ext_resource type="Shader" uid="uid://y6souqmfnfmn" path="res://04_shader/噪点.gdshader" id="19_o45b8"]
@@ -293,10 +292,6 @@ vertical_alignment = 1
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1516679205]
 z_index = 1
-
-[node name="Shadow" parent="PlayerNode" unique_id=1967606770 instance=ExtResource("14_o432g")]
-unique_name_in_owner = true
-visible = true
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("15_kbyaw")]
 z_index = 2

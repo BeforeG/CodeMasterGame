@@ -37,58 +37,58 @@ uniform float value_detail = 0.04;
 uniform float sway_amount = 0.005;
 
 void fragment() {
-    float t = TIME;
-    if (anim_fps > 0.5) {
-        t = floor(TIME * anim_fps) / anim_fps;
-    }
+	float t = TIME;
+	if (anim_fps > 0.5) {
+		t = floor(TIME * anim_fps) / anim_fps;
+	}
 
-    vec2 tex_size = vec2(textureSize(flame_tex, 0));
-    vec2 cells = max(tex_size / max(pixel_size, 1.0), vec2(1.0));
+	vec2 tex_size = vec2(textureSize(flame_tex, 0));
+	vec2 cells = max(tex_size / max(pixel_size, 1.0), vec2(1.0));
 
-    vec2 base_uv = (floor(UV * cells) + 0.5) / cells;
-    float h = 1.0 - base_uv.y;
+	vec2 base_uv = (floor(UV * cells) + 0.5) / cells;
+	float h = 1.0 - base_uv.y;
 
-    // 摆动
-    vec2 uv = base_uv;
-    uv.x += sin(t * 1.3 + base_uv.y * 4.0) * sway_amount * h;
+	// 摆动
+	vec2 uv = base_uv;
+	uv.x += sin(t * 1.3 + base_uv.y * 4.0) * sway_amount * h;
 
-    // 形状扭曲：两层，不同尺度
-    float w1 = texture(noise_tex, base_uv * warp_scale + vec2(0.0, t * warp_speed)).r - 0.5;
-    float w2 = texture(noise_tex, base_uv * warp_scale * 1.7 + vec2(0.37, t * warp_speed * 1.6)).g - 0.5;
-    float w3 = texture(noise_tex, base_uv * warp_scale * 0.55 + vec2(0.71, t * warp_speed * 0.6)).b - 0.5;
+	// 形状扭曲：两层，不同尺度
+	float w1 = texture(noise_tex, base_uv * warp_scale + vec2(0.0, t * warp_speed)).r - 0.5;
+	float w2 = texture(noise_tex, base_uv * warp_scale * 1.7 + vec2(0.37, t * warp_speed * 1.6)).g - 0.5;
+	float w3 = texture(noise_tex, base_uv * warp_scale * 0.55 + vec2(0.71, t * warp_speed * 0.6)).b - 0.5;
 
-    uv += vec2(w1, w2 * 0.6) * warp_strength * (0.35 + h);
-    // 第二层：大尺度横向扭，打破底图轮廓的记忆
-    uv.x += w3 * warp_strength * 0.9 * h;
+	uv += vec2(w1, w2 * 0.6) * warp_strength * (0.35 + h);
+	// 第二层：大尺度横向扭，打破底图轮廓的记忆
+	uv.x += w3 * warp_strength * 0.9 * h;
 
-    uv = (floor(uv * cells) + 0.5) / cells;
+	uv = (floor(uv * cells) + 0.5) / cells;
 
-    float shape_v = texture(flame_tex, uv).r;
-    float v = shape_v;
+	float shape_v = texture(flame_tex, uv).r;
+	float v = shape_v;
 
-    // 打碎强度：有的区域碎得厉害，有的区域几乎完整
-    float amp_n = texture(noise_tex, base_uv * 0.33 + vec2(3.7, t * 0.05)).b;
-    float amp = mix(1.0, clamp(0.2 + amp_n * 1.4, 0.0, 1.5), breakup_var);
+	// 打碎强度：有的区域碎得厉害，有的区域几乎完整
+	float amp_n = texture(noise_tex, base_uv * 0.33 + vec2(3.7, t * 0.05)).b;
+	float amp = mix(1.0, clamp(0.2 + amp_n * 1.4, 0.0, 1.5), breakup_var);
 
-    float f1 = texture(noise_tex, base_uv * value_scale + vec2(0.0, t * value_speed)).r - 0.5;
-    float f2 = texture(noise_tex, base_uv * value_scale * 2.2 + vec2(0.51, t * value_speed * 1.7)).g - 0.5;
-    v += (f1 * value_amount + f2 * value_detail) * amp;
+	float f1 = texture(noise_tex, base_uv * value_scale + vec2(0.0, t * value_speed)).r - 0.5;
+	float f2 = texture(noise_tex, base_uv * value_scale * 2.2 + vec2(0.51, t * value_speed * 1.7)).g - 0.5;
+	v += (f1 * value_amount + f2 * value_detail) * amp;
 
-    // 剪影阈值也随低频噪声起伏
-    float cut_n = texture(noise_tex, base_uv * edge_wobble_scale + vec2(0.9, t * edge_wobble_speed)).b - 0.5;
-    float cut = edge_cut + cut_n * edge_wobble * 2.0;
+	// 剪影阈值也随低频噪声起伏
+	float cut_n = texture(noise_tex, base_uv * edge_wobble_scale + vec2(0.9, t * edge_wobble_speed)).b - 0.5;
+	float cut = edge_cut + cut_n * edge_wobble * 2.0;
 
-    float a = step(cut, v);
+	float a = step(cut, v);
 
-    vec3 col = color_edge.rgb;
-    col = v > 0.60 ? color_body.rgb : col;
-    col = v > 0.76 ? color_hot.rgb  : col;
-    col = v > 0.90 ? color_core.rgb : col;
+	vec3 col = color_edge.rgb;
+	col = v > 0.60 ? color_body.rgb : col;
+	col = v > 0.76 ? color_hot.rgb  : col;
+	col = v > 0.90 ? color_core.rgb : col;
 
-    col *= brightness;
+	col *= brightness;
 
-    float core_mask = smoothstep(0.68, 0.98, v);
-    col += color_core.rgb * core_mask * glow;
+	float core_mask = smoothstep(0.68, 0.98, v);
+	col += color_core.rgb * core_mask * glow;
 
-    COLOR = vec4(col, a);
+	COLOR = vec4(col, a);
 }
