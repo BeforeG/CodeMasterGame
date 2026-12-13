@@ -44,8 +44,11 @@ signal damage_received
 ## 受伤数值信号
 signal damage_received_amount(amount:int)
 
+const SPAWN_FX_DURATION:float = 0.5
 # 角色参数
 @export_group("角色参数")
+## 角色生成时效果
+@export var spawn_fx_scene:PackedScene
 @export var damp_time:float
 ## 清理距离
 @export var distance:float
@@ -986,6 +989,22 @@ func clear_target() -> void:
 func set_target(_target:Node2D) -> void:
 	target = _target
 	print("[%s]set_target================[%s]" % [name, target.name])
+	
+func play_spawn_fx() -> void:
+	if spawn_fx_scene:
+		var fx_instance:SpriteDissolveEffect = spawn_fx_scene.instantiate()
+		add_child(fx_instance)
+		fx_instance.sprite = sprite
+		fx_instance.play()
+#public void PlaySpawnFX()
+#{
+	#if ((bool)spawnFXPrefab)
+	#{
+		#SpriteDissolveEffect spriteDissolveEffect = UnityEngine.Object.Instantiate(spawnFXPrefab, base.transform);
+		#spriteDissolveEffect.Renderer = Renderer;
+		#spriteDissolveEffect.Play();
+	#}
+#}
 # =========================================================
 # 信号回调
 # =========================================================

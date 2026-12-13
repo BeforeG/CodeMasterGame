@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://bt5bof00ettf3"]
+
+[ext_resource type="Script" uid="uid://d0rjgv8105ftb" path="res://02_core/effect/sprite_dissolve_effect.gd" id="1_jai2u"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="2_n3gkd"]
+[ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="3_yo803"]
+[ext_resource type="Script" uid="uid://c3kjyhf20eeka" path="res://02_core/effect/light_effect.gd" id="4_c74bw"]
+[ext_resource type="Texture2D" uid="uid://dnxlk8kvlvr17" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar.png" id="5_pobaq"]
+[ext_resource type="Shader" uid="uid://cfggwi5trg431" path="res://04_shader/SpriteUnlitDefault.gdshader" id="5_tmjku"]
+[ext_resource type="Script" uid="uid://pl7bwfq7eg2r" path="res://02_core/effect/sprite_crossfade_effect.gd" id="7_tsm34"]
+[ext_resource type="Texture2D" uid="uid://dd5sjx1h52j1f" path="res://00_assets/Texture2D/WhiteToAlphaGradientHalfDithered.png" id="8_dj37b"]
+[ext_resource type="Script" uid="uid://b1bngjgb8220g" path="res://02_core/effect/audio_effect.gd" id="9_phff0"]
+[ext_resource type="Resource" uid="uid://easihrr3h7rw" path="res://06_audio/audio_group.tres" id="10_gdhfb"]
+[ext_resource type="AudioStream" uid="uid://bhlnb647hnllo" path="res://00_assets/audio/disciple_Teleport.wav" id="11_wfwj7"]
+
+[sub_resource type="Curve" id="Curve_yo803"]
+_data = [Vector2(0, 0), 0.0, 12.453, 0, 0, Vector2(0.05, 0.35), 0.5, 0.5, 0, 0, Vector2(0.95, 0.68), 0.508, 0.508, 0, 0, Vector2(1, 1), 10.96, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_pobaq"]
+_data = [Vector2(0, 0), 0.0, 14.894, 0, 0, Vector2(0.162, 0.97), -2.309, -2.309, 0, 0, Vector2(1, 0), -0.536, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_c74bw"]
+offsets = PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0.72, 1, 1, 1, 0.5, 1, 1, 1, 0.27, 1, 1, 1, 0.07, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c74bw"]
+gradient = SubResource("Gradient_c74bw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_phff0"]
+offsets = PackedFloat32Array(0, 0.18, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.176, 0.201, 0.404, 0.976, 0.435, 0.259, 0.522, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_phff0"]
+gradient = SubResource("Gradient_phff0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4bu10"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_phff0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pobaq"]
+shader = ExtResource("5_tmjku")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/pixel_snap = false
+
+[sub_resource type="Animation" id="Animation_tmjku"]
+resource_name = "ANIM_SpawnRay"
+length = 0.68333334
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.15, 0.18333334, 0.25, 0.35, 0.46666667, 0.68333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.5), Vector2(1, 0.995), Vector2(1.063, 1.049), Vector2(1.147, 1.125), Vector2(1.2, 1.188), Vector2(0.837, 1.15), Vector2(0.01, 1.051), Vector2(0.01, 0.92)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.26666668, 0.6, 0.68333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.456, 0.517, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate:r")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.68333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.215, 0.602, 0.248]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate:g")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.68333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.586, 0.928, 0.568]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:modulate:b")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.18333334, 0.68333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.925, 1.0, 0.894]
+}
+
+[sub_resource type="Animation" id="Animation_pobaq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate:r")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate:g")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:modulate:b")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7uast"]
+_data = {
+&"ANIM_SpawnRay": SubResource("Animation_tmjku"),
+&"RESET": SubResource("Animation_pobaq")
+}
+
+[sub_resource type="Curve" id="Curve_h8she"]
+_data = [Vector2(0, 0), 0.0, 16.95, 0, 0, Vector2(0.122, 0.984), -1.774, -1.774, 0, 0, Vector2(1, 0), -0.648, 0.0, 0, 0]
+point_count = 3
+
+[node name="VFX_EnemySpawnWithRay" type="Node2D" unique_id=947479682]
+script = ExtResource("1_jai2u")
+start_from_zero = true
+curve = SubResource("Curve_yo803")
+metadata/_custom_type_script = "uid://d0rjgv8105ftb"
+
+[node name="AutoDestroy" type="Node" parent="." unique_id=2050759624 node_paths=PackedStringArray("destroy_node")]
+script = ExtResource("2_n3gkd")
+min_duration = 3.0
+max_duration = 3.0
+destroy_node = NodePath("..")
+metadata/_custom_type_script = "uid://ciln3nnhkibtw"
+
+[node name="VFX_SpawnRay" type="Node2D" parent="." unique_id=739247140]
+script = ExtResource("3_yo803")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="Light" type="Node2D" parent="VFX_SpawnRay" unique_id=1317488683 node_paths=PackedStringArray("light2d")]
+position = Vector2(0, -10)
+script = ExtResource("4_c74bw")
+light2d = NodePath("PointLight2D")
+curve = SubResource("Curve_pobaq")
+duration = 1.0
+energy_multiplier = 0.6
+metadata/_custom_type_script = "uid://c3kjyhf20eeka"
+
+[node name="PointLight2D" type="PointLight2D" parent="VFX_SpawnRay/Light" unique_id=835639322]
+color = Color(0.692, 0.80428815, 1, 1)
+texture = SubResource("GradientTexture2D_c74bw")
+
+[node name="PFX_Spawn" type="GPUParticles2D" parent="VFX_SpawnRay" unique_id=521231827]
+position = Vector2(0, -22)
+emitting = false
+amount = 30
+lifetime = 0.65
+one_shot = true
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_4bu10")
+
+[node name="Sprite" type="Node2D" parent="VFX_SpawnRay" unique_id=1188816745]
+
+[node name="Sprite2D" type="Sprite2D" parent="VFX_SpawnRay/Sprite" unique_id=972429668]
+material = SubResource("ShaderMaterial_pobaq")
+texture = ExtResource("5_pobaq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VFX_SpawnRay/Sprite" unique_id=167253437]
+libraries/ = SubResource("AnimationLibrary_7uast")
+
+[node name="BGSpriteLightAdd_Normal" type="Node2D" parent="VFX_SpawnRay" unique_id=697987937 node_paths=PackedStringArray("sprite")]
+position = Vector2(0, -10)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("7_tsm34")
+sprite = NodePath("Sprite2D")
+duration = 0.25
+_multiplier = 0.3
+curve = SubResource("Curve_h8she")
+start_from_zero = true
+play_on_ready = false
+metadata/_custom_type_script = "uid://pl7bwfq7eg2r"
+
+[node name="Sprite2D" type="Sprite2D" parent="VFX_SpawnRay/BGSpriteLightAdd_Normal" unique_id=1255829360]
+modulate = Color(0.4745098, 0.6431373, 1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_dj37b")
+
+[node name="SFX_Disciple_Teleport" type="Node2D" parent="VFX_SpawnRay" unique_id=2093479103]
+script = ExtResource("9_phff0")
+group = ExtResource("10_gdhfb")
+clips = Array[AudioStream]([ExtResource("11_wfwj7")])
+min_pitch = 1.1
+max_pitch = 1.2
+volume = 0.3
+delay = 0.02
+min_distance = 0.0
+max_distance = 1.0
+metadata/_custom_type_script = "uid://b1bngjgb8220g"
+
+[connection signal="played" from="." to="VFX_SpawnRay" method="play"]
+[connection signal="played" from="." to="VFX_SpawnRay/PFX_Spawn" method="restart"]
+[connection signal="played" from="." to="VFX_SpawnRay/BGSpriteLightAdd_Normal" method="play"]
+[connection signal="played" from="." to="VFX_SpawnRay/SFX_Disciple_Teleport" method="play"]
+[connection signal="played" from="." to="VFX_SpawnRay/Sprite/AnimationPlayer" method="play" binds= ["ANIM_SpawnRay"]]
+[connection signal="effect_play" from="VFX_SpawnRay" to="VFX_SpawnRay/Light" method="play"]

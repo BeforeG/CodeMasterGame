@@ -11,26 +11,26 @@ const PROP_SCALE           := &"dissolve_scale"
 # 对应 Unity 的 UltEvent onPlay
 signal played
 
-@export var sprite: Sprite2D
+@export var sprite:Sprite2D
 
-@export var play_on_ready:  bool = false
-@export var start_from_zero: bool = false
-@export var zero_on_ready:   bool = false
-@export var unscaled_time:   bool = false
-@export var duration:        float = 0.8
-@export var delay:           float = 0.0
-@export var curve:           Curve
+@export var play_on_ready:bool = false
+@export var start_from_zero:bool = false
+@export var zero_on_ready:bool = false
+@export var unscaled_time:bool = false
+@export var duration:float = 0.8
+@export var delay:float = 0.0
+@export var curve:Curve
 
 @export_group("Color Override")
-@export var override_color: bool  = false
-@export var color:          Color = Color(0,0,0,0)
+@export var override_color:bool = false
+@export var color:Color = Color(0,0,0,0)
 
 @export_group("Scale Override")
-@export var override_scale: bool  = false
-@export var scale_value:    float = 1.0
+@export var override_scale:bool = false
+@export var scale_value:float = 1.0
 
-var _mat: ShaderMaterial
-var _readied: bool   = false
+var _mat:ShaderMaterial
+var _readied:bool = false
 var _tween:Tween
 
 func stop_and_revert() -> void:

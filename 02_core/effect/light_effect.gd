@@ -7,29 +7,17 @@ class_name LightEffect
 @export var energy_multiplier:float = 1.0
 @export var loop:bool
 @export var stop_to_zero:bool = true
-#[FormerlySerializedAs("playOnAwake")]
-#[SerializeField]
-#private bool playOnEnable;
-#
+@export var play_on_ready:bool = false
 @export var randomize_start_progress:bool
 var _tween:Tween
 
-#private void OnEnable()
-#{
-	#if (playOnEnable)
-	#{
-		#Play();
-	#}
-#}
-#
-#private void OnDisable()
-#{
-	#if (playOnEnable)
-	#{
-		#Stop();
-	#}
-#}
-#
+func _ready() -> void:
+	if play_on_ready:
+		play()
+
+func on_disable() -> void:
+	if play_on_ready:
+		stop()
 
 func on_play() -> void:
 	if _tween and _tween.is_valid():
