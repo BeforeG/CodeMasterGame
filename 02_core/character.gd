@@ -993,8 +993,9 @@ func set_target(_target:Node2D) -> void:
 func play_spawn_fx() -> void:
 	if spawn_fx_scene:
 		var fx_instance:SpriteDissolveEffect = spawn_fx_scene.instantiate()
-		add_child(fx_instance)
+		#fx_instance.global_position = global_position
 		fx_instance.sprite = sprite
+		add_child(fx_instance)
 		fx_instance.play()
 #public void PlaySpawnFX()
 #{

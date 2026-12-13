@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://ccj0jdk0wngb1" path="res://02_core/task/action/actions/add_force.gd" id="10_twlv1"]
 [ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="11_l5l5n"]
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="11_nnsyy"]
+[ext_resource type="PackedScene" uid="uid://bt5bof00ettf3" path="res://03_scenes/VFX/vfx_enemy_spawn_with_ray.tscn" id="12_4wiph"]
 [ext_resource type="Shader" uid="uid://dolk3c6whmgjp" path="res://04_shader/SpriteExtendedLit.gdshader" id="12_bt74u"]
 [ext_resource type="Texture2D" uid="uid://clroifd063hf5" path="res://00_assets/enemy/fallen/SPR_FallenAttack.png" id="13_4c0fj"]
 [ext_resource type="Texture2D" uid="uid://bl4axwc0qu2y" path="res://00_assets/Texture2D/glint_3.png" id="13_e43dj"]
@@ -407,6 +408,7 @@ stereo = true
 collision_layer = 516
 script = ExtResource("1_o3drm")
 state_list = Array[ExtResource("2_uwwfy")]([SubResource("Resource_uwwfy"), SubResource("Resource_mkap3"), SubResource("Resource_fjxbq"), SubResource("Resource_2k4mo")])
+spawn_fx_scene = ExtResource("12_4wiph")
 damp_time = 0.39
 distance = 500.0
 center = NodePath("Center")

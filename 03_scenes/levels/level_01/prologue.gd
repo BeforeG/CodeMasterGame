@@ -11,6 +11,8 @@ var is_transtioning:bool = false
 @onready var camera: Camera2D = $Camera2D
 @onready var transition: Area2D = %Transition
 
+@export var enemy_scene:PackedScene
+
 #@onready var shadow: NinePatchRect
 
 var shadow_raycast: RayCast2D
@@ -24,7 +26,14 @@ func _ready() -> void:
 		#shadow = get_node_or_null("PlayerNode/Shadow")
 	set_camera_target()	
 	#set_player_shadow()
-	
+	if enemy_scene and enemy_node:
+		for i in range(10):
+			var enemy:Character = enemy_scene.instantiate()
+			enemy_node.add_child(enemy)
+			enemy.global_position = Vector2(110,136)
+			enemy.play_spawn_fx()
+			await get_tree().create_timer(10).timeout
+				
 func _physics_process(_delta: float) -> void:
 	pass
 					

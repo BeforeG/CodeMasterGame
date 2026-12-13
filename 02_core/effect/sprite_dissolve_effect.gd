@@ -77,10 +77,10 @@ func on_play() -> void:
 		_tween.tween_method(_apply_dissolve, 0.0, 1.0, duration)
 	played.emit()
 	
-func _apply_dissolve(t: float) -> void:
+func _apply_dissolve(t:float) -> void:
 	_set_dissolve(_sample_curve(t))
 
-func _sample_curve(t: float) -> float:
+func _sample_curve(t:float) -> float:
 	if curve != null:
 		return curve.sample(t)
 	return t
@@ -93,15 +93,15 @@ func _stop_tween() -> void:
 		_tween.kill()
 	_tween = null
 	
-func _set_scale(s: float) -> void:
+func _set_scale(s:float) -> void:
 	if _mat:
 		_mat.set_shader_parameter(PROP_SCALE, s)
 
-func _set_dissolve(s: float) -> void:
+func _set_dissolve(s:float) -> void:
 	if _mat:
 		_mat.set_shader_parameter(PROP_DISSOLVE_AMOUNT, s)
 
-func _set_dissolve_edge_color(c: Color) -> void:
+func _set_dissolve_edge_color(c:Color) -> void:
 	if _mat:
 		_mat.set_shader_parameter(PROP_EDGE_INNER, c)
 		_mat.set_shader_parameter(PROP_EDGE_MID,   c)

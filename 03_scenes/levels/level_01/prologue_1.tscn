@@ -602,6 +602,7 @@ shader_parameter/vignette_radius = 0.85
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
+enemy_scene = ExtResource("63_05q1x")
 
 [node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("2_fcfun")]
 position = Vector2(1044, -88)
@@ -3503,15 +3504,6 @@ centered = false
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
 z_index = 1
-
-[node name="Fallen" parent="EnemyNode" unique_id=7308653 instance=ExtResource("63_05q1x")]
-position = Vector2(113, 90)
-
-[node name="Fallen2" parent="EnemyNode" unique_id=459143825 instance=ExtResource("63_05q1x")]
-position = Vector2(252, 85)
-
-[node name="Fallen3" parent="EnemyNode" unique_id=688445852 instance=ExtResource("63_05q1x")]
-position = Vector2(168, 87)
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
 position = Vector2(345, 78)
