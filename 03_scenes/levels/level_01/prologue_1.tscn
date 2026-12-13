@@ -144,11 +144,11 @@ shader_parameter/haze_height = 0.45
 shader_parameter/vignette = 0.3
 shader_parameter/vignette_radius = 0.75
 
-[sub_resource type="Gradient" id="Gradient_g1ddh"]
+[sub_resource type="Gradient" id="Gradient_30hsa"]
 colors = PackedColorArray(0.29411766, 0.3372549, 0.40784314, 0.09803922, 0.29411766, 0.3372549, 0.40784314, 0.09803922)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_plojj"]
-gradient = SubResource("Gradient_g1ddh")
+gradient = SubResource("Gradient_30hsa")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
 animations = [{
@@ -3513,7 +3513,7 @@ z_index = 1
 
 [node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
 z_index = 2
-position = Vector2(59, 80)
+position = Vector2(58, 130)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
