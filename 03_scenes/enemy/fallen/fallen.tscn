@@ -19,9 +19,9 @@
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="11_nnsyy"]
 [ext_resource type="PackedScene" uid="uid://bt5bof00ettf3" path="res://03_scenes/VFX/vfx_enemy_spawn_with_ray.tscn" id="12_4wiph"]
 [ext_resource type="Shader" uid="uid://dolk3c6whmgjp" path="res://04_shader/SpriteExtendedLit.gdshader" id="12_bt74u"]
-[ext_resource type="Texture2D" uid="uid://clroifd063hf5" path="res://00_assets/enemy/fallen/SPR_FallenAttack.png" id="13_4c0fj"]
 [ext_resource type="Texture2D" uid="uid://bl4axwc0qu2y" path="res://00_assets/Texture2D/glint_3.png" id="13_e43dj"]
 [ext_resource type="Script" uid="uid://bmsao1ou7w8s1" path="res://02_core/physics/movement/character_movement_custom.gd" id="14_2nxiy"]
+[ext_resource type="Texture2D" uid="uid://d3oqldsvcawi0" path="res://00_assets/enemy/fallen/SPR_FallenWalk.png" id="17_56bvj"]
 [ext_resource type="PackedScene" uid="uid://mgk1w7r8ael2" path="res://02_core/physics/trigger.tscn" id="19_m4d3q"]
 [ext_resource type="Script" uid="uid://cwm6tm45f2lww" path="res://02_core/combat/knockback_gravity_damper.gd" id="22_xi40t"]
 [ext_resource type="PackedScene" uid="uid://kn2tqd8ocudv" path="res://03_scenes/VFX/vfx_sprite_flash.tscn" id="24_l5l5n"]
@@ -87,6 +87,7 @@
 [ext_resource type="AudioStream" uid="uid://c878ojmsiq6tj" path="res://00_assets/audio/SkeletonBonesHit-02.wav" id="66_6qrr0"]
 [ext_resource type="AudioStream" uid="uid://biu6rue67frai" path="res://00_assets/audio/SkeletonBonesHit-03.wav" id="67_bt74u"]
 [ext_resource type="AudioStream" uid="uid://d2b0kn6geejbx" path="res://00_assets/audio/SkeletonBonesHit-05.wav" id="68_e43dj"]
+[ext_resource type="Texture2D" uid="uid://dd5sjx1h52j1f" path="res://00_assets/Texture2D/WhiteToAlphaGradientHalfDithered.png" id="89_kr8pl"]
 
 [sub_resource type="Resource" id="Resource_wxt84"]
 resource_local_to_scene = true
@@ -117,9 +118,14 @@ metadata/_custom_type_script = "uid://dmuprpm51x72m"
 
 [sub_resource type="Resource" id="Resource_4wiph"]
 script = ExtResource("11_nnsyy")
-effect_name = &"SFX_InsectMoving"
-effect_path = NodePath("SFX/SFX_InsectMoving")
+effect_path = NodePath("SFX/SFX_BonesClank")
 frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_56bvj"]
+script = ExtResource("11_nnsyy")
+effect_path = NodePath("SFX/SFX_BonesClank")
+frame_number = Vector2i(3, 3)
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
 [sub_resource type="Resource" id="Resource_h0nfp"]
@@ -150,7 +156,7 @@ id = &"Move"
 anim_name = &"Fallen_Move"
 lib_anim_name = &"Fallen_Move"
 finish_on_anim_end = false
-action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_u3nrf"), SubResource("Resource_4wiph")])
+action_list = Array[ExtResource("3_fjxbq")]([SubResource("Resource_u3nrf"), SubResource("Resource_4wiph"), SubResource("Resource_56bvj")])
 conditionlist_list = Array[ExtResource("11_l5l5n")]([SubResource("Resource_yealp")])
 metadata/_custom_type_script = "uid://d4fh8j6qx7iff"
 
@@ -404,6 +410,36 @@ format = 3
 mix_rate = 48000
 stereo = true
 
+[sub_resource type="Shader" id="Shader_kiw50"]
+code = "//yang YellowGhostBase 场景使用的 shader Sprites_Additive.shader guid:6f614632fe4adc643b637d33fca21555
+shader_type canvas_item;
+render_mode unshaded, blend_add, world_vertex_coords;
+
+uniform vec4 tint : source_color = vec4(1.0);
+uniform bool pixel_snap = false;
+uniform bool show_texture = false;
+
+void vertex() {
+	if (pixel_snap) {
+		vec4 canvas_position = CANVAS_MATRIX * vec4(VERTEX, 0.0, 1.0);
+		canvas_position.xy = floor(canvas_position.xy) + vec2(0.5);
+		VERTEX = (inverse(CANVAS_MATRIX) * canvas_position).xy;
+	}
+}
+
+void fragment() {
+	if (!show_texture) {
+		COLOR *= tint;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j3eq5"]
+shader = SubResource("Shader_kiw50")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/pixel_snap = false
+shader_parameter/show_texture = false
+
 [node name="Fallen" type="CharacterBody2D" unique_id=459143825 node_paths=PackedStringArray("center", "disable_children_on_death")]
 collision_layer = 516
 script = ExtResource("1_o3drm")
@@ -412,7 +448,7 @@ spawn_fx_scene = ExtResource("12_4wiph")
 damp_time = 0.39
 distance = 500.0
 center = NodePath("Center")
-disable_children_on_death = [NodePath("CharShadow")]
+disable_children_on_death = [NodePath("CharShadow"), NodePath("Triggers"), NodePath("Skills")]
 metadata/_custom_type_script = "uid://bc3p1a8li8kll"
 
 [node name="Center" type="Marker2D" parent="." unique_id=1493456788]
@@ -440,10 +476,10 @@ metadata/_custom_type_script = "uid://bu68edglvn43a"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113675421]
 material = SubResource("ShaderMaterial_vl2v3")
-texture = ExtResource("13_4c0fj")
+texture = ExtResource("17_56bvj")
 centered = false
-offset = Vector2(-56, -47)
-hframes = 20
+offset = Vector2(-29, -48)
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=20009513]
 unique_name_in_owner = true
@@ -767,28 +803,7 @@ metadata/_custom_type_script = "uid://dqucayho7w3ay"
 [node name="SFX" type="Node2D" parent="." unique_id=2104138718]
 visible = false
 
-[node name="SFX_Undead_SwordRaise" type="Node2D" parent="SFX" unique_id=1378933527]
-visible = false
-script = ExtResource("38_bg5e7")
-group = ExtResource("58_agyrf")
-clips = Array[AudioStream]([ExtResource("50_ncovm")])
-min_pitch = 0.539
-max_pitch = 0.539
-volume = 0.08
-metadata/_custom_type_script = "uid://b1bngjgb8220g"
-
-[node name="SFX_BugHurtMetal" type="Node2D" parent="SFX" unique_id=921692583]
-visible = false
-script = ExtResource("38_bg5e7")
-group = ExtResource("58_agyrf")
-clips = Array[AudioStream]([ExtResource("41_xi40t"), ExtResource("42_r2j1f"), ExtResource("43_my65r"), ExtResource("44_lv1f1")])
-min_pitch = 1.0
-max_pitch = 1.0
-volume = 0.13
-min_distance = 50.0
-max_distance = 350.0
-
-[node name="未用SFX_BonesClank" type="Node2D" parent="SFX" unique_id=1498668208]
+[node name="SFX_BonesClank" type="Node2D" parent="SFX" unique_id=1498668208]
 visible = false
 script = ExtResource("38_bg5e7")
 group = ExtResource("58_agyrf")
@@ -808,6 +823,16 @@ max_pitch = 1.0
 volume = 0.25
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
+[node name="SFX_Undead_SwordRaise" type="Node2D" parent="SFX" unique_id=1378933527]
+visible = false
+script = ExtResource("38_bg5e7")
+group = ExtResource("58_agyrf")
+clips = Array[AudioStream]([ExtResource("50_ncovm")])
+min_pitch = 0.539
+max_pitch = 0.539
+volume = 0.08
+metadata/_custom_type_script = "uid://b1bngjgb8220g"
+
 [node name="SFX_Undead_SwordSwing" type="Node2D" parent="SFX" unique_id=729248208]
 visible = false
 script = ExtResource("38_bg5e7")
@@ -816,6 +841,36 @@ clips = Array[AudioStream]([ExtResource("52_4c0fj")])
 min_pitch = 0.758
 max_pitch = 0.758
 volume = 0.28
+metadata/_custom_type_script = "uid://b1bngjgb8220g"
+
+[node name="SFX_BugHurtMetal" type="Node2D" parent="SFX" unique_id=921692583]
+visible = false
+script = ExtResource("38_bg5e7")
+group = ExtResource("58_agyrf")
+clips = Array[AudioStream]([ExtResource("41_xi40t"), ExtResource("42_r2j1f"), ExtResource("43_my65r"), ExtResource("44_lv1f1")])
+min_pitch = 1.0
+max_pitch = 1.0
+volume = 0.13
+min_distance = 50.0
+max_distance = 350.0
+
+[node name="SFX_DarkSoulHit" type="Node2D" parent="SFX" unique_id=1821044386]
+visible = false
+script = ExtResource("38_bg5e7")
+group = ExtResource("58_agyrf")
+clips = Array[AudioStream]([ExtResource("40_etqtf")])
+max_pitch = 1.05
+volume = 0.71
+min_distance = 1.0
+max_distance = 500.0
+
+[node name="SFX_DarkSoulDeath" type="Node2D" parent="SFX" unique_id=692935179]
+visible = false
+script = ExtResource("38_bg5e7")
+group = ExtResource("58_agyrf")
+clips = Array[AudioStream]([ExtResource("40_etqtf")])
+min_pitch = 0.6
+max_pitch = 0.7
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
 [node name="SFX_KillImpact" type="Node2D" parent="SFX" unique_id=1682055020]
@@ -828,24 +883,14 @@ max_pitch = 1.5
 volume = 0.7
 metadata/_custom_type_script = "uid://b1bngjgb8220g"
 
-[node name="SFX_DarkSoulDeath" type="Node2D" parent="SFX" unique_id=692935179]
-visible = false
-script = ExtResource("38_bg5e7")
-group = ExtResource("58_agyrf")
-clips = Array[AudioStream]([ExtResource("40_etqtf")])
-min_pitch = 0.6
-max_pitch = 0.7
-metadata/_custom_type_script = "uid://b1bngjgb8220g"
-
-[node name="SFX_DarkSoulHit" type="Node2D" parent="SFX" unique_id=1821044386]
-visible = false
-script = ExtResource("38_bg5e7")
-group = ExtResource("58_agyrf")
-clips = Array[AudioStream]([ExtResource("40_etqtf")])
-max_pitch = 1.05
-volume = 0.71
-min_distance = 1.0
-max_distance = 500.0
+[node name="BGSpriteLightAdd_Normal" type="Sprite2D" parent="." unique_id=12962798]
+modulate = Color(0.4745098, 0.6431373, 1, 0.13333334)
+light_mask = 0
+material = SubResource("ShaderMaterial_j3eq5")
+position = Vector2(-51.000004, -74.00001)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("89_kr8pl")
+centered = false
 
 [connection signal="death" from="." to="VFX/Flip/Rigidbody2DEmitter" method="emit_corpse"]
 [connection signal="death" from="." to="VFX/Flip/VFX_UltimateDeathFX_Small" method="play" unbinds=1]
