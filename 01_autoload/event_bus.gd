@@ -24,3 +24,6 @@ signal enemy_died
 ## 玩家攻击信号
 @warning_ignore("UNUSED_SIGNAL")
 signal player_used_attack_event
+## 玩家攻击信号
+@warning_ignore("UNUSED_SIGNAL")
+signal player_died

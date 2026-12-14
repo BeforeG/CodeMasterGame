@@ -16,7 +16,7 @@ var npc_in_dialog:bool = false
 var is_transtioning:bool = false
 
 const NPC_SCENE = preload("uid://c2mksmoicdm7l") #加载npc场景
-const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
+#const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
@@ -35,7 +35,8 @@ func _show_level_title() -> void:
 	tween.tween_property(%TitleLabel, "self_modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)	
 
 func _create_player() -> void:
-	var player_instance = PlAYER_SCENE.instantiate() as Player
+	var player_instance = LevelManager.player
+	#var player_instance = PlAYER_SCENE.instantiate() as Player
 	player_instance.global_position = player_marker.global_position
 	if player_node:
 		player_node.add_child(player_instance)
@@ -44,7 +45,8 @@ func _create_player() -> void:
 	player = player_instance
 	player_hud = get_node_or_null("PlayerHUD")
 	player_hud_control = player_hud.get_node("Control")
-	camera.set_target(player)
+	camera.set_target($CameraFollowProxy)
+
 	
 func _create_npc() -> void:
 	if not npc_array.is_empty():
