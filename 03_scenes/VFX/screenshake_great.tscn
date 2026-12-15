@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bj0bt4xxiaiqs"]
 
 [ext_resource type="Script" uid="uid://c4rsbqeiqjsou" path="res://02_core/effect/screen_shake_effect.gd" id="1_awos8"]
-[ext_resource type="Script" uid="uid://dkmmhgyk21bgw" path="res://02_core/screen/screen_shake.gd" id="2_yqotu"]
+[ext_resource type="Script" uid="uid://dkmmhgyk21bgw" path="res://02_core/data/screen_shake.gd" id="2_yqotu"]
 
 [sub_resource type="Curve" id="Curve_f63i5"]
 _data = [Vector2(0, 1), 0.0, -0.438, 0, 0, Vector2(1, 0.209), -1.273, 0.0, 0, 0]

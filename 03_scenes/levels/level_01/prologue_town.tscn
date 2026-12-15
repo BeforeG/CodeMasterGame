@@ -66,6 +66,8 @@
 [ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/跳动火焰.tscn" id="60_lpdxv"]
 [ext_resource type="Texture2D" uid="uid://ctd0bu27p7a2c" path="res://00_assets/main_menu/LeafSingle.png" id="62_3lwso"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="63_eg14s"]
+[ext_resource type="Script" uid="uid://cockw1nded82d" path="res://02_core/screen/camera_attractor.gd" id="67_7p8g5"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="68_8d35a"]
 
 [sub_resource type="Gradient" id="Gradient_eg14s"]
 offsets = PackedFloat32Array(0, 0.9939516)
@@ -281,6 +283,53 @@ collision_use_scale = true
 script = ExtResource("1_h5obe")
 npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
+top_level = true
+z_index = 99
+offset = Vector2(0, -13)
+process_callback = 0
+limit_left = 190
+limit_top = -300
+limit_right = 1630
+limit_bottom = 300
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("2_rgnas")
+
+[node name="CameraFollowProxy" type="Node2D" parent="." unique_id=2028164211]
+position = Vector2(-1267.076, 113.829)
+script = ExtResource("68_8d35a")
+lookahead_time = 0.8
+max_lookahead = 29.0
+lookahead_reverse_rate = 0.4
+lookahead_reversal_vel_threshold = 100.0
+metadata/_custom_type_script = "uid://ba5f8wcirub3u"
+
+[node name="CameraMarker" type="ColorRect" parent="CameraFollowProxy" unique_id=1530796898]
+z_index = 100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="CameraAttractor" type="Node2D" parent="." unique_id=71147268]
+position = Vector2(686, 111)
+script = ExtResource("67_7p8g5")
+inner_radius = 0.0
+outer_radius = 100.0
+offset_horizontal = 20.0
+type = 3
+metadata/_custom_type_script = "uid://cockw1nded82d"
+
 [node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=1269095437]
 layer = 0
 
@@ -304,33 +353,6 @@ position = Vector2(1326, 16)
 
 [node name="TransitionMarker" type="Marker2D" parent="." unique_id=1955031948]
 position = Vector2(1552, 153)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
-top_level = true
-z_index = 99
-offset = Vector2(0, -13)
-limit_left = 190
-limit_top = -300
-limit_right = 1630
-limit_bottom = 300
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("2_rgnas")
-
-[node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=1530796898]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1416544121]
 script = ExtResource("25_oetrj")

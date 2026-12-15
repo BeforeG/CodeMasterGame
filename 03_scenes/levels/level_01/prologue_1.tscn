@@ -672,6 +672,7 @@ position = Vector2(62, 107)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=6068640]
 z_index = 99
 position = Vector2(1, 132)
+offset = Vector2(0, -25)
 process_callback = 0
 limit_left = 0
 limit_top = -500
