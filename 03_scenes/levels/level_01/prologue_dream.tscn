@@ -1,25 +1,27 @@
 [gd_scene format=4 uid="uid://cvsmmkxcxdsw1"]
 
-[ext_resource type="TileSet" uid="uid://efvjihk06we5" path="res://03_scenes/levels/level_01/梦境.tres" id="1_o45b8"]
-[ext_resource type="Texture2D" uid="uid://bq4qbcrmrpaa3" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_23.png" id="1_w7k7t"]
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="2_gkrve"]
-[ext_resource type="Texture2D" uid="uid://c4li1q5lk6as" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_16.png" id="2_pc3cd"]
-[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_5jvbc"]
-[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_o45b8"]
-[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="5_x3303"]
-[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="6_htusu"]
-[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="7_yxcvp"]
-[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="8_ivix5"]
-[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="9_jjcae"]
-[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="10_6hmb7"]
-[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="11_awc7g"]
-[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="12_yje21"]
-[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="13_vxivd"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="15_kbyaw"]
-[ext_resource type="Texture2D" uid="uid://cfnut0kvoiqfj" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_22.png" id="17_5jvbc"]
-[ext_resource type="Shader" uid="uid://y6souqmfnfmn" path="res://04_shader/噪点.gdshader" id="19_o45b8"]
-[ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/大Y字石块.png" id="20_x3303"]
-[ext_resource type="Shader" uid="uid://c8ncg2rj0l01r" path="res://04_shader/火星飞舞.gdshader" id="22_yxcvp"]
+[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_yqtd4"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="2_lbqvg"]
+[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="3_7j6us"]
+[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="4_eh4yc"]
+[ext_resource type="TileSet" uid="uid://efvjihk06we5" path="res://03_scenes/levels/level_01/梦境.tres" id="5_pfso0"]
+[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="6_omwid"]
+[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="7_723qi"]
+[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="8_3x1wu"]
+[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="9_3j0hx"]
+[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="10_d80k5"]
+[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="11_bi4kl"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="12_s3hjk"]
+[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="13_pykyj"]
+[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="14_o7buk"]
+[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="15_gvhcg"]
+[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="16_ob6p4"]
+[ext_resource type="Texture2D" uid="uid://bq4qbcrmrpaa3" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_23.png" id="17_v1rkk"]
+[ext_resource type="Texture2D" uid="uid://cfnut0kvoiqfj" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_22.png" id="18_ehdlb"]
+[ext_resource type="Texture2D" uid="uid://c4li1q5lk6as" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_16.png" id="19_5gyam"]
+[ext_resource type="Shader" uid="uid://y6souqmfnfmn" path="res://04_shader/噪点.gdshader" id="20_6fpb0"]
+[ext_resource type="Shader" uid="uid://c8ncg2rj0l01r" path="res://04_shader/火星飞舞.gdshader" id="21_okgi7"]
+[ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/大Y字石块.png" id="22_i7fib"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x3303"]
 
@@ -31,14 +33,14 @@ colors = PackedColorArray(0.58824646, 0.25766784, 0.22658296, 0.2, 0.5882353, 0.
 gradient = SubResource("Gradient_g1ddh")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1eyr2"]
-shader = ExtResource("19_o45b8")
+shader = ExtResource("20_6fpb0")
 shader_parameter/grain_intensity = 0.0250000011875
 shader_parameter/grain_speed = 5.0000002375
 shader_parameter/grain_size = 1.622000029545
 shader_parameter/noise_contrast = 0.16300000704398
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ivix5"]
-shader = ExtResource("22_yxcvp")
+shader = ExtResource("21_okgi7")
 shader_parameter/color_start = Color(1, 0.46666667, 0.29803923, 1)
 shader_parameter/color_end = Color(1, 0.2, 0, 0)
 shader_parameter/fire_amount = 12.0
@@ -57,32 +59,26 @@ shader_parameter/bottom_margin = 10.0
 shader_parameter/top_margin = 14.0
 shader_parameter/flicker_strength = 0.35
 
-[node name="梦境" type="Node2D" unique_id=971833219]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxcvp"]
+size = Vector2(63, 103)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=502304890]
-z_index = 1
-tile_map_data = PackedByteArray("AAAAAA0AAwAMAAEAAAAAAA4AAwAMAAIAAAAAAA8AAwAMAAMAAAABAA0AAwANAAEAAAABAA4AAwANAAIAAAABAA8AAwANAAMAAAACAA0AAwAOAAEAAAACAA4AAwAOAAIAAAACAA8AAwAOAAMAAAADAA0AAwAMAAEAAAADAA4AAwAMAAIAAAADAA8AAwAMAAMAAAAEAA0AAwANAAEAAAAEAA4AAwANAAIAAAAEAA8AAwANAAMAAAAFAA0AAwAOAAEAAAAFAA4AAwAOAAIAAAAFAA8AAwAOAAMAAAAGAA0AAwAMAAEAAAAGAA4AAwAMAAIAAAAGAA8AAwAMAAMAAAAHAA0AAwANAAEAAAAHAA4AAwANAAIAAAAHAA8AAwANAAMAAAAIAA0AAwAOAAEAAAAIAA4AAwAOAAIAAAAIAA8AAwAOAAMAAAAJAA0AAwAMAAEAAAAJAA4AAwAMAAIAAAAJAA8AAwAMAAMAAAAKAA0AAwANAAEAAAAKAA4AAwANAAIAAAAKAA8AAwANAAMAAAALAA0AAwAOAAEAAAALAA4AAwAOAAIAAAALAA8AAwAOAAMAAAAMAAwAAwACABIAAAALAAwAAwAlABIAABAMAAoAAwACABAAAAALAAoAAwAlABAAABAMAAsAAwACABEAAAALAAsAAwAlABEAABANAAoAAwADABAAAAANAAsAAwADABEAAAAOAAoAAwAEABAAAAAOAAsAAwAEABEAAAAPAAoAAwAFABAAAAAPAAsAAwAFABEAAAAQAAoAAwAGABAAAAAQAAsAAwAGABEAAAARAAoAAwAHABAAAAARAAsAAwAHABEAAAASAAoAAwADABAAAAASAAsAAwADABEAAAATAAoAAwAEABAAAAATAAsAAwAEABEAAAAUAAoAAwAFABAAAAAUAAsAAwAFABEAAAAVAAoAAwAGABAAAAAVAAsAAwAGABEAAAAWAAoAAwAHABAAAAAWAAsAAwAHABEAAAAXAAoAAwADABAAAAAXAAsAAwADABEAAAAYAAoAAwAEABAAAAAYAAsAAwAEABEAAAAZAAoAAwAFABAAAAAZAAsAAwAFABEAAAAaAAoAAwAGABAAAAAaAAsAAwAGABEAAAAbAAoAAwAHABAAAAAbAAsAAwAHABEAAAANAAwAAwAhAAcAAAAOAAwAAwAhAAcAAAAPAAwAAwAhAAcAAAAQAAwAAwAhAAcAAAARAAwAAwAhAAcAAAASAAwAAwAhAAcAAAATAAwAAwAhAAcAAAAUAAwAAwAhAAcAAAAVAAwAAwAhAAcAAAAWAAwAAwAhAAcAAAAXAAwAAwAhAAcAAAAYAAwAAwAhAAcAAAAZAAwAAwAhAAcAAAAaAAwAAwAhAAcAAAAbAAwAAwAhAAcAAAANAA0AAwAhAAcAAAAOAA0AAwAhAAcAAAAPAA0AAwAhAAcAAAAQAA0AAwAhAAcAAAARAA0AAwAhAAcAAAASAA0AAwAhAAcAAAATAA0AAwAhAAcAAAAUAA0AAwAhAAcAAAAVAA0AAwAhAAcAAAAWAA0AAwAhAAcAAAAXAA0AAwAhAAcAAAAYAA0AAwAhAAcAAAAZAA0AAwAhAAcAAAAaAA0AAwAhAAcAAAAbAA0AAwAhAAcAAAAMAA4AAwAhAAcAAAANAA4AAwAhAAcAAAAOAA4AAwAhAAcAAAAPAA4AAwAhAAcAAAAQAA4AAwAhAAcAAAARAA4AAwAhAAcAAAASAA4AAwAhAAcAAAATAA4AAwAhAAcAAAAUAA4AAwAhAAcAAAAVAA4AAwAhAAcAAAAWAA4AAwAhAAcAAAAXAA4AAwAhAAcAAAAYAA4AAwAhAAcAAAAZAA4AAwAhAAcAAAAaAA4AAwAhAAcAAAAbAA4AAwAhAAcAAAAMAA8AAwAhAAcAAAANAA8AAwAhAAcAAAAOAA8AAwAhAAcAAAAPAA8AAwAhAAcAAAAQAA8AAwAhAAcAAAARAA8AAwAhAAcAAAASAA8AAwAhAAcAAAATAA8AAwAhAAcAAAAUAA8AAwAhAAcAAAAVAA8AAwAhAAcAAAAWAA8AAwAhAAcAAAAXAA8AAwAhAAcAAAAYAA8AAwAhAAcAAAAZAA8AAwAhAAcAAAAaAA8AAwAhAAcAAAAbAA8AAwAhAAcAAAA=")
-tile_set = ExtResource("1_o45b8")
-use_kinematic_bodies = true
-navigation_enabled = false
+[node name="PrologueDream" type="Node2D" unique_id=971833219]
+script = ExtResource("1_yqtd4")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1736876945]
-z_index = 99
-position = Vector2(1, 132)
-process_callback = 0
-limit_left = 0
-limit_top = -500
-limit_right = 6900
-limit_bottom = 700
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("2_gkrve")
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=800988158]
+position = Vector2(201, 129)
 
-[node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=1667469094]
-visible = false
+[node name="CameraFollowProxy" type="Node2D" parent="." unique_id=245343752]
+position = Vector2(3, 43)
+script = ExtResource("2_lbqvg")
+lookahead_time = 0.8
+max_lookahead = 29.0
+lookahead_reverse_rate = 0.4
+lookahead_reversal_vel_threshold = 100.0
+metadata/_custom_type_script = "uid://ba5f8wcirub3u"
+
+[node name="CameraMarker" type="ColorRect" parent="CameraFollowProxy" unique_id=1446996330]
+z_index = 100
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -94,8 +90,35 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 1)
 
+[node name="CameraOffsetterBlender" type="Node" parent="CameraFollowProxy" unique_id=1582248724]
+script = ExtResource("3_7j6us")
+fall_cancel_factor = 0.7
+proxy_path = NodePath("..")
+metadata/_custom_type_script = "uid://dentjhak4u17k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1736876945]
+z_index = 99
+position = Vector2(1, 132)
+offset = Vector2(0, -15)
+process_callback = 0
+limit_left = 0
+limit_top = -500
+limit_right = 6900
+limit_bottom = 700
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("4_eh4yc")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=502304890]
+z_index = 1
+tile_map_data = PackedByteArray("AAAMAAwAAwACABIAAAALAAwAAwAlABIAABAMAAoAAwACABAAAAALAAoAAwAlABAAABAMAAsAAwACABEAAAALAAsAAwAlABEAABANAAoAAwADABAAAAANAAsAAwADABEAAAAOAAoAAwAEABAAAAAOAAsAAwAEABEAAAAPAAoAAwAFABAAAAAPAAsAAwAFABEAAAAQAAoAAwAGABAAAAAQAAsAAwAGABEAAAARAAoAAwAHABAAAAARAAsAAwAHABEAAAASAAoAAwADABAAAAASAAsAAwADABEAAAATAAoAAwAEABAAAAATAAsAAwAEABEAAAAUAAoAAwAFABAAAAAUAAsAAwAFABEAAAAVAAoAAwAGABAAAAAVAAsAAwAGABEAAAAWAAoAAwAHABAAAAAWAAsAAwAHABEAAAAXAAoAAwADABAAAAAXAAsAAwADABEAAAAYAAoAAwAEABAAAAAYAAsAAwAEABEAAAAZAAoAAwAFABAAAAAZAAsAAwAFABEAAAAaAAoAAwAGABAAAAAaAAsAAwAGABEAAAAbAAoAAwAHABAAAAAbAAsAAwAHABEAAAANAAwAAwAhAAcAAAAOAAwAAwAhAAcAAAAPAAwAAwAhAAcAAAAQAAwAAwAhAAcAAAARAAwAAwAhAAcAAAASAAwAAwAhAAcAAAATAAwAAwAhAAcAAAAUAAwAAwAhAAcAAAAVAAwAAwAhAAcAAAAWAAwAAwAhAAcAAAAXAAwAAwAhAAcAAAAYAAwAAwAhAAcAAAAZAAwAAwAhAAcAAAAaAAwAAwAhAAcAAAAbAAwAAwAhAAcAAAANAA0AAwAhAAcAAAAOAA0AAwAhAAcAAAAPAA0AAwAhAAcAAAAQAA0AAwAhAAcAAAARAA0AAwAhAAcAAAASAA0AAwAhAAcAAAATAA0AAwAhAAcAAAAUAA0AAwAhAAcAAAAVAA0AAwAhAAcAAAAWAA0AAwAhAAcAAAAXAA0AAwAhAAcAAAAYAA0AAwAhAAcAAAAZAA0AAwAhAAcAAAAaAA0AAwAhAAcAAAAbAA0AAwAhAAcAAAAMAA4AAwAhAAcAAAANAA4AAwAhAAcAAAAOAA4AAwAhAAcAAAAPAA4AAwAhAAcAAAAQAA4AAwAhAAcAAAARAA4AAwAhAAcAAAASAA4AAwAhAAcAAAATAA4AAwAhAAcAAAAUAA4AAwAhAAcAAAAVAA4AAwAhAAcAAAAWAA4AAwAhAAcAAAAXAA4AAwAhAAcAAAAYAA4AAwAhAAcAAAAZAA4AAwAhAAcAAAAaAA4AAwAhAAcAAAAbAA4AAwAhAAcAAAAMAA8AAwAhAAcAAAANAA8AAwAhAAcAAAAOAA8AAwAhAAcAAAAPAA8AAwAhAAcAAAAQAA8AAwAhAAcAAAARAA8AAwAhAAcAAAASAA8AAwAhAAcAAAATAA8AAwAhAAcAAAAUAA8AAwAhAAcAAAAVAA8AAwAhAAcAAAAWAA8AAwAhAAcAAAAXAA8AAwAhAAcAAAAYAA8AAwAhAAcAAAAZAA8AAwAhAAcAAAAaAA8AAwAhAAcAAAAbAA8AAwAhAAcAAAAJAA4AAwAMAAEAAAAJAA8AAwAMAAIAAAAKAA4AAwANAAEAAAAKAA8AAwANAAIAAAALAA4AAwAOAAEAAAALAA8AAwAOAAIAAAAGAA4AAwAMAAEAAAAGAA8AAwAMAAIAAAAHAA4AAwANAAEAAAAHAA8AAwANAAIAAAAIAA4AAwAOAAEAAAAIAA8AAwAOAAIAAAADAA4AAwAMAAEAAAADAA8AAwAMAAIAAAAEAA4AAwANAAEAAAAEAA8AAwANAAIAAAAFAA4AAwAOAAEAAAAFAA8AAwAOAAIAAAAAAA4AAwAMAAEAAAAAAA8AAwAMAAIAAAABAA4AAwANAAEAAAABAA8AAwANAAIAAAACAA4AAwAOAAEAAAACAA8AAwAOAAIAAAAJABAAAwAMAAMAAAAKABAAAwANAAMAAAALABAAAwAOAAMAAAAGABAAAwAMAAMAAAAHABAAAwANAAMAAAAIABAAAwAOAAMAAAADABAAAwAMAAMAAAAEABAAAwANAAMAAAAFABAAAwAOAAMAAAAAABAAAwAMAAMAAAABABAAAwANAAMAAAACABAAAwAOAAMAAAA=")
+tile_set = ExtResource("5_pfso0")
+use_kinematic_bodies = true
+navigation_enabled = false
+
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=867310210]
-script = ExtResource("3_5jvbc")
+script = ExtResource("6_omwid")
 
 [node name="Control" type="Control" parent="PlayerHUD" unique_id=822096571]
 unique_name_in_owner = true
@@ -121,19 +144,19 @@ offset_top = 21.0
 offset_right = 71.0
 offset_bottom = 25.0
 value = 100.0
-texture_progress = ExtResource("4_o45b8")
+texture_progress = ExtResource("7_723qi")
 
 [node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=1084637071]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("5_x3303")
+texture = ExtResource("8_3x1wu")
 expand_mode = 4
 stretch_mode = 2
 
 [node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=1685345829]
 position = Vector2(0, 17)
-texture = ExtResource("6_htusu")
+texture = ExtResource("9_3j0hx")
 centered = false
 
 [node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=1650775939]
@@ -146,7 +169,7 @@ offset_bottom = 16.0
 theme_override_constants/h_separation = 1
 last_wrap_alignment = 2
 
-[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("7_yxcvp")]
+[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("10_d80k5")]
 layout_mode = 2
 
 [node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=1565604625]
@@ -162,14 +185,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("8_ivix5")
+texture = ExtResource("11_bi4kl")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=2117390457]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_jjcae")
+theme_override_fonts/font = ExtResource("12_s3hjk")
 theme_override_font_sizes/font_size = 5
 text = "治疗"
 horizontal_alignment = 1
@@ -189,14 +212,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("10_6hmb7")
+texture = ExtResource("13_pykyj")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=142133638]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_jjcae")
+theme_override_fonts/font = ExtResource("12_s3hjk")
 theme_override_font_sizes/font_size = 5
 horizontal_alignment = 1
 
@@ -229,14 +252,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("11_awc7g")
+texture = ExtResource("14_o7buk")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=1059363709]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_jjcae")
+theme_override_fonts/font = ExtResource("12_s3hjk")
 theme_override_font_sizes/font_size = 5
 text = "攻击"
 horizontal_alignment = 1
@@ -250,14 +273,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("12_yje21")
+texture = ExtResource("15_gvhcg")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=1727213702]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_jjcae")
+theme_override_fonts/font = ExtResource("12_s3hjk")
 theme_override_font_sizes/font_size = 5
 text = "冲刺"
 horizontal_alignment = 1
@@ -272,14 +295,14 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(8.5, 9)
 custom_maximum_size = Vector2(8.5, 9)
 layout_mode = 2
-texture = ExtResource("13_vxivd")
+texture = ExtResource("16_ob6p4")
 
 [node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=9122776]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_jjcae")
+theme_override_fonts/font = ExtResource("12_s3hjk")
 theme_override_font_sizes/font_size = 5
 text = "格挡"
 horizontal_alignment = 1
@@ -294,7 +317,7 @@ offset_top = 12.0
 offset_right = 20.0
 offset_bottom = 52.0
 grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("9_jjcae")
+theme_override_fonts/normal_font = ExtResource("12_s3hjk")
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "[u]守望者之森"
@@ -304,12 +327,10 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="EnemyNode" type="Node2D" parent="." unique_id=926689729]
+
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1516679205]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("15_kbyaw")]
-z_index = 2
-position = Vector2(201, 127)
 
 [node name="背景1" type="Parallax2D" parent="." unique_id=574684340]
 z_index = -3
@@ -320,18 +341,18 @@ repeat_times = 2
 modulate = Color(0.34509805, 0.13333334, 0.12156863, 1)
 material = SubResource("ShaderMaterial_x3303")
 position = Vector2(-45, -1)
-texture = ExtResource("1_w7k7t")
+texture = ExtResource("17_v1rkk")
 centered = false
 
 [node name="SelectedCavProps22" type="Sprite2D" parent="背景1/灰色框图背景" unique_id=1150016198]
 z_index = -1
 position = Vector2(150, 141)
-texture = ExtResource("17_5jvbc")
+texture = ExtResource("18_ehdlb")
 
 [node name="长条大石背景" type="Sprite2D" parent="背景1" unique_id=916794494]
 modulate = Color(1.6608336, 0.628999, 0.5471119, 1)
 position = Vector2(-96, -91)
-texture = ExtResource("2_pc3cd")
+texture = ExtResource("19_5gyam")
 centered = false
 
 [node name="红色蒙版" type="TextureRect" parent="." unique_id=1674296100]
@@ -377,6 +398,19 @@ grow_vertical = 2
 [node name="大y字石块" type="Sprite2D" parent="道路前景" unique_id=750123614]
 position = Vector2(176, 237)
 rotation = -1.5707964
-texture = ExtResource("20_x3303")
+texture = ExtResource("22_i7fib")
 centered = false
 flip_v = true
+
+[node name="Transition" type="Area2D" parent="." unique_id=2023747239]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-69, 123)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=1844595642]
+position = Vector2(31, -23)
+shape = SubResource("RectangleShape2D_yxcvp")
+debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
