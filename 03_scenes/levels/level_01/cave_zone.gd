@@ -1,11 +1,13 @@
 extends Area2D
 
-@export var player: Node2D            # 把玩家拖进来
+@export var player:Node2D            # 把玩家拖进来
 @export var rain_effect: CanvasItem   # 现在把那个 ColorRect 雨拖进来！
 
 var current_tween: Tween
 
 func _ready():
+	if not player:
+		player = LevelManager.player
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 

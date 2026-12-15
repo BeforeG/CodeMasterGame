@@ -17,8 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="10_cnwrh"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="11_l63ua"]
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="12_dcgqv"]
-[ext_resource type="Texture2D" uid="uid://ratocjrpweby" path="res://00_assets/demo/Prologue3.png" id="13_bcqx4"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_47k1v"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="15_47k1v"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_286nf"]
 [ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口歪脖大树.png" id="16_qp31b"]
@@ -94,7 +92,9 @@
 [ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="92_88a3p"]
 [ext_resource type="PackedScene" uid="uid://dxpajd3acrdk0" path="res://03_scenes/VFX/水面倒影.tscn" id="92_ldhfa"]
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="93_c2kf1"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="96_6c7v6"]
 [ext_resource type="PackedScene" uid="uid://b1151dai0pd08" path="res://03_scenes/VFX/火苗(绿色).tscn" id="97_6c7v6"]
+[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="97_88a3p"]
 [ext_resource type="Texture2D" uid="uid://dtyettsdhwnjc" path="res://00_assets/Texture2D/骷髅堆.png" id="98_88a3p"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1u1c1"]
@@ -320,7 +320,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.04, -0.05)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 1.9487174
+shader_parameter/y_zoom = 0.1978446
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 3.0
@@ -341,6 +341,51 @@ shader_parameter/flow_dir = 1.0
 
 [node name="Prologue3" type="Node2D" unique_id=1339231163]
 script = ExtResource("1_mgwk0")
+
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=1377706505]
+position = Vector2(109, 97)
+
+[node name="CameraFollowProxy" type="Node2D" parent="." unique_id=1052253136]
+position = Vector2(3, 43)
+script = ExtResource("96_6c7v6")
+lookahead_time = 0.8
+max_lookahead = 29.0
+lookahead_reverse_rate = 0.4
+lookahead_reversal_vel_threshold = 100.0
+metadata/_custom_type_script = "uid://ba5f8wcirub3u"
+
+[node name="CameraMarker" type="ColorRect" parent="CameraFollowProxy" unique_id=612890332]
+z_index = 100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="CameraOffsetterBlender" type="Node" parent="CameraFollowProxy" unique_id=102139369]
+script = ExtResource("97_88a3p")
+fall_cancel_factor = 0.7
+proxy_path = NodePath("..")
+metadata/_custom_type_script = "uid://dentjhak4u17k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=887288964]
+z_index = 99
+position = Vector2(10, 126)
+offset = Vector2(0, -15)
+process_callback = 0
+limit_left = 0
+limit_top = -450
+limit_right = 8500
+limit_bottom = 600
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("1_bcqx4")
 
 [node name="浮尘" parent="." unique_id=145276371 instance=ExtResource("89_gkroh")]
 position = Vector2(80.99999, 107.99999)
@@ -378,12 +423,10 @@ spawn_margin = 6.0
 max_drops = 60
 enabled = true
 
-[node name="CaveZone" type="Area2D" parent="." unique_id=1714303814 node_paths=PackedStringArray("player", "rain_effect")]
-visible = false
+[node name="CaveZone" type="Area2D" parent="." unique_id=1714303814 node_paths=PackedStringArray("rain_effect")]
 position = Vector2(-389, -155)
 collision_mask = 2
 script = ExtResource("91_80qhn")
-player = NodePath("../PlayerNode/Player")
 rain_effect = NodePath("../WeatherCanvas/雨")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CaveZone" unique_id=445117172]
@@ -418,32 +461,6 @@ lifetime = 3.0
 speed_scale = 0.6
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_p2ka3")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=887288964]
-z_index = 99
-position = Vector2(10, 126)
-limit_left = 0
-limit_top = -450
-limit_right = 8500
-limit_bottom = 600
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("1_bcqx4")
-
-[node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=882827905]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=2031928924]
 script = ExtResource("2_286nf")
@@ -656,21 +673,10 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="参考图" type="Sprite2D" parent="." unique_id=548322830]
-visible = false
-modulate = Color(3.0964003, 3.0964003, 3.0964003, 1)
-z_index = -99
-position = Vector2(-281, -949)
-scale = Vector2(3, 3)
-texture = ExtResource("13_bcqx4")
-centered = false
+[node name="EnemyNode" type="Node2D" parent="." unique_id=345472920]
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1060737946]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_47k1v")]
-z_index = 2
-position = Vector2(128, 71)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=1490305189]
 

@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_leleo"]
 [ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_qpp22"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="2_0ggkt"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_rr8bm"]
 [ext_resource type="PackedScene" uid="uid://bkcfxkb86fob0" path="res://03_scenes/VFX/water_stream.tscn" id="2_uo6iu"]
 [ext_resource type="Shader" uid="uid://vi6etx4vvv7e" path="res://04_shader/水流.gdshader" id="3_0ggkt"]
+[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="3_ckaxd"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="3_qpp22"]
 [ext_resource type="Shader" uid="uid://dj14d0cr7aa88" path="res://04_shader/涟漪.gdshader" id="4_ckaxd"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="4_rbvkd"]
@@ -18,9 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="11_ydwm1"]
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="12_ywd7v"]
 [ext_resource type="Texture2D" uid="uid://b1oqbfq6f333k" path="res://00_assets/demo/Prologue2.png" id="13_rr8bm"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="14_qpp22"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
-[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="16_fnfhu"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="17_5otdt"]
 [ext_resource type="Texture2D" uid="uid://qgrhlxdxxg4j" path="res://00_assets/02_EnvCaves/StaticBackground/light1.png" id="17_86ftu"]
 [ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="17_g0sva"]
@@ -421,7 +421,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 1.9487174
+shader_parameter/y_zoom = 0.56447387
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -442,6 +442,50 @@ shader_parameter/flow_dir = 1.0
 
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
 script = ExtResource("1_qpp22")
+
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=1525947342]
+position = Vector2(1116, -20)
+
+[node name="CameraFollowProxy" type="Node2D" parent="." unique_id=232874452]
+position = Vector2(3, 43)
+script = ExtResource("2_0ggkt")
+lookahead_time = 0.8
+max_lookahead = 29.0
+lookahead_reverse_rate = 0.4
+lookahead_reversal_vel_threshold = 100.0
+metadata/_custom_type_script = "uid://ba5f8wcirub3u"
+
+[node name="CameraMarker" type="ColorRect" parent="CameraFollowProxy" unique_id=154942728]
+z_index = 100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="CameraOffsetterBlender" type="Node" parent="CameraFollowProxy" unique_id=1414732678]
+script = ExtResource("3_ckaxd")
+fall_cancel_factor = 0.7
+proxy_path = NodePath("..")
+metadata/_custom_type_script = "uid://dentjhak4u17k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=214234678]
+z_index = 99
+offset = Vector2(0, -15)
+process_callback = 0
+limit_left = 0
+limit_top = -300
+limit_right = 3500
+limit_bottom = 600
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("1_leleo")
 
 [node name="水流柱" parent="." unique_id=1540877390 instance=ExtResource("2_uo6iu")]
 z_index = 2
@@ -565,31 +609,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture1D_arpbs")
 stretch_mode = 1
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=214234678]
-z_index = 99
-offset = Vector2(0, -6)
-limit_left = 0
-limit_top = -300
-limit_right = 3500
-limit_bottom = 600
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("1_leleo")
-
-[node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=1998692273]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=425667774]
 script = ExtResource("2_rr8bm")
@@ -811,18 +830,8 @@ texture = ExtResource("13_rr8bm")
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1455894346]
 
-[node name="Fallen1" parent="EnemyNode" unique_id=459143825 instance=ExtResource("16_fnfhu")]
-position = Vector2(1533, 209)
-
-[node name="Fallen2" parent="EnemyNode" unique_id=1304428184 instance=ExtResource("16_fnfhu")]
-position = Vector2(1647, 233)
-
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1293459946]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("14_qpp22")]
-z_index = -1
-position = Vector2(2928, 155)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=968357121]
 visible = false

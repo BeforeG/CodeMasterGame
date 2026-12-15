@@ -67,6 +67,7 @@ func _can_activate() -> bool:
 		or (allowed_side_vert == AllowedSideVert.UpOnly and _entry_side_v < 0.0)
 		or allowed_side_vert == AllowedSideVert.Any
 	)
+	print("hor_ok:", hor_ok ," vert_ok:", vert_ok)
 	return hor_ok and vert_ok
 	
 func evaluate_weight(player_pos:Vector2) -> float:

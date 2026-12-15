@@ -5,7 +5,7 @@ extends Sprite2D
 func _ready():
 	_zoom_changed()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	_zoom_changed()
 
 func _zoom_changed():
