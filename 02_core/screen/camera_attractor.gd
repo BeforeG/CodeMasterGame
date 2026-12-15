@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 class_name CameraAttractor
 
@@ -25,17 +26,17 @@ const LOCK_DISTANCE:float = 300.0
 @export_range(0.0, 0.5, 0.01) var base_smooth_time:float = 0.16
 @export var type:EffectorType = EffectorType.Circle
 
-var _lock_velocity: Array = [0.0]        # 用数组模拟 ref 参数
-var _weight: float = 0.0
-var _lookahead_velocity: Array = [0.0]
+var _lock_velocity:float = 0.0
+var _weight:float = 0.0
+var _lookahead_velocity:float = 0.0
 var _lookahead_factor: float = 0.0
 
 func _ready() -> void:
 	if _should_enact_lock():
 		_weight = 1.0
 		_lookahead_factor = 0.0
-		_lookahead_velocity[0] = 0.0
-		_lock_velocity[0] = 0.0
+		_lookahead_velocity = 0.0
+		_lock_velocity = 0.0
 		
 func _enter_tree() -> void:
 	CameraFollowProxy.register(self)
@@ -43,9 +44,9 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	CameraFollowProxy.unregister(self)
 	
-@warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
-	queue_redraw()
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		queue_redraw()
 	
 func fade_out() -> void:
 	var tween := create_tween()
@@ -67,24 +68,32 @@ func get_weight(player_pos: Vector2) -> float:
 			if sq <= inner_radius * inner_radius:
 				return max_weight
 			_weight = 1.0 - inverse_lerp(inner_radius * inner_radius, outer_radius * outer_radius, sq)
+			
 		EffectorType.VerticalBandMagnet:
 			if not _vertically_inside(player_pos, offset_pos):
 				return 0.0
 			_evaluate_weight_on_band(player_pos, offset_pos)
+			
 		EffectorType.LockLeft, EffectorType.LockRight:
 			if not _vertically_inside(player_pos, offset_pos):
 				return 0.0
 			if not _should_enact_lock():
 				_evaluate_weight_on_band(player_pos, offset_pos)
 			else:
-				_weight = Global.smooth_damp(_weight, 1.0, _lock_velocity, base_smooth_time / 2.0)
+				var smooth_result:Array = Global.smooth_damp(_weight, 1.0, _lock_velocity, base_smooth_time / 2.0)
+				_weight = smooth_result[0]
+				_lock_velocity = smooth_result[1]
+				
 		EffectorType.LockBottom:
 			if not _horizontally_inside(player_pos, offset_pos):
 				return 0.0
 			if not _should_enact_lock():
 				_evaluate_weight_on_band(player_pos, offset_pos)
 			else:
-				_weight = Global.smooth_damp(_weight, 1.0, _lock_velocity, base_smooth_time / 2.0)
+				var smooth_result:Array = Global.smooth_damp(_weight, 1.0, _lock_velocity, base_smooth_time / 2.0)
+				_weight = smooth_result[0]
+				_lock_velocity = smooth_result[1]
+				
 		EffectorType.HorizontalBandTunnel:
 			if player_pos.x > offset_pos.x + edge_radius \
 					or player_pos.x < offset_pos.x - edge_radius:
@@ -112,9 +121,13 @@ func get_magnetized_position(proxy_pos: Vector2) -> Vector2:
 		var facing:int = LevelManager.player.facing_direction
 		if (type == EffectorType.LockLeft and facing >= 0) \
 				or (type == EffectorType.LockRight and facing < 0):
-			_lookahead_factor = Global.smooth_damp(_lookahead_factor, 1.0, _lookahead_velocity, base_smooth_time * 0.5)
+			var smooth_result:Array = Global.smooth_damp(_lookahead_factor, 1.0, _lookahead_velocity, base_smooth_time * 0.5)
+			_lookahead_factor = smooth_result[0]
+			_lookahead_velocity = smooth_result[1]
 		else:
-			_lookahead_factor = Global.smooth_damp(_lookahead_factor, 0.0, _lookahead_velocity, base_smooth_time * 4.0)
+			var smooth_result:Array = Global.smooth_damp(_lookahead_factor, 0.0, _lookahead_velocity, base_smooth_time * 4.0)
+			_lookahead_factor = smooth_result[0]
+			_lookahead_velocity = smooth_result[1]
 		num -= _lookahead_factor
 	elif type == EffectorType.HorizontalBandTunnel:
 		b = global_position + offset_for_target
@@ -161,15 +174,20 @@ func _evaluate_weight_on_band(player_pos: Vector2, offset_pos: Vector2) -> void:
 	match type:
 		EffectorType.LockBottom:
 			var value := absf(player_pos.y - offset_pos.y)
-			_weight = Global.smooth_damp(
-				_weight,1.0 - inverse_lerp(inner_radius, outer_radius, value),_lock_velocity, base_smooth_time)
+			var smooth_result:Array = Global.smooth_damp(_weight, 1.0 - inverse_lerp(inner_radius, outer_radius, value), _lock_velocity, base_smooth_time)
+			_weight = smooth_result[0]
+			_lock_velocity = smooth_result[1]
 		EffectorType.HorizontalBandTunnel:
 			var value := absf(player_pos.y - offset_pos.y)
-			_weight = Global.smooth_damp(_weight, inverse_lerp(inner_radius, outer_radius, value), _lock_velocity, base_smooth_time)
+			var smooth_result:Array = Global.smooth_damp(_weight, inverse_lerp(inner_radius, outer_radius, value), _lock_velocity, base_smooth_time)
+			_weight = smooth_result[0]
+			_lock_velocity = smooth_result[1]
 		_:
 			var value := absf(player_pos.x - offset_pos.x)
-			_weight = Global.smooth_damp(_weight, 1.0 - inverse_lerp(inner_radius, outer_radius, value), _lock_velocity, base_smooth_time)
-		
+			var smooth_result:Array = Global.smooth_damp(_weight, 1.0 - inverse_lerp(inner_radius, outer_radius, value), _lock_velocity, base_smooth_time)
+			_weight = smooth_result[0]
+			_lock_velocity = smooth_result[1]
+			
 # ======================= 绘制（对应 OnDrawGizmos）=======================
 func _draw() -> void:
 	# _Draw 使用节点本地坐标，直接用相对偏移即可

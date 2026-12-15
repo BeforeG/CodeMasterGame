@@ -6,10 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://dhpldry2p7sf7" path="res://03_scenes/VFX/树叶飘落.tscn" id="2_fcfun"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_plojj"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="3_30hsa"]
+[ext_resource type="Script" uid="uid://cockw1nded82d" path="res://02_core/screen/camera_attractor.gd" id="3_g4h4g"]
 [ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="3_plojj"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
 [ext_resource type="PackedScene" uid="uid://cnikwn4v2irjl" path="res://03_scenes/VFX/雨滴落地溅射.tscn" id="4_30hsa"]
+[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="4_reikl"]
 [ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
+[ext_resource type="Script" uid="uid://ciojs5q4ctudy" path="res://02_core/screen/camera_offsetter.gd" id="5_g4h4g"]
 [ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="5_s7f8i"]
 [ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="6_0v20m"]
 [ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="7_k23rm"]
@@ -59,7 +63,6 @@
 [ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/同向尖刺组合.png" id="43_r3n5t"]
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="44_r3n5t"]
 [ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口长草石头.png" id="46_0o2al"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="46_hj522"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="47_syt5b"]
 [ext_resource type="Texture2D" uid="uid://bfwomfnckrtwf" path="res://00_assets/02_EnvCaves/SceneProps/带紫色同向尖刺组合.png" id="49_cdxqe"]
 [ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="50_5jti3"]
@@ -74,7 +77,6 @@
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
 [ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="58_a6p4q"]
-[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="63_05q1x"]
 [ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="74_6y87w"]
 [ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
 [ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
@@ -602,7 +604,89 @@ shader_parameter/vignette_radius = 0.85
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
-enemy_scene = ExtResource("63_05q1x")
+
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=1900892636]
+position = Vector2(84, 121)
+
+[node name="CameraFollowProxy" type="Node2D" parent="." unique_id=866949020]
+position = Vector2(3, 43)
+script = ExtResource("3_30hsa")
+lookahead_time = 0.8
+max_lookahead = 29.0
+lookahead_reverse_rate = 0.4
+lookahead_reversal_vel_threshold = 100.0
+metadata/_custom_type_script = "uid://ba5f8wcirub3u"
+
+[node name="CameraMarker" type="ColorRect" parent="CameraFollowProxy" unique_id=1203244058]
+z_index = 100
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="CameraOffsetterBlender" type="Node" parent="CameraFollowProxy" unique_id=1773463063]
+script = ExtResource("4_reikl")
+fall_cancel_factor = 0.7
+proxy_path = NodePath("..")
+metadata/_custom_type_script = "uid://dentjhak4u17k"
+
+[node name="CamRooms" type="Node2D" parent="." unique_id=115851281]
+
+[node name="AttractorEntrance" type="Node2D" parent="CamRooms" unique_id=1854032028]
+position = Vector2(2713, 35)
+script = ExtResource("3_g4h4g")
+inner_radius = 0.0
+outer_radius = 200.0
+type = 3
+metadata/_custom_type_script = "uid://cockw1nded82d"
+
+[node name="AttractorEntrance2" type="Node2D" parent="CamRooms" unique_id=114089271]
+position = Vector2(2230, 26)
+script = ExtResource("3_g4h4g")
+inner_radius = 0.0
+outer_radius = 140.0
+type = 2
+metadata/_custom_type_script = "uid://cockw1nded82d"
+
+[node name="AttractorOffset" type="Area2D" parent="CamRooms" unique_id=1932266974]
+position = Vector2(581, 134)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("5_g4h4g")
+inner_radius = 55.0
+outer_radius = 123.0
+desired_offset = Vector2(0, 160)
+direction_mask = Vector2(0, 1)
+direction_sharpness = 1.0
+allowed_side_vert = 1
+metadata/_custom_type_script = "uid://ciojs5q4ctudy"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CamRooms/AttractorOffset" unique_id=343442668]
+modulate = Color(1, 1, 1, 0.44313726)
+polygon = PackedVector2Array(-145, 130, 145, 130, 145, -100, -145, -100)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=6068640]
+process_priority = 200
+position = Vector2(1, 132)
+offset = Vector2(0, -25)
+process_callback = 0
+limit_left = 0
+limit_top = -500
+limit_right = 6900
+limit_bottom = 700
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("1_g0e1y")
 
 [node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("2_fcfun")]
 position = Vector2(1044, -88)
@@ -655,10 +739,9 @@ offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CaveZone" type="Area2D" parent="." unique_id=2108292565 node_paths=PackedStringArray("player", "rain_effect")]
+[node name="CaveZone" type="Area2D" parent="." unique_id=2108292565 node_paths=PackedStringArray("rain_effect")]
 collision_mask = 2
 script = ExtResource("3_plojj")
-player = NodePath("../PlayerNode/Player")
 rain_effect = NodePath("../WeatherCanvas/雨")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CaveZone" unique_id=1369627226]
@@ -668,35 +751,6 @@ debug_color = Color(0.28235295, 0.6313726, 0, 0.23921569)
 
 [node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
 position = Vector2(62, 107)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=6068640]
-z_index = 99
-position = Vector2(1, 132)
-offset = Vector2(0, -25)
-process_callback = 0
-limit_left = 0
-limit_top = -500
-limit_right = 6900
-limit_bottom = 700
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("1_g0e1y")
-
-[node name="CameraMarker" type="ColorRect" parent="Camera2D" unique_id=759337357]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1369090505]
 script = ExtResource("3_soo53")
@@ -3504,6 +3558,8 @@ centered = false
 [node name="洞穴下方" type="Parallax2D" parent="." unique_id=299398220]
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
+process_mode = 4
+visible = false
 z_index = 1
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
@@ -3511,10 +3567,6 @@ position = Vector2(345, 78)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("46_hj522")]
-z_index = 2
-position = Vector2(58, 130)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 

@@ -19,7 +19,6 @@ var _stable_dir:int = 0
 var _candidate_dir:int = 0
 var _candidate_timer:float = 0.0 
 var _player:Node2D
-var _velocity:Vector2 = Vector2.ZERO
 var _attractors:Array[CameraAttractor] = []
 
 var base_x_damping:float = 0.0
@@ -42,8 +41,13 @@ static func set_follow_player(value: bool) -> void:
 		instance.follow_player = value
 
 func _enter_tree() -> void:
+	if is_instance_valid(instance) and instance != self:
+		push_error("CameraFollowProxy 只能有一个实例")
+		queue_free()
+		return
 	instance = self
-	process_physics_priority = 100 #设置优先级，最后处理
+	process_physics_priority = 110 #设置优先级，最后处理
+	_attractors.clear()
 
 func _ready() -> void:
 	last_valid = global_position
@@ -53,6 +57,7 @@ func _ready() -> void:
 		return
 	_player = LevelManager.player
 	if _player == null:
+		push_error("CameraFollowProxy: LevelManager.player 为空")
 		set_physics_process(false)
 		return
 	_prev_target_pos = _player.global_position
@@ -69,14 +74,15 @@ static func reset_follow() -> void:
 
 func _reset_follow_internal() -> void:
 	_just_teleported = true
-	_velocity = Vector2.ZERO
-	await get_tree().physics_frame
-	_just_teleported = false
 	
 func _get_blended_pos() -> Vector2:
 	var blended_pos:Vector2 = _player.global_position + final_offset
 	_total_attractor_weight = 0
-	for attractor in _attractors:
+	for i in range(_attractors.size() - 1, -1, -1):
+		var attractor:CameraAttractor = _attractors[i]
+		if not is_instance_valid(attractor):
+			_attractors.remove_at(i)
+			continue
 		var weight:float = attractor.get_weight(_player.global_position) 
 		if weight <= 0: continue
 		_total_attractor_weight += weight
@@ -95,7 +101,6 @@ func is_valid(v:Vector2) -> bool:
 func _physics_process(delta: float) -> void:
 	if not is_valid(global_position):
 		global_position = last_valid
-		_velocity = Vector2.ZERO
 		#LevelManager.VCam.PreviousStateIsValid = false;
 	else:
 		last_valid = global_position
@@ -107,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		_prev_target_pos = blended_pos
 		_held_desired_offset = Vector2.ZERO
 		_lookahead_offset_velocity = Vector2.ZERO
-		_velocity = Vector2.ZERO
+		_just_teleported = false
 		return
 	var frame_time:float = maxf(delta, 0.0001)
 	var velocity:Vector2 = (blended_pos - _prev_target_pos) / frame_time
@@ -160,15 +165,19 @@ func _physics_process(delta: float) -> void:
 		global_position = new_pos
 
 static func register(attractor:CameraAttractor) -> void:
-	print("register")
-	if instance and is_instance_valid(instance) and not instance._ignore_all_effectors:
-		print("instance._attractors.append(attractor)")
-		instance._attractors.append(attractor)
+	if is_instance_valid(instance) and not instance._ignore_all_effectors:
+		if not instance._attractors.has(attractor):
+			instance._attractors.append(attractor)
 
-static func unregister(attractor) -> void:
-	if instance and is_instance_valid(instance) and not instance._ignore_all_effectors:
+static func unregister(attractor:CameraAttractor) -> void:
+	if is_instance_valid(instance):
 		instance._attractors.erase(attractor)
 
-func on_player_died(_event:Node = null) -> void:
+func on_player_died(_event:Object = null) -> void:
 	_attractors.clear()
 	_ignore_all_effectors = true
+	
+func reset_effectors() -> void:
+	_ignore_all_effectors = false
+	_attractors.clear()
+	_just_teleported = true

@@ -321,7 +321,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 1)
 
-[node name="CameraAttractor" type="Node2D" parent="." unique_id=71147268]
+[node name="AttractorEntrance" type="Node2D" parent="." unique_id=71147268]
 position = Vector2(686, 111)
 script = ExtResource("67_7p8g5")
 inner_radius = 0.0

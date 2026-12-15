@@ -47,7 +47,6 @@ func _create_player() -> void:
 	player_hud_control = player_hud.get_node("Control")
 	camera.set_target($CameraFollowProxy)
 
-	
 func _create_npc() -> void:
 	if not npc_array.is_empty():
 		for npc_data in npc_array:
