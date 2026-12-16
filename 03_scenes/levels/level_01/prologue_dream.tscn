@@ -22,20 +22,21 @@
 [ext_resource type="Shader" uid="uid://y6souqmfnfmn" path="res://04_shader/噪点.gdshader" id="20_6fpb0"]
 [ext_resource type="Shader" uid="uid://c8ncg2rj0l01r" path="res://04_shader/火星飞舞.gdshader" id="21_okgi7"]
 [ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/大Y字石块.png" id="22_i7fib"]
+[ext_resource type="Texture2D" uid="uid://i50chlvqbjoh" path="res://00_assets/02_EnvCaves/SceneProps/直立大石.png" id="23_lbqvg"]
+[ext_resource type="Texture2D" uid="uid://cjaguskwhl6db" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/蜡烛(红)1.png" id="23_omwid"]
+[ext_resource type="Texture2D" uid="uid://ckummlev74pra" path="res://00_assets/02_EnvCaves/MapTiles/-45°斜角石块.png" id="24_7j6us"]
+[ext_resource type="Texture2D" uid="uid://bxhrorh555kwa" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/蜡烛(红)2.png" id="24_723qi"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="25_3x1wu"]
+[ext_resource type="Texture2D" uid="uid://c2p8mttnm2dwv" path="res://00_assets/02_EnvCaves/MapTiles/天花板平石头.png" id="25_eh4yc"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="26_3j0hx"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3303"]
-
-[sub_resource type="Gradient" id="Gradient_g1ddh"]
-offsets = PackedFloat32Array(0.006880734, 1)
-colors = PackedColorArray(0.58824646, 0.25766784, 0.22658296, 0.2, 0.5882353, 0.25882354, 0.22745098, 0.2)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_x3303"]
-gradient = SubResource("Gradient_g1ddh")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxcvp"]
+size = Vector2(63, 103)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1eyr2"]
 shader = ExtResource("20_6fpb0")
-shader_parameter/grain_intensity = 0.0250000011875
-shader_parameter/grain_speed = 5.0000002375
+shader_parameter/grain_intensity = 0.030000001425
+shader_parameter/grain_speed = 4.00000019
 shader_parameter/grain_size = 1.622000029545
 shader_parameter/noise_contrast = 0.16300000704398
 
@@ -43,30 +44,79 @@ shader_parameter/noise_contrast = 0.16300000704398
 shader = ExtResource("21_okgi7")
 shader_parameter/color_start = Color(1, 0.46666667, 0.29803923, 1)
 shader_parameter/color_end = Color(1, 0.2, 0, 0)
-shader_parameter/fire_amount = 12.0
+shader_parameter/fire_amount = 15.0
 shader_parameter/density = 0.52
 shader_parameter/pixel_resolution = Vector2(384, 216)
-shader_parameter/slant = -0.2
+shader_parameter/slant = 0.2
 shader_parameter/speed = 0.5
-shader_parameter/speed_spread = 0.4
-shader_parameter/tail_min = 5.0
-shader_parameter/tail_max = 16.0
-shader_parameter/size_min = 0.7
-shader_parameter/size_max = 1.6
-shader_parameter/sway = 5.0
+shader_parameter/speed_spread = 0.5
+shader_parameter/tail_min = 3.0
+shader_parameter/tail_max = 8.0
+shader_parameter/size_min = 0.3
+shader_parameter/size_max = 0.7
+shader_parameter/sway = 3.0
 shader_parameter/sway_speed = 1.3
 shader_parameter/bottom_margin = 10.0
 shader_parameter/top_margin = 14.0
 shader_parameter/flicker_strength = 0.35
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxcvp"]
-size = Vector2(63, 103)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3303"]
+
+[sub_resource type="Gradient" id="Gradient_eh4yc"]
+offsets = PackedFloat32Array(0.006880734, 1)
+colors = PackedColorArray(0.6530389, 0.28707156, 0.25524214, 0.2, 0.654902, 0.28627452, 0.25490198, 0.2)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x3303"]
+gradient = SubResource("Gradient_eh4yc")
+
+[sub_resource type="Gradient" id="Gradient_g1ddh"]
+offsets = PackedFloat32Array(0.0044444446, 1)
+colors = PackedColorArray(0.654902, 0.28627452, 0.25490198, 0.101960786, 0.7176471, 0.3254902, 0.2901961, 0.101960786)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7j6us"]
+gradient = SubResource("Gradient_g1ddh")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omwid"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_omwid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_723qi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_6c7v6"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_88a3p"]
+gradient = SubResource("Gradient_6c7v6")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8822526, 0.14846416)
 
 [node name="PrologueDream" type="Node2D" unique_id=971833219]
 script = ExtResource("1_yqtd4")
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=800988158]
 position = Vector2(201, 129)
+
+[node name="Transition" type="Area2D" parent="." unique_id=2023747239]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-69, 123)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=1844595642]
+position = Vector2(31, -23)
+shape = SubResource("RectangleShape2D_yxcvp")
+debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=245343752]
 position = Vector2(3, 43)
@@ -109,13 +159,6 @@ drag_top_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
 script = ExtResource("4_eh4yc")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=502304890]
-z_index = 1
-tile_map_data = PackedByteArray("AAAMAAwAAwACABIAAAALAAwAAwAlABIAABAMAAoAAwACABAAAAALAAoAAwAlABAAABAMAAsAAwACABEAAAALAAsAAwAlABEAABANAAoAAwADABAAAAANAAsAAwADABEAAAAOAAoAAwAEABAAAAAOAAsAAwAEABEAAAAPAAoAAwAFABAAAAAPAAsAAwAFABEAAAAQAAoAAwAGABAAAAAQAAsAAwAGABEAAAARAAoAAwAHABAAAAARAAsAAwAHABEAAAASAAoAAwADABAAAAASAAsAAwADABEAAAATAAoAAwAEABAAAAATAAsAAwAEABEAAAAUAAoAAwAFABAAAAAUAAsAAwAFABEAAAAVAAoAAwAGABAAAAAVAAsAAwAGABEAAAAWAAoAAwAHABAAAAAWAAsAAwAHABEAAAAXAAoAAwADABAAAAAXAAsAAwADABEAAAAYAAoAAwAEABAAAAAYAAsAAwAEABEAAAAZAAoAAwAFABAAAAAZAAsAAwAFABEAAAAaAAoAAwAGABAAAAAaAAsAAwAGABEAAAAbAAoAAwAHABAAAAAbAAsAAwAHABEAAAANAAwAAwAhAAcAAAAOAAwAAwAhAAcAAAAPAAwAAwAhAAcAAAAQAAwAAwAhAAcAAAARAAwAAwAhAAcAAAASAAwAAwAhAAcAAAATAAwAAwAhAAcAAAAUAAwAAwAhAAcAAAAVAAwAAwAhAAcAAAAWAAwAAwAhAAcAAAAXAAwAAwAhAAcAAAAYAAwAAwAhAAcAAAAZAAwAAwAhAAcAAAAaAAwAAwAhAAcAAAAbAAwAAwAhAAcAAAANAA0AAwAhAAcAAAAOAA0AAwAhAAcAAAAPAA0AAwAhAAcAAAAQAA0AAwAhAAcAAAARAA0AAwAhAAcAAAASAA0AAwAhAAcAAAATAA0AAwAhAAcAAAAUAA0AAwAhAAcAAAAVAA0AAwAhAAcAAAAWAA0AAwAhAAcAAAAXAA0AAwAhAAcAAAAYAA0AAwAhAAcAAAAZAA0AAwAhAAcAAAAaAA0AAwAhAAcAAAAbAA0AAwAhAAcAAAAMAA4AAwAhAAcAAAANAA4AAwAhAAcAAAAOAA4AAwAhAAcAAAAPAA4AAwAhAAcAAAAQAA4AAwAhAAcAAAARAA4AAwAhAAcAAAASAA4AAwAhAAcAAAATAA4AAwAhAAcAAAAUAA4AAwAhAAcAAAAVAA4AAwAhAAcAAAAWAA4AAwAhAAcAAAAXAA4AAwAhAAcAAAAYAA4AAwAhAAcAAAAZAA4AAwAhAAcAAAAaAA4AAwAhAAcAAAAbAA4AAwAhAAcAAAAMAA8AAwAhAAcAAAANAA8AAwAhAAcAAAAOAA8AAwAhAAcAAAAPAA8AAwAhAAcAAAAQAA8AAwAhAAcAAAARAA8AAwAhAAcAAAASAA8AAwAhAAcAAAATAA8AAwAhAAcAAAAUAA8AAwAhAAcAAAAVAA8AAwAhAAcAAAAWAA8AAwAhAAcAAAAXAA8AAwAhAAcAAAAYAA8AAwAhAAcAAAAZAA8AAwAhAAcAAAAaAA8AAwAhAAcAAAAbAA8AAwAhAAcAAAAJAA4AAwAMAAEAAAAJAA8AAwAMAAIAAAAKAA4AAwANAAEAAAAKAA8AAwANAAIAAAALAA4AAwAOAAEAAAALAA8AAwAOAAIAAAAGAA4AAwAMAAEAAAAGAA8AAwAMAAIAAAAHAA4AAwANAAEAAAAHAA8AAwANAAIAAAAIAA4AAwAOAAEAAAAIAA8AAwAOAAIAAAADAA4AAwAMAAEAAAADAA8AAwAMAAIAAAAEAA4AAwANAAEAAAAEAA8AAwANAAIAAAAFAA4AAwAOAAEAAAAFAA8AAwAOAAIAAAAAAA4AAwAMAAEAAAAAAA8AAwAMAAIAAAABAA4AAwANAAEAAAABAA8AAwANAAIAAAACAA4AAwAOAAEAAAACAA8AAwAOAAIAAAAJABAAAwAMAAMAAAAKABAAAwANAAMAAAALABAAAwAOAAMAAAAGABAAAwAMAAMAAAAHABAAAwANAAMAAAAIABAAAwAOAAMAAAADABAAAwAMAAMAAAAEABAAAwANAAMAAAAFABAAAwAOAAMAAAAAABAAAwAMAAMAAAABABAAAwANAAMAAAACABAAAwAOAAMAAAA=")
-tile_set = ExtResource("5_pfso0")
-use_kinematic_bodies = true
-navigation_enabled = false
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=867310210]
 script = ExtResource("6_omwid")
@@ -327,46 +370,16 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=502304890]
+tile_map_data = PackedByteArray("AAAMAAwAAwACABIAAAALAAwAAwAlABIAABAMAAoAAwACABAAAAALAAoAAwAlABAAABAMAAsAAwACABEAAAALAAsAAwAlABEAABANAAoAAwADABAAAAANAAsAAwADABEAAAAOAAoAAwAEABAAAAAOAAsAAwAEABEAAAAPAAoAAwAFABAAAAAPAAsAAwAFABEAAAAQAAoAAwAGABAAAAAQAAsAAwAGABEAAAARAAoAAwAHABAAAAARAAsAAwAHABEAAAASAAoAAwADABAAAAASAAsAAwADABEAAAATAAoAAwAEABAAAAATAAsAAwAEABEAAAAUAAoAAwAFABAAAAAUAAsAAwAFABEAAAAVAAoAAwAGABAAAAAVAAsAAwAGABEAAAAWAAoAAwAHABAAAAAWAAsAAwAHABEAAAAXAAoAAwADABAAAAAXAAsAAwADABEAAAAYAAoAAwAEABAAAAAYAAsAAwAEABEAAAAZAAoAAwAFABAAAAAZAAsAAwAFABEAAAAaAAoAAwAGABAAAAAaAAsAAwAGABEAAAAbAAoAAwAHABAAAAAbAAsAAwAHABEAAAANAAwAAwAhAAcAAAAOAAwAAwAhAAcAAAAPAAwAAwAhAAcAAAAQAAwAAwAhAAcAAAARAAwAAwAhAAcAAAASAAwAAwAhAAcAAAATAAwAAwAhAAcAAAAUAAwAAwAhAAcAAAAVAAwAAwAhAAcAAAAWAAwAAwAhAAcAAAAXAAwAAwAhAAcAAAAYAAwAAwAhAAcAAAAZAAwAAwAhAAcAAAAaAAwAAwAhAAcAAAAbAAwAAwAhAAcAAAANAA0AAwAhAAcAAAAOAA0AAwAhAAcAAAAPAA0AAwAhAAcAAAAQAA0AAwAhAAcAAAARAA0AAwAhAAcAAAASAA0AAwAhAAcAAAATAA0AAwAhAAcAAAAUAA0AAwAhAAcAAAAVAA0AAwAhAAcAAAAWAA0AAwAhAAcAAAAXAA0AAwAhAAcAAAAYAA0AAwAhAAcAAAAZAA0AAwAhAAcAAAAaAA0AAwAhAAcAAAAbAA0AAwAhAAcAAAAMAA4AAwAhAAcAAAANAA4AAwAhAAcAAAAOAA4AAwAhAAcAAAAPAA4AAwAhAAcAAAAQAA4AAwAhAAcAAAARAA4AAwAhAAcAAAASAA4AAwAhAAcAAAATAA4AAwAhAAcAAAAUAA4AAwAhAAcAAAAVAA4AAwAhAAcAAAAWAA4AAwAhAAcAAAAXAA4AAwAhAAcAAAAYAA4AAwAhAAcAAAAZAA4AAwAhAAcAAAAaAA4AAwAhAAcAAAAbAA4AAwAhAAcAAAAMAA8AAwAhAAcAAAANAA8AAwAhAAcAAAAOAA8AAwAhAAcAAAAPAA8AAwAhAAcAAAAQAA8AAwAhAAcAAAARAA8AAwAhAAcAAAASAA8AAwAhAAcAAAATAA8AAwAhAAcAAAAUAA8AAwAhAAcAAAAVAA8AAwAhAAcAAAAWAA8AAwAhAAcAAAAXAA8AAwAhAAcAAAAYAA8AAwAhAAcAAAAZAA8AAwAhAAcAAAAaAA8AAwAhAAcAAAAbAA8AAwAhAAcAAAAJAA4AAwAMAAEAAAAJAA8AAwAMAAIAAAAKAA4AAwANAAEAAAAKAA8AAwANAAIAAAALAA4AAwAOAAEAAAALAA8AAwAOAAIAAAAGAA4AAwAMAAEAAAAGAA8AAwAMAAIAAAAHAA4AAwANAAEAAAAHAA8AAwANAAIAAAAIAA4AAwAOAAEAAAAIAA8AAwAOAAIAAAADAA4AAwAMAAEAAAADAA8AAwAMAAIAAAAEAA4AAwANAAEAAAAEAA8AAwANAAIAAAAFAA4AAwAOAAEAAAAFAA8AAwAOAAIAAAAAAA4AAwAMAAEAAAAAAA8AAwAMAAIAAAABAA4AAwANAAEAAAABAA8AAwANAAIAAAACAA4AAwAOAAEAAAACAA8AAwAOAAIAAAAJABAAAwAMAAMAAAAKABAAAwANAAMAAAALABAAAwAOAAMAAAAGABAAAwAMAAMAAAAHABAAAwANAAMAAAAIABAAAwAOAAMAAAADABAAAwAMAAMAAAAEABAAAwANAAMAAAAFABAAAwAOAAMAAAAAABAAAwAMAAMAAAABABAAAwANAAMAAAACABAAAwAOAAMAAAA=")
+tile_set = ExtResource("5_pfso0")
+use_kinematic_bodies = true
+navigation_enabled = false
+
 [node name="EnemyNode" type="Node2D" parent="." unique_id=926689729]
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1516679205]
 z_index = 1
-
-[node name="背景1" type="Parallax2D" parent="." unique_id=574684340]
-z_index = -3
-repeat_size = Vector2(300, 0)
-repeat_times = 2
-
-[node name="灰色框图背景" type="Sprite2D" parent="背景1" unique_id=832432228]
-modulate = Color(0.34509805, 0.13333334, 0.12156863, 1)
-material = SubResource("ShaderMaterial_x3303")
-position = Vector2(-45, -1)
-texture = ExtResource("17_v1rkk")
-centered = false
-
-[node name="SelectedCavProps22" type="Sprite2D" parent="背景1/灰色框图背景" unique_id=1150016198]
-z_index = -1
-position = Vector2(150, 141)
-texture = ExtResource("18_ehdlb")
-
-[node name="长条大石背景" type="Sprite2D" parent="背景1" unique_id=916794494]
-modulate = Color(1.6608336, 0.628999, 0.5471119, 1)
-position = Vector2(-96, -91)
-texture = ExtResource("19_5gyam")
-centered = false
-
-[node name="红色蒙版" type="TextureRect" parent="." unique_id=1674296100]
-z_index = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -56.0
-offset_top = -397.0
-offset_right = 7006.0
-offset_bottom = 604.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture1D_x3303")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962002923]
 layer = 10
@@ -393,7 +406,94 @@ offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="背景1" type="Parallax2D" parent="." unique_id=574684340]
+z_index = -3
+repeat_size = Vector2(300, 0)
+repeat_times = 2
+
+[node name="灰色框图背景" type="Sprite2D" parent="背景1" unique_id=832432228]
+modulate = Color(0.34509805, 0.13333334, 0.12156863, 1)
+material = SubResource("ShaderMaterial_x3303")
+texture = ExtResource("17_v1rkk")
+centered = false
+
+[node name="SelectedCavProps22" type="Sprite2D" parent="背景1/灰色框图背景" unique_id=1150016198]
+z_index = -1
+texture = ExtResource("18_ehdlb")
+centered = false
+
+[node name="长条大石背景" type="Sprite2D" parent="背景1" unique_id=916794494]
+modulate = Color(0.99900794, 0.61910444, 0.5856544, 1)
+position = Vector2(-96, -91)
+texture = ExtResource("19_5gyam")
+centered = false
+
+[node name="红色蒙版1" type="TextureRect" parent="." unique_id=1959828483]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -397.0
+offset_right = 7006.0
+offset_bottom = 604.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_x3303")
+
+[node name="道路背景" type="Parallax2D" parent="." unique_id=1989317907]
+modulate = Color(0.9364252, 0.6810031, 0.66055775, 1)
+z_index = -1
+
+[node name="直立大石" type="Sprite2D" parent="道路背景" unique_id=1825442364]
+position = Vector2(227, 84)
+texture = ExtResource("23_lbqvg")
+
+[node name="红色蒙版2" type="TextureRect" parent="." unique_id=2064363373]
+z_index = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -397.0
+offset_right = 7006.0
+offset_bottom = 604.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_7j6us")
+
+[node name="路边物体" type="Parallax2D" parent="." unique_id=1666027923]
+
+[node name="红色蜡烛" type="AnimatedSprite2D" parent="路边物体" unique_id=124241617]
+modulate = Color(0.7367278, 0.7367278, 0.7367278, 1)
+position = Vector2(217, 156.99998)
+scale = Vector2(0.14, 0.14)
+sprite_frames = SubResource("SpriteFrames_omwid")
+autoplay = "default"
+frame_progress = 0.49139032
+
+[node name="呼吸光晕" type="PointLight2D" parent="路边物体/红色蜡烛" unique_id=1589158115]
+position = Vector2(-7.1428394, -35.71418)
+color = Color(1, 1, 1, 0.39800003)
+texture = ExtResource("25_3x1wu")
+texture_scale = 4.52
+script = ExtResource("26_3j0hx")
+base_energy = 1.0
+flicker_strength = 0.5
+flicker_speed = 5.0
+
+[node name="红色蜡烛光晕" type="PointLight2D" parent="路边物体" unique_id=688244809]
+visible = false
+z_index = 3
+position = Vector2(217.6, 156.6)
+color = Color(0.654902, 0.28627452, 0.25490198, 0.9843137)
+energy = 1.5
+range_item_cull_mask = 3
+texture = SubResource("GradientTexture2D_88a3p")
+texture_scale = 1.3
+
 [node name="道路前景" type="Parallax2D" parent="." unique_id=1937813807]
+z_index = 2
 
 [node name="大y字石块" type="Sprite2D" parent="道路前景" unique_id=750123614]
 position = Vector2(176, 237)
@@ -402,15 +502,18 @@ texture = ExtResource("22_i7fib")
 centered = false
 flip_v = true
 
-[node name="Transition" type="Area2D" parent="." unique_id=2023747239]
-unique_name_in_owner = true
-visible = false
-position = Vector2(-69, 123)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
+[node name="45°斜角石块" type="Sprite2D" parent="道路前景" unique_id=846445304]
+position = Vector2(179, 24)
+texture = ExtResource("24_7j6us")
+centered = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=1844595642]
-position = Vector2(31, -23)
-shape = SubResource("RectangleShape2D_yxcvp")
-debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
+[node name="天花板平石头" type="Sprite2D" parent="道路前景" unique_id=205855192]
+position = Vector2(259, 70)
+texture = ExtResource("25_eh4yc")
+centered = false
+
+[node name="45°斜角石块2" type="Sprite2D" parent="道路前景" unique_id=1125937825]
+position = Vector2(348, 24)
+texture = ExtResource("24_7j6us")
+centered = false
+flip_h = true

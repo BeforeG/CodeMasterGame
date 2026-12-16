@@ -14,7 +14,7 @@ uniform float density = 0.52;
 uniform vec2 pixel_resolution = vec2(384.0, 216.0);
 
 // 上升时的横向漂移：正值向右上方，负值向左上方
-uniform float slant = 0.18;
+uniform float slant = 0.5;
 // 一个完整从下到上循环的速度，单位大概是“次/秒”
 uniform float speed = 0.18;
 uniform float speed_spread = 0.55;
