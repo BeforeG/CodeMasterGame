@@ -84,6 +84,7 @@
 [ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="79_fcfun"]
 [ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/闪电.gd" id="81_41qyj"]
 [ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/闪电.gdshader" id="81_fcfun"]
+[ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="85_reikl"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_plojj"]
 blend_mode = 1
@@ -133,24 +134,6 @@ shader_parameter/speed_spread = 0.6
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyr2"]
 size = Vector2(865, 594.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_py8oa"]
-shader = ExtResource("23_py8oa")
-shader_parameter/strength = 0.6000000285
-shader_parameter/tint = Color(0.51511866, 0.6816847, 0.8889669, 1)
-shader_parameter/saturation = 0.8
-shader_parameter/contrast = 1.04
-shader_parameter/haze_color = Color(0.05, 0.07, 0.11, 1)
-shader_parameter/haze_strength = 0.6
-shader_parameter/haze_height = 0.45
-shader_parameter/vignette = 0.3
-shader_parameter/vignette_radius = 0.75
-
-[sub_resource type="Gradient" id="Gradient_30hsa"]
-colors = PackedColorArray(0.29411766, 0.3372549, 0.40784314, 0.09803922, 0.29411766, 0.3372549, 0.40784314, 0.09803922)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_plojj"]
-gradient = SubResource("Gradient_30hsa")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r28ek"]
 animations = [{
@@ -581,14 +564,8 @@ animations = [{
 "speed": 2.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_61dk1"]
-size = Vector2(20, 319)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(78, 41)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsspl"]
-size = Vector2(63, 103)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
 shader = ExtResource("23_py8oa")
@@ -602,11 +579,14 @@ shader_parameter/haze_height = 0.45
 shader_parameter/vignette = 0.2
 shader_parameter/vignette_radius = 0.85
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvr6"]
+size = Vector2(85, 157)
+
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 script = ExtResource("1_np307")
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=1900892636]
-position = Vector2(2810, 61)
+position = Vector2(128, 84)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=866949020]
 position = Vector2(3, 43)
@@ -682,6 +662,8 @@ limit_left = 0
 limit_top = -500
 limit_right = 6900
 limit_bottom = 700
+limit_smoothed = true
+position_smoothing_enabled = true
 drag_top_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
@@ -749,7 +731,7 @@ shape = SubResource("RectangleShape2D_1eyr2")
 debug_color = Color(0.28235295, 0.6313726, 0, 0.23921569)
 
 [node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
-position = Vector2(62, 107)
+position = Vector2(435, 17)
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1369090505]
 script = ExtResource("3_soo53")
@@ -963,7 +945,7 @@ vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
 z_index = -5
-scroll_scale = Vector2(0.08, 1)
+scroll_scale = Vector2(0.08, 0)
 repeat_size = Vector2(1200, 0)
 autoscroll = Vector2(-8, 0)
 
@@ -1225,22 +1207,6 @@ modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(6224, -107)
 texture = ExtResource("17_s7f8i")
 centered = false
-
-[node name="灰色蒙版2" type="TextureRect" parent="." unique_id=1850334277]
-visible = false
-z_index = 4
-material = SubResource("ShaderMaterial_py8oa")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -56.0
-offset_top = -397.0
-offset_right = 7006.0
-offset_bottom = 604.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture1D_plojj")
-stretch_mode = 1
 
 [node name="02森林远景2" type="Parallax2D" parent="." unique_id=1729500217]
 modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
@@ -3569,20 +3535,6 @@ z_index = 1
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
-[node name="左侧空气墙" type="StaticBody2D" parent="空气墙" unique_id=889009111]
-position = Vector2(-59, 43)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="空气墙/左侧空气墙" unique_id=921235270]
-shape = SubResource("RectangleShape2D_61dk1")
-
-[node name="右侧空气墙" type="StaticBody2D" parent="空气墙" unique_id=196060618]
-position = Vector2(6900, -30)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="空气墙/右侧空气墙" unique_id=1504467032]
-shape = SubResource("RectangleShape2D_61dk1")
-
 [node name="地刺1" type="StaticBody2D" parent="空气墙" unique_id=415327762]
 position = Vector2(1096, 151)
 collision_mask = 0
@@ -3618,18 +3570,6 @@ collision_mask = 0
 position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_4bu10")
 debug_color = Color(0.7614342, 0.45188606, 5.7756904e-07, 0.41960785)
-
-[node name="Transition" type="Area2D" parent="." unique_id=254451024]
-unique_name_in_owner = true
-position = Vector2(-69, 123)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=742824032]
-position = Vector2(31, -23)
-shape = SubResource("RectangleShape2D_bsspl")
-debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
 
 [node name="ClimbArea" type="Node2D" parent="." unique_id=1077473071]
 z_index = 1
@@ -3755,3 +3695,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Entrances" type="Node2D" parent="." unique_id=896764008]
+
+[node name="L" type="Area2D" parent="Entrances" unique_id=1149063949]
+position = Vector2(58, 80)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+linear_damp_space_override = 1
+linear_damp = 100.0
+script = ExtResource("85_reikl")
+metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/L" unique_id=1537866826]
+position = Vector2(-14, 4)
+shape = SubResource("RectangleShape2D_jtvr6")
+debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)

@@ -3,7 +3,7 @@ class_name HashSet
 
 var _objects_inside: Dictionary = {}
 	
-func add(obj: Object) -> bool:
+func add(obj: Variant) -> bool:
 	if _objects_inside.has(obj):
 		return false
 	_objects_inside[obj] = true
@@ -12,10 +12,10 @@ func add(obj: Object) -> bool:
 		obj.tree_exiting.connect(cb)
 	return true
 
-func has(obj: Object) -> bool:
+func has(obj: Variant) -> bool:
 	return _objects_inside.has(obj)
 
-func erase(obj: Object) -> void:
+func erase(obj: Variant) -> void:
 	_objects_inside.erase(obj)
 
 func size() -> int:
@@ -27,6 +27,6 @@ func get_all() -> Array:
 func clear_all() -> void:
 	_objects_inside.clear()
 
-func _on_tree_exiting(obj: Object) -> void:
+func _on_tree_exiting(obj: Variant) -> void:
 	_objects_inside.erase(obj)
 	

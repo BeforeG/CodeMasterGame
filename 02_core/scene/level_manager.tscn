@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ckoc3sauehsti"]
+
+[ext_resource type="Script" uid="uid://b377kphir00re" path="res://02_core/scene/level_manager.gd" id="1_bxs6w"]
+[ext_resource type="Script" uid="uid://bts4xqm5s0leh" path="res://02_core/data/scene_data.gd" id="2_g8b26"]
+[ext_resource type="Script" uid="uid://bu12kmwerxn5s" path="res://02_core/data/portal_data.gd" id="3_fngic"]
+[ext_resource type="Script" uid="uid://mg6iucbx6386" path="res://02_core/data/scene_collection.gd" id="4_y8xec"]
+[ext_resource type="Script" uid="uid://bs2fbxf2b1xk7" path="res://02_core/data/scene_transition_data.gd" id="5_2hehw"]
+
+[sub_resource type="Resource" id="Resource_jtvr6"]
+script = ExtResource("2_g8b26")
+metadata/_custom_type_script = "uid://bts4xqm5s0leh"
+
+[sub_resource type="Resource" id="Resource_reikl"]
+script = ExtResource("4_y8xec")
+scenes = Array[ExtResource("2_g8b26")]([SubResource("Resource_jtvr6")])
+metadata/_custom_type_script = "uid://mg6iucbx6386"
+
+[node name="LevelManager" type="Node" unique_id=227764137]
+script = ExtResource("1_bxs6w")
+scene_collection_asset = SubResource("Resource_reikl")
+scene_fade_in_duration = null
+money_drops_enabled = null
+enemy_database = null

@@ -27,3 +27,6 @@ signal player_used_attack_event
 ## 玩家攻击信号
 @warning_ignore("UNUSED_SIGNAL")
 signal player_died
+## 场景加载信号
+@warning_ignore("UNUSED_SIGNAL")
+signal scene_loaded

@@ -3,12 +3,11 @@ extends Camera2D
 var target: Node2D
 var _following: bool = false
 var _last_target_position:Vector2 = Vector2.ZERO
-var camera_marker: ColorRect
+
 
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
 	EventBus.dialog_end.connect(on_dialog_end)
-	camera_marker = get_node_or_null("CameraMarker")
 	
 func set_target(_target:Node2D) -> void:
 	target = _target
@@ -18,11 +17,9 @@ func set_target(_target:Node2D) -> void:
 		global_position = _follow_position()
 		EventBus.camera_activated.emit(self)
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if _following:
 		global_position = _follow_position()
-	if camera_marker:
-		camera_marker.global_position = global_position
 
 func on_dialog_start(player:Node2D, npc:Node2D, duration:float = 0.6) -> void:
 	_following = false
@@ -40,10 +37,9 @@ func on_dialog_end(duration: float = 0.6) -> void:
 func _follow_position() -> Vector2:	
 	if not is_inside_tree():
 		return Vector2.ZERO
-	#if is_instance_valid(target): 
-		#return Vector2.ZERO
 	var new_target_position:Vector2 = target.global_position
-	if _last_target_position == new_target_position: return global_position
+	if _last_target_position == new_target_position: 
+		return global_position
 	# 获取屏幕大小(假设你的项目设置里是 viewport 大小)
 	var viewport_size:Vector2 = get_viewport_rect().size
 	# 计算屏幕的半宽和半高 (基于 anchor_mode 为 DRAG_CENTER)

@@ -40,12 +40,10 @@ func _process(_delta: float) -> void:
 		if not _should_do_slow_motion() and should_restore_time_on_slow_mo_end:
 			_set_time_scale(1.0)
 
-
 func _get_unscaled_delta() -> float:
 	# Godot 没有直接的 unscaledDeltaTime，用真实时间差计算
 	return get_process_delta_time() / maxf(Engine.time_scale, 0.001)
 	# 或者更精确地用 Time.get_ticks_usec() 自行计算
-	
 	
 # ---- 慢动作 ----
 func slow_motion(duration: float, intensity: Curve) -> void:

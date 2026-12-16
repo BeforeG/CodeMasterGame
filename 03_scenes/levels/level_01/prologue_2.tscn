@@ -19,7 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="10_y6nxb"]
 [ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="11_ydwm1"]
 [ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="12_ywd7v"]
-[ext_resource type="Texture2D" uid="uid://b1oqbfq6f333k" path="res://00_assets/demo/Prologue2.png" id="13_rr8bm"]
 [ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="15_rbvkd"]
 [ext_resource type="Texture2D" uid="uid://bam556uxqd4me" path="res://00_assets/02_EnvForest/SceneProps/路边平头短石头.png" id="17_5otdt"]
 [ext_resource type="Texture2D" uid="uid://qgrhlxdxxg4j" path="res://00_assets/02_EnvCaves/StaticBackground/light1.png" id="17_86ftu"]
@@ -820,13 +819,6 @@ scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="参考图" type="Sprite2D" parent="." unique_id=277318692]
-visible = false
-z_index = -99
-position = Vector2(1704.0001, -175)
-scale = Vector2(3, 3)
-texture = ExtResource("13_rr8bm")
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1455894346]
 

@@ -283,21 +283,8 @@ collision_use_scale = true
 script = ExtResource("1_h5obe")
 npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
-top_level = true
-z_index = 99
-offset = Vector2(0, -13)
-process_callback = 0
-limit_left = 190
-limit_top = -300
-limit_right = 1630
-limit_bottom = 300
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-drag_top_margin = 0.6
-editor_draw_limits = true
-editor_draw_drag_margin = true
-script = ExtResource("2_rgnas")
+[node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
+position = Vector2(1326, 16)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=2028164211]
 position = Vector2(-1267.076, 113.829)
@@ -330,6 +317,20 @@ offset_horizontal = 20.0
 type = 3
 metadata/_custom_type_script = "uid://cockw1nded82d"
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
+top_level = true
+z_index = 99
+offset = Vector2(0, -15)
+process_callback = 0
+limit_left = 190
+limit_top = -300
+limit_right = 1630
+limit_bottom = 300
+drag_top_margin = 0.6
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("2_rgnas")
+
 [node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=1269095437]
 layer = 0
 
@@ -347,9 +348,6 @@ process_material = SubResource("ParticleProcessMaterial_7p8g5")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
-
-[node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
-position = Vector2(1326, 16)
 
 [node name="TransitionMarker" type="Marker2D" parent="." unique_id=1955031948]
 position = Vector2(1552, 153)
@@ -1175,7 +1173,7 @@ shape = SubResource("RectangleShape2D_4bu10")
 unique_name_in_owner = true
 position = Vector2(1618, 159)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 256
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=209417216]

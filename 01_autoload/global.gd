@@ -97,3 +97,22 @@ func smooth_damp_vector2(
 		new_velocity.y = (output.y - original_to.y) / delta_time
 
 	return [output, new_velocity]
+	
+func generate_guid() -> String:
+	# 简单的 GUID 生成（Godot 没有内置 Guid.NewGuid）
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var bytes := PackedByteArray()
+	bytes.resize(16)
+	for i in range(16):
+		bytes[i] = rng.randi() & 0xFF
+	# 设置为 UUID v4 格式
+	bytes[6] = (bytes[6] & 0x0F) | 0x40
+	bytes[8] = (bytes[8] & 0x3F) | 0x80
+	return "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x" % [
+		bytes[0], bytes[1], bytes[2], bytes[3],
+		bytes[4], bytes[5],
+		bytes[6], bytes[7],
+		bytes[8], bytes[9],
+		bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
+	]

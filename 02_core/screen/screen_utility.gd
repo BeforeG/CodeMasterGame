@@ -59,3 +59,6 @@ func _shake(generation:int) -> void:
 		if is_instance_valid(module):
 			module.amplitude_gain = 0
 			module.frequency_gain = 60
+
+func set_crossfade_color(_fade_out_color:Color) -> void:
+	pass

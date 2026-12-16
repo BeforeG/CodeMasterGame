@@ -43,13 +43,13 @@ func switch_to(scene_name:StringName) -> void:
 	if player:	
 		player.restore() #重置player状态
 		player.global_position = get_tree().current_scene.get_node("TransitionMarker").global_position
-		var player_node:Node2D = get_tree().current_scene.get_node("PlayerNode").get_node_or_null("Player")
-		if player_node:
-			get_tree().current_scene.get_node("PlayerNode").remove_child(player_node)
-			player_node.queue_free()
-		player.reparent(get_tree().current_scene.get_node("PlayerNode"))
-	if get_tree().current_scene.has_method("set_camera"):
-		get_tree().current_scene.set_camera_target()
+		#var player_node:Node2D = get_tree().current_scene.get_node("PlayerNode").get_node_or_null("Player")
+		#if player_node:
+		#	get_tree().current_scene.get_node("PlayerNode").remove_child(player_node)
+		#	player_node.queue_free()
+		#player.reparent(get_tree().current_scene.get_node("PlayerNode"))
+	#if get_tree().current_scene.has_method("set_camera"):
+	#	get_tree().current_scene.set_camera_target()
 	
 	get_tree().paused = false #恢复暂停状态
 	
