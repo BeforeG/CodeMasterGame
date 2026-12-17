@@ -192,10 +192,10 @@ static func copy_with_new_id(original: PlayerProfile, new_id: int) -> PlayerProf
 # ============================================================
 
 func get_mana_orbs_collected() -> int:
-	return mana_shards_collected / 2
+	return roundi(float(mana_shards_collected) / 2.0)
 
 func get_life_orbs_collected() -> int:
-	return life_shards_collected / 3
+	return roundi(float(life_shards_collected) / 3.0)
 
 ## 对应 [JsonIgnore] hasUcheckedRunes（保留原拼写）
 func has_unchecked_runes() -> bool:

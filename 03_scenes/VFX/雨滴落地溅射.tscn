@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cnikwn4v2irjl"]
 
-[ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/level_01/雨滴落地溅射.gd" id="1_x45dl"]
+[ext_resource type="Script" uid="uid://snj03dc5d1u5" path="res://03_scenes/levels/forest/雨滴落地溅射.gd" id="1_x45dl"]
 
 [node name="雨滴落地溅射" type="Node2D" unique_id=547725329]
 z_index = 2

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvxvhir5nhrxn"]
 
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="1_sl111"]
-[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="2_8m3ja"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/forest/光晕呼吸闪烁.gd" id="2_8m3ja"]
 
 [node name="呼吸光晕" type="PointLight2D" unique_id=1483280442]
 z_index = 1

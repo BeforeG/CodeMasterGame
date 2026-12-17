@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxpajd3acrdk0"]
 
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="1_vimga"]
-[ext_resource type="Script" uid="uid://bbqlpkvb8fcta" path="res://03_scenes/levels/level_01/倒影.gd" id="2_crd1d"]
+[ext_resource type="Script" uid="uid://bbqlpkvb8fcta" path="res://03_scenes/levels/forest/倒影.gd" id="2_crd1d"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fnfhu"]
 noise_type = 0

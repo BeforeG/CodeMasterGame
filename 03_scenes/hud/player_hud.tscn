@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://dknes4h2xv3hp"]
+
+[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="1_bvtjd"]
+[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="2_ug2nh"]
+[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="3_41ace"]
+[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="4_4bq1t"]
+[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="5_n2eql"]
+[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="6_emg2q"]
+[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="7_0kryp"]
+[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="8_in52c"]
+[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="9_nt4fc"]
+[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="10_qhuyq"]
+[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="11_acjwl"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=1530283796]
+script = ExtResource("1_bvtjd")
+
+[node name="Control" type="Control" parent="." unique_id=302579308]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="Control" parent="Control" unique_id=218937806]
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 9.0
+offset_bottom = 9.0
+
+[node name="ManaProgressBar" type="TextureProgressBar" parent="Control/HealthBar" unique_id=1629113279]
+custom_minimum_size = Vector2(50, 4)
+layout_mode = 0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 71.0
+offset_bottom = 25.0
+value = 100.0
+texture_progress = ExtResource("2_ug2nh")
+
+[node name="TextureRect" type="TextureRect" parent="Control/HealthBar" unique_id=1587004877]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_41ace")
+expand_mode = 4
+stretch_mode = 2
+
+[node name="ManaPoint" type="Sprite2D" parent="Control/HealthBar" unique_id=1313989946]
+position = Vector2(0, 17)
+texture = ExtResource("4_4bq1t")
+centered = false
+
+[node name="HFlowContainer" type="HFlowContainer" parent="Control/HealthBar" unique_id=1055725571]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 16.0
+theme_override_constants/h_separation = 1
+last_wrap_alignment = 2
+
+[node name="HealthPoint" parent="Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("5_n2eql")]
+layout_mode = 2
+
+[node name="HealthButton" type="HBoxContainer" parent="Control" unique_id=571301713]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 51.0
+offset_right = 41.0
+offset_bottom = 60.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="Control/HealthButton" unique_id=522908726]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("6_emg2q")
+
+[node name="Label" type="Label" parent="Control/HealthButton" unique_id=551788959]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("7_0kryp")
+theme_override_font_sizes/font_size = 5
+text = "治疗"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="SkillButton" type="HBoxContainer" parent="Control" unique_id=2141489084]
+modulate = Color(1, 1, 1, 0.4)
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 0
+offset_left = 9.0
+offset_top = 41.0
+offset_right = 32.0
+offset_bottom = 50.0
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="Control/SkillButton" unique_id=274442116]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("8_in52c")
+
+[node name="Label" type="Label" parent="Control/SkillButton" unique_id=761009018]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("7_0kryp")
+theme_override_font_sizes/font_size = 5
+horizontal_alignment = 1
+
+[node name="BottomButtons" type="Control" parent="Control" unique_id=2048725111]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -42.0
+offset_right = 39.0
+offset_bottom = -9.0
+grow_vertical = 0
+
+[node name="VFlowContainer" type="VFlowContainer" parent="Control/BottomButtons" unique_id=260244477]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_constants/v_separation = 3
+last_wrap_alignment = 2
+
+[node name="AttrackButton" type="HBoxContainer" parent="Control/BottomButtons/VFlowContainer" unique_id=1275840208]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=291013513]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("9_nt4fc")
+
+[node name="Label" type="Label" parent="Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=1429846507]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("7_0kryp")
+theme_override_font_sizes/font_size = 5
+text = "攻击"
+horizontal_alignment = 1
+
+[node name="DashButton" type="HBoxContainer" parent="Control/BottomButtons/VFlowContainer" unique_id=174124781]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="Control/BottomButtons/VFlowContainer/DashButton" unique_id=1026829320]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("10_qhuyq")
+
+[node name="Label" type="Label" parent="Control/BottomButtons/VFlowContainer/DashButton" unique_id=837628471]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("7_0kryp")
+theme_override_font_sizes/font_size = 5
+text = "冲刺"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="BlockButton" type="HBoxContainer" parent="Control/BottomButtons/VFlowContainer" unique_id=1145241138]
+custom_minimum_size = Vector2(0, 7.5)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Texture" type="TextureRect" parent="Control/BottomButtons/VFlowContainer/BlockButton" unique_id=1871242235]
+custom_minimum_size = Vector2(8.5, 9)
+custom_maximum_size = Vector2(8.5, 9)
+layout_mode = 2
+texture = ExtResource("11_acjwl")
+
+[node name="Label" type="Label" parent="Control/BottomButtons/VFlowContainer/BlockButton" unique_id=1560753531]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("7_0kryp")
+theme_override_font_sizes/font_size = 5
+text = "格挡"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="RichTextLabel" parent="." unique_id=35752815]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 12.0
+offset_right = 20.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("7_0kryp")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[u]守望者之森"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

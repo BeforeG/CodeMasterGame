@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="1_sudpg"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="2_1pnld"]
-[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="3_0242g"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/forest/光晕呼吸闪烁.gd" id="3_0242g"]
 
 [sub_resource type="Curve" id="Curve_eth0l"]
 _limits = [-360.0, 360.0, 0.0, 1.0]

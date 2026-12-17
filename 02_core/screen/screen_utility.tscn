@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bhawtgbesql78"]
+
+[ext_resource type="Script" uid="uid://dmu3ubn0ckmen" path="res://02_core/screen/screen_utility.gd" id="1_sexwh"]
+[ext_resource type="Shader" uid="uid://brupaw4e37dqi" path="res://04_shader/transition.gdshader" id="2_56hct"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kifcw"]
+shader = ExtResource("2_56hct")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 10.0
+
+[node name="ScreenUtility" type="Node" unique_id=1146365354 node_paths=PackedStringArray("crossfade_image")]
+script = ExtResource("1_sexwh")
+crossfade_image = NodePath("CanvasLayer/CrossfadeImage")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907918076]
+
+[node name="CrossfadeImage" type="ColorRect" parent="CanvasLayer" unique_id=1599612397]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_kifcw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

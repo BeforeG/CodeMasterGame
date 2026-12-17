@@ -1,89 +1,78 @@
 [gd_scene format=4 uid="uid://bu0amhp5r06wp"]
 
-[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/下雨效果.gdshader" id="2_05q1x"]
-[ext_resource type="PackedScene" uid="uid://dhpldry2p7sf7" path="res://03_scenes/VFX/树叶飘落.tscn" id="2_fcfun"]
-[ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/level_01/forest_tile_set.tres" id="2_m74fr"]
-[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_plojj"]
-[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="3_30hsa"]
-[ext_resource type="Script" uid="uid://cockw1nded82d" path="res://02_core/screen/camera_attractor.gd" id="3_g4h4g"]
-[ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/level_01/cave_zone.gd" id="3_plojj"]
-[ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="3_soo53"]
-[ext_resource type="PackedScene" uid="uid://cnikwn4v2irjl" path="res://03_scenes/VFX/雨滴落地溅射.tscn" id="4_30hsa"]
-[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="4_reikl"]
-[ext_resource type="Texture2D" uid="uid://b6sohsk7dusxj" path="res://00_assets/HUD/mana_bar.png" id="4_yk13v"]
-[ext_resource type="Script" uid="uid://ciojs5q4ctudy" path="res://02_core/screen/camera_offsetter.gd" id="5_g4h4g"]
-[ext_resource type="Texture2D" uid="uid://b0cxyh534ecxq" path="res://00_assets/HUD/health-ui.png" id="5_s7f8i"]
-[ext_resource type="Texture2D" uid="uid://du5rol2xa0l01" path="res://00_assets/HUD/mana_point.png" id="6_0v20m"]
-[ext_resource type="PackedScene" uid="uid://ipmyuqq1rryo" path="res://03_scenes/hud/health_point.tscn" id="7_k23rm"]
-[ext_resource type="Texture2D" uid="uid://r28emfsu0ale" path="res://00_assets/HUD/button_icons/ButtonPrompts_L.png" id="8_odrgo"]
-[ext_resource type="FontFile" uid="uid://dohbfp7mr148i" path="res://00_assets/font/PerfectDOSVGA437.ttf" id="9_5cxg5"]
-[ext_resource type="Texture2D" uid="uid://cgj1mxhsyq7by" path="res://00_assets/HUD/button_icons/ButtonPrompts_I.png" id="10_eqpfp"]
-[ext_resource type="Texture2D" uid="uid://dilyef5xdstpn" path="res://00_assets/HUD/button_icons/ButtonPrompts_J.png" id="11_rmxpl"]
-[ext_resource type="Texture2D" uid="uid://7odmptywoamv" path="res://00_assets/HUD/button_icons/ButtonPrompts_K.png" id="12_rhp1h"]
-[ext_resource type="Texture2D" uid="uid://gb06pcbi5mbi" path="res://00_assets/HUD/button_icons/ButtonPrompts_F.png" id="13_vvvok"]
-[ext_resource type="Texture2D" uid="uid://dnlkgggl8sxj4" path="res://00_assets/Texture2D/SPR_SHR_Clouds.png" id="16_61dk1"]
-[ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/Texture2D/SPR_FOR_Sky.png" id="16_yk13v"]
-[ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="17_s7f8i"]
-[ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="18_k23rm"]
-[ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="20_1eao8"]
-[ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="20_eqpfp"]
-[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/木门B.png" id="21_5cxg5"]
-[ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="21_rmxpl"]
-[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/木门A.png" id="22_eqpfp"]
-[ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="22_f2406"]
-[ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/高火把台.png" id="22_jft40"]
-[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="22_rhp1h"]
-[ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/洞穴场景色调分级.gdshader" id="23_py8oa"]
-[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="23_r28ek"]
-[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="23_vvvok"]
-[ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/大草团.png" id="25_30ipf"]
-[ext_resource type="Texture2D" uid="uid://3o2srb2cdkc6" path="res://00_assets/02_EnvForest/SceneProps/坏栅栏.png" id="26_yfmwg"]
-[ext_resource type="Texture2D" uid="uid://bgb1xtm46ufbt" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence.png" id="27_6pj0x"]
-[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/路边平头短石头i.png" id="27_bpkhn"]
-[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/灯柱.png" id="28_30ipf"]
-[ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="28_dq5bu"]
-[ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="29_aarsk"]
-[ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/小推车.png" id="29_r28ek"]
-[ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/桥下立柱.png" id="30_y7oap"]
-[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="32_76iv0"]
-[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/路边平头长石头.png" id="32_ljetj"]
-[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="32_xgki8"]
-[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="33_0f2xx"]
-[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="34_0f2xx"]
-[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="34_cet1n"]
-[ext_resource type="Texture2D" uid="uid://dtehvd40b3xor" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_12.png" id="36_lkf28"]
-[ext_resource type="Texture2D" uid="uid://cxfu7qgpbmnqt" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口大石.png" id="39_50rj6"]
-[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="40_s1sdm"]
-[ext_resource type="Texture2D" uid="uid://8m8rpwgor5kk" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_17.png" id="40_vue4o"]
-[ext_resource type="Texture2D" uid="uid://15y5uaj6pt7a" path="res://00_assets/02_EnvForest/SceneProps/黑色阴影尖刺组合.png" id="40_ykk3f"]
-[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/反向尖刺组合.png" id="42_0utj8"]
-[ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="43_0utj8"]
-[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/同向尖刺组合.png" id="43_r3n5t"]
-[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="44_r3n5t"]
-[ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口长草石头.png" id="46_0o2al"]
-[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="47_syt5b"]
-[ext_resource type="Texture2D" uid="uid://bfwomfnckrtwf" path="res://00_assets/02_EnvCaves/SceneProps/带紫色同向尖刺组合.png" id="49_cdxqe"]
-[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="50_5jti3"]
-[ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口歪脖大树.png" id="50_6i7wv"]
-[ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/FOR_CaveProps_BG_rocks1a.png" id="50_bsspl"]
-[ext_resource type="Texture2D" uid="uid://da8cqpj1rdngt" path="res://00_assets/02_EnvCaves/SceneProps/带紫色反向尖刺组合.png" id="50_op4gl"]
-[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="50_wq5tf"]
-[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/大块阴影.png" id="51_61dk1"]
-[ext_resource type="Texture2D" uid="uid://bg4h45ac7w76l" path="res://00_assets/main_menu/SPR_Bird_Idle.png" id="52_3qxf3"]
-[ext_resource type="PackedScene" uid="uid://bvxvhir5nhrxn" path="res://03_scenes/VFX/呼吸光晕.tscn" id="52_fcfun"]
-[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="52_wbqhx"]
-[ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="56_tun3y"]
-[ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="57_f1dpv"]
-[ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="58_a6p4q"]
-[ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="74_6y87w"]
-[ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="76_6y87w"]
-[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="77_4s7es"]
-[ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="77_kxbcn"]
-[ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="79_fcfun"]
-[ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/level_01/闪电.gd" id="81_41qyj"]
-[ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/闪电.gdshader" id="81_fcfun"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="82_reikl"]
-[ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="85_reikl"]
+[ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="1_i6qea"]
+[ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="2_sbk0x"]
+[ext_resource type="Script" uid="uid://cockw1nded82d" path="res://02_core/screen/camera_attractor.gd" id="3_566mn"]
+[ext_resource type="Script" uid="uid://ciojs5q4ctudy" path="res://02_core/screen/camera_offsetter.gd" id="4_lpdhv"]
+[ext_resource type="PackedScene" uid="uid://dhpldry2p7sf7" path="res://03_scenes/VFX/树叶飘落.tscn" id="5_tvv1o"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="6_frgod"]
+[ext_resource type="PackedScene" uid="uid://cnikwn4v2irjl" path="res://03_scenes/VFX/雨滴落地溅射.tscn" id="7_htxdo"]
+[ext_resource type="Script" uid="uid://c0uvecqs7ubi6" path="res://03_scenes/levels/forest/闪电.gd" id="8_48h6t"]
+[ext_resource type="Shader" uid="uid://ubb45a7mouy3" path="res://04_shader/闪电.gdshader" id="9_w4tpu"]
+[ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/下雨效果.gdshader" id="10_mme6q"]
+[ext_resource type="Script" uid="uid://c15m6cgv042ql" path="res://03_scenes/levels/forest/cave_zone.gd" id="11_c4k0w"]
+[ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/Texture2D/SPR_FOR_Sky.png" id="23_ttxc8"]
+[ext_resource type="Texture2D" uid="uid://dnlkgggl8sxj4" path="res://00_assets/Texture2D/SPR_SHR_Clouds.png" id="24_xmvwm"]
+[ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="25_dpoj3"]
+[ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="26_mts04"]
+[ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="27_677ns"]
+[ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="28_hprw4"]
+[ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="29_pb2w3"]
+[ext_resource type="Texture2D" uid="uid://b3mnyr5wd7ogo" path="res://00_assets/02_EnvCaves/StaticBackground/折树.png" id="30_sxir3"]
+[ext_resource type="Texture2D" uid="uid://52iyklcfu0y" path="res://00_assets/02_EnvForest/SceneProps/黑灰尖刺组合.png" id="31_1b8oq"]
+[ext_resource type="Texture2D" uid="uid://c1us1lx6k518p" path="res://00_assets/02_EnvForest/SceneProps/SPR_surface_temp_exported_8.png" id="32_cq136"]
+[ext_resource type="Texture2D" uid="uid://cytlum881kv1u" path="res://00_assets/02_EnvForest/SceneProps/木门B.png" id="33_bt1ha"]
+[ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/木门A.png" id="34_ablca"]
+[ext_resource type="Texture2D" uid="uid://bgb1xtm46ufbt" path="res://00_assets/02_EnvForest/SceneProps/FOR_Fence.png" id="35_ruxae"]
+[ext_resource type="Texture2D" uid="uid://bqt88osdd0ns0" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF1.png" id="36_f0g63"]
+[ext_resource type="Texture2D" uid="uid://douc07ok0t527" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_LampF2.png" id="37_ce504"]
+[ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="38_mlwo2"]
+[ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="39_u4uw2"]
+[ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/forest/光晕呼吸闪烁.gd" id="40_tof24"]
+[ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="41_bo6bi"]
+[ext_resource type="Texture2D" uid="uid://cib3wgxuveh7b" path="res://00_assets/02_EnvForest/SceneProps/桥下立柱.png" id="42_5n0wn"]
+[ext_resource type="Texture2D" uid="uid://oyx3xhvpa05d" path="res://00_assets/02_EnvForest/SceneProps/大草团.png" id="43_nsyx4"]
+[ext_resource type="Texture2D" uid="uid://d13ahmy3a8hqg" path="res://00_assets/02_EnvForest/SceneProps/小推车.png" id="44_s27dn"]
+[ext_resource type="Texture2D" uid="uid://3o2srb2cdkc6" path="res://00_assets/02_EnvForest/SceneProps/坏栅栏.png" id="45_3f8de"]
+[ext_resource type="Texture2D" uid="uid://2mm3w7n16soo" path="res://00_assets/02_EnvForest/SceneProps/灯柱.png" id="46_frmas"]
+[ext_resource type="Texture2D" uid="uid://bpg62g15dac6g" path="res://00_assets/02_EnvForest/StaticBackground/路边平头短石头i.png" id="47_yqeg0"]
+[ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/路边平头长石头.png" id="48_qm6rg"]
+[ext_resource type="Texture2D" uid="uid://dtehvd40b3xor" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_12.png" id="49_yld5x"]
+[ext_resource type="Texture2D" uid="uid://8m8rpwgor5kk" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_17.png" id="50_mj0e7"]
+[ext_resource type="Texture2D" uid="uid://dmjqq7igs2sxo" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/1.png" id="51_8f67q"]
+[ext_resource type="Texture2D" uid="uid://cv8dparbcxptt" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/2.png" id="52_hjctw"]
+[ext_resource type="PackedScene" uid="uid://bvxvhir5nhrxn" path="res://03_scenes/VFX/呼吸光晕.tscn" id="53_0ou6n"]
+[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="54_utaaj"]
+[ext_resource type="Texture2D" uid="uid://bh7eo7wryofe0" path="res://00_assets/02_EnvForest/SceneProps/反向尖刺组合.png" id="55_td5v1"]
+[ext_resource type="Texture2D" uid="uid://da8cqpj1rdngt" path="res://00_assets/02_EnvCaves/SceneProps/带紫色反向尖刺组合.png" id="56_cu1b0"]
+[ext_resource type="Texture2D" uid="uid://bcpc3ddbcprgd" path="res://00_assets/02_EnvCaves/SceneProps/大块阴影.png" id="57_qtwoo"]
+[ext_resource type="Texture2D" uid="uid://bfwomfnckrtwf" path="res://00_assets/02_EnvCaves/SceneProps/带紫色同向尖刺组合.png" id="58_jgexk"]
+[ext_resource type="Texture2D" uid="uid://bnymugtljhao5" path="res://00_assets/02_EnvCaves/SceneProps/高火把台.png" id="59_2xpdc"]
+[ext_resource type="Texture2D" uid="uid://dku7qol1u7kgy" path="res://00_assets/02_EnvForest/SceneProps/同向尖刺组合.png" id="60_5tg3l"]
+[ext_resource type="Texture2D" uid="uid://60pm6fi70fve" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口歪脖大树.png" id="61_pufux"]
+[ext_resource type="Texture2D" uid="uid://b3nyovrwsk7wo" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口长草石头.png" id="62_rmva3"]
+[ext_resource type="PackedScene" uid="uid://powry2qo0c3w" path="res://03_scenes/VFX/candle_group.tscn" id="63_el76l"]
+[ext_resource type="Shader" uid="uid://de5axhr3pluoa" path="res://04_shader/candle_flicker.gdshader" id="64_8v7ms"]
+[ext_resource type="Texture2D" uid="uid://bg4h45ac7w76l" path="res://00_assets/main_menu/SPR_Bird_Idle.png" id="65_q5h3t"]
+[ext_resource type="TileSet" uid="uid://dvxs3gd4iqi3w" path="res://03_scenes/levels/forest/forest_tile_set.tres" id="66_jg5oo"]
+[ext_resource type="Texture2D" uid="uid://cxfu7qgpbmnqt" path="res://00_assets/02_EnvForest/SceneProps/洞穴门口大石.png" id="67_qvseh"]
+[ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="68_kq8ia"]
+[ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/假发形石头.png" id="69_djb0w"]
+[ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="70_75q3f"]
+[ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="71_d4k81"]
+[ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="72_qe6c0"]
+[ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="73_ap4qm"]
+[ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="74_x7o1m"]
+[ext_resource type="Texture2D" uid="uid://15y5uaj6pt7a" path="res://00_assets/02_EnvForest/SceneProps/黑色阴影尖刺组合.png" id="75_a8311"]
+[ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="76_w5ngq"]
+[ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="77_6c6gu"]
+[ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="78_jn3kc"]
+[ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="79_3lnt4"]
+[ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="80_bu2nd"]
+[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="81_8a1pu"]
+[ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="82_lfgtd"]
+[ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/洞穴场景色调分级.gdshader" id="83_d8abw"]
+[ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="84_gagua"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_plojj"]
 blend_mode = 1
@@ -117,14 +106,14 @@ scale_max = 0.5
 color_ramp = SubResource("GradientTexture1D_30hsa")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7lewm"]
-shader = ExtResource("81_fcfun")
+shader = ExtResource("9_w4tpu")
 shader_parameter/flash_color = Color(0.6, 0.72, 0.95, 1)
 shader_parameter/vertical_falloff = 0.0
 shader_parameter/horizontal_falloff = 0.2
 shader_parameter/dither_strength = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_plojj"]
-shader = ExtResource("2_05q1x")
+shader = ExtResource("10_mme6q")
 shader_parameter/rain_color = Color(0.69803923, 0.8, 0.9019608, 0.42352942)
 shader_parameter/rain_amount = 30.0
 shader_parameter/slant = -0.15
@@ -138,10 +127,10 @@ size = Vector2(865, 594.5)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("28_dq5bu")
+"texture": ExtResource("36_f0g63")
 }, {
 "duration": 1.0,
-"texture": ExtResource("29_aarsk")
+"texture": ExtResource("37_ce504")
 }],
 "loop": 1,
 "name": &"default",
@@ -186,10 +175,10 @@ color_ramp = SubResource("GradientTexture1D_33ct4")
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("76_6y87w")
+"texture": ExtResource("51_8f67q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("77_kxbcn")
+"texture": ExtResource("52_hjctw")
 }],
 "loop": 1,
 "name": &"default",
@@ -197,74 +186,74 @@ animations = [{
 }]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6cqxv"]
-shader = ExtResource("74_6y87w")
+shader = ExtResource("64_8v7ms")
 shader_parameter/flicker_speed = 7.0
 shader_parameter/sway_pixels = 0.5
 shader_parameter/brightness_amount = 0.3
 shader_parameter/warm_boost = 0.15
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_008uw"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(176, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnflt"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(192, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur0ky"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(208, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vywjm"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(224, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tpsnb"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(240, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lno1x"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v4i8e"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_edwmx"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_we1tb"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dfdrq"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8thte"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2h0t1"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hkmg"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q2ygt"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(128, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_catrd"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(144, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bs8vd"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(160, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pbke7"]
@@ -324,67 +313,67 @@ animations = [{
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pje7q"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_des7b"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_276w7"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(128, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xi2os"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(144, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1y805"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(160, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5288t"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(176, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dss1q"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(192, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yth3w"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(208, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lt0th"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(224, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nkxy7"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(240, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqvs3"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ox445"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_86osn"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_boryn"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5as2"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqgmi"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cdxqe"]
@@ -444,67 +433,67 @@ animations = [{
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dwgad"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(224, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuerh"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(240, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ccqt"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ah2k3"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u710h"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j43sy"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vw8e0"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_phs0g"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_snvti"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_65kry"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_had6l"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(128, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3nhg"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(144, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2ac1"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(160, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cuxh3"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(176, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qnb04"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(192, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0a5b1"]
-atlas = ExtResource("52_3qxf3")
+atlas = ExtResource("65_q5h3t")
 region = Rect2(208, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_op4gl"]
@@ -567,7 +556,7 @@ animations = [{
 size = Vector2(78, 41)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hkify"]
-shader = ExtResource("23_py8oa")
+shader = ExtResource("83_d8abw")
 shader_parameter/strength = 0.85
 shader_parameter/tint = Color(1, 1.01, 1.04, 1)
 shader_parameter/saturation = 0.86
@@ -583,9 +572,12 @@ size = Vector2(85, 157)
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 
+[node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
+position = Vector2(435, 17)
+
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=866949020]
 position = Vector2(3, 43)
-script = ExtResource("3_30hsa")
+script = ExtResource("1_i6qea")
 lookahead_time = 0.8
 max_lookahead = 29.0
 lookahead_reverse_rate = 0.4
@@ -606,7 +598,7 @@ grow_vertical = 2
 color = Color(1, 0, 0, 1)
 
 [node name="CameraOffsetterBlender" type="Node" parent="CameraFollowProxy" unique_id=1773463063]
-script = ExtResource("4_reikl")
+script = ExtResource("2_sbk0x")
 fall_cancel_factor = 0.7
 proxy_path = NodePath("..")
 metadata/_custom_type_script = "uid://dentjhak4u17k"
@@ -627,7 +619,7 @@ editor_draw_drag_margin = true
 
 [node name="AttractorEntrance_1" type="Node2D" parent="CamRooms" unique_id=114089271]
 position = Vector2(-49, 137)
-script = ExtResource("3_g4h4g")
+script = ExtResource("3_566mn")
 inner_radius = 0.0
 outer_radius = 140.0
 type = 2
@@ -635,7 +627,7 @@ metadata/_custom_type_script = "uid://cockw1nded82d"
 
 [node name="AttractorEntrance_2" type="Node2D" parent="CamRooms" unique_id=1854032028]
 position = Vector2(6794, -8)
-script = ExtResource("3_g4h4g")
+script = ExtResource("3_566mn")
 inner_radius = 0.0
 outer_radius = 200.0
 type = 3
@@ -646,7 +638,7 @@ position = Vector2(3054, 156)
 collision_layer = 0
 collision_mask = 256
 monitorable = false
-script = ExtResource("5_g4h4g")
+script = ExtResource("4_lpdhv")
 inner_radius = 61.0
 outer_radius = 221.0
 desired_offset = Vector2(30, 160)
@@ -660,7 +652,7 @@ metadata/_custom_type_script = "uid://ciojs5q4ctudy"
 modulate = Color(1, 1, 1, 0.44313726)
 polygon = PackedVector2Array(-229.074, 29.018, -145.803, 130.071, 225.838, 128.042, 208.053, -122.192, -208.353, -142.753)
 
-[node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("2_fcfun")]
+[node name="树叶飘落" parent="." unique_id=231974680 instance=ExtResource("5_tvv1o")]
 position = Vector2(1044, -88)
 
 [node name="烟雾团2" type="GPUParticles2D" parent="." unique_id=1709951367]
@@ -669,19 +661,19 @@ z_index = 4
 material = SubResource("CanvasItemMaterial_plojj")
 position = Vector2(3450, -10)
 amount = 350
-texture = ExtResource("2_plojj")
+texture = ExtResource("6_frgod")
 lifetime = 6.0
 preprocess = 12.0
 fixed_fps = 0
 visibility_rect = Rect2(-3600, -400, 7200, 1000)
 process_material = SubResource("ParticleProcessMaterial_3qxf3")
 
-[node name="雨滴落地溅射" parent="." unique_id=547725329 instance=ExtResource("4_30hsa")]
+[node name="雨滴落地溅射" parent="." unique_id=547725329 instance=ExtResource("7_htxdo")]
 script = null
 
 [node name="闪电" type="CanvasLayer" parent="." unique_id=965007768 node_paths=PackedStringArray("rain_visual")]
 layer = 2
-script = ExtResource("81_41qyj")
+script = ExtResource("8_48h6t")
 rain_visual = NodePath("../WeatherCanvas/雨")
 flash_color = Color(0.79595864, 0.86663747, 0.9776916, 1)
 interval_max = 15.0
@@ -715,226 +707,13 @@ grow_vertical = 2
 collision_layer = 0
 collision_mask = 256
 monitorable = false
-script = ExtResource("3_plojj")
+script = ExtResource("11_c4k0w")
 rain_effect = NodePath("../WeatherCanvas/雨")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CaveZone" unique_id=1369627226]
 position = Vector2(3351.5, 318.25)
 shape = SubResource("RectangleShape2D_1eyr2")
 debug_color = Color(0.28235295, 0.6313726, 0, 0.23921569)
-
-[node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
-position = Vector2(435, 17)
-
-[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1369090505]
-script = ExtResource("3_soo53")
-
-[node name="Control" type="Control" parent="PlayerHUD" unique_id=2032728251]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HealthBar" type="Control" parent="PlayerHUD/Control" unique_id=1349743685]
-anchors_preset = 0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 9.0
-offset_bottom = 9.0
-
-[node name="ManaProgressBar" type="TextureProgressBar" parent="PlayerHUD/Control/HealthBar" unique_id=1809360709]
-custom_minimum_size = Vector2(50, 4)
-layout_mode = 0
-offset_left = 21.0
-offset_top = 21.0
-offset_right = 71.0
-offset_bottom = 25.0
-value = 100.0
-texture_progress = ExtResource("4_yk13v")
-
-[node name="TextureRect" type="TextureRect" parent="PlayerHUD/Control/HealthBar" unique_id=10094581]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("5_s7f8i")
-expand_mode = 4
-stretch_mode = 2
-
-[node name="ManaPoint" type="Sprite2D" parent="PlayerHUD/Control/HealthBar" unique_id=703383005]
-position = Vector2(0, 17)
-texture = ExtResource("6_0v20m")
-centered = false
-
-[node name="HFlowContainer" type="HFlowContainer" parent="PlayerHUD/Control/HealthBar" unique_id=6094325]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 14.0
-offset_top = 6.0
-offset_right = 94.0
-offset_bottom = 16.0
-theme_override_constants/h_separation = 1
-last_wrap_alignment = 2
-
-[node name="HealthPoint" parent="PlayerHUD/Control/HealthBar/HFlowContainer" unique_id=1978048988 instance=ExtResource("7_k23rm")]
-layout_mode = 2
-
-[node name="HealthButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=280533361]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 0
-offset_left = 18.0
-offset_top = 51.0
-offset_right = 41.0
-offset_bottom = 60.0
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/HealthButton" unique_id=520406324]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("8_odrgo")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/HealthButton" unique_id=1850035370]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_5cxg5")
-theme_override_font_sizes/font_size = 5
-text = "治疗"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="SkillButton" type="HBoxContainer" parent="PlayerHUD/Control" unique_id=765162043]
-modulate = Color(1, 1, 1, 0.4)
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 0
-offset_left = 9.0
-offset_top = 41.0
-offset_right = 32.0
-offset_bottom = 50.0
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/SkillButton" unique_id=625774153]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("10_eqpfp")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/SkillButton" unique_id=816644575]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_5cxg5")
-theme_override_font_sizes/font_size = 5
-horizontal_alignment = 1
-
-[node name="BottomButtons" type="Control" parent="PlayerHUD/Control" unique_id=331742262]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = -42.0
-offset_right = 39.0
-offset_bottom = -9.0
-grow_vertical = 0
-
-[node name="VFlowContainer" type="VFlowContainer" parent="PlayerHUD/Control/BottomButtons" unique_id=1916003843]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-mouse_behavior_recursive = 1
-theme_override_constants/v_separation = 3
-last_wrap_alignment = 2
-
-[node name="AttrackButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1488670816]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=236602594]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("11_rmxpl")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/AttrackButton" unique_id=468234278]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_5cxg5")
-theme_override_font_sizes/font_size = 5
-text = "攻击"
-horizontal_alignment = 1
-
-[node name="DashButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1642899156]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=119511104]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("12_rhp1h")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/DashButton" unique_id=330689572]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_5cxg5")
-theme_override_font_sizes/font_size = 5
-text = "冲刺"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="BlockButton" type="HBoxContainer" parent="PlayerHUD/Control/BottomButtons/VFlowContainer" unique_id=1848191017]
-custom_minimum_size = Vector2(0, 7.5)
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Texture" type="TextureRect" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=2029239304]
-custom_minimum_size = Vector2(8.5, 9)
-custom_maximum_size = Vector2(8.5, 9)
-layout_mode = 2
-texture = ExtResource("13_vvvok")
-
-[node name="Label" type="Label" parent="PlayerHUD/Control/BottomButtons/VFlowContainer/BlockButton" unique_id=1544802566]
-custom_minimum_size = Vector2(0, 8)
-custom_maximum_size = Vector2(-1, 8)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.8)
-theme_override_fonts/font = ExtResource("9_5cxg5")
-theme_override_font_sizes/font_size = 5
-text = "格挡"
-horizontal_alignment = 1
-
-[node name="TitleLabel" type="RichTextLabel" parent="PlayerHUD" unique_id=949076255]
-unique_name_in_owner = true
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_top = 12.0
-offset_right = 20.0
-offset_bottom = 52.0
-grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("9_5cxg5")
-theme_override_font_sizes/normal_font_size = 14
-bbcode_enabled = true
-text = "[u]守望者之森"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=1255644178]
 z_index = -5
@@ -946,13 +725,13 @@ autoscroll = Vector2(-8, 0)
 modulate = Color(0.17254902, 0.25882354, 0.33333334, 1)
 position = Vector2(-1, -285)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("16_yk13v")
+texture = ExtResource("23_ttxc8")
 centered = false
 
 [node name="skycloud" type="Sprite2D" parent="00天空背景/SprForSky" unique_id=151251952]
 position = Vector2(3.0517578e-05, 127.33331)
 scale = Vector2(0.6666667, 0.6666667)
-texture = ExtResource("16_61dk1")
+texture = ExtResource("24_xmvwm")
 centered = false
 
 [node name="01森林远景1" type="Parallax2D" parent="." unique_id=1568639930]
@@ -963,242 +742,242 @@ repeat_times = 5
 [node name="小山坡树林3" type="Sprite2D" parent="01森林远景1" unique_id=368469642]
 modulate = Color(0.4075735, 0.5989282, 0.7955984, 0.9607843)
 position = Vector2(23, 4)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林3" type="Sprite2D" parent="01森林远景1" unique_id=1363434287]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(161, 1)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林2" type="Sprite2D" parent="01森林远景1" unique_id=313388633]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(460.00003, -25)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林15" type="Sprite2D" parent="01森林远景1" unique_id=1182937242]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(685, -46)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林11" type="Sprite2D" parent="01森林远景1" unique_id=336843493]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(1073, -132)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林12" type="Sprite2D" parent="01森林远景1" unique_id=1082468673]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(811, -1)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林14" type="Sprite2D" parent="01森林远景1" unique_id=435841168]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(1039, -90)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林9" type="Sprite2D" parent="01森林远景1" unique_id=771089460]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(1141, -66)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林5" type="Sprite2D" parent="01森林远景1" unique_id=1941585789]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(933, -41)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林4" type="Sprite2D" parent="01森林远景1" unique_id=1969897130]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(1193, -29)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林13" type="Sprite2D" parent="01森林远景1" unique_id=2087779557]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(1385, -41)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林6" type="Sprite2D" parent="01森林远景1" unique_id=1378568213]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(1520, -72)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林5" type="Sprite2D" parent="01森林远景1" unique_id=736402513]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(1847, -94)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林8" type="Sprite2D" parent="01森林远景1" unique_id=1355417647]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(1866, -78)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林10" type="Sprite2D" parent="01森林远景1" unique_id=1508479805]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(2223, -81)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林6" type="Sprite2D" parent="01森林远景1" unique_id=1479992890]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(2149, -86)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林8" type="Sprite2D" parent="01森林远景1" unique_id=1990685596]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(2845, -34)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林11" type="Sprite2D" parent="01森林远景1" unique_id=1616572256]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(2521, -51)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林16" type="Sprite2D" parent="01森林远景1" unique_id=2080204018]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(2369, -53)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林17" type="Sprite2D" parent="01森林远景1" unique_id=77934516]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(2979, -84)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林7" type="Sprite2D" parent="01森林远景1" unique_id=148690501]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(2471, -22)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林12" type="Sprite2D" parent="01森林远景1" unique_id=1635078060]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(2121, -83)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林18" type="Sprite2D" parent="01森林远景1" unique_id=243021241]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(3219, -82)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林13" type="Sprite2D" parent="01森林远景1" unique_id=219156699]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(3513, -65)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林9" type="Sprite2D" parent="01森林远景1" unique_id=388226365]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(3875, -42)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林15" type="Sprite2D" parent="01森林远景1" unique_id=1991163764]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(3497, -21)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林16" type="Sprite2D" parent="01森林远景1" unique_id=1548831322]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(4456, -59)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林10" type="Sprite2D" parent="01森林远景1" unique_id=285661300]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(4060, -32)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林17" type="Sprite2D" parent="01森林远景1" unique_id=1200536414]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(4859, -42)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林19" type="Sprite2D" parent="01森林远景1" unique_id=620870862]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(5374, -46)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林18" type="Sprite2D" parent="01森林远景1" unique_id=1781622546]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(5179, -53)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林14" type="Sprite2D" parent="01森林远景1" unique_id=797414738]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(4186, -73)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林19" type="Sprite2D" parent="01森林远景1" unique_id=959679524]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(4585, -61)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林20" type="Sprite2D" parent="01森林远景1" unique_id=1660068234]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(4893, -78)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林21" type="Sprite2D" parent="01森林远景1" unique_id=171888174]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(5471, -98)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="小山坡树林20" type="Sprite2D" parent="01森林远景1" unique_id=1133939618]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(5717, -67)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林21" type="Sprite2D" parent="01森林远景1" unique_id=820729236]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(6088, -99)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="小山坡树林22" type="Sprite2D" parent="01森林远景1" unique_id=1173895940]
 modulate = Color(0.47843137, 0.59607846, 0.76862746, 1)
 position = Vector2(6483, -67)
-texture = ExtResource("18_k23rm")
+texture = ExtResource("25_dpoj3")
 centered = false
 
 [node name="大山坡树林22" type="Sprite2D" parent="01森林远景1" unique_id=1379835064]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(5825, -98)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="大山坡树林23" type="Sprite2D" parent="01森林远景1" unique_id=1510489440]
 modulate = Color(0.28627452, 0.42745098, 0.57254905, 1)
 position = Vector2(6224, -107)
-texture = ExtResource("17_s7f8i")
+texture = ExtResource("26_mts04")
 centered = false
 
 [node name="02森林远景2" type="Parallax2D" parent="." unique_id=1729500217]
@@ -1209,120 +988,120 @@ scroll_offset = Vector2(-800, 0)
 
 [node name="连体松树林7" type="Sprite2D" parent="02森林远景2" unique_id=555499734]
 position = Vector2(503, -62)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树2" type="Sprite2D" parent="02森林远景2" unique_id=1949358401]
 position = Vector2(619, -67.00001)
 scale = Vector2(1.15, 1.15)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体松树林4" type="Sprite2D" parent="02森林远景2" unique_id=480012624]
 position = Vector2(1178, -64)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林1" type="Sprite2D" parent="02森林远景2" unique_id=1612381558]
 position = Vector2(1649, -64)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林8" type="Sprite2D" parent="02森林远景2" unique_id=1874741283]
 position = Vector2(1413, -52)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树3" type="Sprite2D" parent="02森林远景2" unique_id=753812128]
 position = Vector2(1881.0001, -111)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体松树林3" type="Sprite2D" parent="02森林远景2" unique_id=332545966]
 position = Vector2(2133, -106)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林2" type="Sprite2D" parent="02森林远景2" unique_id=1472606755]
 position = Vector2(2353, -91)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树4" type="Sprite2D" parent="02森林远景2" unique_id=963484489]
 position = Vector2(2628, -107)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体松树林5" type="Sprite2D" parent="02森林远景2" unique_id=1826188489]
 position = Vector2(2485, -69)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树5" type="Sprite2D" parent="02森林远景2" unique_id=369630932]
 position = Vector2(3759, -174)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体背景树6" type="Sprite2D" parent="02森林远景2" unique_id=192323961]
 position = Vector2(4248, -141)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体松树林10" type="Sprite2D" parent="02森林远景2" unique_id=215331726]
 position = Vector2(3246, -109)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林9" type="Sprite2D" parent="02森林远景2" unique_id=262371873]
 position = Vector2(3509, -120)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林11" type="Sprite2D" parent="02森林远景2" unique_id=1689142911]
 position = Vector2(5059, -108)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林12" type="Sprite2D" parent="02森林远景2" unique_id=767912940]
 position = Vector2(4808, -103)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林13" type="Sprite2D" parent="02森林远景2" unique_id=1932299300]
 position = Vector2(5730, -141)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树7" type="Sprite2D" parent="02森林远景2" unique_id=1275880491]
 position = Vector2(5283, -169)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体松树林14" type="Sprite2D" parent="02森林远景2" unique_id=1600754396]
 position = Vector2(5979, -135)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体松树林15" type="Sprite2D" parent="02森林远景2" unique_id=934455912]
 position = Vector2(6810, -166)
-texture = ExtResource("20_1eao8")
+texture = ExtResource("27_677ns")
 centered = false
 
 [node name="连体背景树8" type="Sprite2D" parent="02森林远景2" unique_id=196987406]
 position = Vector2(6186, -248)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 
 [node name="连体背景树9" type="Sprite2D" parent="02森林远景2" unique_id=495089516]
 position = Vector2(7069, -187)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("21_rmxpl")
+texture = ExtResource("28_hprw4")
 centered = false
 flip_h = true
 
@@ -1331,71 +1110,71 @@ z_index = -1
 
 [node name="大槐树1" type="Sprite2D" parent="03森林近景" unique_id=786852814]
 position = Vector2(-167, -139)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树2" type="Sprite2D" parent="03森林近景" unique_id=1875625148]
 position = Vector2(290, -171)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 
 [node name="大槐树3" type="Sprite2D" parent="03森林近景" unique_id=1876174791]
 position = Vector2(816, -151)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树4" type="Sprite2D" parent="03森林近景" unique_id=1361784774]
 position = Vector2(1634, -202)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树5" type="Sprite2D" parent="03森林近景" unique_id=1954251362]
 position = Vector2(2253, -208)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树6" type="Sprite2D" parent="03森林近景" unique_id=378238132]
 position = Vector2(2572, -216)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树9" type="Sprite2D" parent="03森林近景" unique_id=1830323684]
 position = Vector2(4049, -213)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树10" type="Sprite2D" parent="03森林近景" unique_id=1920501626]
 position = Vector2(4390, -213)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树11" type="Sprite2D" parent="03森林近景" unique_id=436351190]
 position = Vector2(5316, -255)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 
 [node name="大槐树12" type="Sprite2D" parent="03森林近景" unique_id=858388877]
 position = Vector2(5725, -269)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="大槐树13" type="Sprite2D" parent="03森林近景" unique_id=1807531592]
 position = Vector2(6412, -261)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="折树" type="Sprite2D" parent="03森林近景" unique_id=356813576]
 position = Vector2(5992, -59)
-texture = ExtResource("22_f2406")
+texture = ExtResource("30_sxir3")
 centered = false
 
 [node name="04道路及路边物品" type="Parallax2D" parent="." unique_id=1672166604]
@@ -1403,30 +1182,30 @@ scroll_offset = Vector2(2, -1)
 
 [node name="尖刺1" type="Sprite2D" parent="04道路及路边物品" unique_id=765816114]
 position = Vector2(24, 83)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="草坡1" type="Sprite2D" parent="04道路及路边物品" unique_id=1896860290]
 position = Vector2(-85, 105)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="木门内" type="Sprite2D" parent="04道路及路边物品" unique_id=1780365230]
 position = Vector2(19, 56)
-texture = ExtResource("21_5cxg5")
+texture = ExtResource("33_bt1ha")
 centered = false
 flip_h = true
 
 [node name="木门外" type="Sprite2D" parent="04道路及路边物品" unique_id=856666771]
 z_index = 99
 position = Vector2(-6, 54)
-texture = ExtResource("22_eqpfp")
+texture = ExtResource("34_ablca")
 centered = false
 flip_h = true
 
 [node name="木栅栏" type="Sprite2D" parent="04道路及路边物品" unique_id=2146058924]
 position = Vector2(103, 104)
-texture = ExtResource("27_6pj0x")
+texture = ExtResource("35_ruxae")
 centered = false
 
 [node name="油灯" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=139204898]
@@ -1440,7 +1219,7 @@ centered = false
 [node name="喷射火星" type="GPUParticles2D" parent="04道路及路边物品/油灯" unique_id=478895455]
 position = Vector2(4, 6)
 amount = 5
-texture = ExtResource("32_xgki8")
+texture = ExtResource("38_mlwo2")
 lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_pbke7")
@@ -1449,47 +1228,47 @@ process_material = SubResource("ParticleProcessMaterial_pbke7")
 position = Vector2(7, -5)
 color = Color(0.6039216, 0.4862745, 0.3019608, 1)
 energy = 1.7
-texture = ExtResource("47_syt5b")
-script = ExtResource("34_cet1n")
+texture = ExtResource("39_u4uw2")
+script = ExtResource("40_tof24")
 base_energy = 3.0
 flicker_speed = 0.0
 
 [node name="石头1" type="Sprite2D" parent="04道路及路边物品" unique_id=358256396]
 position = Vector2(70, 104)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="草坡2" type="Sprite2D" parent="04道路及路边物品" unique_id=1351085425]
 z_index = -1
 position = Vector2(27, 151)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 flip_h = true
 
 [node name="桥下柱子" type="Sprite2D" parent="04道路及路边物品" unique_id=537083838]
 position = Vector2(117, 149)
-texture = ExtResource("30_y7oap")
+texture = ExtResource("42_5n0wn")
 centered = false
 
 [node name="小草堆" type="Sprite2D" parent="04道路及路边物品" unique_id=11376146]
 position = Vector2(252, 109)
-texture = ExtResource("25_30ipf")
+texture = ExtResource("43_nsyx4")
 centered = false
 
 [node name="手推车" type="Sprite2D" parent="04道路及路边物品" unique_id=1197970104]
 position = Vector2(220, 105)
-texture = ExtResource("29_r28ek")
+texture = ExtResource("44_s27dn")
 centered = false
 
 [node name="尖刺2" type="Sprite2D" parent="04道路及路边物品" unique_id=1667173748]
 position = Vector2(307, 70)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 flip_h = true
 
 [node name="石头2" type="Sprite2D" parent="04道路及路边物品" unique_id=1338388641]
 position = Vector2(333, 82)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="油灯2" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=1737298325]
@@ -1501,7 +1280,7 @@ centered = false
 [node name="喷射火星" type="GPUParticles2D" parent="04道路及路边物品/油灯2" unique_id=1749926658]
 position = Vector2(4, 6)
 amount = 5
-texture = ExtResource("32_xgki8")
+texture = ExtResource("38_mlwo2")
 lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_pbke7")
@@ -1511,101 +1290,101 @@ position = Vector2(4, -1)
 color = Color(0.60515666, 0.48588556, 0.30061007, 1)
 energy = 1.7
 blend_mode = 2
-texture = ExtResource("47_syt5b")
-script = ExtResource("34_cet1n")
+texture = ExtResource("39_u4uw2")
+script = ExtResource("40_tof24")
 base_energy = 3.0
 flicker_speed = 0.0
 
 [node name="坏栅栏" type="Sprite2D" parent="04道路及路边物品" unique_id=2460419]
 position = Vector2(398, 110)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="栅栏独立" type="Sprite2D" parent="04道路及路边物品" unique_id=1531634629]
 position = Vector2(564, 104)
-texture = ExtResource("28_30ipf")
+texture = ExtResource("46_frmas")
 centered = false
 
 [node name="草坡3" type="Sprite2D" parent="04道路及路边物品" unique_id=1466585016]
 position = Vector2(539, 105)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 flip_h = true
 
 [node name="石头3" type="Sprite2D" parent="04道路及路边物品" unique_id=1217911313]
 position = Vector2(653, 107)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="木栅栏2" type="Sprite2D" parent="04道路及路边物品" unique_id=261770618]
 position = Vector2(779, 108)
-texture = ExtResource("27_6pj0x")
+texture = ExtResource("35_ruxae")
 centered = false
 
 [node name="石头堆4" type="Sprite2D" parent="04道路及路边物品" unique_id=1004480654]
 position = Vector2(907, 120)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="栅栏独立2" type="Sprite2D" parent="04道路及路边物品" unique_id=949692788]
 position = Vector2(1012, 118)
-texture = ExtResource("28_30ipf")
+texture = ExtResource("46_frmas")
 centered = false
 
 [node name="石头堆5" type="Sprite2D" parent="04道路及路边物品" unique_id=949699485]
 position = Vector2(1138, 56)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="草坡4" type="Sprite2D" parent="04道路及路边物品" unique_id=501186614]
 position = Vector2(1139, 47)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 flip_h = true
 
 [node name="石头4" type="Sprite2D" parent="04道路及路边物品" unique_id=1538638325]
 position = Vector2(1254, 51)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="石头5" type="Sprite2D" parent="04道路及路边物品" unique_id=7541513]
 position = Vector2(1290, 48)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="尖刺4" type="Sprite2D" parent="04道路及路边物品" unique_id=736694833]
 position = Vector2(1322, 99)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="坏栅栏2" type="Sprite2D" parent="04道路及路边物品" unique_id=759802712]
 position = Vector2(1609, 111)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="草坡5" type="Sprite2D" parent="04道路及路边物品" unique_id=967637784]
 position = Vector2(1708, 66)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="坏栅栏3" type="Sprite2D" parent="04道路及路边物品" unique_id=701049287]
 position = Vector2(1768, 73)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="草坡6" type="Sprite2D" parent="04道路及路边物品" unique_id=976760243]
 position = Vector2(1952, 38)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="灯柱" type="Sprite2D" parent="04道路及路边物品" unique_id=486824241]
 position = Vector2(1973, 46)
-texture = ExtResource("28_30ipf")
+texture = ExtResource("46_frmas")
 centered = false
 
 [node name="油灯3" type="AnimatedSprite2D" parent="04道路及路边物品/灯柱" unique_id=1022973849]
@@ -1618,7 +1397,7 @@ centered = false
 [node name="喷射火星" type="GPUParticles2D" parent="04道路及路边物品/灯柱/油灯3" unique_id=34623298]
 position = Vector2(4, 6)
 amount = 5
-texture = ExtResource("32_xgki8")
+texture = ExtResource("38_mlwo2")
 lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_pbke7")
@@ -1628,22 +1407,22 @@ position = Vector2(5, 7)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 4.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="坏栅栏4" type="Sprite2D" parent="04道路及路边物品" unique_id=346823871]
 position = Vector2(2123, 41)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 
 [node name="背景云朵形石块" type="Sprite2D" parent="04道路及路边物品" unique_id=1836879969]
 position = Vector2(2296, 45)
-texture = ExtResource("36_lkf28")
+texture = ExtResource("49_yld5x")
 centered = false
 
 [node name="石柱子" type="Sprite2D" parent="04道路及路边物品" unique_id=1663341745]
 position = Vector2(2319, 10)
-texture = ExtResource("40_vue4o")
+texture = ExtResource("50_mj0e7")
 centered = false
 
 [node name="蜡烛组合" type="AnimatedSprite2D" parent="04道路及路边物品" unique_id=1637029690]
@@ -1654,23 +1433,23 @@ scale = Vector2(0.13, 0.13)
 sprite_frames = SubResource("SpriteFrames_1eyr2")
 autoplay = "default"
 
-[node name="呼吸光晕" parent="04道路及路边物品" unique_id=1483280442 instance=ExtResource("52_fcfun")]
+[node name="呼吸光晕" parent="04道路及路边物品" unique_id=1483280442 instance=ExtResource("53_0ou6n")]
 position = Vector2(2368, 41)
 script = null
 
 [node name="石头6" type="Sprite2D" parent="04道路及路边物品" unique_id=80572460]
 position = Vector2(2459, 53)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="草坡7" type="Sprite2D" parent="04道路及路边物品" unique_id=109824297]
 position = Vector2(2562, 39)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="V形石堆5" type="Sprite2D" parent="04道路及路边物品" unique_id=1582988427]
 position = Vector2(1516, 169)
-texture = ExtResource("33_0f2xx")
+texture = ExtResource("54_utaaj")
 centered = false
 flip_h = true
 flip_v = true
@@ -1678,53 +1457,53 @@ flip_v = true
 [node name="尖刺6" type="Sprite2D" parent="04道路及路边物品" unique_id=395396326]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1557, 154)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="组合尖刺5" type="Sprite2D" parent="04道路及路边物品" unique_id=238636412]
 position = Vector2(1539, 154)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 
 [node name="带紫色反向尖刺组合2" type="Sprite2D" parent="04道路及路边物品" unique_id=23232257]
 position = Vector2(1521, 144)
-texture = ExtResource("50_op4gl")
+texture = ExtResource("56_cu1b0")
 centered = false
 
 [node name="大块阴影2" type="Sprite2D" parent="04道路及路边物品" unique_id=901975945]
 visible = false
 position = Vector2(1040, 155)
 scale = Vector2(0.5, 1)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_v = true
 
 [node name="带紫色同向尖刺组合2" type="Sprite2D" parent="04道路及路边物品" unique_id=2127714939]
 position = Vector2(1570, 155)
-texture = ExtResource("49_cdxqe")
+texture = ExtResource("58_jgexk")
 centered = false
 
 [node name="组合尖刺4" type="Sprite2D" parent="04道路及路边物品" unique_id=223748276]
 position = Vector2(1063, 139)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="组合尖刺3" type="Sprite2D" parent="04道路及路边物品" unique_id=1463185156]
 position = Vector2(1051, 132)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 
 [node name="带紫色同向尖刺组合" type="Sprite2D" parent="04道路及路边物品" unique_id=645930114]
 position = Vector2(1046, 142)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("49_cdxqe")
+texture = ExtResource("58_jgexk")
 centered = false
 
 [node name="带紫色反向尖刺组合" type="Sprite2D" parent="04道路及路边物品" unique_id=487798244]
 position = Vector2(1079, 153)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("50_op4gl")
+texture = ExtResource("56_cu1b0")
 centered = false
 flip_h = true
 
@@ -1737,24 +1516,24 @@ centered = false
 
 [node name="坏栅栏5" type="Sprite2D" parent="04道路及路边物品" unique_id=1811636734]
 position = Vector2(3801, 42)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="拐角小石块8" type="Sprite2D" parent="04道路及路边物品" unique_id=2095377777]
 position = Vector2(3950, 51)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 flip_h = true
 
 [node name="草坡8" type="Sprite2D" parent="04道路及路边物品" unique_id=90461133]
 position = Vector2(3993, 35)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="小石头堆8" type="Sprite2D" parent="04道路及路边物品" unique_id=1345571120]
 position = Vector2(4128, 57)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
@@ -1767,18 +1546,18 @@ centered = false
 
 [node name="小石头堆9" type="Sprite2D" parent="04道路及路边物品" unique_id=933164076]
 position = Vector2(4379, 57)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="高火把台" type="Sprite2D" parent="04道路及路边物品" unique_id=563612108]
 position = Vector2(4585, 45)
 scale = Vector2(0.64, 0.8)
-texture = ExtResource("22_jft40")
+texture = ExtResource("59_2xpdc")
 
 [node name="坏栅栏6" type="Sprite2D" parent="04道路及路边物品" unique_id=679802915]
 position = Vector2(4665, 42)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
@@ -1791,121 +1570,121 @@ centered = false
 
 [node name="草坡9" type="Sprite2D" parent="04道路及路边物品" unique_id=1615511616]
 position = Vector2(4807, 37)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="小石头堆10" type="Sprite2D" parent="04道路及路边物品" unique_id=1689195877]
 position = Vector2(4835, 58)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="拐角小石块9" type="Sprite2D" parent="04道路及路边物品" unique_id=681067503]
 position = Vector2(4991, 55)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="组合尖刺8" type="Sprite2D" parent="04道路及路边物品" unique_id=326377778]
 position = Vector2(5076, 73)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="组合尖刺9" type="Sprite2D" parent="04道路及路边物品" unique_id=1929309752]
 position = Vector2(5058, 74)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 flip_h = true
 
 [node name="组合尖刺12" type="Sprite2D" parent="04道路及路边物品" unique_id=686692815]
 position = Vector2(5087, 80)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 
 [node name="组合尖刺10" type="Sprite2D" parent="04道路及路边物品" unique_id=904075214]
 position = Vector2(5024, 71)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("60_5tg3l")
 centered = false
 
 [node name="组合尖刺11" type="Sprite2D" parent="04道路及路边物品" unique_id=677776681]
 position = Vector2(5020, 73)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 flip_h = true
 
 [node name="组合尖刺13" type="Sprite2D" parent="04道路及路边物品" unique_id=487035901]
 position = Vector2(5205, 62)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="组合尖刺14" type="Sprite2D" parent="04道路及路边物品" unique_id=1008167746]
 position = Vector2(5198, 61.999996)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 
 [node name="组合尖刺16" type="Sprite2D" parent="04道路及路边物品" unique_id=1475064457]
 position = Vector2(5202, 64)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("60_5tg3l")
 centered = false
 
 [node name="小石头堆11" type="Sprite2D" parent="04道路及路边物品" unique_id=1825182355]
 position = Vector2(5299, 42)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="拐角石头4" type="Sprite2D" parent="04道路及路边物品" unique_id=2027203125]
 position = Vector2(5636, 2)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="草坡10" type="Sprite2D" parent="04道路及路边物品" unique_id=1994110464]
 position = Vector2(5769, -14)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="小石头堆12" type="Sprite2D" parent="04道路及路边物品" unique_id=1133122867]
 position = Vector2(5726, 10)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="小石头堆13" type="Sprite2D" parent="04道路及路边物品" unique_id=242251001]
 position = Vector2(5935, 12)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="坏栅栏7" type="Sprite2D" parent="04道路及路边物品" unique_id=1128622265]
 position = Vector2(5861, -7)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="拐角石头5" type="Sprite2D" parent="04道路及路边物品" unique_id=1228939483]
 position = Vector2(6226, 3)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="拐角小石块10" type="Sprite2D" parent="04道路及路边物品" unique_id=46086420]
 position = Vector2(6107, 10)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="坏栅栏8" type="Sprite2D" parent="04道路及路边物品" unique_id=155642868]
 position = Vector2(6262, 3)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 flip_h = true
 
 [node name="小石头堆14" type="Sprite2D" parent="04道路及路边物品" unique_id=676644876]
 position = Vector2(6493, 5)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
@@ -1918,22 +1697,22 @@ centered = false
 
 [node name="草坡11" type="Sprite2D" parent="04道路及路边物品" unique_id=713762]
 position = Vector2(6604, -8)
-texture = ExtResource("20_eqpfp")
+texture = ExtResource("32_cq136")
 centered = false
 
 [node name="拐角石头6" type="Sprite2D" parent="04道路及路边物品" unique_id=1474848652]
 position = Vector2(6597, 5)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="切图大树" type="Sprite2D" parent="04道路及路边物品" unique_id=1385597063]
 position = Vector2(6653, -259)
-texture = ExtResource("50_6i7wv")
+texture = ExtResource("61_pufux")
 centered = false
 
 [node name="切图门口石头" type="Sprite2D" parent="04道路及路边物品" unique_id=1551467612]
 position = Vector2(6722, -15)
-texture = ExtResource("46_0o2al")
+texture = ExtResource("62_rmva3")
 centered = false
 
 [node name="PointLight2D9" type="PointLight2D" parent="04道路及路边物品" unique_id=1848117106]
@@ -1941,7 +1720,7 @@ position = Vector2(355, 86)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D10" type="PointLight2D" parent="04道路及路边物品" unique_id=1245720147]
@@ -1949,7 +1728,7 @@ position = Vector2(82, 129)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D12" type="PointLight2D" parent="04道路及路边物品" unique_id=1681895232]
@@ -1957,7 +1736,7 @@ position = Vector2(3406, 209)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D13" type="PointLight2D" parent="04道路及路边物品" unique_id=536146005]
@@ -1965,7 +1744,7 @@ position = Vector2(3636, 294)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D14" type="PointLight2D" parent="04道路及路边物品" unique_id=1051423943]
@@ -1973,7 +1752,7 @@ position = Vector2(3802, 65)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D16" type="PointLight2D" parent="04道路及路边物品" unique_id=1610650544]
@@ -1981,7 +1760,7 @@ position = Vector2(4383, 64)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D17" type="PointLight2D" parent="04道路及路边物品" unique_id=215236909]
@@ -1989,7 +1768,7 @@ position = Vector2(4804, 40)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D19" type="PointLight2D" parent="04道路及路边物品" unique_id=1363397172]
@@ -1997,7 +1776,7 @@ position = Vector2(6756, -8)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="PointLight2D15" type="PointLight2D" parent="04道路及路边物品" unique_id=2104321853]
@@ -2005,10 +1784,10 @@ position = Vector2(2974, -119)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
-[node name="CandleGroup" parent="04道路及路边物品" unique_id=1451993211 instance=ExtResource("77_4s7es")]
+[node name="CandleGroup" parent="04道路及路边物品" unique_id=1451993211 instance=ExtResource("63_el76l")]
 visible = false
 material = SubResource("ShaderMaterial_6cqxv")
 position = Vector2(119, 121)
@@ -2059,7 +1838,7 @@ centered = false
 [node name="TileMapLayer" type="TileMapLayer" parent="网格地图" unique_id=1058732181]
 z_index = 1
 tile_map_data = PackedByteArray("AAADAAgAAQALAAAAAAABAAgAAQAJAAAAAAD//wgAAQAHAAAAAAD9/wgAAQAFAAAAAAD7/wgAAQADAAAAAAD4/wgAAQAAAAAAAAAJAAoAAQADAAgAAAAPAAgAAQAAAAAAAAATAAgAAQAHAAQAAAAUAAYAAQAAAAAAAAAXAAYAAQADAAAAAAAZAAYAAQAFAAAAAAAbAAYAAQAHAAAAAAAdAAYAAQATAAAAAAAeAAgAAQADAAQAAAAiAAgAAQADAAAAAAAkAAgAAQAFAAAAAAAmAAgAAQAHAAAAAAAoAAgAAQAJAAAAAAAqAAgAAQALAAAAAAAsAAgAAQANAAAAAAAuAAgAAQAPAAAAAAAwAAgAAQARAAAAAAAyAAgAAQADAAAAAAA0AAgAAQAFAAAAAAA2AAgAAQAHAAAAAAA4AAgAAQAJAAAAAAA6AAgAAQALAAAAAAA8AAgAAQANAAAAAAA+AAgAAQAPAAAAAABBAAgAAQATAAAAAAA/AAgAAQARAAAAAABBAAoAAQATAAQAAABHAAQAAQAAAAAAAABHAAYAAQAAAAQAAABHAAgAAQAAAAYAAABHAAsAAQAAAAgAAABBAAwAAQATAAYAAABHAA0AAQAAAAQAAABKAAQAAQADAAAAAABMAAQAAQAFAAAAAABOAAQAAQAHAAAAAABQAAQAAQAJAAAAAABSAAQAAQALAAAAAABUAAQAAQATAAAAAABUAAYAAQATAAQAAABVAAcAAQADAAQAAABZAAcAAQADAAAAAABbAAcAAQAFAAAAAABdAAcAAQAHAAAAAABfAAcAAQATAAAAAABfAAkAAQATAAQAAABfAAsAAQATAAYAAABlAAgAAQAAAAAAAABpAAgAAQAHAAQAAABtAAYAAQADAAAAAABvAAYAAQAFAAAAAABxAAYAAQAHAAAAAABqAAYAAQAAAAAAAABzAAYAAQAJAAAAAAB1AAYAAQALAAAAAAB4AAYAAQAHAAQAAAB4AAQAAQALAAQAAAB8AAQAAQADAAAAAAB+AAQAAQAFAAAAAACAAAQAAQAHAAAAAACCAAQAAQAJAAAAAACEAAQAAQALAAAAAACGAAQAAQANAAAAAACIAAQAAQAPAAAAAACKAAQAAQARAAAAAACMAAQAAQADAAAAAACOAAQAAQAFAAAAAACQAAQAAQAHAAAAAACSAAQAAQAJAAAAAACUAAQAAQALAAAAAACWAAQAAQANAAAAAACYAAQAAQAPAAAAAACaAAQAAQARAAAAAACcAAQAAQADAAAAAACeAAQAAQAFAAAAAACgAAQAAQAHAAAAAACiAAQAAQAJAAAAAACkAAQAAQALAAAAAACmAAQAAQANAAAAAACoAAQAAQAPAAAAAACqAAQAAQARAAAAAACsAAQAAQADAAAAAACuAAQAAQAFAAAAAACwAAQAAQAHAAAAAACyAAQAAQAJAAAAAAC0AAQAAQALAAAAAAC2AAQAAQANAAAAAAC4AAQAAQAPAAAAAAC6AAQAAQATAAAAAAC6AAYAAQATAAQAAAC6AAgAAQATAAYAAAC6AAsAAQATAAgAAAC6AA0AAQATAAQAAAC6AA8AAQATAAYAAAC6ABIAAQATAAgAAAC6ABQAAQATAAQAAADAABUAAQAPAAQAAADTABkAAQAVAA4AAADTABcAAQAOAAwAAADkABkAAQAWAAwAAADjABMAAQAOAAgAAADVABcAAQAQAAwAAADXABcAAQASAAwAAADZABcAAQAUAAwAAADbABcAAQAQAAwAAADdABcAAQAWAAwAAADeABkAAQAAAA4AAADgABkAAQADAA4AAADiABkAAQAFAA4AAADkABUAAQAPABEAAADoABYAAQALABEAAADqABgAAQALABEAAADsABoAAQAAAAQAAADkACAAAQATAA4AAADiACAAAQARAA4AAADgACAAAQAPAA4AAADeACAAAQANAA4AAADcACAAAQALAA4AAADaACAAAQAJAA4AAADYACAAAQAHAA4AAADWACAAAQAFAA4AAADUACAAAQADAA4AAADIACAAAQAFAA4AAADKACAAAQALAA4AAADMACAAAQANAA4AAADOACAAAQAPAA4AAADQACAAAQARAA4AAADSACAAAQATAA4AAADCABkAAQADAA4AAADEABkAAQAWAAwAAADEABoAAQATAAQAAADEABwAAQATAAYAAADEAB8AAQATAAgAAADFACAAAQAAAA4AAADHACAAAQADAA4AAADcABwAAQAPABEAABDXABwAAQAPABEAABDQABwAAQAPABEAABDUABwAAQAPABEAABDkABEAAQAAAAQAAADkAA8AAQAAAAAAAADpAAoAAQAAAAAAAADtAAoAAQAHAAQAAADpAAwAAQAAAAQAAADsAAQAAQAAAAAAAADsAAYAAQALABEAAADuAAgAAQAAAAgAAADvAAQAAQADAAAAAADxAAQAAQAFAAAAAADzAAQAAQAHAAAAAAD1AAQAAQAJAAAAAAD3AAQAAQALAAAAAAD5AAQAAQANAAAAAAD7AAQAAQAPAAAAAAD9AAQAAQARAAAAAAD/AAQAAQADAAAAAAABAQQAAQAFAAAAAAADAQQAAQAHAAAAAAAFAQQAAQAJAAAAAAAHAQQAAQALAAAAAAAJAQQAAQANAAAAAAALAQQAAQAPAAAAAAANAQQAAQARAAAAAAAPAQQAAQADAAAAAAARAQQAAQAFAAAAAAATAQQAAQAHAAAAAAAVAQQAAQAJAAAAAAAXAQQAAQALAAAAAAAZAQQAAQANAAAAAAAbAQQAAQAPAAAAAAAdAQQAAQARAAAAAAAfAQQAAQADAAAAAAAhAQQAAQAFAAAAAAAjAQQAAQAHAAAAAAAlAQQAAQAJAAAAAAAnAQQAAQALAAAAAAApAQQAAQANAAAAAAArAQQAAQAPAAAAAAAtAQQAAQARAAAAAAAvAQQAAQADAAAAAAAxAQQAAQAFAAAAAAAzAQQAAQAHAAAAAAA1AQQAAQAJAAAAAAA3AQQAAQALAAAAAABBAQMAAQAAAAAAAABEAQMAAQATAAAAAAA6AQQAAQAPAAQAAABKAQMAAQAAAAAAAABOAQMAAQAHAAQAAABPAQEAAQAAAAAAAABSAQEAAQADAAAAAABUAQEAAQAFAAAAAABWAQEAAQAHAAAAAABYAQEAAQAJAAAAAABaAQEAAQALAAAAAABcAQEAAQANAAAAAABeAQEAAQAPAAAAAABgAQEAAQARAAAAAABiAQEAAQADAAAAAABkAQEAAQAFAAAAAABmAQEAAQAHAAAAAABoAQEAAQAJAAAAAABqAQEAAQALAAAAAABsAQEAAQANAAAAAABuAQEAAQAPAAAAAABwAQEAAQARAAAAAAByAQEAAQADAAAAAAB0AQEAAQAFAAAAAAB2AQEAAQAHAAAAAAB4AQEAAQAJAAAAAAB6AQEAAQALAAAAAAB8AQEAAQANAAAAAAB+AQEAAQAPAAAAAACAAQEAAQARAAAAAACCAQEAAQADAAAAAACEAQEAAQAFAAAAAACGAQEAAQAHAAAAAACIAQEAAQAJAAAAAACKAQEAAQALAAAAAACMAQEAAQANAAAAAACOAQEAAQAPAAAAAACQAQEAAQARAAAAAACSAQEAAQADAAAAAACUAQEAAQAFAAAAAACWAQEAAQAHAAAAAACYAQEAAQAJAAAAAACaAQEAAQALAAAAAACcAQEAAQANAAAAAACeAQEAAQAPAAAAAACgAQEAAQARAAAAAACiAQEAAQADAAAAAACkAQEAAQAFAAAAAACmAQEAAQAHAAAAAACoAQEAAQAJAAAAAACqAQEAAQALAAAAAACsAQEAAQANAAAAAACuAQEAAQAPAAAAAACwAQEAAQARAAAAAADkAAYAAQAOAAgAABDlAAIAAQAHABEAAADmAAAAAQAPAAQAAADYAAAAAQADAAQAAADcAAAAAQADAAAAAADeAAAAAQAFAAAAAADgAAAAAQAHAAAAAADiAAAAAQAJAAAAAADkAAAAAQALAAAAAADXAP7/AQATAAAAAADVAP7/AQARAAAAAADTAP7/AQAPAAAAAADRAP7/AQANAAAAAADPAP7/AQALAAAAAADNAP7/AQAJAAAAAADJAP7/AQADAAQAAADIAPz/AQATAAAAAADEAPz/AQADAAQAAADDAPr/AQATAAAAAADBAPr/AQARAAAAAAC/APr/AQAPAAAAAAC9APr/AQANAAAAAAC6APr/AQAAAAAAAAC5APz/AQAHAAQAAAC0APz/AQALAAQAAAC/AAQAAQAAAAYAAAC/AAcAAQAAAAgAAAC/AAkAAQAAAAQAAAC/AAsAAQAAAAYAAAC/AA0AAQAAAAgAAADBABEAAQALABEAAADEABIAAQAPABEAAADGABMAAQALABEAAADKABUAAQAPABEAAADMABQAAQAPABEAAADQABIAAQAWAAwAAADOABIAAQAAAA4AAADNABAAAQATAAgAAAC1AP7/AQALABEAAADkABsAAQAHABEAAAC/AA4AAQAAABEAAADjAAQAAQATAAgAAADNAA0AAQATAAYAAADOAAwAAQADABEAAADQAAsAAQAHABEAAADWAA4AAQAVAA4AAADTAA4AAQAOAAwAAADWAAoAAQAAABEAAADTAAoAAQAPABEAAADUAA8AAQAAABEAAADcABAAAQAHABEAAADXABEAAQAPABEAAADdAA4AAQAHABEAAADfAAsAAQAHABEAAADgAAkAAQAPABEAAADlAAgAAQAHABEAAAD4/wsAAQABAAwAAAD6/wsAAQABAAwAAAD8/wsAAQABAAwAAAD+/wsAAQABAAwAAAAAAAsAAQABAAwAAAACAAsAAQAWAAQAAAAEAAsAAQAWAAQAAAAPAAsAAQABAAwAAAARAAsAAQABAAwAAAATAAsAAQABAAwAAAAVAAsAAQABAAwAAAAVAAkAAQABAAwAAAAXAAkAAQABAAwAAAAZAAkAAQABAAwAAAAbAAkAAQABAAwAAAAcAAkAAQABAAwAAAAXAAsAAQABAAwAAAAZAAsAAQABAAwAAAAbAAsAAQABAAwAAAAdAAsAAQABAAwAAAAfAAsAAQABAAwAAAAhAAsAAQABAAwAAAAjAAsAAQABAAwAAAAlAAsAAQABAAwAAAAnAAsAAQABAAwAAAApAAsAAQABAAwAAAArAAsAAQABAAwAAAAtAAsAAQABAAwAAAAvAAsAAQABAAwAAAAxAAsAAQABAAwAAAAzAAsAAQABAAwAAAA1AAsAAQABAAwAAAA3AAsAAQABAAwAAAA5AAsAAQABAAwAAAA7AAsAAQABAAwAAAA9AAsAAQABAAwAAAA/AAsAAQABAAwAAAA/AA0AAQABAAwAAAA9AA0AAQABAAwAAAA7AA0AAQABAAwAAABJAAcAAQABAAwAAABLAAcAAQABAAwAAABNAAcAAQABAAwAAABPAAcAAQABAAwAAABRAAcAAQABAAwAAABSAAcAAQABAAwAAABJAAkAAQABAAwAAABLAAkAAQABAAwAAABNAAkAAQABAAwAAABPAAkAAQABAAwAAABRAAkAAQABAAwAAABTAAkAAQABAAwAAABVAAkAAQABAAwAAABXAAoAAQABAAwAAABVAAoAAQABAAwAAABZAAoAAQABAAwAAABbAAoAAQABAAwAAABdAAoAAQABAAwAAABdAAwAAQABAAwAAABbAAwAAQABAAwAAABZAAwAAQABAAwAAABXAAwAAQABAAwAAABVAAwAAQABAAwAAABTAAsAAQABAAwAAABRAAsAAQABAAwAAABPAAsAAQABAAwAAABJAAsAAQABAAwAAABLAAsAAQABAAwAAABNAAsAAQABAAwAAABJAA0AAQABAAwAAABLAA0AAQABAAwAAABrAAkAAQABAAwAAABtAAkAAQABAAwAAABvAAkAAQABAAwAAABxAAkAAQABAAwAAABzAAkAAQABAAwAAAB1AAkAAQABAAwAAABnAAsAAQABAAwAAABpAAsAAQABAAwAAABrAAsAAQABAAwAAABtAAsAAQABAAwAAABvAAsAAQABAAwAAABmAAsAAQABAAwAAAB6AAcAAQABAAwAAAB8AAcAAQABAAwAAAB+AAcAAQABAAwAAACAAAcAAQABAAwAAACCAAcAAQABAAwAAACEAAcAAQABAAwAAACGAAcAAQABAAwAAACIAAcAAQABAAwAAACKAAcAAQABAAwAAACMAAcAAQABAAwAAACOAAcAAQABAAwAAACQAAcAAQABAAwAAACSAAcAAQABAAwAAACUAAcAAQABAAwAAACWAAcAAQABAAwAAACYAAcAAQABAAwAAACaAAcAAQABAAwAAACcAAcAAQABAAwAAACeAAcAAQABAAwAAACgAAcAAQABAAwAAACiAAcAAQABAAwAAACkAAcAAQABAAwAAACmAAcAAQABAAwAAACoAAcAAQABAAwAAACqAAcAAQABAAwAAACsAAcAAQABAAwAAACuAAcAAQABAAwAAACwAAcAAQABAAwAAACyAAcAAQABAAwAAAC0AAcAAQABAAwAAAC2AAcAAQABAAwAAAC4AAcAAQABAAwAAAC4AAkAAQABAAwAAAC2AAkAAQABAAwAAAC2AAsAAQABAAwAAAC4AAsAAQABAAwAAAC4AA0AAQABAAwAAAC2AA0AAQABAAwAAAC2AA8AAQABAAwAAAC4AA8AAQABAAwAAAC2ABEAAQABAAwAAAC2ABMAAQABAAwAAAC2ABUAAQABAAwAAAC4ABEAAQABAAwAAAC4ABMAAQABAAwAAAC4ABUAAQABAAwAAAC5ABYAAQABAAwAAAC3ABYAAQABAAwAAAC9ABgAAQABAAwAAAC7ABgAAQABAAwAAAC5ABgAAQABAAwAAAC3ABgAAQABAAwAAAC+ABoAAQABAAwAAAC8ABoAAQABAAwAAAC6ABoAAQABAAwAAAC4ABoAAQABAAwAAADCABsAAQABAAwAAADAABsAAQABAAwAAAC+ABsAAQABAAwAAADCAB0AAQABAAwAAADAAB0AAQABAAwAAAC+AB0AAQABAAwAAADCAB8AAQABAAwAAAC/AB8AAQABAAwAAADAAB8AAQABAAwAAADCACEAAQABAAwAAADAACEAAQABAAwAAAC+ACEAAQABAAwAAAC9AB8AAQABAAwAAAC8ABwAAQABAAwAAAC8AB0AAQABAAwAAAC6ABwAAQABAAwAAADDACEAAQABAAwAAADNABsAAQABAAwAAADPABsAAQABAAwAAADRABsAAQABAAwAAADSABsAAQABAAwAAADUABsAAQABAAwAAADWABsAAQABAAwAAADWABkAAQABAAwAAADYABkAAQABAAwAAADaABkAAQABAAwAAADYABsAAQABAAwAAADaABsAAQABAAwAAADcABkAAQABAAwAAADlABMAAQABAAwAAADmABIAAQABAAwAAADoABIAAQABAAwAAADnABMAAQABAAwAAADnABQAAQABAAwAAADpABQAAQABAAwAAADqABIAAQABAAwAAADpABUAAQABAAwAAADnABUAAQABAAwAAADqABYAAQABAAwAAADrABcAAQABAAwAAADsABgAAQABAAwAAADtABkAAQABAAwAAADtAB0AAQABAAwAAADsAB4AAQABAAwAAADsACAAAQABAAwAAADrACEAAQABAAwAAADsACEAAQABAAwAAADiABsAAQABAAwAAADFACIAAQABAAwAAADHACIAAQABAAwAAADJACIAAQABAAwAAADLACIAAQABAAwAAADNACIAAQABAAwAAADPACIAAQABAAwAAADRACIAAQABAAwAAADTACIAAQABAAwAAADVACIAAQABAAwAAADXACIAAQABAAwAAADZACIAAQABAAwAAADbACIAAQABAAwAAADdACIAAQABAAwAAADfACIAAQABAAwAAADhACIAAQABAAwAAADjACIAAQABAAwAAADlACIAAQABAAwAAADnACIAAQABAAwAAADpACIAAQABAAwAAADrACIAAQABAAwAAADDACIAAQABAAwAAADqABEAAQABAAwAAADrAA0AAQABAAwAAADrAA8AAQABAAwAAADtAA0AAQABAAwAAADvAAsAAQABAAwAAADvAA0AAQABAAwAAADtAA8AAQABAAwAAADvAAcAAQABAAwAAADxAAcAAQABAAwAAADzAAcAAQABAAwAAAD1AAcAAQABAAwAAAD3AAcAAQABAAwAAADwAAkAAQABAAwAAAD5AAcAAQABAAwAAAD7AAcAAQABAAwAAAD9AAcAAQABAAwAAAD/AAcAAQABAAwAAAABAQcAAQABAAwAAAADAQcAAQABAAwAAAAFAQcAAQABAAwAAAD4/w0AAQABAAwAAAD6/w0AAQABAAwAAAD8/w0AAQABAAwAAAD+/w0AAQABAAwAAAAAAA0AAQABAAwAAAACAA0AAQABAAwAAAAEAA0AAQABAAwAAAAGAA0AAQABAAwAAAAIAA0AAQABAAwAAAAKAA0AAQABAAwAAAAMAA0AAQABAAwAAAAOAA0AAQABAAwAAAAOAAwAAQABAAwAAAAOAAoAAQABAAwAAAAOAAkAAQABAAwAAAAQAA0AAQABAAwAAAASAA0AAQABAAwAAAAUAA0AAQABAAwAAAAWAA0AAQABAAwAAAAYAA0AAQABAAwAAAAaAA0AAQABAAwAAAAcAA0AAQABAAwAAAAeAA0AAQABAAwAAAAgAA0AAQABAAwAAAAiAA0AAQABAAwAAAAkAA0AAQABAAwAAAAmAA0AAQABAAwAAAAoAA0AAQABAAwAAAAqAA0AAQABAAwAAAAsAA0AAQABAAwAAAAuAA0AAQABAAwAAAAwAA0AAQABAAwAAAAyAA0AAQABAAwAAAA0AA0AAQABAAwAAAA2AA0AAQABAAwAAAA4AA0AAQABAAwAAAA5AA0AAQABAAwAAABlAAoAAQAAAAQAAABlAAwAAQAAAAYAAABnAA0AAQABAAwAAABpAA0AAQABAAwAAABrAA0AAQABAAwAAABtAA0AAQABAAwAAABvAA0AAQABAAwAAABxAAsAAQABAAwAAABzAAsAAQABAAwAAAB1AAsAAQABAAwAAAB3AAkAAQABAAwAAAB3AAsAAQABAAwAAAB5AAkAAQABAAwAAAB5AAsAAQABAAwAAAB7AAkAAQABAAwAAAB7AAsAAQABAAwAAAB9AAkAAQABAAwAAAB9AAsAAQABAAwAAAB/AAkAAQABAAwAAAB/AAsAAQABAAwAAACBAAkAAQABAAwAAACBAAsAAQABAAwAAACDAAkAAQABAAwAAACFAAkAAQABAAwAAACHAAkAAQABAAwAAACJAAkAAQABAAwAAACLAAkAAQABAAwAAACNAAkAAQABAAwAAACPAAkAAQABAAwAAACRAAkAAQABAAwAAACTAAkAAQABAAwAAACVAAkAAQABAAwAAACXAAkAAQABAAwAAACZAAkAAQABAAwAAACbAAkAAQABAAwAAACdAAkAAQABAAwAAACfAAkAAQABAAwAAAChAAkAAQABAAwAAACjAAkAAQABAAwAAAClAAkAAQABAAwAAACnAAkAAQABAAwAAACpAAkAAQABAAwAAACrAAkAAQABAAwAAACtAAkAAQABAAwAAACvAAkAAQABAAwAAACxAAkAAQABAAwAAACzAAkAAQABAAwAAAC0AAkAAQABAAwAAAC0AAsAAQABAAwAAADBACMAAQABAAwAAADDACQAAQABAAwAAADFACQAAQABAAwAAADHACQAAQABAAwAAADJACQAAQABAAwAAADLACQAAQABAAwAAADNACQAAQABAAwAAADPACQAAQABAAwAAADRACQAAQABAAwAAADTACQAAQABAAwAAADVACQAAQABAAwAAADXACQAAQABAAwAAADZACQAAQABAAwAAADbACQAAQABAAwAAADdACQAAQABAAwAAADfACQAAQABAAwAAADhACQAAQABAAwAAADjACQAAQABAAwAAADlACQAAQABAAwAAADnACQAAQABAAwAAADpACQAAQABAAwAAADrACQAAQABAAwAAADtACMAAQABAAwAAADuACEAAQABAAwAAADuAB8AAQABAAwAAADuABsAAQABAAwAAADrABQAAQABAAwAAADsABUAAQABAAwAAADtABYAAQABAAwAAADuABcAAQABAAwAAADvABkAAQABAAwAAADvAB0AAQABAAwAAADZAA0AAQABAAwAAADeAAoAAQABAAwAAADcAAoAAQABAAwAAADWAAkAAQABAAwAAADXAAoAAQABAAwAAADZAAoAAQABAAwAAADaAAoAAQABAAwAAAC7AP3/AQABAAwAAAC9AP3/AQABAAwAAAC/AP3/AQABAAwAAADBAP3/AQABAAwAAADCAP3/AQABAAwAAADHAP//AQABAAwAAADFAP//AQABAAwAAADDAP//AQABAAwAAADBAP//AQABAAwAAADAAAAAAQABAAwAAADAAAEAAQABAAwAAADCAAEAAQABAAwAAADEAAEAAQABAAwAAADBAAMAAQABAAwAAADBAAUAAQABAAwAAADBAAcAAQABAAwAAADBAAkAAQABAAwAAADBAAsAAQABAAwAAADBAA0AAQABAAwAAADBAA8AAQABAAwAAADCABAAAQABAAwAAADEABAAAQABAAwAAADVABkAAQABAAwAAAC/ABcAAQATAAQAAADAABkAAQAAAA4AAAC7ABUAAQADAAQAAADrABwAAQAVAA4AAADmACAAAQADAA4AAADoABwAAQAOAAwAAADpAB4AAQAAAAgAAADrAB8AAQABAAwAAADrAB4AAQABAAwAAADpACAAAQAVAA4AAAAEAAgAAQATAAAAAAC5AP//AQAPABEAAAC3AP7/AQABAAwAAAC+AAQAAQABAAwAAAC+AAYAAQABAAwAAAC+AAgAAQABAAwAAAC9AAgAAQABAAwAAAC7AAoAAQABAAwAAAC8AAoAAQABAAwAAAC+AAoAAQABAAwAAACrAAsAAQABAAwAAACtAAsAAQABAAwAAACvAAsAAQABAAwAAACxAAsAAQABAAwAAACyAAsAAQABAAwAAAC0AA0AAQABAAwAAAC0AA4AAQABAAwAAAClAAsAAQABAAwAAACmAAsAAQABAAwAAACnAAsAAQABAAwAAACoAAsAAQABAAwAAACpAAsAAQABAAwAAACqAAsAAQABAAwAAAClAA0AAQABAAwAAACmAA0AAQABAAwAAACnAA0AAQABAAwAAACoAA0AAQABAAwAAACpAA0AAQABAAwAAACqAA0AAQABAAwAAACrAA0AAQABAAwAAACsAA0AAQABAAwAAACtAA0AAQABAAwAAACuAA0AAQABAAwAAACvAA0AAQABAAwAAACwAA0AAQABAAwAAACxAA0AAQABAAwAAACyAA0AAQABAAwAAACzAA0AAQABAAwAAAClAA8AAQABAAwAAACmAA8AAQABAAwAAACnAA8AAQABAAwAAACoAA8AAQABAAwAAACpAA8AAQABAAwAAACqAA8AAQABAAwAAACrAA8AAQABAAwAAACsAA8AAQABAAwAAACtAA8AAQABAAwAAACuAA8AAQABAAwAAACvAA8AAQABAAwAAACwAA8AAQABAAwAAACxAA8AAQABAAwAAACyAA8AAQABAAwAAACzAA8AAQABAAwAAAC0AA8AAQABAAwAAAC1AA8AAQABAAwAAABrAAoAAQABAAwAAABsAAoAAQABAAwAAABtAAoAAQABAAwAAABuAAoAAQABAAwAAABvAAoAAQABAAwAAABwAAoAAQABAAwAAABxAAoAAQABAAwAAAByAAoAAQABAAwAAAC7AAsAAQABAAwAAAC8AAsAAQABAAwAAAC8AAwAAQABAAwAAAC9AAwAAQABAAwAAAC+AAwAAQABAAwAAAC+AA0AAQABAAwAAAC9AA0AAQABAAwAAAC8AA0AAQABAAwAAAC7AA0AAQABAAwAAAC8AA4AAQABAAwAAAC8AA8AAQABAAwAAAC9AA8AAQABAAwAAAC+AA8AAQABAAwAAAC7AA8AAQABAAwAAAC8ABAAAQABAAwAAAC8ABEAAQABAAwAAAC9ABEAAQABAAwAAAC+ABEAAQABAAwAAAC7ABEAAQABAAwAAAC/ABAAAQALABEAAADDAAMAAQABAAwAAADDAAUAAQABAAwAAADDAAcAAQABAAwAAADDAAkAAQABAAwAAADDAAsAAQABAAwAAADDAA0AAQABAAwAAADDAA4AAQABAAwAAADGAAEAAQABAAwAAADIAAEAAQABAAwAAADKAAEAAQABAAwAAADFAAMAAQABAAwAAADFAAUAAQABAAwAAADFAAcAAQABAAwAAADFAAkAAQABAAwAAADFAAsAAQABAAwAAADFAA0AAQABAAwAAADFAA8AAQABAAwAAADGABAAAQABAAwAAADHAA4AAQABAAwAAADHAAMAAQABAAwAAADHAAQAAQABAAwAAADHAAUAAQABAAwAAADHAAYAAQABAAwAAADHAAcAAQABAAwAAADGAAcAAQABAAwAAADGAAgAAQABAAwAAADGAAkAAQABAAwAAADGAAoAAQABAAwAAADGAAsAAQABAAwAAADGAAwAAQABAAwAAADHAAwAAQABAAwAAADHAAsAAQABAAwAAADHAAoAAQABAAwAAADHAAkAAQABAAwAAADHAAgAAQABAAwAAADJAAIAAQABAAwAAADJAAMAAQABAAwAAADJAAQAAQABAAwAAADJAAUAAQABAAwAAADJAAYAAQABAAwAAADJAAcAAQABAAwAAADJAAgAAQABAAwAAADJAAkAAQABAAwAAADJAAoAAQABAAwAAADJAAsAAQABAAwAAADJAAwAAQABAAwAAADJAA0AAQABAAwAAADLAAMAAQABAAwAAADLAAQAAQABAAwAAADKAAQAAQABAAwAAADKAAUAAQABAAwAAADKAAYAAQABAAwAAADKAAcAAQABAAwAAADKAAgAAQABAAwAAADKAAkAAQABAAwAAADKAAoAAQABAAwAAADKAAsAAQABAAwAAADKAAwAAQABAAwAAADKAA0AAQABAAwAAADMAAEAAQABAAwAAADMAAIAAQABAAwAAADMAAMAAQABAAwAAADMAAQAAQABAAwAAADMAAUAAQABAAwAAADMAAYAAQABAAwAAADMAAcAAQABAAwAAADMAAgAAQABAAwAAADMAAkAAQABAAwAAADMAAoAAQABAAwAAADMAAsAAQABAAwAAADMAAwAAQABAAwAAADOAAEAAQABAAwAAADPAAEAAQABAAwAAADQAAEAAQABAAwAAADRAAEAAQABAAwAAADSAAEAAQABAAwAAADTAAEAAQABAAwAAADUAAEAAQABAAwAAADVAAEAAQABAAwAAADWAAEAAQABAAwAAADXAAEAAQABAAwAAADOAAMAAQABAAwAAADPAAMAAQABAAwAAADQAAMAAQABAAwAAADRAAMAAQABAAwAAADSAAMAAQABAAwAAADTAAMAAQABAAwAAADUAAMAAQABAAwAAADVAAMAAQABAAwAAADWAAMAAQABAAwAAADXAAMAAQABAAwAAADYAAMAAQABAAwAAADZAAMAAQABAAwAAADaAAMAAQABAAwAAADbAAMAAQABAAwAAADcAAMAAQABAAwAAADdAAMAAQABAAwAAADdAAQAAQABAAwAAADeAAQAAQABAAwAAADfAAQAAQABAAwAAADgAAMAAQABAAwAAADhAAMAAQABAAwAAADiAAMAAQABAAwAAADfAAMAAQABAAwAAADOAAUAAQABAAwAAADPAAUAAQABAAwAAADQAAUAAQABAAwAAADRAAUAAQABAAwAAADSAAUAAQABAAwAAADTAAUAAQABAAwAAADUAAUAAQABAAwAAADVAAUAAQABAAwAAADWAAUAAQABAAwAAADXAAUAAQABAAwAAADYAAUAAQABAAwAAADZAAUAAQABAAwAAADaAAUAAQABAAwAAADbAAUAAQABAAwAAADcAAUAAQABAAwAAADdAAUAAQABAAwAAADeAAUAAQABAAwAAADfAAUAAQABAAwAAADgAAUAAQABAAwAAADhAAUAAQABAAwAAADhAAYAAQABAAwAAADhAAcAAQABAAwAAADgAAcAAQABAAwAAADfAAcAAQABAAwAAADeAAcAAQABAAwAAADdAAcAAQABAAwAAADcAAcAAQABAAwAAADbAAcAAQABAAwAAADaAAcAAQABAAwAAADZAAcAAQABAAwAAADYAAcAAQABAAwAAADXAAcAAQABAAwAAADWAAcAAQABAAwAAADVAAcAAQABAAwAAADUAAcAAQABAAwAAADTAAcAAQABAAwAAADSAAcAAQABAAwAAADRAAcAAQABAAwAAADRAAgAAQABAAwAAADQAAgAAQABAAwAAADPAAgAAQABAAwAAADPAAcAAQABAAwAAADOAAcAAQABAAwAAADNAAgAAQABAAwAAADNAAkAAQABAAwAAADNAAoAAQABAAwAAADNAAsAAQABAAwAAADNAAwAAQABAAwAAADOAAoAAQABAAwAAADSAAgAAQABAAwAAADTAAgAAQABAAwAAADUAAgAAQABAAwAAADVAAgAAQABAAwAAADWAAgAAQABAAwAAADXAAgAAQABAAwAAADYAAgAAQABAAwAAADZAAkAAQABAAwAAADaAAkAAQABAAwAAADbAAkAAQABAAwAAADcAAkAAQABAAwAAADdAAkAAQABAAwAAADeAAkAAQABAAwAAADeAAgAAQABAAwAAADJAA8AAQABAAwAAADIABAAAQABAAwAAADHABEAAQABAAwAAADIABIAAQABAAwAAADJABMAAQABAAwAAADLABMAAQABAAwAAADMABIAAQABAAwAAADLABEAAQABAAwAAADLAA4AAQABAAwAAADLAA8AAQABAAwAAADKABEAAQABAAwAAAC8ABMAAQABAAwAAAC7ABMAAQABAAwAAAC7ABQAAQABAAwAAAC9ABUAAQABAAwAAAC+ABIAAQABAAwAAAC9AP7/AQABAAwAAAC+AP//AQABAAwAAAC+AAIAAQABAAwAAAC/AP//AQABAAwAAAC/AAAAAQABAAwAAAC/AAIAAQAAAAQAAADDABMAAQABAAwAAADEABMAAQABAAwAAADFABQAAQABAAwAAADGABQAAQABAAwAAADEABQAAQABAAwAAADDABQAAQABAAwAAADDABUAAQABAAwAAADDABYAAQABAAwAAADEABYAAQABAAwAAADFABYAAQABAAwAAADGABYAAQABAAwAAADHABYAAQABAAwAAADIABYAAQABAAwAAADJABcAAQABAAwAAADIABcAAQABAAwAAADIABgAAQABAAwAAADHABgAAQABAAwAAADGABgAAQABAAwAAADFABgAAQABAAwAAADEABgAAQABAAwAAADEABcAAQABAAwAAADDABcAAQABAAwAAADDABgAAQABAAwAAADFABkAAQABAAwAAADGABkAAQABAAwAAADHABkAAQABAAwAAADIABkAAQABAAwAAADJABkAAQABAAwAAADLABcAAQABAAwAAADKABcAAQABAAwAAADKABYAAQABAAwAAADJABYAAQABAAwAAADJABUAAQABAAwAAADIABUAAQABAAwAAADHABUAAQABAAwAAADLABYAAQABAAwAAADMABYAAQABAAwAAADNABcAAQABAAwAAADOABcAAQABAAwAAADOABYAAQABAAwAAADNABYAAQABAAwAAADMABcAAQABAAwAAADMABgAAQABAAwAAADHABIAAQABAAwAAADFABoAAQABAAwAAADGABoAAQABAAwAAADJABsAAQABAAwAAADIABsAAQABAAwAAADHABoAAQABAAwAAADHABsAAQABAAwAAADGABsAAQABAAwAAADFABsAAQABAAwAAADFABwAAQABAAwAAADGABwAAQABAAwAAADHABwAAQABAAwAAADIABwAAQABAAwAAADJABwAAQABAAwAAADKABwAAQABAAwAAADKAB0AAQABAAwAAADJAB0AAQABAAwAAADIAB0AAQABAAwAAADHAB0AAQABAAwAAADGAB0AAQABAAwAAADFAB0AAQABAAwAAADGAB4AAQABAAwAAADHAB4AAQABAAwAAADIAB4AAQABAAwAAADJAB4AAQABAAwAAADFAB4AAQABAAwAAADOAB0AAQABAAwAAADPAB0AAQABAAwAAADQAB0AAQABAAwAAADRAB0AAQABAAwAAADSAB0AAQABAAwAAADTAB0AAQABAAwAAADUAB0AAQABAAwAAADVAB0AAQABAAwAAADWAB0AAQABAAwAAADXAB0AAQABAAwAAADYAB0AAQABAAwAAADZAB0AAQABAAwAAADaAB0AAQABAAwAAADbAB0AAQABAAwAAADcAB0AAQABAAwAAADOAB4AAQABAAwAAADPAB4AAQABAAwAAADQAB4AAQABAAwAAADRAB4AAQABAAwAAADSAB4AAQABAAwAAADTAB4AAQABAAwAAADUAB4AAQABAAwAAADVAB4AAQABAAwAAADWAB4AAQABAAwAAADXAB4AAQABAAwAAADYAB4AAQABAAwAAADZAB4AAQABAAwAAADaAB4AAQABAAwAAADbAB4AAQABAAwAAADcAB4AAQABAAwAAADdAB4AAQABAAwAAADkAB4AAQABAAwAAADlAB4AAQABAAwAAADPAB8AAQABAAwAAADQAB8AAQABAAwAAADRAB8AAQABAAwAAADSAB8AAQABAAwAAADTAB8AAQABAAwAAADUAB8AAQABAAwAAADVAB8AAQABAAwAAADWAB8AAQABAAwAAADXAB8AAQABAAwAAADYAB8AAQABAAwAAADZAB8AAQABAAwAAADaAB8AAQABAAwAAADbAB8AAQABAAwAAADcAB8AAQABAAwAAADdAB8AAQABAAwAAADeAB8AAQABAAwAAADfAB8AAQABAAwAAADgAB8AAQABAAwAAADhAB8AAQABAAwAAADiAB8AAQABAAwAAADjAB8AAQABAAwAAADkAB8AAQABAAwAAADlAB8AAQABAAwAAADmAB8AAQABAAwAAADNABUAAQABAAwAAADOABUAAQABAAwAAADPABUAAQABAAwAAADQABUAAQABAAwAAADRABUAAQABAAwAAADSABUAAQABAAwAAADPABYAAQABAAwAAADQABYAAQABAAwAAADRABYAAQABAAwAAADSABYAAQABAAwAAADRABcAAQABAAwAAADSABcAAQABAAwAAADSABgAAQABAAwAAADTABgAAQABAAwAAADPABQAAQABAAwAAADQABQAAQABAAwAAADRABQAAQABAAwAAADSABQAAQABAAwAAADTABQAAQABAAwAAADUABQAAQABAAwAAADVABQAAQABAAwAAADWABQAAQABAAwAAADXABQAAQABAAwAAADYABQAAQABAAwAAADZABQAAQABAAwAAADaABQAAQABAAwAAADbABQAAQABAAwAAADcABQAAQABAAwAAADdABQAAQABAAwAAADeABQAAQABAAwAAADfABQAAQABAAwAAADgABQAAQABAAwAAADhABQAAQABAAwAAADTABUAAQABAAwAAADUABUAAQABAAwAAADVABUAAQABAAwAAADXABUAAQABAAwAAADWABUAAQABAAwAAADYABUAAQABAAwAAADZABUAAQABAAwAAADaABUAAQABAAwAAADbABUAAQABAAwAAADcABUAAQABAAwAAADdABUAAQABAAwAAADeABUAAQABAAwAAADfABUAAQABAAwAAADgABUAAQABAAwAAADhABUAAQABAAwAAADiABUAAQABAAwAAADTABYAAQABAAwAAADUABYAAQABAAwAAADVABYAAQABAAwAAADWABYAAQABAAwAAADXABYAAQABAAwAAADYABYAAQABAAwAAADZABYAAQABAAwAAADaABYAAQABAAwAAADbABYAAQABAAwAAADcABYAAQABAAwAAADdABYAAQABAAwAAADeABYAAQABAAwAAADfABYAAQABAAwAAADgABYAAQABAAwAAADhABYAAQABAAwAAADiABYAAQABAAwAAADjABYAAQABAAwAAADkABYAAQABAAwAAADlABYAAQABAAwAAADmABYAAQABAAwAAADnABYAAQABAAwAAADeABcAAQABAAwAAADfABcAAQABAAwAAADgABcAAQABAAwAAADhABcAAQABAAwAAADiABcAAQABAAwAAADjABcAAQABAAwAAADkABcAAQABAAwAAADlABcAAQABAAwAAADmABcAAQABAAwAAADnABcAAQABAAwAAADoABcAAQABAAwAAADeABgAAQABAAwAAADfABgAAQABAAwAAADgABgAAQABAAwAAADhABgAAQABAAwAAADiABgAAQABAAwAAADjABgAAQABAAwAAADkABgAAQABAAwAAADlABgAAQABAAwAAADmABgAAQABAAwAAADnABgAAQABAAwAAADoABgAAQABAAwAAADpABgAAQABAAwAAADlABkAAQABAAwAAADmABkAAQABAAwAAADnABkAAQABAAwAAADoABkAAQABAAwAAADpABkAAQABAAwAAADqABkAAQABAAwAAADrABkAAQABAAwAAADlABoAAQABAAwAAADmABoAAQABAAwAAADnABoAAQABAAwAAADoABoAAQABAAwAAADpABoAAQABAAwAAADqABoAAQABAAwAAADrABoAAQABAAwAAADlABsAAQABAAwAAADmABsAAQABAAwAAADnABsAAQABAAwAAADoABsAAQABAAwAAADpABsAAQABAAwAAADqABsAAQABAAwAAADrABsAAQABAAwAAADkABwAAQABAAwAAADlABwAAQABAAwAAADmABwAAQABAAwAAADnAB0AAQABAAwAAADoAB0AAQABAAwAAADnAB4AAQABAAwAAADoAB4AAQABAAwAAADnAB8AAQABAAwAAADoAB8AAQABAAwAAADQAAkAAQABAAwAAADRAAkAAQABAAwAAADRAAsAAQABAAwAAADSAAsAAQABAAwAAADTAAsAAQABAAwAAADUAAsAAQABAAwAAADVAAsAAQABAAwAAADPAAwAAQABAAwAAADQAAwAAQABAAwAAADRAAwAAQABAAwAAADSAAwAAQABAAwAAADTAAwAAQABAAwAAADUAAwAAQABAAwAAADVAA0AAQABAAwAAADWAA0AAQABAAwAAADWAAwAAQABAAwAAADPAA0AAQABAAwAAADQAA0AAQABAAwAAADRAA0AAQABAAwAAADSAA0AAQABAAwAAADTAA0AAQABAAwAAADUAA0AAQABAAwAAADOAA4AAQABAAwAAADPAA4AAQABAAwAAADQAA4AAQABAAwAAADRAA4AAQABAAwAAADSAA4AAQABAAwAAADTAA8AAQABAAwAAADOAA8AAQABAAwAAADPAA8AAQABAAwAAADQAA8AAQABAAwAAADRAA8AAQABAAwAAADSAA8AAQABAAwAAADOABEAAQABAAwAAADOABAAAQABAAwAAADPABAAAQABAAwAAADQABAAAQABAAwAAADRABAAAQABAAwAAADSABAAAQABAAwAAADTABAAAQABAAwAAADPABEAAQABAAwAAADQABEAAQABAAwAAADRABEAAQABAAwAAADSABEAAQABAAwAAADTABEAAQABAAwAAADUABEAAQABAAwAAADRABIAAQABAAwAAADSABIAAQABAAwAAADTABIAAQABAAwAAADUABIAAQABAAwAAADVABIAAQABAAwAAADWABIAAQABAAwAAADXABIAAQABAAwAAADYABIAAQABAAwAAADZABIAAQABAAwAAADaABIAAQABAAwAAADaABMAAQABAAwAAADbABMAAQABAAwAAADcABMAAQABAAwAAADdABMAAQABAAwAAADeABMAAQABAAwAAADeABIAAQABAAwAAADfABIAAQABAAwAAADgABIAAQABAAwAAADhABIAAQABAAwAAADiABIAAQABAAwAAADjABIAAQABAAwAAADbABIAAQABAAwAAADcABIAAQABAAwAAADdABIAAQABAAwAAADcABEAAQABAAwAAADdABEAAQABAAwAAADeABEAAQABAAwAAADfABEAAQABAAwAAADgABEAAQABAAwAAADhABEAAQABAAwAAADiABEAAQABAAwAAADjABEAAQABAAwAAADdABAAAQABAAwAAADeABAAAQABAAwAAADfABAAAQABAAwAAADgABAAAQABAAwAAADhABAAAQABAAwAAADiABAAAQABAAwAAADdAA8AAQABAAwAAADeAA8AAQABAAwAAADfAA8AAQABAAwAAADgAA8AAQABAAwAAADhAA8AAQABAAwAAADiAA8AAQABAAwAAADeAA4AAQABAAwAAADfAA4AAQABAAwAAADgAA4AAQABAAwAAADhAA4AAQABAAwAAADiAA4AAQABAAwAAADjAA4AAQABAAwAAADkAA4AAQABAAwAAADeAA0AAQABAAwAAADfAA0AAQABAAwAAADgAA0AAQABAAwAAADhAAwAAQABAAwAAADiAAwAAQABAAwAAADjAAwAAQABAAwAAADfAAwAAQABAAwAAADgAAsAAQABAAwAAADgAAoAAQABAAwAAADhAAoAAQABAAwAAADjAAoAAQABAAwAAAC7AAgAAQABAAwAAACoABAAAQABAAwAAACpABAAAQABAAwAAACqABAAAQABAAwAAACrABAAAQABAAwAAACsABAAAQABAAwAAACtABAAAQABAAwAAACuABAAAQABAAwAAACvABAAAQABAAwAAACwABAAAQABAAwAAACxABAAAQABAAwAAACxABEAAQABAAwAAACyABEAAQABAAwAAACzABEAAQABAAwAAACzABIAAQABAAwAAACyABIAAQABAAwAAACxABIAAQABAAwAAACwABIAAQABAAwAAACvABIAAQABAAwAAACuABIAAQABAAwAAACtABIAAQABAAwAAACsABIAAQABAAwAAACrABIAAQABAAwAAACqABIAAQABAAwAAACpABIAAQABAAwAAACoABIAAQABAAwAAACnABMAAQABAAwAAACpABMAAQABAAwAAACoABMAAQABAAwAAACqABMAAQABAAwAAACrABQAAQABAAwAAACsABQAAQABAAwAAACtABQAAQABAAwAAACuABQAAQABAAwAAACvABQAAQABAAwAAACwABQAAQABAAwAAACxABQAAQABAAwAAACyABQAAQABAAwAAACzABQAAQABAAwAAACzABUAAQABAAwAAAC0ABUAAQABAAwAAAC0ABQAAQABAAwAAACmABUAAQABAAwAAACnABUAAQABAAwAAACoABUAAQABAAwAAACpABUAAQABAAwAAACqABUAAQABAAwAAACrABUAAQABAAwAAACsABUAAQABAAwAAACtABUAAQABAAwAAACtABYAAQABAAwAAACuABYAAQABAAwAAACvABYAAQABAAwAAACwABYAAQABAAwAAACxABYAAQABAAwAAACxABcAAQABAAwAAACyABcAAQABAAwAAACzABcAAQABAAwAAAC0ABgAAQABAAwAAAC1ABgAAQABAAwAAAC2ABkAAQABAAwAAAC2ABoAAQABAAwAAAC3ABoAAQABAAwAAAC2ABgAAQABAAwAAAC2ABcAAQABAAwAAAC1ABYAAQABAAwAAAC1ABUAAQABAAwAAAC0ABYAAQABAAwAAACzABYAAQABAAwAAACyABYAAQABAAwAAACwABcAAQABAAwAAACvABcAAQABAAwAAACuABcAAQABAAwAAACtABcAAQABAAwAAACsABcAAQABAAwAAACrABcAAQABAAwAAACqABcAAQABAAwAAACpABcAAQABAAwAAACpABgAAQABAAwAAACoABgAAQABAAwAAACnABgAAQABAAwAAACmABkAAQABAAwAAAClABkAAQABAAwAAAClABoAAQABAAwAAACkABoAAQABAAwAAACmABoAAQABAAwAAACnABsAAQABAAwAAACoABsAAQABAAwAAACpABsAAQABAAwAAACrABsAAQABAAwAAACqABsAAQABAAwAAACsABsAAQABAAwAAACtABsAAQABAAwAAACuABsAAQABAAwAAACvABsAAQABAAwAAACwABsAAQABAAwAAACxABsAAQABAAwAAACyABsAAQABAAwAAACzABoAAQABAAwAAAC0ABoAAQABAAwAAAC1ABoAAQABAAwAAACyABkAAQABAAwAAACxABkAAQABAAwAAACvABkAAQABAAwAAACwABkAAQABAAwAAACuABkAAQABAAwAAACtABkAAQABAAwAAACsABkAAQABAAwAAACrABkAAQABAAwAAACqABkAAQABAAwAAACpABkAAQABAAwAAACoABkAAQABAAwAAACnABkAAQABAAwAAACmABgAAQABAAwAAACmABcAAQABAAwAAACmABYAAQABAAwAAACoABYAAQABAAwAAACpABYAAQABAAwAAACoABcAAQABAAwAAACnABcAAQABAAwAAACnABoAAQABAAwAAACmABsAAQABAAwAAACmABwAAQABAAwAAACmAB0AAQABAAwAAACnAB0AAQABAAwAAACoAB4AAQABAAwAAACpAB4AAQABAAwAAACqAB4AAQABAAwAAACrAB4AAQABAAwAAACsAB4AAQABAAwAAACtAB4AAQABAAwAAACuAB4AAQABAAwAAACvAB4AAQABAAwAAACwAB4AAQABAAwAAACxAB4AAQABAAwAAACyAB4AAQABAAwAAACzAB4AAQABAAwAAAC0AB4AAQABAAwAAAC1AB4AAQABAAwAAAC2AB4AAQABAAwAAAC3AB4AAQABAAwAAAC4AB4AAQABAAwAAAC5AB4AAQABAAwAAAC6AB4AAQABAAwAAAC7AB4AAQABAAwAAAC8AB4AAQABAAwAAAC9AB4AAQABAAwAAAC5AB0AAQABAAwAAAC4AB0AAQABAAwAAAC3AB0AAQABAAwAAAC1ABwAAQABAAwAAAC2AB0AAQABAAwAAAC0ABwAAQABAAwAAACzABwAAQABAAwAAACyABwAAQABAAwAAACxABwAAQABAAwAAACwABwAAQABAAwAAACvABwAAQABAAwAAACuABwAAQABAAwAAACtABwAAQABAAwAAACsABwAAQABAAwAAACrABwAAQABAAwAAACqABwAAQABAAwAAACpABwAAQABAAwAAACoABwAAQABAAwAAAC9AAAAAQALABEAAAC5ACAAAQABAAwAAAC7ACAAAQABAAwAAAC8ACAAAQABAAwAAAC3ACEAAQABAAwAAAC3ACAAAQABAAwAAAC4ACEAAQABAAwAAAC5ACEAAQABAAwAAAC7ACEAAQABAAwAAAC8ACEAAQABAAwAAADdACUAAQABAAwAAADfACUAAQABAAwAAADhACUAAQABAAwAAADiACUAAQABAAwAAADjACUAAQABAAwAAADnACUAAQABAAwAAADoACUAAQABAAwAAADqACYAAQABAAwAAADsACYAAQABAAwAAADtACUAAQABAAwAAADoACYAAQABAAwAAADrACcAAQABAAwAAADtACcAAQABAAwAAADwABoAAQABAAwAAADwABwAAQABAAwAAADwAB0AAQABAAwAAADwAB4AAQABAAwAAADwAB8AAQABAAwAAADwACAAAQABAAwAAADrABMAAQABAAwAAADsABMAAQABAAwAAADtABMAAQABAAwAAADtABQAAQABAAwAAADuABQAAQABAAwAAADvABQAAQABAAwAAADvABUAAQABAAwAAADvABYAAQABAAwAAADvABcAAQABAAwAAADwABcAAQABAAwAAADwABgAAQABAAwAAADxABgAAQABAAwAAADrABAAAQABAAwAAADsABAAAQABAAwAAADtABAAAQABAAwAAADuABEAAQABAAwAAADvABEAAQABAAwAAADtABEAAQABAAwAAADsABEAAQABAAwAAADsABIAAQABAAwAAADtABIAAQABAAwAAADuABIAAQABAAwAAADvABMAAQABAAwAAADwABMAAQABAAwAAADxABMAAQABAAwAAADxABQAAQABAAwAAADxABUAAQABAAwAAADxABYAAQABAAwAAADwABUAAQABAAwAAADwABQAAQABAAwAAADwABIAAQABAAwAAADwABEAAQABAAwAAADvABAAAQABAAwAAADuABAAAQABAAwAAADyABoAAQABAAwAAADyABsAAQABAAwAAADxABsAAQABAAwAAADxABwAAQABAAwAAADxAB0AAQABAAwAAADzABwAAQABAAwAAADzAB0AAQABAAwAAADzAB4AAQABAAwAAADzAB8AAQABAAwAAADzACAAAQABAAwAAADzACEAAQABAAwAAADuAA4AAQABAAwAAADvAA4AAQABAAwAAADwAA8AAQABAAwAAADxAA8AAQABAAwAAADxABAAAQABAAwAAADyABEAAQABAAwAAADyABIAAQABAAwAAADyABMAAQABAAwAAADzABMAAQABAAwAAADzABQAAQABAAwAAAD0ABQAAQABAAwAAAD0ABUAAQABAAwAAAD0ABYAAQABAAwAAAD0ABcAAQABAAwAAAD0ABgAAQABAAwAAADzABcAAQABAAwAAADzABYAAQABAAwAAADyABYAAQABAAwAAADyABUAAQABAAwAAADyABgAAQABAAwAAADyABkAAQABAAwAAADzABkAAQABAAwAAADzABoAAQABAAwAAAD0ABoAAQABAAwAAAD1ABoAAQABAAwAAAD1ABsAAQABAAwAAAD1ABwAAQABAAwAAAD1AB0AAQABAAwAAAD1AB4AAQABAAwAAAD1AB8AAQABAAwAAAD1ACAAAQABAAwAAAD1ACEAAQABAAwAAAD1ACMAAQABAAwAAADdABkAAQABAAwAAADdABgAAQABAAwAAADXAAwAAQAAAAQAAADaAAsAAQABAAwAAADZAAsAAQABAAwAAADYAAsAAQABAAwAAADcAAwAAQABAAwAAADaAA0AAQABAAwAAADbAA0AAQABAAwAAADaAA8AAQABAAwAAADZABAAAQABAAwAAADbAA4AAQABAAwAAADcAA0AAQABAAwAAADdAAwAAQABAAwAAADWAA8AAQABAAwAAADpAA4AAQAAAAYAAADoAA8AAQAHAAQAAADYAA8AAQABAAwAAADiAAYAAQABAAwAAADYABAAAQABAAwAAADWABAAAQABAAwAAADgAAIAAQABAAwAAADhAAIAAQABAAwAAADLABsAAQALABEAAADLABgAAQABAAwAAADMABoAAQABAAwAAADQABkAAQATAA4AAADOABkAAQARAA4AAADMABkAAQAPAA4AAADKABkAAQAOAAwAAADQABgAAQABAAwAAADOABgAAQABAAwAAADKABoAAQABAAwAAAAHAQcAAQABAAwAAAAJAQcAAQABAAwAAAALAQcAAQABAAwAAAANAQcAAQABAAwAAAAPAQcAAQABAAwAAAARAQcAAQABAAwAAAATAQcAAQABAAwAAAAVAQcAAQABAAwAAAAXAQcAAQABAAwAAAAZAQcAAQABAAwAAAAbAQcAAQABAAwAAAAdAQcAAQABAAwAAAAfAQcAAQABAAwAAAAhAQcAAQABAAwAAAAjAQcAAQABAAwAAAAlAQcAAQABAAwAAAAnAQcAAQABAAwAAAApAQcAAQABAAwAAAArAQcAAQABAAwAAAAtAQcAAQABAAwAAAAvAQcAAQABAAwAAAAxAQcAAQABAAwAAAAzAQcAAQABAAwAAAA1AQcAAQABAAwAAAA3AQcAAQABAAwAAAA4AQcAAQABAAwAAABCAQYAAQABAAwAAABDAQYAAQABAAwAAABLAQYAAQABAAwAAABNAQYAAQABAAwAAABPAQYAAQABAAwAAABQAQQAAQABAAwAAABSAQQAAQABAAwAAABUAQQAAQABAAwAAABWAQQAAQABAAwAAABYAQQAAQABAAwAAABaAQQAAQABAAwAAABcAQQAAQABAAwAAABeAQQAAQABAAwAAABgAQQAAQABAAwAAABiAQQAAQABAAwAAABkAQQAAQABAAwAAABmAQQAAQABAAwAAABoAQQAAQABAAwAAABqAQQAAQABAAwAAABsAQQAAQABAAwAAABuAQQAAQABAAwAAABwAQQAAQABAAwAAAByAQQAAQABAAwAAAB0AQQAAQABAAwAAAB2AQQAAQABAAwAAAB4AQQAAQABAAwAAAB6AQQAAQABAAwAAAB8AQQAAQABAAwAAAB+AQQAAQABAAwAAACAAQQAAQABAAwAAACCAQQAAQABAAwAAACEAQQAAQABAAwAAACGAQQAAQABAAwAAACIAQQAAQABAAwAAACKAQQAAQABAAwAAACMAQQAAQABAAwAAACOAQQAAQABAAwAAACQAQQAAQABAAwAAACSAQQAAQABAAwAAACUAQQAAQABAAwAAACWAQQAAQABAAwAAACYAQQAAQABAAwAAACaAQQAAQABAAwAAACcAQQAAQABAAwAAACeAQQAAQABAAwAAACgAQQAAQABAAwAAACiAQQAAQABAAwAAACkAQQAAQABAAwAAACmAQQAAQABAAwAAACoAQQAAQABAAwAAACqAQQAAQABAAwAAACsAQQAAQABAAwAAACuAQQAAQABAAwAAACwAQQAAQABAAwAAADhAAQAAQABAAwAAAAEAQkAAQABAAwAAAAFAQkAAQABAAwAAAAGAQkAAQABAAwAAAAHAQkAAQABAAwAAAAIAQkAAQABAAwAAAAJAQkAAQABAAwAAAAKAQkAAQABAAwAAAALAQkAAQABAAwAAAAMAQkAAQABAAwAAAANAQkAAQABAAwAAAAOAQkAAQABAAwAAAAPAQkAAQABAAwAAAAQAQkAAQABAAwAAAARAQkAAQABAAwAAAASAQkAAQABAAwAAAATAQkAAQABAAwAAAAUAQkAAQABAAwAAAAVAQkAAQABAAwAAAAWAQkAAQABAAwAAAAXAQkAAQABAAwAAAAYAQkAAQABAAwAAAAZAQkAAQABAAwAAAAaAQkAAQABAAwAAAAbAQkAAQABAAwAAAAcAQkAAQABAAwAAAAdAQkAAQABAAwAAAAeAQkAAQABAAwAAAAfAQkAAQABAAwAAAAgAQkAAQABAAwAAAAhAQkAAQABAAwAAAAiAQkAAQABAAwAAAAjAQkAAQABAAwAAAAkAQkAAQABAAwAAAAlAQkAAQABAAwAAAAmAQkAAQABAAwAAAAnAQkAAQABAAwAAAAoAQkAAQABAAwAAAApAQkAAQABAAwAAAAqAQkAAQABAAwAAAArAQkAAQABAAwAAAA5AQcAAQATAAgAAABBAQYAAQAAAAgAAABKAQUAAQAAAAQAAABKAQcAAQAAAAQAAABEAQUAAQATAAQAAABEAQcAAQATAAQAAABPAQMAAQABAAwAAABTAQUAAQABAAwAAABSAQUAAQABAAwAAABUAQUAAQABAAwAAABTAQYAAQABAAwAAABVAQUAAQABAAwAAABYAQUAAQABAAwAAABZAQUAAQABAAwAAABbAQUAAQABAAwAAABcAQUAAQABAAwAAABQAQMAAQABAAwAAABPAQIAAQABAAwAAAB5AQYAAQABAAwAAAB6AQYAAQABAAwAAAB8AQYAAQABAAwAAAB9AQYAAQABAAwAAAB/AQYAAQABAAwAAACBAQYAAQABAAwAAACDAQYAAQABAAwAAACFAQYAAQABAAwAAACNAQUAAQABAAwAAACPAQUAAQABAAwAAACRAQYAAQABAAwAAACTAQYAAQABAAwAAACVAQYAAQABAAwAAACQAQcAAQABAAwAAACSAQcAAQABAAwAAACWAQYAAQABAAwAAADeABsAAQABAAwAAADcABsAAQABAAwAAADdAB0AAQABAAwAAADgABwAAQAPABEAAADgABsAAQABAAwAAADfAB4AAQABAAwAAADeAB0AAQABAAwAAADgAB0AAQABAAwAAADiAB0AAQABAAwAAAAEAAoAAQAWAAQAAAACAAoAAQAWAAQAAAAOAAsAAQAWAAQAAAA=")
-tile_set = ExtResource("2_m74fr")
+tile_set = ExtResource("66_jg5oo")
 use_kinematic_bodies = true
 navigation_enabled = false
 
@@ -2067,112 +1846,112 @@ navigation_enabled = false
 
 [node name="坏栅栏5" type="Sprite2D" parent="洞穴后景" unique_id=330990508]
 position = Vector2(2865, 46)
-texture = ExtResource("26_yfmwg")
+texture = ExtResource("45_3f8de")
 centered = false
 
 [node name="洞穴入口大石" type="Sprite2D" parent="洞穴后景" unique_id=23675073]
 position = Vector2(2901, -42)
-texture = ExtResource("39_50rj6")
+texture = ExtResource("67_qvseh")
 centered = false
 
 [node name="悬挂倒刺" type="Sprite2D" parent="洞穴后景" unique_id=1176448210]
 position = Vector2(2996, -24)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 
 [node name="洞穴背景石块" type="Sprite2D" parent="洞穴后景" unique_id=370464525]
 modulate = Color(0.9079791, 0.9079791, 0.9079791, 1)
 position = Vector2(2879, 126)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块2" type="Sprite2D" parent="洞穴后景" unique_id=926963022]
 position = Vector2(2858, 256)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块3" type="Sprite2D" parent="洞穴后景" unique_id=352263418]
 modulate = Color(1, 1, 1, 0.88235295)
 position = Vector2(2997, 85)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="下滑通道倒刺1" type="Sprite2D" parent="洞穴后景" unique_id=629186730]
 position = Vector2(3016, 89)
 rotation = 1.5707964
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 
 [node name="洞穴背景石块4" type="Sprite2D" parent="洞穴后景" unique_id=442078582]
 modulate = Color(1, 1, 1, 0.88235295)
 position = Vector2(2987, 159)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="石头堆7" type="Sprite2D" parent="洞穴后景" unique_id=376823532]
 position = Vector2(2927, 360)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 flip_h = true
 
 [node name="洞穴拐角大石" type="Sprite2D" parent="洞穴后景" unique_id=272335379]
 position = Vector2(3031, 276)
-texture = ExtResource("39_50rj6")
+texture = ExtResource("67_qvseh")
 centered = false
 flip_h = true
 
 [node name="拐角小石块" type="Sprite2D" parent="洞穴后景" unique_id=43464055]
 position = Vector2(2979, 321)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="拐角小石块2" type="Sprite2D" parent="洞穴后景" unique_id=904196604]
 position = Vector2(3073, 393)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="悬挂倒刺2" type="Sprite2D" parent="洞穴后景" unique_id=1761551787]
 position = Vector2(3058, 258)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺3" type="Sprite2D" parent="洞穴后景" unique_id=1334760321]
 position = Vector2(3144.0002, 287.00003)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺4" type="Sprite2D" parent="洞穴后景" unique_id=489207662]
 position = Vector2(3193, 302.00003)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块5" type="Sprite2D" parent="洞穴后景" unique_id=309730830]
 modulate = Color(1, 1, 1, 0.88235295)
 position = Vector2(2994, 250)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_v = true
 
 [node name="洞穴背景石块10" type="Sprite2D" parent="洞穴后景" unique_id=1518811315]
 modulate = Color(1, 1, 1, 0.88235295)
 position = Vector2(3054, 435)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="洞穴背景石块7" type="Sprite2D" parent="洞穴后景" unique_id=913942638]
 modulate = Color(1, 1, 1, 0.9019608)
 position = Vector2(3132, 406)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
@@ -2180,71 +1959,71 @@ flip_h = true
 modulate = Color(1, 1, 1, 0.9019608)
 position = Vector2(3212, 451)
 rotation = 1.5707964
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="洞穴背景石块9" type="Sprite2D" parent="洞穴后景" unique_id=454963786]
 position = Vector2(3217, 425.00006)
 rotation = 0.3211406
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="洞穴拐角大石2" type="Sprite2D" parent="洞穴后景" unique_id=227141327]
 position = Vector2(3201, 400)
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("39_50rj6")
+texture = ExtResource("67_qvseh")
 centered = false
 
 [node name="洞穴背景石块11" type="Sprite2D" parent="洞穴后景" unique_id=154478274]
 position = Vector2(3217, 536.00006)
 rotation = 0.3211406
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="拐角石头" type="Sprite2D" parent="洞穴后景" unique_id=728539955]
 position = Vector2(3158, 495)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="洞穴背景石块23" type="Sprite2D" parent="洞穴后景" unique_id=1274651091]
 position = Vector2(3275, 351)
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 
 [node name="拐角小石块3" type="Sprite2D" parent="洞穴后景" unique_id=1148092816]
 position = Vector2(3287, 500)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="小石头堆6" type="Sprite2D" parent="洞穴后景" unique_id=229807098]
 position = Vector2(3271, 394)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="拐角小石块4" type="Sprite2D" parent="洞穴后景" unique_id=369149568]
 position = Vector2(3353, 387)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块12" type="Sprite2D" parent="洞穴后景" unique_id=710196899]
 position = Vector2(3355, 467)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块19" type="Sprite2D" parent="洞穴后景" unique_id=224783734]
 position = Vector2(3168, 228)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块13" type="Sprite2D" parent="洞穴后景" unique_id=1597962897]
 position = Vector2(3397, 484)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
@@ -2252,14 +2031,14 @@ flip_h = true
 modulate = Color(1, 1, 1, 0.39215687)
 position = Vector2(3473, 477)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("43_0utj8")
+texture = ExtResource("72_qe6c0")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块18" type="Sprite2D" parent="洞穴后景" unique_id=1069272250]
 visible = false
 position = Vector2(3595, 452)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
@@ -2267,7 +2046,7 @@ flip_h = true
 visible = false
 position = Vector2(3660, 558)
 rotation = -2.4993114
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
@@ -2275,55 +2054,55 @@ flip_h = true
 visible = false
 position = Vector2(3705, 427)
 rotation = -5.9620447
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="悬挂倒刺5" type="Sprite2D" parent="洞穴后景" unique_id=882642956]
 position = Vector2(3341, 427)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺6" type="Sprite2D" parent="洞穴后景" unique_id=1772563372]
 position = Vector2(3457.0002, 425)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 
 [node name="悬挂倒刺7" type="Sprite2D" parent="洞穴后景" unique_id=2081921591]
 position = Vector2(3539.0002, 433)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺8" type="Sprite2D" parent="洞穴后景" unique_id=2144034857]
 position = Vector2(3721.0002, 367)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="拐角小石块5" type="Sprite2D" parent="洞穴后景" unique_id=1543686643]
 position = Vector2(3693, 505)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 flip_h = true
 
 [node name="拐角小石块6" type="Sprite2D" parent="洞穴后景" unique_id=159523244]
 position = Vector2(3626, 389)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="洞穴背景石块20" type="Sprite2D" parent="洞穴后景" unique_id=1468265010]
 position = Vector2(3629, 437)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 
 [node name="洞穴背景石块21" type="Sprite2D" parent="洞穴后景" unique_id=1052152813]
 position = Vector2(3681, 325)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_v = true
 
@@ -2331,36 +2110,36 @@ flip_v = true
 modulate = Color(1, 1, 1, 0.39215687)
 position = Vector2(3583, 484)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("43_0utj8")
+texture = ExtResource("72_qe6c0")
 centered = false
 
 [node name="洞穴背景石块22" type="Sprite2D" parent="洞穴后景" unique_id=351753830]
 position = Vector2(3551, 344)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块27" type="Sprite2D" parent="洞穴后景" unique_id=1881916523]
 position = Vector2(3501, 212)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="拐角石头2" type="Sprite2D" parent="洞穴后景" unique_id=2037047456]
 position = Vector2(3546, 389)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="洞穴拐角大石3" type="Sprite2D" parent="洞穴后景" unique_id=1369479093]
 position = Vector2(3419, 260)
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("39_50rj6")
+texture = ExtResource("67_qvseh")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块24" type="Sprite2D" parent="洞穴后景" unique_id=654481179]
 position = Vector2(3561, 218)
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_h = true
 
@@ -2368,72 +2147,72 @@ flip_h = true
 visible = false
 position = Vector2(3438, 210)
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_v = true
 
 [node name="悬挂倒刺9" type="Sprite2D" parent="洞穴后景" unique_id=1391241514]
 position = Vector2(3499, 240.00002)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺10" type="Sprite2D" parent="洞穴后景" unique_id=1952422122]
 position = Vector2(3523, 190)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="悬挂倒刺11" type="Sprite2D" parent="洞穴后景" unique_id=51636842]
 position = Vector2(3286, 201)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 
 [node name="石头5" type="Sprite2D" parent="洞穴后景" unique_id=44806559]
 position = Vector2(3620, 294)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="拐角石头3" type="Sprite2D" parent="洞穴后景" unique_id=2010917805]
 position = Vector2(3287, 275)
-texture = ExtResource("27_bpkhn")
+texture = ExtResource("47_yqeg0")
 centered = false
 
 [node name="洞穴背景石块26" type="Sprite2D" parent="洞穴后景" unique_id=521199248]
 position = Vector2(3333, 314)
 rotation = 4.712389
 scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块6" type="Sprite2D" parent="洞穴后景" unique_id=1904804408]
 modulate = Color(1, 1, 1, 0.88235295)
 position = Vector2(3090, 133)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 flip_v = true
 
 [node name="下滑拐角倒刺4" type="Sprite2D" parent="洞穴后景" unique_id=1247653782]
 position = Vector2(3640, 201)
 rotation = -3.1415925
-texture = ExtResource("42_0utj8")
+texture = ExtResource("55_td5v1")
 centered = false
 flip_h = true
 
 [node name="歪脖子树" type="Sprite2D" parent="洞穴后景" unique_id=390881304]
 z_index = -1
 position = Vector2(3589, -61)
-texture = ExtResource("50_6i7wv")
+texture = ExtResource("61_pufux")
 centered = false
 flip_h = true
 
 [node name="拐角小石块7" type="Sprite2D" parent="洞穴后景" unique_id=1779873470]
 position = Vector2(3783, 149)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="道路下方" type="Parallax2D" parent="." unique_id=774075251]
@@ -2442,7 +2221,7 @@ z_index = 2
 [node name="背景翅膀形石块" type="Sprite2D" parent="道路下方" unique_id=1031489419]
 modulate = Color(0.74754804, 0.74754804, 0.74754804, 1)
 position = Vector2(-1, 164)
-texture = ExtResource("58_a6p4q")
+texture = ExtResource("73_ap4qm")
 centered = false
 flip_h = true
 flip_v = true
@@ -2450,110 +2229,110 @@ flip_v = true
 [node name="黑灰尖刺组合" type="Sprite2D" parent="道路下方" unique_id=758252341]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(665, 159)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="黑灰尖刺组合2" type="Sprite2D" parent="道路下方" unique_id=593162416]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(200, 177)
-texture = ExtResource("23_r28ek")
+texture = ExtResource("31_1b8oq")
 centered = false
 
 [node name="地下石片堆" type="Sprite2D" parent="道路下方" unique_id=103968614]
 position = Vector2(222, 151)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 flip_h = true
 
 [node name="地下石片堆2" type="Sprite2D" parent="道路下方" unique_id=1290116631]
 position = Vector2(2140, 91)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="地下石片堆3" type="Sprite2D" parent="道路下方" unique_id=559011122]
 position = Vector2(2838, 93)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="大块阴影35" type="Sprite2D" parent="道路下方" unique_id=2105721819]
 position = Vector2(172, 190)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="地下石片堆4" type="Sprite2D" parent="道路下方" unique_id=1194764904]
 position = Vector2(501, 152)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="地下石片堆5" type="Sprite2D" parent="道路下方" unique_id=2094057648]
 position = Vector2(342, 124)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="地下长草石堆" type="Sprite2D" parent="道路下方" unique_id=1713952274]
 position = Vector2(1697, 119)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="地下长草石堆2" type="Sprite2D" parent="道路下方" unique_id=634063456]
 position = Vector2(1988, 91)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="地下长草石堆3" type="Sprite2D" parent="道路下方" unique_id=1605091956]
 position = Vector2(2542, 88)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="地下长草石堆4" type="Sprite2D" parent="道路下方" unique_id=1938632217]
 position = Vector2(834, 149)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="地下长草石堆5" type="Sprite2D" parent="道路下方" unique_id=89006145]
 position = Vector2(1189, 90)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="黑色阴影尖刺组合" type="Sprite2D" parent="道路下方" unique_id=1974424335]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(897, 173)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="黑色阴影尖刺组合2" type="Sprite2D" parent="道路下方" unique_id=1389946124]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2097, 116)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="黑色阴影尖刺组合3" type="Sprite2D" parent="道路下方" unique_id=1988548309]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2284, 127)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 
 [node name="黑色阴影尖刺组合4" type="Sprite2D" parent="道路下方" unique_id=809505193]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1328, 138)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="黑色阴影尖刺组合5" type="Sprite2D" parent="道路下方" unique_id=631544943]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1424, 148)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="黑色阴影尖刺组合6" type="Sprite2D" parent="道路下方" unique_id=1838435123]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1479, 164)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
@@ -2561,7 +2340,7 @@ flip_h = true
 modulate = Color(1, 1, 1, 0.8)
 position = Vector2(1139, 127.00001)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_h = true
 
@@ -2569,14 +2348,14 @@ flip_h = true
 modulate = Color(1, 1, 1, 0.7529412)
 position = Vector2(1828.0001, 132)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_h = true
 
 [node name="背景U形石头组合2" type="Sprite2D" parent="道路下方" unique_id=2093019775]
 modulate = Color(1, 1, 1, 0.6)
 position = Vector2(2252, 93)
-texture = ExtResource("58_a6p4q")
+texture = ExtResource("73_ap4qm")
 centered = false
 flip_v = true
 
@@ -2584,52 +2363,52 @@ flip_v = true
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1904, 160)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("43_0utj8")
+texture = ExtResource("72_qe6c0")
 centered = false
 flip_h = true
 
 [node name="尖刺背景" type="Sprite2D" parent="道路下方" unique_id=1514927739]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1229, 129)
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("60_5tg3l")
 centered = false
 
 [node name="小块阴影1" type="Sprite2D" parent="道路下方" unique_id=566009367]
 position = Vector2(1264, 138)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影7" type="Sprite2D" parent="道路下方" unique_id=2039045588]
 position = Vector2(1770, 151)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影8" type="Sprite2D" parent="道路下方" unique_id=491991429]
 position = Vector2(1930, 159)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 
 [node name="大块阴影9" type="Sprite2D" parent="道路下方" unique_id=318336983]
 position = Vector2(2135, 116)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="小块阴影10" type="Sprite2D" parent="道路下方" unique_id=541418590]
 position = Vector2(1223, 146)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 
 [node name="小块阴影11" type="Sprite2D" parent="道路下方" unique_id=858624233]
 position = Vector2(1302, 158)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影12" type="Sprite2D" parent="道路下方" unique_id=103607855]
 position = Vector2(1345, 192)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 flip_v = true
@@ -2638,414 +2417,414 @@ flip_v = true
 modulate = Color(1, 1, 1, 0.35686275)
 position = Vector2(1632, 169)
 rotation = -0.20943952
-texture = ExtResource("33_0f2xx")
+texture = ExtResource("54_utaaj")
 centered = false
 
 [node name="尖刺6" type="Sprite2D" parent="道路下方" unique_id=869394039]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1628, 184)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 
 [node name="尖刺7" type="Sprite2D" parent="道路下方" unique_id=297404008]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(1863, 162)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="小块阴影13" type="Sprite2D" parent="道路下方" unique_id=100599055]
 position = Vector2(1702, 161)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 
 [node name="V形石堆4" type="Sprite2D" parent="道路下方" unique_id=1320751719]
 position = Vector2(2413, 88)
-texture = ExtResource("33_0f2xx")
+texture = ExtResource("54_utaaj")
 centered = false
 flip_h = true
 
 [node name="小块阴影14" type="Sprite2D" parent="道路下方" unique_id=550250202]
 position = Vector2(2339, 124)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影15" type="Sprite2D" parent="道路下方" unique_id=603459441]
 position = Vector2(2648, 109)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="尖刺10" type="Sprite2D" parent="道路下方" unique_id=1055425810]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2370, 112)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺11" type="Sprite2D" parent="道路下方" unique_id=1679862162]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2720, 130)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺12" type="Sprite2D" parent="道路下方" unique_id=1548457641]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2780, 141)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="石头堆11" type="Sprite2D" parent="道路下方" unique_id=1872345767]
 z_index = -1
 position = Vector2(3806, 89)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 flip_h = true
 
 [node name="石头堆12" type="Sprite2D" parent="道路下方" unique_id=1411983538]
 z_index = -1
 position = Vector2(3523, 27)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="石头堆13" type="Sprite2D" parent="道路下方" unique_id=2126807569]
 z_index = -1
 position = Vector2(3316, -9)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="石头堆14" type="Sprite2D" parent="道路下方" unique_id=2066587398]
 z_index = -1
 position = Vector2(2987, -65)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="V形石堆5" type="Sprite2D" parent="道路下方" unique_id=1576442784]
 position = Vector2(3920, 80)
-texture = ExtResource("33_0f2xx")
+texture = ExtResource("54_utaaj")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块21" type="Sprite2D" parent="道路下方" unique_id=138452880]
 position = Vector2(4061, 91)
-texture = ExtResource("50_wq5tf")
+texture = ExtResource("77_6c6gu")
 centered = false
 
 [node name="大块阴影17" type="Sprite2D" parent="道路下方" unique_id=1703507093]
 position = Vector2(3945, 97)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影36" type="Sprite2D" parent="道路下方" unique_id=1857767670]
 position = Vector2(417, 179)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影37" type="Sprite2D" parent="道路下方" unique_id=1185238582]
 position = Vector2(584, 165)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影38" type="Sprite2D" parent="道路下方" unique_id=923923097]
 position = Vector2(685, 184)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="小块阴影6" type="Sprite2D" parent="道路下方" unique_id=1179160916]
 position = Vector2(3897, 224)
 rotation = -1.5707964
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="尖刺20" type="Sprite2D" parent="道路下方" unique_id=386103774]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3885, 103)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺21" type="Sprite2D" parent="道路下方" unique_id=1488036257]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(4094, 107)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="大块阴影18" type="Sprite2D" parent="道路下方" unique_id=259171739]
 position = Vector2(4081, 108)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="尖刺22" type="Sprite2D" parent="道路下方" unique_id=1484796130]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(4160, 111)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 
 [node name="石头堆15" type="Sprite2D" parent="道路下方" unique_id=674183726]
 z_index = -1
 position = Vector2(4221, 83)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="大块阴影19" type="Sprite2D" parent="道路下方" unique_id=1173811624]
 position = Vector2(4238, 118)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="石片堆5" type="Sprite2D" parent="道路下方" unique_id=739600824]
 position = Vector2(4340, 94)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="石头堆16" type="Sprite2D" parent="道路下方" unique_id=1039857489]
 z_index = -1
 position = Vector2(4457, 88)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="石头堆17" type="Sprite2D" parent="道路下方" unique_id=2009284131]
 z_index = -1
 position = Vector2(5511, 49)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="尖刺23" type="Sprite2D" parent="道路下方" unique_id=1398769062]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(4419, 118)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="大块阴影20" type="Sprite2D" parent="道路下方" unique_id=255323698]
 position = Vector2(4426, 127)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="地下扁石台" type="Sprite2D" parent="道路下方" unique_id=1879790721]
 position = Vector2(4641, 102)
-texture = ExtResource("56_tun3y")
+texture = ExtResource("78_jn3kc")
 
 [node name="大块阴影21" type="Sprite2D" parent="道路下方" unique_id=1089892178]
 position = Vector2(4581, 97)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影22" type="Sprite2D" parent="道路下方" unique_id=190158684]
 position = Vector2(4478, 123)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块28" type="Sprite2D" parent="道路下方" unique_id=742944637]
 position = Vector2(4871, 86)
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 
 [node name="大块阴影23" type="Sprite2D" parent="道路下方" unique_id=1210828240]
 position = Vector2(4725, 98)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="尖刺24" type="Sprite2D" parent="道路下方" unique_id=1781836269]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(4541, 102)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="小块阴影" type="Sprite2D" parent="道路下方" unique_id=599747580]
 position = Vector2(4928, 116)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影3" type="Sprite2D" parent="道路下方" unique_id=1327242796]
 position = Vector2(4900, 115)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影2" type="Sprite2D" parent="道路下方" unique_id=642954095]
 position = Vector2(4960, 86)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 
 [node name="尖刺25" type="Sprite2D" parent="道路下方" unique_id=920176501]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(5043, 88)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 
 [node name="大块阴影24" type="Sprite2D" parent="道路下方" unique_id=206463422]
 position = Vector2(4948, 95)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="石片堆6" type="Sprite2D" parent="道路下方" unique_id=780867947]
 position = Vector2(5110, 88)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="小块阴影4" type="Sprite2D" parent="道路下方" unique_id=1113758525]
 position = Vector2(5103, 91)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="尖刺26" type="Sprite2D" parent="道路下方" unique_id=287240840]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(5158, 80)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺27" type="Sprite2D" parent="道路下方" unique_id=169019240]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(5268, 68)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺28" type="Sprite2D" parent="道路下方" unique_id=1943027849]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(5570, 53)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺29" type="Sprite2D" parent="道路下方" unique_id=434356492]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(6387, 70)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块29" type="Sprite2D" parent="道路下方" unique_id=1466219614]
 position = Vector2(5350, 65)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="石片堆7" type="Sprite2D" parent="道路下方" unique_id=1858242271]
 position = Vector2(5405, 42)
-texture = ExtResource("32_76iv0")
+texture = ExtResource("74_x7o1m")
 centered = false
 
 [node name="大块阴影25" type="Sprite2D" parent="道路下方" unique_id=1390114320]
 position = Vector2(5180, 78)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影26" type="Sprite2D" parent="道路下方" unique_id=540855771]
 position = Vector2(5387, 70)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="V形石堆6" type="Sprite2D" parent="道路下方" unique_id=34972464]
 position = Vector2(5632, 33)
-texture = ExtResource("33_0f2xx")
+texture = ExtResource("54_utaaj")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块30" type="Sprite2D" parent="道路下方" unique_id=1835268017]
 position = Vector2(5751, 51)
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="大块阴影27" type="Sprite2D" parent="道路下方" unique_id=859574520]
 position = Vector2(5562, 51)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="石头堆18" type="Sprite2D" parent="道路下方" unique_id=274711295]
 z_index = -1
 position = Vector2(5805, 43)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="大块阴影28" type="Sprite2D" parent="道路下方" unique_id=927714510]
 position = Vector2(5824, 46)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="小块阴影5" type="Sprite2D" parent="道路下方" unique_id=1787680358]
 position = Vector2(5776, 75)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="石头堆19" type="Sprite2D" parent="道路下方" unique_id=2059467405]
 z_index = -1
 position = Vector2(6087, 42)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="洞穴背景石块22" type="Sprite2D" parent="道路下方" unique_id=111732311]
 position = Vector2(6239, 44)
-texture = ExtResource("50_wq5tf")
+texture = ExtResource("77_6c6gu")
 centered = false
 flip_h = true
 
 [node name="石头堆20" type="Sprite2D" parent="道路下方" unique_id=729015834]
 z_index = -1
 position = Vector2(6346, 39)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="大块阴影29" type="Sprite2D" parent="道路下方" unique_id=639993850]
 position = Vector2(6184, 63)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影30" type="Sprite2D" parent="道路下方" unique_id=1211380333]
 position = Vector2(6082, 76)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影31" type="Sprite2D" parent="道路下方" unique_id=1281639315]
 position = Vector2(6341, 108)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="地下扁石台2" type="Sprite2D" parent="道路下方" unique_id=286888885]
 position = Vector2(6552, 67)
-texture = ExtResource("56_tun3y")
+texture = ExtResource("78_jn3kc")
 
 [node name="大块阴影32" type="Sprite2D" parent="道路下方" unique_id=1688761061]
 position = Vector2(6490, 50)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="尖刺30" type="Sprite2D" parent="道路下方" unique_id=1315223613]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(6466, 60)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="石头堆21" type="Sprite2D" parent="道路下方" unique_id=231177134]
 z_index = -1
 position = Vector2(6629, 41)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="洞穴背景石块23" type="Sprite2D" parent="道路下方" unique_id=882241978]
 position = Vector2(6719, 45)
-texture = ExtResource("50_wq5tf")
+texture = ExtResource("77_6c6gu")
 centered = false
 flip_h = true
 
@@ -3053,19 +2832,19 @@ flip_h = true
 modulate = Color(0, 0, 0, 1)
 position = Vector2(6868, 66)
 rotation = -1.5707964
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="大块阴影33" type="Sprite2D" parent="道路下方" unique_id=1726581738]
 position = Vector2(6646, 63)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_v = true
 
 [node name="大块阴影34" type="Sprite2D" parent="道路下方" unique_id=97171357]
 position = Vector2(6777, 47)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="洞穴前景" type="Parallax2D" parent="." unique_id=14980339]
@@ -3081,7 +2860,7 @@ centered = false
 [node name="喷射火星" type="GPUParticles2D" parent="洞穴前景/油灯5" unique_id=193410060]
 position = Vector2(4, 6)
 amount = 5
-texture = ExtResource("32_xgki8")
+texture = ExtResource("38_mlwo2")
 lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_pbke7")
@@ -3091,164 +2870,164 @@ position = Vector2(5, 6)
 color = Color(0.42352942, 0.33333334, 0.19215687, 1)
 energy = 5.0
 blend_mode = 2
-texture = ExtResource("47_syt5b")
+texture = ExtResource("39_u4uw2")
 texture_scale = 0.79
 
 [node name="带紫色同向尖刺组合" type="Sprite2D" parent="洞穴前景" unique_id=1699787034]
 position = Vector2(3019, 91)
 rotation = 1.5707964
-texture = ExtResource("49_cdxqe")
+texture = ExtResource("58_jgexk")
 centered = false
 
 [node name="带紫色反向尖刺组合" type="Sprite2D" parent="洞穴前景" unique_id=711914383]
 position = Vector2(3104, 238)
 rotation = 1.5707964
-texture = ExtResource("50_op4gl")
+texture = ExtResource("56_cu1b0")
 centered = false
 flip_v = true
 
 [node name="带紫色同向尖刺组合2" type="Sprite2D" parent="洞穴前景" unique_id=426905682]
 position = Vector2(3108, 237)
 rotation = 1.5707964
-texture = ExtResource("49_cdxqe")
+texture = ExtResource("58_jgexk")
 centered = false
 flip_h = true
 flip_v = true
 
 [node name="大块阴影" type="Sprite2D" parent="洞穴前景" unique_id=1879074179]
 position = Vector2(2835, 403)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影7" type="Sprite2D" parent="洞穴前景" unique_id=1193442574]
 position = Vector2(2819, 449)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影8" type="Sprite2D" parent="洞穴前景" unique_id=1265430479]
 position = Vector2(2830, 492)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影2" type="Sprite2D" parent="洞穴前景" unique_id=1413317232]
 visible = false
 position = Vector2(3086, 430)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影3" type="Sprite2D" parent="洞穴前景" unique_id=1252913520]
 position = Vector2(3071, 438)
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影4" type="Sprite2D" parent="洞穴前景" unique_id=1878765729]
 position = Vector2(2925, 516)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影5" type="Sprite2D" parent="洞穴前景" unique_id=678001101]
 position = Vector2(3063, 560)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影6" type="Sprite2D" parent="洞穴前景" unique_id=1257608223]
 position = Vector2(3243, 553)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="石头堆8" type="Sprite2D" parent="洞穴前景" unique_id=1022994914]
 position = Vector2(3405, 536)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 flip_h = true
 
 [node name="石头堆9" type="Sprite2D" parent="洞穴前景" unique_id=636896729]
 position = Vector2(3314, 420)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 
 [node name="石头堆10" type="Sprite2D" parent="洞穴前景" unique_id=1177090971]
 position = Vector2(3414, 393)
-texture = ExtResource("34_0f2xx")
+texture = ExtResource("70_75q3f")
 centered = false
 flip_h = true
 
 [node name="大块阴影9" type="Sprite2D" parent="洞穴前景" unique_id=5926686]
 position = Vector2(3415, 566)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="大块阴影10" type="Sprite2D" parent="洞穴前景" unique_id=733095474]
 position = Vector2(3539, 580)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="尖刺13" type="Sprite2D" parent="洞穴前景" unique_id=980262971]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3626, 550)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块18" type="Sprite2D" parent="洞穴前景" unique_id=567397572]
 position = Vector2(3776, 467)
-texture = ExtResource("50_5jti3")
+texture = ExtResource("71_d4k81")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块19" type="Sprite2D" parent="洞穴前景" unique_id=999141790]
 position = Vector2(3780, 424)
-texture = ExtResource("50_wq5tf")
+texture = ExtResource("77_6c6gu")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块17" type="Sprite2D" parent="洞穴前景" unique_id=2041752957]
 position = Vector2(3755, 497.00006)
 rotation = 0.3211406
-texture = ExtResource("50_bsspl")
+texture = ExtResource("69_djb0w")
 centered = false
 
 [node name="大块阴影11" type="Sprite2D" parent="洞穴前景" unique_id=2075996284]
 position = Vector2(3598, 584)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影12" type="Sprite2D" parent="洞穴前景" unique_id=133847819]
 position = Vector2(3756, 531)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影15" type="Sprite2D" parent="洞穴前景" unique_id=1124514422]
 position = Vector2(3315, 8)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="大块阴影16" type="Sprite2D" parent="洞穴前景" unique_id=38906653]
 position = Vector2(3207, 14)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 
 [node name="尖刺14" type="Sprite2D" parent="洞穴前景" unique_id=1306890088]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3695, 569)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="悬垂蔓藤1" type="Sprite2D" parent="洞穴前景" unique_id=1638986148]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3727, 277)
-texture = ExtResource("52_wbqhx")
+texture = ExtResource("79_3lnt4")
 centered = false
 flip_h = true
 
 [node name="悬垂蔓藤2" type="Sprite2D" parent="洞穴前景" unique_id=1352716156]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3804, 292)
-texture = ExtResource("52_wbqhx")
+texture = ExtResource("79_3lnt4")
 centered = false
 flip_h = true
 
@@ -3256,17 +3035,17 @@ flip_h = true
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3870.0002, 311)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 
 [node name="下滑通道倒刺3" type="Sprite2D" parent="洞穴前景" unique_id=297011422]
 position = Vector2(3742, 230)
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("60_5tg3l")
 centered = false
 
 [node name="大块阴影13" type="Sprite2D" parent="洞穴前景" unique_id=2045831261]
 position = Vector2(3671, 278)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 flip_v = true
@@ -3274,28 +3053,28 @@ flip_v = true
 [node name="大块阴影14" type="Sprite2D" parent="洞穴前景" unique_id=519267665]
 position = Vector2(3671, 256)
 scale = Vector2(1, 0.5)
-texture = ExtResource("51_61dk1")
+texture = ExtResource("57_qtwoo")
 centered = false
 flip_h = true
 
 [node name="悬垂蔓藤3" type="Sprite2D" parent="洞穴前景" unique_id=1490808237]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3458, 111)
-texture = ExtResource("52_wbqhx")
+texture = ExtResource("79_3lnt4")
 centered = false
 flip_h = true
 
 [node name="悬垂蔓藤4" type="Sprite2D" parent="洞穴前景" unique_id=490898775]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3319, 59)
-texture = ExtResource("52_wbqhx")
+texture = ExtResource("79_3lnt4")
 centered = false
 flip_h = true
 
 [node name="悬垂蔓藤5" type="Sprite2D" parent="洞穴前景" unique_id=2117793728]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3235, 97)
-texture = ExtResource("52_wbqhx")
+texture = ExtResource("79_3lnt4")
 centered = false
 flip_h = true
 
@@ -3308,7 +3087,7 @@ centered = false
 [node name="小块阴影13" type="Sprite2D" parent="洞穴前景" unique_id=795110258]
 position = Vector2(3767, 319)
 rotation = 4.712389
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 flip_v = true
@@ -3316,128 +3095,128 @@ flip_v = true
 [node name="尖刺15" type="Sprite2D" parent="洞穴前景" unique_id=1443780400]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3771, 178)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺17" type="Sprite2D" parent="洞穴前景" unique_id=1399109993]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3387, 7)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="尖刺18" type="Sprite2D" parent="洞穴前景" unique_id=56122664]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3225, -5)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="洞穴背景石块20" type="Sprite2D" parent="洞穴前景" unique_id=479658833]
 modulate = Color(0.7977293, 0.7977293, 0.7977293, 1)
 position = Vector2(3168, -35)
-texture = ExtResource("50_wq5tf")
+texture = ExtResource("77_6c6gu")
 centered = false
 
 [node name="尖刺19" type="Sprite2D" parent="洞穴前景" unique_id=1223695410]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3136, -28)
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_h = true
 
 [node name="小块阴影" type="Sprite2D" parent="洞穴前景" unique_id=485607377]
 position = Vector2(3449, 73)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="小块阴影2" type="Sprite2D" parent="洞穴前景" unique_id=14663360]
 position = Vector2(3386, 61)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影3" type="Sprite2D" parent="洞穴前景" unique_id=521501250]
 position = Vector2(3289, 60)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="小块阴影4" type="Sprite2D" parent="洞穴前景" unique_id=2032690447]
 position = Vector2(3197, 119.99994)
 rotation = -0.32463124
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="小块阴影5" type="Sprite2D" parent="洞穴前景" unique_id=102948973]
 position = Vector2(3149, 147)
 rotation = -0.32463124
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影6" type="Sprite2D" parent="洞穴前景" unique_id=1717623651]
 position = Vector2(3154, 128)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影7" type="Sprite2D" parent="洞穴前景" unique_id=1340862959]
 position = Vector2(3173, 101)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影8" type="Sprite2D" parent="洞穴前景" unique_id=1233388359]
 position = Vector2(3183, 72)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影9" type="Sprite2D" parent="洞穴前景" unique_id=1987400156]
 position = Vector2(3218, 54)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影11" type="Sprite2D" parent="洞穴前景" unique_id=1740864302]
 position = Vector2(3149, 0)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 
 [node name="小块阴影12" type="Sprite2D" parent="洞穴前景" unique_id=1320991635]
 position = Vector2(3077, -33)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="悬垂蔓藤小" type="Sprite2D" parent="洞穴前景" unique_id=1459139793]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3189, 162)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 
 [node name="小块阴影10" type="Sprite2D" parent="洞穴前景" unique_id=503087213]
 position = Vector2(3523, 43)
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_v = true
 
 [node name="悬垂蔓藤小2" type="Sprite2D" parent="洞穴前景" unique_id=901071950]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3529, 70)
-texture = ExtResource("40_s1sdm")
+texture = ExtResource("68_kq8ia")
 centered = false
 flip_h = true
 
 [node name="下滑拐角倒刺3" type="Sprite2D" parent="洞穴前景" unique_id=1195191680]
 position = Vector2(3642, 197)
 rotation = -3.1415925
-texture = ExtResource("43_r3n5t")
+texture = ExtResource("60_5tg3l")
 centered = false
 flip_h = true
 
 [node name="小块阴影14" type="Sprite2D" parent="洞穴前景" unique_id=233548227]
 position = Vector2(3824, 277)
 rotation = -1.5707964
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 flip_v = true
@@ -3445,7 +3224,7 @@ flip_v = true
 [node name="小块阴影15" type="Sprite2D" parent="洞穴前景" unique_id=1233832921]
 position = Vector2(3850, 218)
 rotation = -1.5707964
-texture = ExtResource("44_r3n5t")
+texture = ExtResource("76_w5ngq")
 centered = false
 flip_h = true
 flip_v = true
@@ -3454,57 +3233,57 @@ flip_v = true
 modulate = Color(0, 0, 0, 1)
 position = Vector2(3908, 118)
 rotation = 1.5707964
-texture = ExtResource("40_ykk3f")
+texture = ExtResource("75_a8311")
 centered = false
 flip_v = true
 
 [node name="洞穴入口大石2" type="Sprite2D" parent="洞穴前景" unique_id=126264625]
 position = Vector2(6770, -76)
-texture = ExtResource("39_50rj6")
+texture = ExtResource("67_qvseh")
 centered = false
 
 [node name="洞穴上方" type="Parallax2D" parent="." unique_id=517606499]
 
 [node name="大槐树7" type="Sprite2D" parent="洞穴上方" unique_id=1513101918]
 position = Vector2(3454, -279)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 
 [node name="大槐树8" type="Sprite2D" parent="洞穴上方" unique_id=1982331970]
 position = Vector2(2935, -381)
-texture = ExtResource("22_rhp1h")
+texture = ExtResource("29_pb2w3")
 centered = false
 flip_h = true
 
 [node name="小石头堆7" type="Sprite2D" parent="洞穴上方" unique_id=1056705993]
 position = Vector2(3515, -11)
-texture = ExtResource("32_ljetj")
+texture = ExtResource("48_qm6rg")
 centered = false
 flip_h = true
 
 [node name="拐角小石块8" type="Sprite2D" parent="洞穴上方" unique_id=1222517681]
 position = Vector2(3464, -11)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="拐角小石块9" type="Sprite2D" parent="洞穴上方" unique_id=228603864]
 position = Vector2(3316, -44)
-texture = ExtResource("23_vvvok")
+texture = ExtResource("41_bo6bi")
 centered = false
 
 [node name="木栅栏3" type="Sprite2D" parent="洞穴上方" unique_id=1543632995]
 position = Vector2(3208, -53)
-texture = ExtResource("27_6pj0x")
+texture = ExtResource("35_ruxae")
 centered = false
 
 [node name="木栅栏5" type="Sprite2D" parent="洞穴上方" unique_id=2141046627]
 position = Vector2(2968, -119)
-texture = ExtResource("27_6pj0x")
+texture = ExtResource("35_ruxae")
 centered = false
 
 [node name="木栅栏4" type="Sprite2D" parent="洞穴上方" unique_id=2142195520]
 position = Vector2(3303, -53)
-texture = ExtResource("27_6pj0x")
+texture = ExtResource("35_ruxae")
 centered = false
 
 [node name="油灯5" type="AnimatedSprite2D" parent="洞穴上方" unique_id=691236407]
@@ -3520,13 +3299,13 @@ process_mode = 4
 visible = false
 z_index = 1
 
-[node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("79_fcfun")]
+[node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("80_bu2nd")]
 position = Vector2(345, 78)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
 
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("82_reikl")]
+[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("81_8a1pu")]
 position = Vector2(147, 101)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
@@ -3571,111 +3350,111 @@ debug_color = Color(0.7614342, 0.45188606, 5.7756904e-07, 0.41960785)
 z_index = 1
 position = Vector2(-6, 0)
 
-[node name="ClimbArea01" parent="ClimbArea" unique_id=93018462 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea01" parent="ClimbArea" unique_id=93018462 instance=ExtResource("82_lfgtd")]
 position = Vector2(319, 105)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea02" parent="ClimbArea" unique_id=153331019 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea02" parent="ClimbArea" unique_id=153331019 instance=ExtResource("82_lfgtd")]
 position = Vector2(493, 105)
 
-[node name="ClimbArea03" parent="ClimbArea" unique_id=235729349 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea03" parent="ClimbArea" unique_id=235729349 instance=ExtResource("82_lfgtd")]
 position = Vector2(1138, 73)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea04" parent="ClimbArea" unique_id=1971790204 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea04" parent="ClimbArea" unique_id=1971790204 instance=ExtResource("82_lfgtd")]
 position = Vector2(1373, 73)
 
-[node name="ClimbArea05" parent="ClimbArea" unique_id=1059025587 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea05" parent="ClimbArea" unique_id=1059025587 instance=ExtResource("82_lfgtd")]
 position = Vector2(1695, 105)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea06" parent="ClimbArea" unique_id=1586573692 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea06" parent="ClimbArea" unique_id=1586573692 instance=ExtResource("82_lfgtd")]
 position = Vector2(1935, 73)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea07" parent="ClimbArea" unique_id=1640203818 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea07" parent="ClimbArea" unique_id=1640203818 instance=ExtResource("82_lfgtd")]
 position = Vector2(3085, 345)
 
-[node name="ClimbArea08" parent="ClimbArea" unique_id=245621211 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea08" parent="ClimbArea" unique_id=245621211 instance=ExtResource("82_lfgtd")]
 position = Vector2(3727, 455)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea09" parent="ClimbArea" unique_id=1347281033 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea09" parent="ClimbArea" unique_id=1347281033 instance=ExtResource("82_lfgtd")]
 position = Vector2(3677, 407)
 
-[node name="ClimbArea10" parent="ClimbArea" unique_id=877172530 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea10" parent="ClimbArea" unique_id=877172530 instance=ExtResource("82_lfgtd")]
 position = Vector2(3565, 375)
 
-[node name="ClimbArea27" parent="ClimbArea" unique_id=149261525 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea27" parent="ClimbArea" unique_id=149261525 instance=ExtResource("82_lfgtd")]
 position = Vector2(3391, 375)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea28" parent="ClimbArea" unique_id=43721663 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea28" parent="ClimbArea" unique_id=43721663 instance=ExtResource("82_lfgtd")]
 position = Vector2(3247, 407)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea30" parent="ClimbArea" unique_id=187918192 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea30" parent="ClimbArea" unique_id=187918192 instance=ExtResource("82_lfgtd")]
 position = Vector2(3357, 295)
 
-[node name="ClimbArea31" parent="ClimbArea" unique_id=2123674386 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea31" parent="ClimbArea" unique_id=2123674386 instance=ExtResource("82_lfgtd")]
 position = Vector2(3391, 231)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea11" parent="ClimbArea" unique_id=1876476278 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea11" parent="ClimbArea" unique_id=1876476278 instance=ExtResource("82_lfgtd")]
 position = Vector2(3616, 313)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea12" parent="ClimbArea" unique_id=1552199954 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea12" parent="ClimbArea" unique_id=1552199954 instance=ExtResource("82_lfgtd")]
 position = Vector2(3647, 249)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea13" parent="ClimbArea" unique_id=1148274399 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea13" parent="ClimbArea" unique_id=1148274399 instance=ExtResource("82_lfgtd")]
 position = Vector2(3727, 169)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea14" parent="ClimbArea" unique_id=1963765054 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea14" parent="ClimbArea" unique_id=1963765054 instance=ExtResource("82_lfgtd")]
 position = Vector2(3692, 105)
 
-[node name="ClimbArea15" parent="ClimbArea" unique_id=8549713 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea15" parent="ClimbArea" unique_id=8549713 instance=ExtResource("82_lfgtd")]
 position = Vector2(3775, 73)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea16" parent="ClimbArea" unique_id=1447674907 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea16" parent="ClimbArea" unique_id=1447674907 instance=ExtResource("82_lfgtd")]
 position = Vector2(3693, 9)
 
-[node name="ClimbArea17" parent="ClimbArea" unique_id=1872393990 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea17" parent="ClimbArea" unique_id=1872393990 instance=ExtResource("82_lfgtd")]
 position = Vector2(3469, -23)
 
-[node name="ClimbArea18" parent="ClimbArea" unique_id=1642264618 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea18" parent="ClimbArea" unique_id=1642264618 instance=ExtResource("82_lfgtd")]
 position = Vector2(3229, -55)
 
-[node name="ClimbArea19" parent="ClimbArea" unique_id=1548755149 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea19" parent="ClimbArea" unique_id=1548755149 instance=ExtResource("82_lfgtd")]
 position = Vector2(3149, -87)
 
-[node name="ClimbArea20" parent="ClimbArea" unique_id=1708461451 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea20" parent="ClimbArea" unique_id=1708461451 instance=ExtResource("82_lfgtd")]
 position = Vector2(2975, -87)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea23" parent="ClimbArea" unique_id=187123817 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea23" parent="ClimbArea" unique_id=187123817 instance=ExtResource("82_lfgtd")]
 position = Vector2(2895, -55)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea21" parent="ClimbArea" unique_id=2085493727 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea21" parent="ClimbArea" unique_id=2085493727 instance=ExtResource("82_lfgtd")]
 position = Vector2(5135, 57)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea24" parent="ClimbArea" unique_id=726465954 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea24" parent="ClimbArea" unique_id=726465954 instance=ExtResource("82_lfgtd")]
 position = Vector2(5213, 57)
 
-[node name="ClimbArea25" parent="ClimbArea" unique_id=885176734 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea25" parent="ClimbArea" unique_id=885176734 instance=ExtResource("82_lfgtd")]
 position = Vector2(5279, 57)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea22" parent="ClimbArea" unique_id=61310174 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea22" parent="ClimbArea" unique_id=61310174 instance=ExtResource("82_lfgtd")]
 position = Vector2(5359, 25)
 scale = Vector2(-1, 1)
 
-[node name="ClimbArea26" parent="ClimbArea" unique_id=771131148 instance=ExtResource("57_f1dpv")]
+[node name="ClimbArea26" parent="ClimbArea" unique_id=771131148 instance=ExtResource("82_lfgtd")]
 position = Vector2(5037, 73)
 
 [node name="洞穴调色" type="CanvasLayer" parent="." unique_id=1663543890]
@@ -3701,13 +3480,10 @@ collision_mask = 256
 monitorable = false
 linear_damp_space_override = 1
 linear_damp = 100.0
-script = ExtResource("85_reikl")
+script = ExtResource("84_gagua")
 metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/L" unique_id=1537866826]
 position = Vector2(-14, 4)
 shape = SubResource("RectangleShape2D_jtvr6")
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1613324662]
-position = Vector2(6776, 24)

@@ -13,6 +13,13 @@ var _shake_generation:int = 0
 var _noise_modules:Array[CameraShakeNoise] = []
 var _active_cameras:Array[Camera2D] = []
 
+@export var crossfade_image:ColorRect
+@export var fade_duration: float = 0.5
+@export var fade_delay: float = 0.1
+
+var _crossfade_color: Color = Color.BLACK
+var current_fade_tween: Tween
+
 func _ready() ->void:
 	EventBus.camera_activated.connect(on_camera_activated)
 
@@ -60,15 +67,49 @@ func _shake(generation:int) -> void:
 			module.amplitude_gain = 0
 			module.frequency_gain = 60 
 
-func set_crossfade_color(_fade_out_color:Color) -> void:
-	pass
+func set_crossfade_color(c:Color) -> void:
+	_crossfade_color = c
+
+func fade_out(callback:Callable = Callable(), delay: float = 0.0, override_duration: float = 0.0) -> void:
+	if crossfade_image == null:
+		push_warning("ScreenUtility: crossfade_image 未赋值")
+		if callback.is_valid():
+			callback.call_deferred()
+		return
+
+	# 保留当前 alpha，只改 RGB
+	var c:Color = _crossfade_color
+	c.a = crossfade_image.color.a
+	crossfade_image.color = c
+
+	_start_fade_tween(callback, delay, override_duration, 0.0, 1.0)	
 	
-#func show_transition_out() -> Tween:
-#	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
-#	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
-#	return tween
-#	
-#func show_transition_in() -> Tween:
-#	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
-#	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
-#	return tween
+func fade_in(callback: Callable = Callable(), delay: float = 0.0, override_duration: float = 0.0) -> void:
+	if crossfade_image == null:
+		push_warning("ScreenUtility: crossfade_image 未赋值")
+		if callback.is_valid():
+			callback.call_deferred()
+		return
+
+	crossfade_image.color = _crossfade_color
+	_crossfade_color = Color.BLACK
+
+	_start_fade_tween(callback, delay + fade_delay, override_duration, 1.0, 0.0)	
+	
+func _start_fade_tween(callback: Callable, delay: float, override_duration: float, from_a: float, to_a: float) -> void:
+	print("_start_fade_tween")
+	if current_fade_tween and current_fade_tween.is_valid():
+		current_fade_tween.kill()
+
+	var duration := override_duration if override_duration > 0.0 else fade_duration
+
+	current_fade_tween = create_tween()
+	current_fade_tween.set_trans(Tween.TRANS_SINE)      # EaseIn
+	current_fade_tween.set_ease(Tween.EASE_IN)
+	current_fade_tween.set_ignore_time_scale(true)      # UnscaledTime()
+
+	if delay > 0.0:
+		current_fade_tween.tween_interval(delay)        # .In(delay)
+	current_fade_tween.tween_property(crossfade_image, "color:a", to_a, duration).from(from_a)
+	if callback.is_valid():
+		current_fade_tween.tween_callback(callback)

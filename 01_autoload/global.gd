@@ -116,3 +116,9 @@ func generate_guid() -> String:
 		bytes[8], bytes[9],
 		bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
 	]
+	
+func layer_from_name(layer_name:String) -> int:
+	for i in range(32):
+		if str(ProjectSettings.get_setting("layer_names/2d_physics/layer_%d" % (i + 1), "")) == layer_name:
+			return i
+	return 0

@@ -10,6 +10,8 @@ static var LayerDamageable:int = 0
 static var LayerDefault:int = 0
 static var LayerProjectile:int = 0
 
+const SCENE_PATH:String = "res://03_scenes/levels/"
+
 # 导出字段
 @export var scene_collection_asset:SceneCollection
 @export var scene_names:PackedStringArray = PackedStringArray()
@@ -138,7 +140,6 @@ func load_main_menu() -> void:
 func load_player_stats() -> void:
 	if not player:
 		return
-
 	if PlayerProfile.current.current_hp < 0:
 		PlayerProfile.current.current_hp = 5 + PlayerProfile.current.life_orbs_collected
 	if PlayerProfile.current.current_mana < 0:
@@ -169,10 +170,11 @@ func _ready() -> void:
 	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)   #设置鼠标为隐藏模式
 	#effect.mouse_filter = Control.MOUSE_FILTER_STOP 
-	# 层（Godot 中按 layer_names/2d_physics/layer_N 查找）
-	LayerDamageable = 1 << _layer_from_name("Damageable")
-	LayerDefault    = 1 << _layer_from_name("Default")
-	LayerProjectile = 1 << _layer_from_name("Projectile")
+	
+	LayerDamageable = 1 << Global.layer_from_name("Damageable")
+	LayerDefault    = 1 << Global.layer_from_name("Default")
+	LayerProjectile = 1 << Global.layer_from_name("Projectile")
+	print(LayerProjectile)
 
 	DBG_UnlockAllTrials = false
 	# Dialogue.isAnyDialogueCurrentlyShown = false
@@ -192,10 +194,8 @@ func _ready() -> void:
 	if not vcam:
 		pass
 		#push_error("Cannot find main VCam!")
-		
-	var nodes:Array = get_tree().get_nodes_in_group("Player")
-	if nodes and nodes.size() > 0:
-		player = nodes[0]
+	
+	player = get_tree().get_first_node_in_group("Player")
 	if player:
 	#	load_player_stats()
 		#player.init()
@@ -243,12 +243,6 @@ func _on_start() -> void:
 	#		_finalize_load()
 	#	else:
 	#		_finalize_load()
-	
-func _layer_from_name(layer_name:String) -> int:
-	for i in range(32):
-		if str(ProjectSettings.get_setting("layer_names/2d_physics/layer_%d" % (i + 1), "")) == layer_name:
-			return i
-	return 0
 	
 func _finalize_load() -> void:
 	if not is_main_menu:
@@ -333,18 +327,6 @@ func _init_at_preset_position() -> void:
 	if player:
 		player.movement.set_position(preset_spawn_pos.global_position)
 				
-func on_player_died(_event:Variant = null) -> void:
-	await get_tree().process_frame
-	await get_tree().process_frame
-	# TimeManager.SlowMotion(0.3f, AnimationCurve.Constant(0f, 1f, 0.2f))
-	await get_tree().create_timer(0.3, true, false, true).timeout
-	await get_tree().process_frame
-	var has_amulet = player.has_amulet if player else false
-	#TimeManager.SlowMotion(5f, AnimationCurve.Linear(0f, 0.5f, timeEnd, 0.25f));
-	await get_tree().create_timer(1.2 if has_amulet else 0.1, true, false, true).timeout
-	PlayerProfile.current.died_or_teleporting = true
-	load_at_last_checkpoint()
-	
 func _load_scene_internal(scene_name:String, delay:float = 0.0) -> void:
 	# 原代码用 try/catch 捕获异常 → Godot 中直接判断
 	_prep_load_scene()
@@ -358,24 +340,31 @@ func _prep_load_scene() -> void:
 	is_transitioning = true
 	PlayerPreferences.on_begin_load_new_scene()
 	
-func _on_fail_load_scene(err: int) -> void:
+func _on_fail_load_scene(err:int) -> void:
 	is_transitioning = false
 	push_error("Failed to load scene: %d" % err)
 	_load_scene_internal(active_scene_id)
 	
 func _start_loading_scene(scene_name:String) -> void:
 	SaveSystem.save_player_profile()
-	_load_scene_async(scene_name)
-	
-func _load_scene_async(scene_name: String) -> void:
-	# 原 SceneManager.LoadSceneAsync(scene)
-	# Godot：change_scene_to_file 在单帧内完成；如需异步可用 ResourceLoader.load_threaded_request
-	var path := "res://scenes/%s.tscn" % scene_name  # 按项目结构调整
+	var path := SCENE_PATH + "%s/%s.tscn" % [get_region_id(scene_name), scene_name]  # 按项目结构调整
 	if not ResourceLoader.exists(path):
 		path = scene_name
 	if not ResourceLoader.exists(path):
 		_on_fail_load_scene(ERR_FILE_NOT_FOUND)
 		return
-	var err := get_tree().change_scene_to_file(path)
+	var err:Error = get_tree().change_scene_to_file(path)
 	if err != OK:
 		_on_fail_load_scene(err)
+		
+func on_player_died(_event:Variant = null) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	# TimeManager.SlowMotion(0.3f, AnimationCurve.Constant(0f, 1f, 0.2f))
+	await get_tree().create_timer(0.3, true, false, true).timeout
+	await get_tree().process_frame
+	var has_amulet = player.has_amulet if player else false
+	#TimeManager.SlowMotion(5f, AnimationCurve.Linear(0f, 0.5f, timeEnd, 0.25f));
+	await get_tree().create_timer(1.2 if has_amulet else 0.1, true, false, true).timeout
+	PlayerProfile.current.died_or_teleporting = true
+	load_at_last_checkpoint()
