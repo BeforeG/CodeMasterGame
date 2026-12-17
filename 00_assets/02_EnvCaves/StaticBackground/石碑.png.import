@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2p8mttnm2dwv"
-path="res://.godot/imported/FOR_CavePF_12.png-e2d9ccf31e12c27d446f994cf5fbd1cf.ctex"
+uid="uid://tifv4gvxc83p"
+path="res://.godot/imported/石碑.png-2b372c8eb1711a4601f8d800e41cb73e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00_assets/02_EnvCaves/MapTiles/FOR_CavePF_12.png"
-dest_files=["res://.godot/imported/FOR_CavePF_12.png-e2d9ccf31e12c27d446f994cf5fbd1cf.ctex"]
+source_file="res://00_assets/02_EnvCaves/StaticBackground/石碑.png"
+dest_files=["res://.godot/imported/石碑.png-2b372c8eb1711a4601f8d800e41cb73e.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
