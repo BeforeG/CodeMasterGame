@@ -140,6 +140,8 @@ func get_magnetized_position(proxy_pos: Vector2) -> Vector2:
 	return proxy_pos.lerp(b, num)
 	
 func _should_enact_lock() -> bool:
+	if not LevelManager.player:
+		return false
 	var player_pos:Vector2 = LevelManager.player.global_position
 	var offset_pos:Vector2 = global_position + Vector2(offset_horizontal, offset_vertical)
 

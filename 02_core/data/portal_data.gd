@@ -1,9 +1,9 @@
 class_name PortalData
 extends Resource
 
-@export_storage var _unique_id:String = ""
-@export_storage var _name:String = ""
-@export_storage var _portal_position:Vector2 = Vector2.ZERO
+var _unique_id:String = ""
+@export var _name:String = ""
+@export var _portal_position:Vector2 = Vector2.ZERO
 
 # ---- 只读属性 ----
 var unique_id: String:

@@ -56,12 +56,3 @@ func switch_to(scene_name:StringName) -> void:
 	tween = create_tween() #创建一个新动画，刚才的动画已经完成
 	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
 	
-func show_transition_out() -> Tween:
-	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
-	return tween
-	
-func show_transition_in() -> Tween:
-	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
-	return tween

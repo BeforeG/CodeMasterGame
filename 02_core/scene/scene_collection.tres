@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="SceneCollection" format=3 uid="uid://j3gikpc8bjim"]
+
+[ext_resource type="Script" uid="uid://bts4xqm5s0leh" path="res://02_core/data/scene_data.gd" id="1_skfb7"]
+[ext_resource type="Script" uid="uid://bu12kmwerxn5s" path="res://02_core/data/portal_data.gd" id="2_qco3v"]
+[ext_resource type="Script" uid="uid://mg6iucbx6386" path="res://02_core/data/scene_collection.gd" id="3_blbou"]
+[ext_resource type="Script" uid="uid://bs2fbxf2b1xk7" path="res://02_core/data/scene_transition_data.gd" id="4_4f3nd"]
+
+[sub_resource type="Resource" id="Resource_1k5gn"]
+script = ExtResource("2_qco3v")
+_name = "L"
+metadata/_custom_type_script = "uid://bu12kmwerxn5s"
+
+[sub_resource type="Resource" id="Resource_skfb7"]
+script = ExtResource("2_qco3v")
+_name = "R"
+_portal_position = Vector2(1552, 153)
+metadata/_custom_type_script = "uid://bu12kmwerxn5s"
+
+[sub_resource type="Resource" id="Resource_jtvr6"]
+script = ExtResource("1_skfb7")
+name = "PrologueTown"
+region_id = "hometown"
+portals = Array[ExtResource("2_qco3v")]([SubResource("Resource_1k5gn"), SubResource("Resource_skfb7")])
+metadata/_custom_type_script = "uid://bts4xqm5s0leh"
+
+[sub_resource type="Resource" id="Resource_1fep5"]
+script = ExtResource("2_qco3v")
+_name = "L"
+_portal_position = Vector2(47, 134)
+metadata/_custom_type_script = "uid://bu12kmwerxn5s"
+
+[sub_resource type="Resource" id="Resource_0dinh"]
+script = ExtResource("2_qco3v")
+_name = "R"
+_portal_position = Vector2(6776, 24)
+metadata/_custom_type_script = "uid://bu12kmwerxn5s"
+
+[sub_resource type="Resource" id="Resource_rjk6x"]
+script = ExtResource("1_skfb7")
+name = "Prologue1"
+region_id = "forest"
+portals = Array[ExtResource("2_qco3v")]([SubResource("Resource_1fep5"), SubResource("Resource_0dinh")])
+metadata/_custom_type_script = "uid://bts4xqm5s0leh"
+
+[sub_resource type="Resource" id="Resource_4f3nd"]
+script = ExtResource("4_4f3nd")
+scene_a = "Prologue1"
+scene_b = "PrologueTown"
+entrance_a = "L"
+entrance_b = "R"
+metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
+
+[sub_resource type="Resource" id="Resource_qco3v"]
+script = ExtResource("4_4f3nd")
+scene_a = "Prologue2"
+scene_b = "Prologue1"
+entrance_a = "L"
+entrance_b = "R"
+metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
+
+[sub_resource type="Resource" id="Resource_blbou"]
+script = ExtResource("4_4f3nd")
+scene_a = "Prologue3"
+scene_b = "Prologue2"
+entrance_a = "L"
+entrance_b = "R"
+metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
+
+[resource]
+script = ExtResource("3_blbou")
+scenes = Array[ExtResource("1_skfb7")]([SubResource("Resource_jtvr6"), SubResource("Resource_rjk6x")])
+transitions = Array[ExtResource("4_4f3nd")]([SubResource("Resource_4f3nd"), SubResource("Resource_qco3v"), SubResource("Resource_blbou")])
+metadata/_custom_type_script = "uid://mg6iucbx6386"

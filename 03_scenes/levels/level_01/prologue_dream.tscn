@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://cvsmmkxcxdsw1"]
 
-[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_yqtd4"]
 [ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="2_lbqvg"]
 [ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="3_7j6us"]
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="4_eh4yc"]
@@ -63,7 +62,6 @@ shader_parameter/flicker_strength = 0.35
 size = Vector2(63, 103)
 
 [node name="PrologueDream" type="Node2D" unique_id=971833219]
-script = ExtResource("1_yqtd4")
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=800988158]
 position = Vector2(201, 129)

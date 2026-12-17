@@ -32,7 +32,7 @@ func _on_setting_button_pressed() -> void:
 #主菜单	
 func _on_mainmeun_button_pressed() -> void:
 	_hide_pause_menu()
-	Transition.switch_to_main_menu()
+	#Transition.switch_to_main_menu()
 
 #退出游戏	
 func _on_quit_button_pressed():

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://btpelgpwa4i3s"]
 
-[ext_resource type="Script" uid="uid://c741hnmea4s6d" path="res://03_scenes/mian_menu/main_menu.gd" id="1_iqvs3"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="2_1c834"]
 [ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/Texture2D/SPR_FOR_Sky.png" id="2_hx06k"]
 [ext_resource type="Texture2D" uid="uid://cuv74c8bqd0sd" path="res://00_assets/02_EnvForest/SceneProps/木门A.png" id="2_me3vr"]
@@ -651,7 +650,6 @@ shader_parameter/speed = 1.2
 shader_parameter/speed_spread = 0.6
 
 [node name="MainMenu" type="Node2D" unique_id=527152661]
-script = ExtResource("1_iqvs3")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1042374091]
 

@@ -2,7 +2,7 @@ class_name SceneCollection
 extends Resource
 
 @export var scenes:Array[SceneData] = []
-@export_storage var transitions:Array[SceneTransitionData] = []
+@export var transitions:Array[SceneTransitionData] = []
 
 var scene_datas:Array[SceneData]:
 	get:

@@ -58,7 +58,17 @@ func _shake(generation:int) -> void:
 	for module in _noise_modules:
 		if is_instance_valid(module):
 			module.amplitude_gain = 0
-			module.frequency_gain = 60
+			module.frequency_gain = 60 
 
 func set_crossfade_color(_fade_out_color:Color) -> void:
 	pass
+	
+#func show_transition_out() -> Tween:
+#	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
+#	tween.tween_property(effect.material,"shader_parameter/progress", 1.0 , 1.0)
+#	return tween
+#	
+#func show_transition_in() -> Tween:
+#	var tween:Tween = create_tween().set_trans(Tween.TRANS_SINE)
+#	tween.tween_property(effect.material,"shader_parameter/progress", 0.0 , 1.0)
+#	return tween

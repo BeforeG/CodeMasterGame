@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://bsfpapsym2qad"]
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_leleo"]
-[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_qpp22"]
 [ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="2_0ggkt"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_rr8bm"]
 [ext_resource type="PackedScene" uid="uid://bkcfxkb86fob0" path="res://03_scenes/VFX/water_stream.tscn" id="2_uo6iu"]
@@ -420,7 +419,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 0.56447387
+shader_parameter/y_zoom = 1.0
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -440,7 +439,6 @@ shader_parameter/swell_depth = 1.5
 shader_parameter/flow_dir = 1.0
 
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
-script = ExtResource("1_qpp22")
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=1525947342]
 position = Vector2(1116, -20)

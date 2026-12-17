@@ -1,18 +1,11 @@
 [gd_scene format=4 uid="uid://drss27cpc4jlq"]
 
-[ext_resource type="Script" uid="uid://0qatk6guwkmw" path="res://03_scenes/levels/level_01/prologue_town.gd" id="1_h5obe"]
-[ext_resource type="Script" uid="uid://ch7e58xhke8hj" path="res://03_scenes/npc/data/npc_data.gd" id="2_4b7wx"]
-[ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="2_rgnas"]
-[ext_resource type="Resource" uid="uid://cmqbft1tllpxq" path="res://03_scenes/npc/data/village_brother.tres" id="3_w8x50"]
 [ext_resource type="Texture2D" uid="uid://yxntxuyjsqr" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_2.png" id="4_6s6ir"]
-[ext_resource type="Resource" uid="uid://d763v2imyh6n" path="res://03_scenes/npc/data/village_girl.tres" id="4_haevq"]
 [ext_resource type="Texture2D" uid="uid://dhqi7coybyi67" path="res://00_assets/Texture2D/SPR_FOR_Sky.png" id="4_modtv"]
 [ext_resource type="Texture2D" uid="uid://ekafg5ccwl0p" path="res://00_assets/02_EnvForest/SceneProps/SPR_ProloguePropsMain_0.png" id="5_2am4n"]
-[ext_resource type="Resource" uid="uid://dgbe8yyvwt1b6" path="res://03_scenes/npc/data/village_man.tres" id="5_4b7wx"]
 [ext_resource type="Texture2D" uid="uid://dlu0x1wq1hcvi" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_0.png" id="5_sycie"]
 [ext_resource type="Texture2D" uid="uid://dcjdn5up2m36y" path="res://00_assets/02_EnvForest/SceneProps/大槐树.png" id="6_id46e"]
 [ext_resource type="Texture2D" uid="uid://dyfuij07xu4xq" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills0_Small.png" id="6_tc0aw"]
-[ext_resource type="Resource" uid="uid://dmrgc7ihwcvd7" path="res://03_scenes/npc/data/village_lady.tres" id="6_w8x50"]
 [ext_resource type="Texture2D" uid="uid://ktbtdxxtanc3" path="res://00_assets/02_EnvForest/SceneProps/SPR_VillageHouses_0.png" id="7_dtvsn"]
 [ext_resource type="Texture2D" uid="uid://b4aryjm117g31" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_1.png" id="7_fs121"]
 [ext_resource type="Texture2D" uid="uid://doid7ylveut8c" path="res://00_assets/02_EnvForest/StaticBackground/FOR_Hills_2.png" id="8_rgoo1"]
@@ -60,6 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://cxjq8vsmysvet" path="res://00_assets/Texture2D/22方块.png" id="39_335vw"]
 [ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="41_rgoo1"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="42_gbgcg"]
+[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="56_6qqwy"]
 [ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/level_01/光晕呼吸闪烁.gd" id="57_6br6v"]
 [ext_resource type="PackedScene" path="res://03_scenes/VFX/火把烟雾.tscn" id="58_7p8g5"]
 [ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="59_7p8g5"]
@@ -269,7 +263,7 @@ size = Vector2(63, 103)
 particle_flag_rotate_y = true
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(800, 10, 0)
+emission_box_extents = Vector3(500, 10, 0)
 initial_velocity_min = 50.0
 initial_velocity_max = 80.0
 gravity = Vector3(0, 80, 0)
@@ -280,14 +274,11 @@ scale_max = 0.5
 collision_use_scale = true
 
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
-script = ExtResource("1_h5obe")
-npc_array = Array[ExtResource("2_4b7wx")]([ExtResource("3_w8x50"), ExtResource("4_haevq"), ExtResource("5_4b7wx"), ExtResource("6_w8x50")])
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
 position = Vector2(1326, 16)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=2028164211]
-position = Vector2(-1267.076, 113.829)
 script = ExtResource("68_8d35a")
 lookahead_time = 0.8
 max_lookahead = 29.0
@@ -308,19 +299,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 1)
 
-[node name="AttractorEntrance" type="Node2D" parent="." unique_id=71147268]
-position = Vector2(686, 111)
-script = ExtResource("67_7p8g5")
-inner_radius = 0.0
-outer_radius = 100.0
-offset_horizontal = 20.0
-type = 3
-metadata/_custom_type_script = "uid://cockw1nded82d"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=419456821]
-top_level = true
-z_index = 99
-offset = Vector2(0, -15)
+[node name="Camera2D" type="Camera2D" parent="CameraFollowProxy" unique_id=419456821]
+process_priority = 200
+offset = Vector2(0, -50)
 process_callback = 0
 limit_left = 190
 limit_top = -300
@@ -329,7 +310,15 @@ limit_bottom = 300
 drag_top_margin = 0.6
 editor_draw_limits = true
 editor_draw_drag_margin = true
-script = ExtResource("2_rgnas")
+
+[node name="AttractorEntrance" type="Node2D" parent="." unique_id=71147268]
+position = Vector2(686, 111)
+script = ExtResource("67_7p8g5")
+inner_radius = 0.0
+outer_radius = 100.0
+offset_horizontal = 20.0
+type = 3
+metadata/_custom_type_script = "uid://cockw1nded82d"
 
 [node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=1269095437]
 layer = 0
@@ -1089,6 +1078,9 @@ process_material = SubResource("ParticleProcessMaterial_ief43")
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=801085208]
 
+[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("56_6qqwy")]
+position = Vector2(1318, 120)
+
 [node name="07道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
 scroll_scale = Vector2(1.01, 1)
 
@@ -1182,15 +1174,15 @@ shape = SubResource("RectangleShape2D_g4y6t")
 debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
 
 [node name="树叶飘落" type="GPUParticles2D" parent="." unique_id=435231835]
-position = Vector2(1048, -37.000008)
+position = Vector2(905, -109)
 scale = Vector2(1.5, 1.5)
-amount = 300
+amount = 100
 texture = ExtResource("62_3lwso")
-lifetime = 12.0
+lifetime = 5.0
 interp_to_end = 1.0
 preprocess = 10.0
 randomness = 0.2
-visibility_rect = Rect2(-900, -500, 1800, 1400)
+visibility_rect = Rect2(-500, 0, 1000, 300)
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_3lwso")
 

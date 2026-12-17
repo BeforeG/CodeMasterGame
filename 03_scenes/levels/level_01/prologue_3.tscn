@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://bhlm6pmwbtroq"]
 
 [ext_resource type="Script" uid="uid://d2y8sfru6uhvi" path="res://02_core/screen/base_camera.gd" id="1_bcqx4"]
-[ext_resource type="Script" uid="uid://wvxotna8n8ck" path="res://03_scenes/levels/level_01/prologue.gd" id="1_mgwk0"]
 [ext_resource type="Script" uid="uid://dl3fei4ley47v" path="res://03_scenes/hud/player_hub.gd" id="2_286nf"]
 [ext_resource type="Shader" uid="uid://dmwm0hf0gg7iw" path="res://04_shader/下雨效果.gdshader" id="2_mp4mw"]
 [ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="2_xd7pb"]
@@ -320,7 +319,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.04, -0.05)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 0.1978446
+shader_parameter/y_zoom = 1.0
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 3.0
@@ -340,7 +339,6 @@ shader_parameter/swell_depth = 1.2
 shader_parameter/flow_dir = 1.0
 
 [node name="Prologue3" type="Node2D" unique_id=1339231163]
-script = ExtResource("1_mgwk0")
 
 [node name="PlayerMarker" type="Marker2D" parent="." unique_id=1377706505]
 position = Vector2(109, 97)

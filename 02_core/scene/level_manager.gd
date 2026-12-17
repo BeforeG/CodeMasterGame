@@ -109,14 +109,14 @@ func transition_from_entrance(entrance:String) -> void:
 	if player:
 		if player.is_dead:
 			return
-		PlayerProfile.current.current_hp = player.health.current_value
-		PlayerProfile.current.current_mana = player.rage.current_value
-		PlayerProfile.current.current_ward = player.ward.current_value
+		#PlayerProfile.current.current_hp = player.health.current_value
+		#PlayerProfile.current.current_mana = player.rage.current_value
+		#PlayerProfile.current.current_ward = player.ward.current_value
 
 	var result:Array = scene_collection_asset.find_matching_target_scene_and_entrance(entrance)
 	var target_scene:String = result[0]
 	var target_entrance:String = result[1]
-	PlayerProfile.current.transitioning_entrance = target_entrance
+	#PlayerProfile.current.transitioning_entrance = target_entrance
 	_load_scene_internal(target_scene)
 	
 func load_at_last_checkpoint() -> void:
@@ -174,15 +174,14 @@ func _ready() -> void:
 	LayerDefault    = 1 << _layer_from_name("Default")
 	LayerProjectile = 1 << _layer_from_name("Projectile")
 
-	player = PlAYER_SCENE.instantiate()
-
 	DBG_UnlockAllTrials = false
 	# Dialogue.isAnyDialogueCurrentlyShown = false
 	# TrialGroup.CurrentRunning = null
 	# TrialGroup.CurrentInRange = null
 
 	if PlayerProfile.current == null:
-		SaveSystem.dbg_load_editor_profile_for_level_startup()
+		pass
+		#SaveSystem.dbg_load_editor_profile_for_level_startup()
 
 	main_cam = get_viewport().get_camera_2d()
 
@@ -191,12 +190,19 @@ func _ready() -> void:
 	var vcam_node = get_tree().current_scene.find_child("VCam_MAIN", true, false)
 	vcam = vcam_node
 	if not vcam:
-		push_error("Cannot find main VCam!")
-
+		pass
+		#push_error("Cannot find main VCam!")
+		
+	var nodes:Array = get_tree().get_nodes_in_group("Player")
+	if nodes and nodes.size() > 0:
+		player = nodes[0]
 	if player:
-		load_player_stats()
-		player.init()
-
+	#	load_player_stats()
+		#player.init()
+		pass
+	else:
+		player = PlAYER_SCENE.instantiate()
+		
 	if enemy_lookup.is_empty():
 		_init_enemy_lookup()
 
@@ -220,23 +226,23 @@ func _on_start() -> void:
 		_finalize_load()
 		return
 
-	var entrance = PlayerProfile.current.transitioning_entrance
-	if entrance != null and entrance != "" and entrance != "Invalid":
-		_init_at_entrance()
-		_finalize_load()
-	else:
-		if scene_fade_in_duration > 0.0:
-			ScreenUtility.fade_out_instantly()
-			ScreenUtility.fade_in(Callable(), 0.4, scene_fade_in_duration)
-
-		if active_scene_id == PlayerProfile.current.scene_of_latest_checkpoint:
-			_init_at_latest_checkpoint()
-			_finalize_load()
-		elif preset_spawn_pos != null:
-			_init_at_preset_position()
-			_finalize_load()
-		else:
-			_finalize_load()
+	#var entrance = PlayerProfile.current.transitioning_entrance
+	#if entrance != null and entrance != "" and entrance != "Invalid":
+	#	_init_at_entrance()
+	#	_finalize_load()
+	#else:
+	#	if scene_fade_in_duration > 0.0:
+	#		ScreenUtility.fade_out_instantly()
+	#		ScreenUtility.fade_in(Callable(), 0.4, scene_fade_in_duration)
+#
+	#	if active_scene_id == PlayerProfile.current.scene_of_latest_checkpoint:
+	#		_init_at_latest_checkpoint()
+	#		_finalize_load()
+	#	elif preset_spawn_pos != null:
+	#		_init_at_preset_position()
+	#		_finalize_load()
+	#	else:
+	#		_finalize_load()
 	
 func _layer_from_name(layer_name:String) -> int:
 	for i in range(32):
