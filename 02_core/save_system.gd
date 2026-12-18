@@ -1,56 +1,42 @@
-extends Node
-# 依赖：PlayerProfile、AchievementProfile、ItemSavableData、EventCenter、FlagAddedEvent
+extends RefCounted
+class_name SaveSystem
 
-const SAVE_PREFIX := "r"
-
-var _current_profile: PlayerProfile = null
-
-## 只读：外部通过 SaveSystem.current_profile 访问
-var current_profile: PlayerProfile:
-	get:
-		return _current_profile
-
-var save_prefix: String:
+static var SAVE_PREFIX := "r"
+static var current_profile:PlayerProfile
+static var save_prefix:String:
 	get:
 		return SAVE_PREFIX
-
-var preferences_file_path: String:
+static var preferences_file_path: String:
 	get:
 		return "user://prefs.prs"
-
-var achievements_file_path: String:
+static var achievements_file_path:String:
 	get:
 		return "user://achievs.prs"
-
-var binds_file_path: String:
+static var binds_file_path:String:
 	get:
 		return "user://binds.prs"
-
-# ============================================================
-# 路径
-# ============================================================
-
-func get_slot_file_path(slot_index: int) -> String:
+		
+static func get_slot_file_path(slot_index:int) -> String:
 	return "user://save_%s%d.sav" % [SAVE_PREFIX, slot_index]
 
 # ============================================================
 # 文件辅助
 # ============================================================
 
-func _remove_file(path: String) -> void:
+static func _remove_file(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		return
 	var dir := DirAccess.open(path.get_base_dir())
 	if dir:
 		dir.remove(path.get_file())
 
-func _rename_file(from_path: String, to_path: String) -> bool:
+static func _rename_file(from_path: String, to_path: String) -> bool:
 	var dir := DirAccess.open(from_path.get_base_dir())
 	if dir == null:
 		return false
 	return dir.rename(from_path.get_file(), to_path.get_file()) == OK
 
-func _copy_file(from_path: String, to_path: String) -> bool:
+static func _copy_file(from_path: String, to_path: String) -> bool:
 	if not FileAccess.file_exists(from_path):
 		return false
 	var src := FileAccess.open(from_path, FileAccess.READ)
@@ -69,24 +55,24 @@ func _copy_file(from_path: String, to_path: String) -> bool:
 # PlayerProfile
 # ============================================================
 
-func get_profile(slot_id: int) -> PlayerProfile:
+static func get_profile(slot_id:int) -> PlayerProfile:
 	return _load_profile_from(get_slot_file_path(slot_id))
 
-func dbg_init_profile_for_level_startup() -> void:
-	_current_profile = PlayerProfile.new(4)
+static func dbg_init_profile_for_level_startup() -> void:
+	current_profile = PlayerProfile.new(4)
 	save_player_profile()
 	print("Editor save cleared!")
 
-func dbg_load_editor_profile_for_level_startup() -> void:
+static func dbg_load_editor_profile_for_level_startup() -> void:
 	set_current_profile(4)
 	print("Editor save loaded!")
 
-func _save_player_profile(p:PlayerProfile) -> void:
+static func _save_player_profile(p:PlayerProfile) -> void:
 	if p == null:
 		push_error("SaveSystem: cannot save null profile")
 		return
 
-	var slot_file_path := get_slot_file_path(p.ID)
+	var slot_file_path := get_slot_file_path(p.id)
 	var tmp_path := slot_file_path + ".tmp"
 	var bak_path := slot_file_path + ".bak"
 
@@ -111,23 +97,23 @@ func _save_player_profile(p:PlayerProfile) -> void:
 	if not _rename_file(tmp_path, slot_file_path):
 		push_error("SaveSystem: failed to move tmp file to slot")
 
-func save_player_profile() -> void:
-	if _current_profile == null:
+static func save_player_profile() -> void:
+	if current_profile == null:
 		push_error("SaveSystem: no current profile to save")
 		return
-	_save_player_profile(_current_profile)
+	_save_player_profile(current_profile)
 
-func delete_profile(slot_id: int) -> void:
+static func delete_profile(slot_id:int) -> void:
 	_delete_profile_file(get_slot_file_path(slot_id + 10))
 	_delete_profile_file(get_slot_file_path(slot_id))
 	reset_current_profile()
 
-func _delete_profile_file(path: String) -> void:
+static func _delete_profile_file(path:String) -> void:
 	_remove_file(path)
 	_remove_file(path + ".bak")
 	_remove_file(path + ".tmp")
 
-func _load_profile_from(path: String) -> PlayerProfile:
+static func _load_profile_from(path:String) -> PlayerProfile:
 	if not FileAccess.file_exists(path):
 		path += ".bak"
 		if not FileAccess.file_exists(path):
@@ -151,54 +137,53 @@ func _load_profile_from(path: String) -> PlayerProfile:
 		push_error("Invalid save file '%s': root is not dictionary. Renaming." % path)
 		_rename_invalid(path)
 		return null
+		
+	return PlayerProfile.from_dict(json.data)
 
-	# 注意：PlayerProfile.from_dict 需要你自己实现（参见前次回答）
-	#return PlayerProfile.from_dict(json.data)
-	return null
 
-func _rename_invalid(path: String) -> void:
+static func _rename_invalid(path: String) -> void:
 	var invalid_path := path + ".invalid"
 	_remove_file(invalid_path)
 	_rename_file(path, invalid_path)
 
-func set_current_profile(slot_id: int) -> void:
-	if _current_profile == null or _current_profile.ID != slot_id:
-		_current_profile = get_profile(slot_id)
-		if _current_profile == null:
-			_current_profile = PlayerProfile.new(slot_id)
-			_save_player_profile(_current_profile)
+static func set_current_profile(slot_id:int) -> void:
+	if current_profile == null or current_profile.id != slot_id:
+		current_profile = get_profile(slot_id)
+		if current_profile == null:
+			current_profile = PlayerProfile.new(slot_id)
+			_save_player_profile(current_profile)
 
-func reset_current_profile() -> void:
-	_current_profile = null
+static func reset_current_profile() -> void:
+	current_profile = null
 
-func do_any_saves_exist() -> bool:
+static func do_any_saves_exist() -> bool:
 	for i in range(3):
 		if get_profile(i) != null:
 			return true
 	return false
 
-func check_migrate_saves_to_split_challenge_mode() -> void:
+static func check_migrate_saves_to_split_challenge_mode() -> void:
 	for i in range(3):
 		var profile := get_profile(i)
-		if profile != null and not profile.storyDemoCheckpointScene.is_empty():
-			# 挑战模式：新 ID = i + 10
+		if profile != null and not profile.story_demo_checkpoint_scene.is_empty():
+			# 挑战模式：新 id = i + 10
 			var challenge := PlayerProfile.copy_with_new_id(profile, i + 10)
-			challenge.storyDemoCheckpointScene = ""
-			challenge.miniCheckpointActive = false
-			challenge.miniCheckpointSpawnX = 0.0
-			challenge.miniCheckpointSpawnY = 0.0
+			challenge.story_demo_checkpoint_scene = ""
+			challenge.mini_checkpoint_active = false
+			challenge.mini_checkpoint_spawn_x = 0.0
+			challenge.mini_checkpoint_spawn_y = 0.0
 			_save_player_profile(challenge)
 
-			# 剧情模式：新 ID = i
+			# 剧情模式：新 id = i
 			var story := PlayerProfile.new(i)
-			story.sceneOfLatestCheckpoint = profile.storyDemoCheckpointScene
-			story.storyDemoCheckpointScene = ""
-			story.miniCheckpointActive = profile.miniCheckpointActive
-			story.miniCheckpointSpawnX = profile.miniCheckpointSpawnX
-			story.miniCheckpointSpawnY = profile.miniCheckpointSpawnY
-			story.healedAtLeastOnce = profile.healedAtLeastOnce
-			story.worldFlags = profile.worldFlags.duplicate()
-			story.worldObjectsInteracted = profile.worldObjectsInteracted.duplicate()
+			story.scene_of_latest_checkpoint = profile.scene_of_latest_checkpoint
+			story.story_demo_checkpoint_scene = ""
+			story.mini_checkpoint_active = profile.mini_checkpoint_active
+			story.mini_checkpoint_spawn_x = profile.mini_checkpoint_spawn_x
+			story.mini_checkpoint_spawn_y = profile.mini_checkpoint_spawn_y
+			story.healed_at_least_once = profile.healed_at_least_once
+			story.world_flags = profile.world_flags.duplicate()
+			story.world_objects_interacted = profile.world_objects_interacted.duplicate()
 			story.currency = profile.currency
 			_save_player_profile(story)
 
@@ -206,7 +191,7 @@ func check_migrate_saves_to_split_challenge_mode() -> void:
 # 通用 Key-Value
 # ============================================================
 
-func _load_key_value_data_from(path: String) -> Dictionary:
+static func _load_key_value_data_from(path:String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -229,7 +214,7 @@ func _load_key_value_data_from(path: String) -> Dictionary:
 # 偏好 / 绑定 / 成就
 # ============================================================
 
-func save_preferences(prefs: Dictionary) -> void:
+static func save_preferences(prefs:Dictionary) -> void:
 	var contents := JSON.stringify(prefs, "\t")
 	var f := FileAccess.open(preferences_file_path, FileAccess.WRITE)
 	if f == null:
@@ -238,14 +223,14 @@ func save_preferences(prefs: Dictionary) -> void:
 	f.store_string(contents)
 	f.close()
 
-func get_preferences() -> Dictionary:
+static func get_preferences() -> Dictionary:
 	return _load_key_value_data_from(preferences_file_path)
 
 # ------------------------------------------------------------
 # Binds（Unity InputSystem 专属 API）
 # ------------------------------------------------------------
 
-func save_binds(input_asset) -> void:
+static func save_binds(input_asset) -> void:
 	# 原 C# 用 InputActionAsset.SaveBindingOverridesAsJson()。
 	# Godot 没有等价 API，InputMap 是全局的，不按 asset 序列化。
 	# 如果你的输入是自建数据结构，请改成调用它自己的 to_json()/to_dict()。
@@ -265,7 +250,7 @@ func save_binds(input_asset) -> void:
 	f.store_string(contents)
 	f.close()
 
-func get_binds() -> String:
+static func get_binds() -> String:
 	if not FileAccess.file_exists(binds_file_path):
 		return ""
 	var f := FileAccess.open(binds_file_path, FileAccess.READ)
@@ -279,7 +264,7 @@ func get_binds() -> String:
 # 成就
 # ------------------------------------------------------------
 
-func save_achievements(profile) -> void:
+static func save_achievements(profile) -> void:
 	# 假设 AchievementProfile 有 to_dict()；否则传 Dictionary 进来
 	var data = profile.to_dict() if profile.has_method("to_dict") else profile
 	var contents := JSON.stringify(data, "\t")
@@ -290,7 +275,7 @@ func save_achievements(profile) -> void:
 	f.store_string(contents)
 	f.close()
 
-func get_achievements():
+static func get_achievements():
 	if not FileAccess.file_exists(achievements_file_path):
 		return null
 	var f := FileAccess.open(achievements_file_path, FileAccess.READ)

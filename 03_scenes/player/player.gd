@@ -98,7 +98,7 @@ const Skill_Data_List:Array[SkillData] = [
 	
 ]
 
-func _ready() -> void:	
+func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
 	
 	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
@@ -123,7 +123,6 @@ func _ready() -> void:
 func init() -> void:
 	if PlayerProfile.current.current_weapon == 1:
 		_using_alt_weapon = true
-
 
 func _physics_process(delta: float) -> void:
 	direction = InputProvider.horizontal.analog_value

@@ -1,4 +1,3 @@
-@tool
 class_name PlayerProfile
 extends RefCounted
 
@@ -51,8 +50,8 @@ var life_shards_collected: int = 0
 var max_artifact_slots: int = 1
 
 ## FuryModeEffect 假设为 enum；Godot 里用 int 存储
-var fury_mode_effect_a: int = 0  # FuryModeEffect.None
-var fury_mode_effect_b: int = 0  # FuryModeEffect.None
+var fury_mode_effect_a: int = Fury.ModeEffect.None   
+var fury_mode_effect_b: int = Fury.ModeEffect.None 
 
 var transitioning_entrance: String = ""
 var healed_at_least_once: bool = false
@@ -180,8 +179,8 @@ static func copy_with_new_id(original: PlayerProfile, new_id: int) -> PlayerProf
 	p.visited_regions = original.visited_regions.duplicate()
 	p.map_icon_positions = original.map_icon_positions.duplicate()
 	p.visited_checkpoints = original.visited_checkpoints.duplicate()
-	p.visited_scenes = original.visited_scenes.duplicate()
-	p.visited_map_chunks = original.visited_map_chunks.duplicate()
+	p.visited_scenes = _array_to_hs(original.visited_scenes.get_all())
+	p.visited_map_chunks = _array_to_hs(original.visited_map_chunks.get_all())
 	p.crucible_id_and_wave_sets_reached = original.crucible_id_and_wave_sets_reached.duplicate()
 	p.world_objects_interacted = original.world_objects_interacted.duplicate()
 	p.combat_trials_completed = original.combat_trials_completed.duplicate()
@@ -308,7 +307,6 @@ static func clear_newly_acquired_item_status(item_id: String) -> void:
 	if current.skill_datas.has(item_id) and current.skill_datas[item_id] != null:
 		current.skill_datas[item_id].NewlyAcquired = false
 
-
 # ============================================================
 # 世界对象交互辅助（替代 Tuple<string, int> key）
 # ============================================================
@@ -321,3 +319,246 @@ func world_object_get(scene_name: String, object_id: int, default_value: int = 0
 
 func world_object_set(scene_name: String, object_id: int, value: int) -> void:
 	world_objects_interacted[world_object_key(scene_name, object_id)] = value
+	
+# ============================================================
+# 序列化 / 反序列化
+# ============================================================
+
+func to_dict() -> Dictionary:
+	var p := current
+	if p == null:
+		return {}
+
+	var d := {}
+	d["id"] = p._id
+	d["date_created"] = p.date_created
+	d["version"] = p.version
+	d["scene_of_latest_checkpoint"] = p.scene_of_latest_checkpoint
+	d["story_demo_checkpoint_scene"] = p.story_demo_checkpoint_scene
+	d["mini_checkpoint_active"] = p.mini_checkpoint_active
+	d["died_or_teleporting"] = p.died_or_teleporting
+	d["mini_checkpoint_spawn_x"] = p.mini_checkpoint_spawn_x
+	d["mini_checkpoint_spawn_y"] = p.mini_checkpoint_spawn_y
+	d["mini_checkpoint_face_right"] = p.mini_checkpoint_face_right
+
+	d["current_hp"] = p.current_hp
+	d["current_mana"] = p.current_mana
+	d["current_ward"] = p.current_ward
+	d["current_weapon"] = p.current_weapon
+	d["currency"] = p.currency
+	d["skill_points"] = p.skill_points
+	d["skill_points_ever_collected"] = p.skill_points_ever_collected
+	d["mana_shards_collected"] = p.mana_shards_collected
+	d["life_shards_collected"] = p.life_shards_collected
+	d["max_artifact_slots"] = p.max_artifact_slots
+	d["fury_mode_effect_a"] = p.fury_mode_effect_a
+	d["fury_mode_effect_b"] = p.fury_mode_effect_b
+	d["transitioning_entrance"] = p.transitioning_entrance
+	d["healed_at_least_once"] = p.healed_at_least_once
+	d["shown_rune_tut"] = p.shown_rune_tut
+	d["shown_dash_tut"] = p.shown_dash_tut
+
+	# artifacts: Dictionary<String, ItemSavableData>
+	var arts := {}
+	for k in p.artifacts:
+		var v = p.artifacts[k]
+		arts[k] = v.to_dict() if v != null and v.has_method("to_dict") else v
+	d["artifacts"] = arts
+
+	# skill_datas: Dictionary<String, ItemSavableData>
+	var skills := {}
+	for k in p.skill_datas:
+		var v = p.skill_datas[k]
+		skills[k] = v.to_dict() if v != null and v.has_method("to_dict") else v
+	d["skill_datas"] = skills
+
+	d["skill_slots"] = p.skill_slots.duplicate()
+	d["world_flags"] = p.world_flags.duplicate()
+	d["visited_regions"] = p.visited_regions.duplicate()
+	d["visited_checkpoints"] = p.visited_checkpoints.duplicate()
+	d["map_icon_positions"] = p.map_icon_positions.duplicate()
+
+	# map_markers: Dictionary<Vector2, int> → [{x, y, v}]
+	var markers := []
+	for k in p.map_markers:
+		markers.append({"x": k.x, "y": k.y, "v": p.map_markers[k]})
+	d["map_markers"] = markers
+
+	# HashSet → Array
+	d["visited_scenes"] = _hs_to_array(p.visited_scenes)
+	d["visited_map_chunks"] = _hs_to_array(p.visited_map_chunks)
+
+	d["world_objects_interacted"] = p.world_objects_interacted.duplicate()
+
+	# combat_trials_completed: Array<CombatTrialCompletion>
+	var trials := []
+	for t in p.combat_trials_completed:
+		if t != null and t.has_method("to_dict"):
+			trials.append(t.to_dict())
+		else:
+			trials.append(t)
+	d["combat_trials_completed"] = trials
+
+	# crucible: Dictionary<int, int> → JSON key 只能是字符串
+	var crucible := {}
+	for k in p.crucible_id_and_wave_sets_reached:
+		crucible[str(k)] = p.crucible_id_and_wave_sets_reached[k]
+	d["crucible_id_and_wave_sets_reached"] = crucible
+
+	return d
+
+static func from_dict(data: Dictionary) -> PlayerProfile:
+	if data == null or data.is_empty():
+		return null
+
+	var p := PlayerProfile.new(int(data.get("id", 1)))
+	p._id = int(data.get("id", 1))
+	p.date_created = int(data.get("date_created", 0))
+	p.version = str(data.get("version", p.version))
+	p.scene_of_latest_checkpoint = str(data.get("scene_of_latest_checkpoint", ""))
+	p.story_demo_checkpoint_scene = str(data.get("story_demo_checkpoint_scene", ""))
+	p.mini_checkpoint_active = bool(data.get("mini_checkpoint_active", false))
+	p.died_or_teleporting = bool(data.get("died_or_teleporting", false))
+	p.mini_checkpoint_spawn_x = float(data.get("mini_checkpoint_spawn_x", 0.0))
+	p.mini_checkpoint_spawn_y = float(data.get("mini_checkpoint_spawn_y", 0.0))
+	p.mini_checkpoint_face_right = bool(data.get("mini_checkpoint_face_right", false))
+
+	p.current_hp = int(data.get("current_hp", -1))
+	p.current_mana = int(data.get("current_mana", -1))
+	p.current_ward = int(data.get("current_ward", -1))
+	p.current_weapon = int(data.get("current_weapon", 0))
+	p.currency = int(data.get("currency", 0))
+	p.skill_points = int(data.get("skill_points", 0))
+	p.skill_points_ever_collected = int(data.get("skill_points_ever_collected", 0))
+	p.mana_shards_collected = int(data.get("mana_shards_collected", 0))
+	p.life_shards_collected = int(data.get("life_shards_collected", 0))
+	p.max_artifact_slots = int(data.get("max_artifact_slots", 1))
+	p.fury_mode_effect_a = int(data.get("fury_mode_effect_a", 0))
+	p.fury_mode_effect_b = int(data.get("fury_mode_effect_b", 0))
+	p.transitioning_entrance = str(data.get("transitioning_entrance", ""))
+	p.healed_at_least_once = bool(data.get("healed_at_least_once", false))
+	p.shown_rune_tut = bool(data.get("shown_rune_tut", false))
+	p.shown_dash_tut = bool(data.get("shown_dash_tut", false))
+
+	# artifacts
+	var raw_artifacts = data.get("artifacts", {})
+	if raw_artifacts is Dictionary:
+		for k in raw_artifacts:
+			var v = raw_artifacts[k]
+			if v is Dictionary:
+				pass
+				#p.artifacts[k] = ItemSavableData.from_dict(v)
+			else:
+				p.artifacts[k] = v
+
+	# skill_datas
+	var raw_skills = data.get("skill_datas", {})
+	if raw_skills is Dictionary:
+		for k in raw_skills:
+			var v = raw_skills[k]
+			if v is Dictionary:
+				pass
+				#p.skill_datas[k] = ItemSavableData.from_dict(v)
+			else:
+				p.skill_datas[k] = v
+
+	# skill_slots: Array[String]
+	var raw_slots = data.get("skill_slots", ["", "Heal"])
+	var slots: Array[String] = []
+	if raw_slots is Array:
+		for s in raw_slots:
+			slots.append(str(s))
+	if slots.is_empty():
+		slots = ["", "Heal"]
+	p.skill_slots = slots
+
+	# 字符串数组
+	p.world_flags = _to_string_array(data.get("world_flags", []))
+	p.visited_regions = _to_string_array(data.get("visited_regions", []))
+	p.visited_checkpoints = _to_string_array(data.get("visited_checkpoints", []))
+
+	# map_icon_positions: Dictionary<String, int>
+	var raw_icons = data.get("map_icon_positions", {})
+	var icons := {}
+	if raw_icons is Dictionary:
+		for k in raw_icons:
+			icons[str(k)] = int(raw_icons[k])
+	p.map_icon_positions = icons
+
+	# map_markers: 兼容数组格式与旧的 "x,y" 字符串键格式
+	var raw_markers = data.get("map_markers", [])
+	if raw_markers is Array:
+		for item in raw_markers:
+			if item is Dictionary:
+				var x := float(item.get("x", 0.0))
+				var y := float(item.get("y", 0.0))
+				p.map_markers[Vector2(x, y)] = int(item.get("v", 0))
+	elif raw_markers is Dictionary:
+		for k in raw_markers:
+			var parts := str(k).split(",")
+			if parts.size() == 2:
+				p.map_markers[Vector2(float(parts[0]), float(parts[1]))] = int(raw_markers[k])
+
+	# HashSet
+	p.visited_scenes = _array_to_hs(data.get("visited_scenes", []))
+	p.visited_map_chunks = _array_to_hs(data.get("visited_map_chunks", []))
+	
+	# world_objects_interacted
+	var raw_woi = data.get("world_objects_interacted", {})
+	var woi := {}
+	if raw_woi is Dictionary:
+		for k in raw_woi:
+			woi[str(k)] = int(raw_woi[k])
+	p.world_objects_interacted = woi
+
+	# combat_trials_completed
+	var raw_trials = data.get("combat_trials_completed", [])
+	var trials := []
+	if raw_trials is Array:
+		for t in raw_trials:
+			if t is Dictionary:
+				pass
+				#trials.append(CombatTrialCompletion.from_dict(t))
+			else:
+				trials.append(t)
+	p.combat_trials_completed = trials
+
+	# crucible: 字符串 key 转回 int
+	var raw_crucible = data.get("crucible_id_and_wave_sets_reached", {})
+	var crucible := {}
+	if raw_crucible is Dictionary:
+		for k in raw_crucible:
+			crucible[int(str(k))] = int(raw_crucible[k])
+	p.crucible_id_and_wave_sets_reached = crucible
+
+	return p
+
+
+# ============================================================
+# 序列化辅助
+# ============================================================
+
+static func _to_string_array(raw) -> Array[String]:
+	var arr: Array[String] = []
+	if raw == null:
+		return arr
+	if raw is Array:
+		for v in raw:
+			arr.append(str(v))
+	return arr
+
+static func _hs_to_array(hs:HashSet) -> Array:
+	if hs == null:
+		return []
+	if hs.has_method("get_all"):
+		return hs.get_all()
+	return []
+
+static func _array_to_hs(raw:Array) -> HashSet:
+	var hs := HashSet.new()
+	if raw == null:
+		return hs
+	if raw is Array:
+		for v in raw:
+			hs.add(v)
+	return hs

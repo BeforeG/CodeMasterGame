@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://bu12kmwerxn5s"
 [sub_resource type="Resource" id="Resource_skfb7"]
 script = ExtResource("2_qco3v")
 _name = "R"
-_portal_position = Vector2(1552, 153)
+_portal_position = Vector2(1535, 153)
 metadata/_custom_type_script = "uid://bu12kmwerxn5s"
 
 [sub_resource type="Resource" id="Resource_jtvr6"]

@@ -17,8 +17,6 @@ func _ready() -> void:
 		#health_point.hide()
 		health_points.append(health_point)
 		
-
-	
 func _update_max_hp(max_hp:int) -> void:
 	for index in roundi(max_hp):
 		health_points[index].show()

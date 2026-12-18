@@ -1,22 +1,16 @@
 extends Node
 
-# 静态调试配置
-static var DBG_UnlockAllTrials:bool = false
-static var DBG_OverrideMovementSpeed:float = -1.0
-static var DBG_OverrideJumpForce:float = -1.0
-static var DBG_OverrideDamage:int = -1
-
 static var LayerDamageable:int = 0
-static var LayerDefault:int = 0
+static var LayerDefault:int    = 0
 static var LayerProjectile:int = 0
 
 const SCENE_PATH:String = "res://03_scenes/levels/"
+const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 
 # 导出字段
 @export var scene_collection_asset:SceneCollection
 @export var scene_names:PackedStringArray = PackedStringArray()
 @export var crucible_tp_point:Node2D
-@export var preset_spawn_pos:Node2D
 @export var scene_fade_in_duration:float = 0.5
 @export var money_drops_enabled:bool = true
 @export var poison_hit:Hit
@@ -78,7 +72,7 @@ func get_enemy_prefab_by_id(id:String) -> PackedScene:
 	push_warning("Enemy with ID starting with '%s' not found." % id)
 	return null
 	
-func get_region_id(scene: String) -> String:
+func get_region_id(scene:String) -> String:
 	var d:SceneData = get_scene_data(scene)
 	return d.region_id if d else ""
 
@@ -111,14 +105,14 @@ func transition_from_entrance(entrance:String) -> void:
 	if player:
 		if player.is_dead:
 			return
-		#PlayerProfile.current.current_hp = player.health.current_value
-		#PlayerProfile.current.current_mana = player.rage.current_value
-		#PlayerProfile.current.current_ward = player.ward.current_value
+		PlayerProfile.current.current_hp = player.health.current_value
+		PlayerProfile.current.current_mana = player.rage.current_value
+		PlayerProfile.current.current_ward = player.ward.current_value
 
 	var result:Array = scene_collection_asset.find_matching_target_scene_and_entrance(entrance)
 	var target_scene:String = result[0]
 	var target_entrance:String = result[1]
-	#PlayerProfile.current.transitioning_entrance = target_entrance
+	PlayerProfile.current.transitioning_entrance = target_entrance
 	_load_scene_internal(target_scene)
 	
 func load_at_last_checkpoint() -> void:
@@ -141,18 +135,25 @@ func load_player_stats() -> void:
 	if not player:
 		return
 	if PlayerProfile.current.current_hp < 0:
-		PlayerProfile.current.current_hp = 5 + PlayerProfile.current.life_orbs_collected
+		PlayerProfile.current.current_hp = 5 + PlayerProfile.current.get_life_orbs_collected()
 	if PlayerProfile.current.current_mana < 0:
-		PlayerProfile.current.current_mana = 500 + PlayerProfile.current.mana_orbs_collected * 50
+		PlayerProfile.current.current_mana = 500 + PlayerProfile.current.get_mana_orbs_collected() * 50
 	if PlayerProfile.current.current_ward < 0:
 		PlayerProfile.current.current_ward = 0
-
-	player.rage.max_value = 500 + PlayerProfile.current.mana_orbs_collected * 50
-	var heal_penalty:int = 3 if ArtifactInventory.is_active_artifact("ArtifactHealOnSkill") else 0
-	player.health.max_value = 5 + PlayerProfile.current.life_orbs_collected - heal_penalty
-
-	player.health.set_value(min(player.health.max_value, PlayerProfile.current.current_hp))
+		
+	if not player.rage:
+		player.rage = player.get_node_or_null("Rage")	
+	player.rage.max_value = 500 + PlayerProfile.current.get_mana_orbs_collected() * 50
 	player.rage.set_value(min(player.rage.max_value, PlayerProfile.current.current_mana))
+	
+	var heal_penalty:int = 3 if ArtifactInventory.is_active("ArtifactHealOnSkill") else 0
+	if not player.health:
+		player.health = player.get_node_or_null("Health")
+	player.health.max_value = 5 + PlayerProfile.current.get_life_orbs_collected() - heal_penalty
+	player.health.set_value(min(player.health.max_value, PlayerProfile.current.current_hp))
+	
+	if not player.ward:
+		player.ward = player.get_node_or_null("Ward")
 	player.ward.set_value(min(player.ward.max_value, PlayerProfile.current.current_ward))
 	
 func get_travel_target_status(scene_id:String) -> String:
@@ -164,9 +165,8 @@ func get_travel_target_status(scene_id:String) -> String:
 		return "Scene not found!"
 	return "Can travel."
 
-const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
-
 func _ready() -> void:
+	seed(Time.get_ticks_msec())
 	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)   #设置鼠标为隐藏模式
 	#effect.mouse_filter = Control.MOUSE_FILTER_STOP 
@@ -174,16 +174,13 @@ func _ready() -> void:
 	LayerDamageable = 1 << Global.layer_from_name("Damageable")
 	LayerDefault    = 1 << Global.layer_from_name("Default")
 	LayerProjectile = 1 << Global.layer_from_name("Projectile")
-	print(LayerProjectile)
 
-	DBG_UnlockAllTrials = false
 	# Dialogue.isAnyDialogueCurrentlyShown = false
 	# TrialGroup.CurrentRunning = null
 	# TrialGroup.CurrentInRange = null
 
 	if PlayerProfile.current == null:
-		pass
-		#SaveSystem.dbg_load_editor_profile_for_level_startup()
+		SaveSystem.dbg_load_editor_profile_for_level_startup()
 
 	main_cam = get_viewport().get_camera_2d()
 
@@ -195,13 +192,12 @@ func _ready() -> void:
 		pass
 		#push_error("Cannot find main VCam!")
 	
-	player = get_tree().get_first_node_in_group("Player")
+	#player = get_tree().get_first_node_in_group("Player")
+	player = PlAYER_SCENE.instantiate()
 	if player:
-	#	load_player_stats()
-		#player.init()
-		pass
-	else:
-		player = PlAYER_SCENE.instantiate()
+		get_tree().root.add_child.call_deferred(player)
+		load_player_stats()
+		player.init()
 		
 	if enemy_lookup.is_empty():
 		_init_enemy_lookup()
@@ -210,44 +206,46 @@ func _ready() -> void:
 	if not EventBus.player_died.is_connected(on_player_died):
 		EventBus.player_died.connect(on_player_died)
 
-	seed(Time.get_ticks_msec())
-
 	# MoneyCollectible.LastTimePlayedMoneySound = 0f
 
-	call_deferred("_on_start")
+	get_tree().scene_changed.connect(on_scene_changed)
+	on_scene_changed.call_deferred()  # 覆盖初始场景
 	
-func _on_start() -> void:
+func _on_scene_loaded() -> void:
 	# AudioManager.FadeInAllAudio()
 	# TimeManager.RestoreTimeFlow()
 	# TimeManager.DBG_RestoreAndUnlockTimeScale()
 	Engine.time_scale = 1.0
-
+	print("_on_scene_loaded() => is_main_menu:",is_main_menu)
 	if is_main_menu:
 		_finalize_load()
 		return
+	else:
+		player.reparent(get_tree().current_scene.get_node_or_null("PlayerNode"))
+	var entrance:String = PlayerProfile.current.transitioning_entrance
+	if entrance != null and entrance != "" and entrance != "Invalid":
+		_init_at_entrance()
+		_finalize_load()
+	else:
+		if scene_fade_in_duration > 0.0:
+			ScreenUtility.fade_out_instantly()
+			ScreenUtility.fade_in(Callable(), 0.4, scene_fade_in_duration)
 
-	#var entrance = PlayerProfile.current.transitioning_entrance
-	#if entrance != null and entrance != "" and entrance != "Invalid":
-	#	_init_at_entrance()
-	#	_finalize_load()
-	#else:
-	#	if scene_fade_in_duration > 0.0:
-	#		ScreenUtility.fade_out_instantly()
-	#		ScreenUtility.fade_in(Callable(), 0.4, scene_fade_in_duration)
-#
-	#	if active_scene_id == PlayerProfile.current.scene_of_latest_checkpoint:
-	#		_init_at_latest_checkpoint()
-	#		_finalize_load()
-	#	elif preset_spawn_pos != null:
-	#		_init_at_preset_position()
-	#		_finalize_load()
-	#	else:
-	#		_finalize_load()
+		if active_scene_id == PlayerProfile.current.scene_of_latest_checkpoint:
+			_init_at_latest_checkpoint()
+			_finalize_load()
+		elif player.movement:
+			var player_spawn:Node2D = get_tree().current_scene.get_node_or_null("PlayerSpawnPosition")
+			if player_spawn:				
+				player.movement.set_position(player_spawn.global_position)
+			_finalize_load()
+		else:
+			_finalize_load()
 	
 func _finalize_load() -> void:
 	if not is_main_menu:
 		if not PlayerProfile.current.visited_scenes.has(active_scene_id):
-			PlayerProfile.current.visited_scenes.append(active_scene_id)
+			PlayerProfile.current.visited_scenes.add(active_scene_id)
 		PlayerProfile.current.transitioning_entrance = ""
 		CameraFollowProxy.reset_follow()
 		_show_area_title()
@@ -268,9 +266,8 @@ func _show_area_title() -> void:
 	#	await get_tree().create_timer(0.1).timeout
 	#	AreaTitleUI.show_title()
 	
-# ==================================================================
+#region player位置相关
 # 初始化玩家位置
-# ==================================================================
 func _init_at_entrance() -> void:
 	var entrances:Array = get_tree().get_nodes_in_group("SceneTransitionEntrance")
 	if entrances.is_empty():
@@ -323,28 +320,34 @@ func _init_at_latest_checkpoint() -> void:
 		player.tp_in = true
 		PlayerProfile.current.died_or_teleporting = false
 
-func _init_at_preset_position() -> void:
-	if player:
-		player.movement.set_position(preset_spawn_pos.global_position)
-				
+#endregion
+
+#region 场景切换
+## 内部调用加载场景函数				
 func _load_scene_internal(scene_name:String, delay:float = 0.0) -> void:
 	# 原代码用 try/catch 捕获异常 → Godot 中直接判断
 	_prep_load_scene()
 	# ScreenUtility.FadeOut(() => { StartLoadingScene(sceneName); }, delay)
 	ScreenUtility.fade_out(func(): _start_loading_scene(scene_name), delay)
 	# AudioManager.FadeOutAllAudio()
-	
+
+## 预加载场景函数	
 func _prep_load_scene() -> void:
 	# SelectionUI.Shown = false
-	# EventSystem.current.SetSelectedGameObject(null)
+	#if ((bool)EventSystem.current)
+	#{
+	#	EventSystem.current.SetSelectedGameObject(null);
+	#}
 	is_transitioning = true
 	PlayerPreferences.on_begin_load_new_scene()
-	
+
+## 加载场景失败函数		
 func _on_fail_load_scene(err:int) -> void:
 	is_transitioning = false
 	push_error("Failed to load scene: %d" % err)
 	_load_scene_internal(active_scene_id)
-	
+
+## 开始加载场景函数	
 func _start_loading_scene(scene_name:String) -> void:
 	SaveSystem.save_player_profile()
 	var path := SCENE_PATH + "%s/%s.tscn" % [get_region_id(scene_name), scene_name]  # 按项目结构调整
@@ -353,9 +356,21 @@ func _start_loading_scene(scene_name:String) -> void:
 	if not ResourceLoader.exists(path):
 		_on_fail_load_scene(ERR_FILE_NOT_FOUND)
 		return
+	if player.get_parent() != get_tree().root:
+		player.reparent(get_tree().root)
+		player.movement.movement_forces_and_gravity_locked = false
+		player.movement.affected_by_gravity = true
 	var err:Error = get_tree().change_scene_to_file(path)
 	if err != OK:
 		_on_fail_load_scene(err)
+
+#endregion
+
+func on_scene_changed() -> void:
+	await get_tree().process_frame
+	# 必要时再等一帧，确保新场景 root 及子节点 _ready 完成
+	await get_tree().process_frame
+	_on_scene_loaded()
 		
 func on_player_died(_event:Variant = null) -> void:
 	await get_tree().process_frame

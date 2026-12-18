@@ -30,3 +30,20 @@ signal player_died
 ## 场景加载信号
 @warning_ignore("UNUSED_SIGNAL")
 signal scene_loaded
+
+
+## player进入交互点范围
+@warning_ignore("UNUSED_SIGNAL")
+signal interactable_in_range_event(interactable:Interactable)
+## player离开交互点范围
+@warning_ignore("UNUSED_SIGNAL")
+signal interactable_out_of_range_event(interactable:Interactable)
+## 交互点菜单提交
+@warning_ignore("UNUSED_SIGNAL")
+signal menu_interaction_submit_event(interactable:Interactable)
+## 交互点菜单取消
+@warning_ignore("UNUSED_SIGNAL")
+signal menu_interaction_cancel_event(interactable:Interactable)
+## 交互点关闭
+@warning_ignore("UNUSED_SIGNAL")
+signal interaction_stopped_event(interactable:Interactable)

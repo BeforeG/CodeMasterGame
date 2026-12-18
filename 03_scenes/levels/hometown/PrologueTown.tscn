@@ -43,7 +43,6 @@
 [ext_resource type="PackedScene" path="res://03_scenes/VFX/火把烟雾.tscn" id="41_h0mg8"]
 [ext_resource type="Texture2D" uid="uid://cw3vmcpmpk4pc" path="res://00_assets/02_EnvForest/SceneProps/VillageBackpack.png" id="42_iyjlg"]
 [ext_resource type="Texture2D" uid="uid://bc6r3r0baab7n" path="res://00_assets/Texture2D/烟花粒子l43px.png" id="43_17kgo"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="44_tk5ev"]
 [ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="45_da6pr"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="46_umhsm"]
 [ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="47_l5oi5"]
@@ -51,6 +50,7 @@
 [ext_resource type="Texture2D" uid="uid://ctd0bu27p7a2c" path="res://00_assets/main_menu/LeafSingle.png" id="49_xtusx"]
 [ext_resource type="PackedScene" uid="uid://fde7m0151xjm" path="res://03_scenes/VFX/跳动火焰.tscn" id="50_173oc"]
 [ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/forest/光晕呼吸闪烁.gd" id="51_1evd0"]
+[ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="52_7u6eg"]
 
 [sub_resource type="Gradient" id="Gradient_eg14s"]
 offsets = PackedFloat32Array(0, 0.9939516)
@@ -245,9 +245,6 @@ color_ramp = SubResource("GradientTexture1D_qi6dy")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bu10"]
 size = Vector2(20, 394)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
-size = Vector2(63, 103)
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3lwso"]
 particle_flag_rotate_y = true
 particle_flag_disable_z = true
@@ -262,10 +259,13 @@ scale_min = 0.29999998
 scale_max = 0.5
 collision_use_scale = true
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3en2"]
+size = Vector2(85, 157)
+
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
 
-[node name="PlayerMarker" type="Marker2D" parent="." unique_id=273173555]
-position = Vector2(1326, 16)
+[node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=273173555]
+position = Vector2(1337, 151)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=2028164211]
 script = ExtResource("1_leeb2")
@@ -860,9 +860,6 @@ process_material = SubResource("ParticleProcessMaterial_ief43")
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=801085208]
 
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("44_tk5ev")]
-position = Vector2(1318, 120)
-
 [node name="07道路下方石头" type="Parallax2D" parent="." unique_id=91874126]
 scroll_scale = Vector2(1.01, 1)
 
@@ -943,18 +940,6 @@ collision_mask = 0
 position = Vector2(179, 73)
 shape = SubResource("RectangleShape2D_4bu10")
 
-[node name="Transition" type="Area2D" parent="." unique_id=994961297]
-unique_name_in_owner = true
-position = Vector2(1618, 159)
-collision_layer = 0
-collision_mask = 256
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition" unique_id=209417216]
-position = Vector2(31, -23)
-shape = SubResource("RectangleShape2D_g4y6t")
-debug_color = Color(0.94298196, 0.14780775, 0.47875196, 0.41960785)
-
 [node name="树叶飘落" type="GPUParticles2D" parent="." unique_id=435231835]
 position = Vector2(905, -109)
 scale = Vector2(1.5, 1.5)
@@ -1009,3 +994,21 @@ texture_scale = 1.3
 script = ExtResource("51_1evd0")
 flicker_strength = 2.0
 flicker_speed = 3.0
+
+[node name="Entrances" type="Node2D" parent="." unique_id=148852033]
+
+[node name="R" type="Area2D" parent="Entrances" unique_id=485046132 groups=["SceneTransitionEntrance"]]
+position = Vector2(1533, 150)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+linear_damp_space_override = 1
+linear_damp = 100.0
+script = ExtResource("52_7u6eg")
+face_left = true
+metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/R" unique_id=823384770]
+position = Vector2(100, -50)
+shape = SubResource("RectangleShape2D_h3en2")
+debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)

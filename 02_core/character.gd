@@ -206,10 +206,9 @@ var target:Node2D = null:
 @onready var _animation_state_machine:AnimationNodeStateMachinePlayback
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 # 状态机
-@onready var state_machine: StateMachine = $StateMachine
+@onready var state_machine:StateMachine = $StateMachine
 
 func _ready() -> void:
-
 	_animation_tree = get_node_or_null("AnimationTree")
 	if _animation_tree:
 		_animation_state_machine = _animation_tree.get("parameters/playback")
@@ -217,8 +216,8 @@ func _ready() -> void:
 		animation_player.active = false
 	else:
 		animation_player.active = true
+		
 	_init_components()
-	#_init_fx_list()
 	
 	## 信号连接#########################
 	# 韧性耗尽眩晕
@@ -258,17 +257,21 @@ func _ready() -> void:
 	
 ## ready中调用函数 初始化组件	
 func _init_components():
-	# 运动组件
-	movement = get_node_or_null("Movement")		
+	if not movement:
+		movement = get_node_or_null("Movement")	
+	if not ward:	
+		ward = get_node_or_null("Ward")
+	if not health:
+		health = get_node_or_null("Health")
+	if not poise:
+		poise = get_node_or_null("Poise")
+	if not fury:	
+		fury = get_node_or_null("Fury")
+	if not rage:
+		rage = get_node_or_null("Rage")
 	# 状态机初始化
 	if state_machine:
 		state_machine.initialize(self)
-		
-	ward = get_node_or_null("Ward")
-	health = get_node_or_null("Health")
-	poise = get_node_or_null("Poise")
-	fury = get_node_or_null("Fury")
-	rage = get_node_or_null("Rage")
 			
 #func _init_fx_list() -> void:
 	#var vfx_node:Node = get_node_or_null("VFX")

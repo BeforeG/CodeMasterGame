@@ -61,7 +61,9 @@
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="70_75q3f"]
 [ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="71_d4k81"]
 [ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="72_qe6c0"]
+[ext_resource type="Script" uid="uid://6818dr5p86gn" path="res://02_core/interact/checkpoint.gd" id="73_3qrlp"]
 [ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="73_ap4qm"]
+[ext_resource type="Script" uid="uid://bvjjnxgjgmhwm" path="res://02_core/physics/trigger.gd" id="74_fiaul"]
 [ext_resource type="Texture2D" uid="uid://bd56405d4ygo0" path="res://00_assets/02_EnvForest/SceneProps/地下石片堆.png" id="74_x7o1m"]
 [ext_resource type="Texture2D" uid="uid://15y5uaj6pt7a" path="res://00_assets/02_EnvForest/SceneProps/黑色阴影尖刺组合.png" id="75_a8311"]
 [ext_resource type="Texture2D" uid="uid://bocxl7k33t12s" path="res://00_assets/02_EnvCaves/SceneProps/小块阴影.png" id="76_w5ngq"]
@@ -69,7 +71,6 @@
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="78_jn3kc"]
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="79_3lnt4"]
 [ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="80_bu2nd"]
-[ext_resource type="PackedScene" uid="uid://1q2k28bo4uxo" path="res://03_scenes/player/player.tscn" id="81_8a1pu"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="82_lfgtd"]
 [ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/洞穴场景色调分级.gdshader" id="83_d8abw"]
 [ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="84_gagua"]
@@ -569,6 +570,18 @@ shader_parameter/vignette_radius = 0.85
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvr6"]
 size = Vector2(85, 157)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_737w7"]
+size = Vector2(115, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fiaul"]
+size = Vector2(115, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_docgg"]
+size = Vector2(115, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcpbq"]
+size = Vector2(115, 134)
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
 
@@ -3295,8 +3308,6 @@ centered = false
 [node name="洞穴下方" type="Parallax2D" parent="." unique_id=299398220]
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
-process_mode = 4
-visible = false
 z_index = 1
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("80_bu2nd")]
@@ -3304,9 +3315,6 @@ position = Vector2(345, 78)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
-
-[node name="Player" parent="PlayerNode" unique_id=845597894 instance=ExtResource("81_8a1pu")]
-position = Vector2(147, 101)
 
 [node name="空气墙" type="Node2D" parent="." unique_id=2050220342]
 
@@ -3473,8 +3481,8 @@ mouse_filter = 2
 
 [node name="Entrances" type="Node2D" parent="." unique_id=896764008]
 
-[node name="L" type="Area2D" parent="Entrances" unique_id=1149063949]
-position = Vector2(58, 80)
+[node name="L" type="Area2D" parent="Entrances" unique_id=1149063949 groups=["SceneTransitionEntrance"]]
+position = Vector2(69, 132)
 collision_layer = 0
 collision_mask = 256
 monitorable = false
@@ -3484,6 +3492,86 @@ script = ExtResource("84_gagua")
 metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/L" unique_id=1537866826]
-position = Vector2(-14, 4)
+position = Vector2(-110, -50)
 shape = SubResource("RectangleShape2D_jtvr6")
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=175343963]
+
+[node name="CheckpointMini" type="Node2D" parent="Checkpoints" unique_id=422308258]
+position = Vector2(1304, 63)
+script = ExtResource("73_3qrlp")
+mini_checkpoint = true
+set_cam = false
+metadata/_custom_type_script = "uid://6818dr5p86gn"
+
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini" unique_id=373227561]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("74_fiaul")
+metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini/Trigger" unique_id=596604315]
+position = Vector2(0, -62)
+shape = SubResource("RectangleShape2D_737w7")
+debug_color = Color(0.2, 0.8, 1, 0.25)
+
+[node name="CheckpointMini1" type="Node2D" parent="Checkpoints" unique_id=395519592]
+position = Vector2(3203, 518)
+script = ExtResource("73_3qrlp")
+mini_checkpoint = true
+metadata/_custom_type_script = "uid://6818dr5p86gn"
+
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini1" unique_id=1396312086]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("74_fiaul")
+metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini1/Trigger" unique_id=190928182]
+position = Vector2(0, -43)
+shape = SubResource("RectangleShape2D_fiaul")
+debug_color = Color(0.2, 0.8, 1, 0.25)
+
+[node name="CheckpointMini2" type="Node2D" parent="Checkpoints" unique_id=1658516019]
+position = Vector2(3790, 58)
+script = ExtResource("73_3qrlp")
+mini_checkpoint = true
+metadata/_custom_type_script = "uid://6818dr5p86gn"
+
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini2" unique_id=1897931322]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("74_fiaul")
+metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini2/Trigger" unique_id=659998467]
+position = Vector2(0, -62)
+shape = SubResource("RectangleShape2D_docgg")
+debug_color = Color(0.2, 0.8, 1, 0.2509804)
+
+[node name="CheckpointMini3" type="Node2D" parent="Checkpoints" unique_id=1827108038]
+position = Vector2(5305, 53)
+script = ExtResource("73_3qrlp")
+mini_checkpoint = true
+metadata/_custom_type_script = "uid://6818dr5p86gn"
+
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini3" unique_id=496473955]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("74_fiaul")
+metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini3/Trigger" unique_id=1333977605]
+position = Vector2(0, -62)
+shape = SubResource("RectangleShape2D_hcpbq")
+debug_color = Color(0.2, 0.8, 1, 0.2509804)
+
+[connection signal="every_enter" from="Checkpoints/CheckpointMini/Trigger" to="Checkpoints/CheckpointMini" method="on_player_entered" unbinds=1]
+[connection signal="every_enter" from="Checkpoints/CheckpointMini1/Trigger" to="Checkpoints/CheckpointMini1" method="on_player_entered" unbinds=1]
+[connection signal="every_enter" from="Checkpoints/CheckpointMini2/Trigger" to="Checkpoints/CheckpointMini2" method="on_player_entered" unbinds=1]
+[connection signal="every_enter" from="Checkpoints/CheckpointMini3/Trigger" to="Checkpoints/CheckpointMini3" method="on_player_entered" unbinds=1]

@@ -29,8 +29,7 @@ InputProvider="*uid://dx4y7q6wucam2"
 GameplayInputHandler="*uid://bexfr40ixw0tq"
 PlayerPreferences="*uid://dab2quyi6gda0"
 LevelManager="*uid://ckoc3sauehsti"
-SaveSystem="*uid://b54a8yvbrn6ap"
-PlayerHud="*uid://dknes4h2xv3hp"
+PlayerHud="uid://dknes4h2xv3hp"
 
 [display]
 

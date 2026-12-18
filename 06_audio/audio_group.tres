@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AudioGroup" format=3 uid="uid://easihrr3h7rw"]
 
-[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/audio/audio_group.gd" id="1_0oj22"]
+[ext_resource type="Script" uid="uid://ciw7tpur3gdt0" path="res://02_core/data/audio_group.gd" id="1_0oj22"]
 
 [resource]
 script = ExtResource("1_0oj22")

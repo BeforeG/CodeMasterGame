@@ -2,7 +2,6 @@ extends Area2D
 class_name SceneTransitionEntrance
 ## 玩家进入区域后触发场景过渡：淡出、锁定镜头/玩家、调用管理器、触发事件
 
-
 @export var fade_in_color:Color = Color.BLACK
 @export var fade_out_color:Color = Color.BLACK
 @export var play_default_fade_in:bool = true
@@ -37,22 +36,16 @@ func _ready() -> void:
 	# 延迟 1 秒后启用子节点碰撞体
 	_delayed_enable_collider()
 
-
 func _delayed_enable_collider() -> void:
 	await get_tree().create_timer(1.0).timeout
 	for child in get_children():
 		if child is CollisionShape2D:
 			child.set_deferred("disabled", false)
 
-
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		perform_transition()
 
-
-# ------------------------------------------------------------------
-# 对应 PlayFadeIn：播放淡入并触发事件
-# ------------------------------------------------------------------
 func play_fade_in() -> void:
 	ScreenUtility.set_crossfade_color(fade_in_color)
 	if play_default_fade_in:
@@ -61,10 +54,6 @@ func play_fade_in() -> void:
 		ScreenUtility.fade_in(Callable(), 0.4, 0.5)
 	transition_to_here.emit()
 
-
-# ------------------------------------------------------------------
-# 对应 PerformTransition：执行场景过渡
-# ------------------------------------------------------------------
 func perform_transition() -> void:
 	print("perform_transition()")
 	ScreenUtility.set_crossfade_color(fade_out_color)

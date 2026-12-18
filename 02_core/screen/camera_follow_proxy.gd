@@ -54,8 +54,8 @@ func _ready() -> void:
 	if LevelManager.is_main_menu:
 		set_physics_process(false)
 		return
-	#_player = LevelManager.player
-	_player = get_tree().get_first_node_in_group("Player")
+	_player = LevelManager.player
+	#_player = get_tree().get_first_node_in_group("Player")
 	if _player == null:
 		push_error("CameraFollowProxy: LevelManager.player 为空")
 		set_physics_process(false)

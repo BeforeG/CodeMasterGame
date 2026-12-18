@@ -67,7 +67,7 @@ var gravity_damping: bool = false
 #public bool CollidingBelow => Collision.Below;
 ## 控制移动
 var controlled_movement: Vector2 = Vector2.ZERO  
-var movement_forces_and_gravity_locked:bool
+var movement_forces_and_gravity_locked:bool = false
 ## 空中时间 应用重力阻尼系数的时候使用
 var time_mid_air: float = 0.0           
 
@@ -116,7 +116,7 @@ func get_total_force() -> Vector2
 ## 总速度
 var total_velocity: Vector2:
 	get: 
-		return get_total_force()
+		return get_total_velocity()
 @abstract		
 func get_total_velocity() -> Vector2
 

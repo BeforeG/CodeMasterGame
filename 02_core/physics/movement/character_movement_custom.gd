@@ -122,23 +122,27 @@ func multiply_total_force(multi:float) -> void:
 	gravity_force.value *= multi
 
 func stop_forces_x() -> void:
-	external_force.stop_x()
+	if not movement_forces_and_gravity_locked:
+		external_force.stop_x()
 
 func stop_forces_y() -> void:
-	external_force.stop_y()
-	gravity_force.stop()
+	if not movement_forces_and_gravity_locked:
+		external_force.stop_y()
+		gravity_force.stop()
 	
 func stop_forces() -> void:
-	external_force.stop()
-	gravity_force.stop()
+	if not movement_forces_and_gravity_locked:
+		external_force.stop()
+		gravity_force.stop()
 	
 func disable_gravity_for_ticks(min_ticks:int) -> void:
 	affected_by_gravity = false
 	disable_gravity_ticks = min_ticks
 
 func restore_disabled_gravity() -> void:
-	affected_by_gravity = true
-	disable_gravity_ticks = 0
+	if not movement_forces_and_gravity_locked:
+		affected_by_gravity = true
+		disable_gravity_ticks = 0
 
 func set_character_push_dir(dir:Vector2) -> void:
 	if ignore_characters:
@@ -147,13 +151,16 @@ func set_character_push_dir(dir:Vector2) -> void:
 		_char_push_force.x = dir.x * character_push_force_base
 
 func add_force(force:Vector2) -> void: 
-	external_force.add(force)
+	if not movement_forces_and_gravity_locked:
+		external_force.add(force)
 	
 func add_force_x(x:float) -> void: 
-	external_force.add(Vector2(x, 0.0))
+	if not movement_forces_and_gravity_locked:
+		external_force.add(Vector2(x, 0.0))
 	
 func add_force_y(y:float) -> void: 
-	external_force.add(Vector2(0.0, y))
+	if not movement_forces_and_gravity_locked:
+		external_force.add(Vector2(0.0, y))
 
 func set_position(position:Vector2) -> void:
 	character.global_position = position
@@ -172,13 +179,16 @@ func add_force_over_ticks(force:Vector2, frames:int, callback:Callable) -> void:
 func stop_adding_force_over_ticks() -> void:pass
 
 func set_controlled_movement(value: Vector2) -> void: 
-	controlled_movement = value
+	if not movement_forces_and_gravity_locked:
+		controlled_movement = value
 	
-func set_controlled_movement_y(y: float) -> void: 
-	controlled_movement.y = y
+func set_controlled_movement_y(y: float) -> void:
+	if not movement_forces_and_gravity_locked: 
+		controlled_movement.y = y
 	
 func set_controlled_movement_x(x: float) -> void: 
-	controlled_movement.x = x
+	if not movement_forces_and_gravity_locked:
+		controlled_movement.x = x
 	
 func jump_down_from_one_way() -> void:
 	#if (base.IsGrounded)
