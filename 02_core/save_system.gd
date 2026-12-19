@@ -65,7 +65,7 @@ static func dbg_init_profile_for_level_startup() -> void:
 
 static func dbg_load_editor_profile_for_level_startup() -> void:
 	set_current_profile(4)
-	print("Editor save loaded!")
+	print("[SaveSystem]：加载current_profile = 4")
 
 static func _save_player_profile(p:PlayerProfile) -> void:
 	if p == null:
@@ -96,6 +96,8 @@ static func _save_player_profile(p:PlayerProfile) -> void:
 	# 3) tmp -> slot
 	if not _rename_file(tmp_path, slot_file_path):
 		push_error("SaveSystem: failed to move tmp file to slot")
+		
+	print("[SaveSystem]：_save_player_profile")
 
 static func save_player_profile() -> void:
 	if current_profile == null:

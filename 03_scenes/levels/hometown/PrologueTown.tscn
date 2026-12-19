@@ -327,9 +327,6 @@ process_material = SubResource("ParticleProcessMaterial_7p8g5")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=400250915]
 color = Color(0.6361068, 0.8036162, 1.0025334, 1)
 
-[node name="TransitionMarker" type="Marker2D" parent="." unique_id=1955031948]
-position = Vector2(1552, 153)
-
 [node name="00天空背景" type="Parallax2D" parent="." unique_id=231018062]
 z_index = -5
 scroll_scale = Vector2(0.08, 1)
@@ -924,14 +921,6 @@ position = Vector2(799, 183)
 texture = ExtResource("46_umhsm")
 centered = false
 
-[node name="左侧空气墙" type="StaticBody2D" parent="." unique_id=1713351574]
-position = Vector2(6, -8)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="左侧空气墙" unique_id=1653183640]
-position = Vector2(179, 73)
-shape = SubResource("RectangleShape2D_4bu10")
-
 [node name="右侧侧空气墙" type="StaticBody2D" parent="." unique_id=1463061915]
 position = Vector2(1461, -15)
 collision_mask = 0
@@ -1011,4 +1000,5 @@ metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/R" unique_id=823384770]
 position = Vector2(100, -50)
 shape = SubResource("RectangleShape2D_h3en2")
+disabled = true
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)

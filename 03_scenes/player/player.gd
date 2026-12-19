@@ -36,9 +36,6 @@ var since_wall_cling_timer:float = 0.0          #贴墙计时器
 var last_hit_dealt_timer:int = 0                #处理伤害计时器 
 var last_perfect_block_timer:float = 0.0        #完美格挡计时器
 
-#var dash_cooldown_timer:float = 0.0            #冲刺冷却计时器 状态机负责重置
-#var wall_jump_cooldown_timer:float = 0.0       #离墙锁定输入计时器 状态机负责重置
-
 var near_wall:bool = false                      #是否靠近墙
 var touching_wall:bool = false                  #是否贴近墙
 var nearby_wall_position:Vector2 = Vector2.INF  #贴近墙的坐标
@@ -72,10 +69,6 @@ var dodge_chance:int:
 
 static var any_hittable_nearby:bool #TODO
 	
-@onready var wall_raycast_face:RayCast2D = %WallRaycastFace
-@onready var wall_raycast_back:RayCast2D = %WallRaycastBack
-#@onready var shadow_raycast: RayCast2D = %ShadowRaycast
-
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
 @onready var skills: Node2D = %Skills
 @onready var vfx: Node2D = %VFX
@@ -211,8 +204,6 @@ func flip() -> void:
 	sprite.offset.x *= -1 ### TODO ????? enemy不能翻转，为什么player可以翻转
 	facing_direction *= -1
 	collision.position.x *= -1
-	wall_raycast_face.target_position.x *= -1
-	wall_raycast_back.target_position.x *= -1
 	skills.scale.x *= -1
 	vfx.scale.x *= -1
 	shadow.scale.x *= -1

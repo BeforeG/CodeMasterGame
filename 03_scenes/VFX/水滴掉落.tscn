@@ -52,4 +52,4 @@ autostart = true
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=762898362]
 target_position = Vector2(0, 500)
-collision_mask = 3
+collision_mask = 257

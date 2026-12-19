@@ -571,6 +571,9 @@ shader_parameter/vignette_radius = 0.85
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvr6"]
 size = Vector2(85, 157)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_318ha"]
+size = Vector2(85, 157)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_737w7"]
 size = Vector2(115, 134)
 
@@ -584,9 +587,6 @@ size = Vector2(115, 134)
 size = Vector2(115, 134)
 
 [node name="Prologue1" type="Node2D" unique_id=831283261]
-
-[node name="TransitionMarker" type="Marker2D" parent="." unique_id=2104493458]
-position = Vector2(435, 17)
 
 [node name="CameraFollowProxy" type="Node2D" parent="." unique_id=866949020]
 position = Vector2(3, 43)
@@ -639,7 +639,7 @@ type = 2
 metadata/_custom_type_script = "uid://cockw1nded82d"
 
 [node name="AttractorEntrance_2" type="Node2D" parent="CamRooms" unique_id=1854032028]
-position = Vector2(6794, -8)
+position = Vector2(6799, 0)
 script = ExtResource("3_566mn")
 inner_radius = 0.0
 outer_radius = 200.0
@@ -3251,7 +3251,8 @@ centered = false
 flip_v = true
 
 [node name="洞穴入口大石2" type="Sprite2D" parent="洞穴前景" unique_id=126264625]
-position = Vector2(6770, -76)
+z_index = 1
+position = Vector2(6765, -76)
 texture = ExtResource("67_qvseh")
 centered = false
 
@@ -3354,6 +3355,20 @@ collision_mask = 0
 position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_4bu10")
 debug_color = Color(0.7614342, 0.45188606, 5.7756904e-07, 0.41960785)
+
+[node name="洞穴调色" type="CanvasLayer" parent="." unique_id=1663543890]
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="洞穴调色" unique_id=580876333]
+copy_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="洞穴调色" unique_id=150432265]
+material = SubResource("ShaderMaterial_hkify")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="ClimbArea" type="Node2D" parent="." unique_id=1077473071]
 z_index = 1
@@ -3466,20 +3481,6 @@ scale = Vector2(-1, 1)
 [node name="ClimbArea26" parent="ClimbArea" unique_id=771131148 instance=ExtResource("82_lfgtd")]
 position = Vector2(5037, 73)
 
-[node name="洞穴调色" type="CanvasLayer" parent="." unique_id=1663543890]
-
-[node name="BackBufferCopy" type="BackBufferCopy" parent="洞穴调色" unique_id=580876333]
-copy_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="洞穴调色" unique_id=150432265]
-material = SubResource("ShaderMaterial_hkify")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
 [node name="Entrances" type="Node2D" parent="." unique_id=896764008]
 
 [node name="L" type="Area2D" parent="Entrances" unique_id=1149063949 groups=["SceneTransitionEntrance"]]
@@ -3495,7 +3496,22 @@ metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/L" unique_id=1537866826]
 position = Vector2(-110, -50)
 shape = SubResource("RectangleShape2D_jtvr6")
+disabled = true
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)
+
+[node name="R" type="Area2D" parent="Entrances" unique_id=1837982848 groups=["SceneTransitionEntrance"]]
+position = Vector2(6752, 24)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+script = ExtResource("84_gagua")
+face_left = true
+metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/R" unique_id=135677416]
+position = Vector2(110, -50)
+shape = SubResource("RectangleShape2D_318ha")
+debug_color = Color(0, 0.61960787, 0.5803922, 0.41960785)
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=175343963]
 

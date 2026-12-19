@@ -32,7 +32,7 @@ var portal_data:PortalData:
 # 生命周期
 # ------------------------------------------------------------------
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	body_entered.connect(on_body_entered)
 	# 延迟 1 秒后启用子节点碰撞体
 	_delayed_enable_collider()
 
@@ -42,7 +42,8 @@ func _delayed_enable_collider() -> void:
 		if child is CollisionShape2D:
 			child.set_deferred("disabled", false)
 
-func _on_body_entered(body: Node2D) -> void:
+func on_body_entered(body: Node2D) -> void:
+	print(body)
 	if body.is_in_group("Player"):
 		perform_transition()
 
@@ -55,7 +56,6 @@ func play_fade_in() -> void:
 	transition_to_here.emit()
 
 func perform_transition() -> void:
-	print(get_tree().current_scene.name, ":perform_transition()：", name)
 	ScreenUtility.set_crossfade_color(fade_out_color)
 	# 原代码 InputProvider.PushHandler(this) → Godot 中通常通过输入栈/禁用 input 实现
 	# 这里保留占位，可按需接入自己的输入管理器 TODO
