@@ -192,9 +192,13 @@ var target:Node2D = null:
 		else:
 			_target_center = null
 			target_changed.emit(null)
+var facing_vector:Vector2:
+	get:
+		if facing_direction == 1:
+			return Vector2.RIGHT
+		else:
+			return Vector2.LEFT
 
-## 保存所有fx
-#@export var fx_list:Dictionary = {}
 # 节点初始化
 # 精灵图
 @warning_ignore("unused_private_class_variable")

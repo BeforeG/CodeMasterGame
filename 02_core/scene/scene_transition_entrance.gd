@@ -55,7 +55,7 @@ func play_fade_in() -> void:
 	transition_to_here.emit()
 
 func perform_transition() -> void:
-	print("perform_transition()")
+	print(get_tree().current_scene.name, ":perform_transition()：", name)
 	ScreenUtility.set_crossfade_color(fade_out_color)
 	# 原代码 InputProvider.PushHandler(this) → Godot 中通常通过输入栈/禁用 input 实现
 	# 这里保留占位，可按需接入自己的输入管理器 TODO

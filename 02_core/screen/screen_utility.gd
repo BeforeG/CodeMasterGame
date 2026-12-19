@@ -89,7 +89,6 @@ func fade_out(callback:Callable = Callable(), delay: float = 0.0, override_durat
 	var c:Color = _crossfade_color
 	c.a = crossfade_image.color.a
 	crossfade_image.color = c
-	print("fade_out")
 	_start_fade_tween(callback, delay, override_duration, 0.0, 1.0)	
 	
 func fade_in(callback: Callable = Callable(), delay: float = 0.0, override_duration: float = 0.0) -> void:
@@ -101,7 +100,6 @@ func fade_in(callback: Callable = Callable(), delay: float = 0.0, override_durat
 
 	crossfade_image.color = _crossfade_color
 	_crossfade_color = Color.BLACK
-	print("fade_in => ",callback, " ", delay + fade_delay, " ", override_duration)
 	_start_fade_tween(callback, delay + fade_delay, override_duration, 1.0, 0.0)	
 	
 func _start_fade_tween(callback: Callable, delay: float, override_duration: float, from_a: float, to_a: float) -> void:

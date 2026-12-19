@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dep7ws0l3y2vf"]
 
-[ext_resource type="Script" uid="uid://b5npslqqoc0ge" path="res://01_autoload/transition.gd" id="1_wqgfu"]
+[ext_resource type="Script" uid="uid://b5npslqqoc0ge" path="res://01_autoload/废弃transition.gd" id="1_wqgfu"]
 [ext_resource type="Shader" uid="uid://brupaw4e37dqi" path="res://04_shader/transition.gdshader" id="2_1y5ke"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wqgfu"]

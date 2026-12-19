@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://c45a4vgqwe14f" path="res://00_assets/player/dash/SPR_Plr_RollRework.png" id="2_wxdp3"]
 [ext_resource type="Texture2D" uid="uid://bksmd522xjt16" path="res://00_assets/player/idle/PlayerIdle.png" id="3_g47w5"]
 [ext_resource type="Texture2D" uid="uid://dop1syx058tjh" path="res://00_assets/player/attack/air/SPR_Plr_AerialCombo2_Metal.png" id="3_hjoer"]
-[ext_resource type="Script" uid="uid://f86i87bvqcka" path="res://02_core/physics/player_collision.gd" id="4_ychrw"]
 [ext_resource type="Texture2D" uid="uid://d3eix0ymsj6vv" path="res://00_assets/player/run/SPR_Plr_RunReworkBegin.png" id="6_2s68u"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c1wq77jpu502" path="res://03_scenes/player/Player动画状态机根节点.tres" id="6_e0s0p"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="6_u4p2n"]
@@ -63,6 +62,7 @@
 [ext_resource type="Script" uid="uid://dp7cyk63fi57a" path="res://02_core/combat/stat/fury.gd" id="58_fidg1"]
 [ext_resource type="Shader" uid="uid://bd71jdsfvn8ft" path="res://04_shader/玩家相关的黑暗效果.gdshader" id="59_fidg1"]
 [ext_resource type="Script" uid="uid://cd6hggq6pnlsj" path="res://02_core/combat/stat/rage.gd" id="59_r5tpi"]
+[ext_resource type="Script" uid="uid://d4dn2dpccckr0" path="res://02_core/physics/wall_cling_detector.gd" id="64_sfatq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
@@ -2318,15 +2318,18 @@ collision_mask = 4
 unique_name_in_owner = true
 position = Vector2(0.5, -17)
 shape = SubResource("RectangleShape2D_m1sdb")
-script = ExtResource("4_ychrw")
 
 [node name="WallRaycastFace" type="RayCast2D" parent="CollisionShape2D" unique_id=563096521]
 unique_name_in_owner = true
+process_mode = 4
+visible = false
 position = Vector2(-0.5, 3.5)
 target_position = Vector2(14, 0)
 
 [node name="WallRaycastBack" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
 unique_name_in_owner = true
+process_mode = 4
+visible = false
 position = Vector2(-0.5, 3.5)
 enabled = false
 target_position = Vector2(-10, 0)
@@ -2524,6 +2527,10 @@ damage = 6
 knockback = Vector2(60, -22)
 knockback_proximity_multiplier = 0.0
 metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
+
+[node name="WallClingDetector" type="Node2D" parent="." unique_id=386984497]
+script = ExtResource("64_sfatq")
+metadata/_custom_type_script = "uid://d4dn2dpccckr0"
 
 [connection signal="activated" from="Skills/DefaultCombo1/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]

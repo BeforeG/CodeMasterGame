@@ -50,10 +50,7 @@ func _process(_delta: float) -> void:
 	
 func fade_out() -> void:
 	var tween := create_tween()
-	tween.tween_method(
-		func(v: float) -> void: max_weight = v,
-		max_weight, 0.0, 2.0
-	)
+	tween.tween_method(func(v: float) -> void: max_weight = v, max_weight, 0.0, 2.0)
 	
 func is_y_only() -> bool:
 	return type == EffectorType.HorizontalBandTunnel
@@ -140,7 +137,7 @@ func get_magnetized_position(proxy_pos: Vector2) -> Vector2:
 	return proxy_pos.lerp(b, num)
 	
 func _should_enact_lock() -> bool:
-	if not LevelManager.player:
+	if not is_instance_valid(LevelManager.player):
 		return false
 	var player_pos:Vector2 = LevelManager.player.global_position
 	var offset_pos:Vector2 = global_position + Vector2(offset_horizontal, offset_vertical)

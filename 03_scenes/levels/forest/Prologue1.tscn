@@ -3308,6 +3308,7 @@ centered = false
 [node name="洞穴下方" type="Parallax2D" parent="." unique_id=299398220]
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
+process_mode = 4
 z_index = 1
 
 [node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("80_bu2nd")]

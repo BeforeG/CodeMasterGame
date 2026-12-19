@@ -7,7 +7,6 @@ static var LayerProjectile:int = 0
 const SCENE_PATH:String = "res://03_scenes/levels/"
 const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 
-# 导出字段
 @export var scene_collection_asset:SceneCollection
 @export var scene_names:PackedStringArray = PackedStringArray()
 @export var crucible_tp_point:Node2D
@@ -17,8 +16,6 @@ const PlAYER_SCENE = preload("uid://1q2k28bo4uxo") #加载player场景
 @export var wall_hit:Hit
 @export var enemy_database:Array[PackedScene] = []
 
-# 私有状态
-# ============================================================
 var vcam:Node = null
 var main_cam:Camera2D = null
 var active_scene_id:String = "":
@@ -119,7 +116,7 @@ func load_at_last_checkpoint() -> void:
 	if is_transitioning:
 		return
 	ScreenUtility.set_crossfade_color(Color.BLACK)
-	#PlayerProfile.Current.transitioning_entrance = ""
+	PlayerProfile.current.transitioning_entrance = ""
 	if PlayerProfile.current.scene_of_latest_checkpoint.is_empty():
 		_load_scene_internal("prologuetown")
 	else:
@@ -349,6 +346,7 @@ func _on_fail_load_scene(err:int) -> void:
 
 ## 开始加载场景函数	
 func _start_loading_scene(scene_name:String) -> void:
+	print("_start_loading_scene:", scene_name, " player:", player.global_position)
 	SaveSystem.save_player_profile()
 	var path := SCENE_PATH + "%s/%s.tscn" % [get_region_id(scene_name), scene_name]  # 按项目结构调整
 	if not ResourceLoader.exists(path):

@@ -122,3 +122,4 @@ func layer_from_name(layer_name:String) -> int:
 		if str(ProjectSettings.get_setting("layer_names/2d_physics/layer_%d" % (i + 1), "")) == layer_name:
 			return i
 	return 0
+	
