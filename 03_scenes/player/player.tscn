@@ -2319,24 +2319,6 @@ unique_name_in_owner = true
 position = Vector2(0.5, -17)
 shape = SubResource("RectangleShape2D_m1sdb")
 
-[node name="WallRaycastFace" type="RayCast2D" parent="CollisionShape2D" unique_id=563096521]
-unique_name_in_owner = true
-process_mode = 4
-visible = false
-position = Vector2(-0.5, 3.5)
-target_position = Vector2(14, 0)
-
-[node name="WallRaycastBack" type="RayCast2D" parent="CollisionShape2D" unique_id=1978712357]
-unique_name_in_owner = true
-process_mode = 4
-visible = false
-position = Vector2(-0.5, 3.5)
-enabled = false
-target_position = Vector2(-10, 0)
-
-[node name="AnimationTreeBridge" type="Node" parent="." unique_id=1774880158]
-process_mode = 4
-
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
 
