@@ -43,7 +43,7 @@ func _delayed_enable_collider() -> void:
 			child.set_deferred("disabled", false)
 
 func on_body_entered(body: Node2D) -> void:
-	print(body)
+	print("SceneTransitionEntrance:", body)
 	if body.is_in_group("Player"):
 		perform_transition()
 

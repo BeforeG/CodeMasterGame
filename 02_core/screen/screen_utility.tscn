@@ -2,14 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dmu3ubn0ckmen" path="res://02_core/screen/screen_utility.gd" id="1_sexwh"]
 
-[node name="ScreenUtility" type="Node" unique_id=1146365354 node_paths=PackedStringArray("crossfade_image")]
+[node name="ScreenUtility" type="Node" unique_id=1146365354 node_paths=PackedStringArray("crossfade_image", "custom_overlay_image")]
 script = ExtResource("1_sexwh")
 crossfade_image = NodePath("CanvasLayer/CrossfadeImage")
+custom_overlay_image = NodePath("CanvasLayer/CustomOverlayImage")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907918076]
 layer = 12
 
 [node name="CrossfadeImage" type="ColorRect" parent="CanvasLayer" unique_id=1599612397]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CustomOverlayImage" type="ColorRect" parent="CanvasLayer" unique_id=2084375175]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0

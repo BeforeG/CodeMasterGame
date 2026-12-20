@@ -27,7 +27,9 @@ func _physics_process(_delta: float) -> void:
 	var hit_opposite: Dictionary = {}
 	# 面向方向没命中时，反方向再试一次，10 像素
 	if hit_facing.is_empty():
-		hit_opposite = _raycast_for_default(origin, -facing, WALL_CLIMBABLE_DISTANCE)		
+		## 不再进行反向命中
+		#hit_opposite = _raycast_for_default(origin, -facing, WALL_CLIMBABLE_DISTANCE)
+		hit_opposite = {}		
 		
 	if not hit_facing.is_empty():
 		_handle_hit(hit_facing, origin)

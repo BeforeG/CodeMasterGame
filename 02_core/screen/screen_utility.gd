@@ -20,6 +20,10 @@ var _active_cameras:Array[Camera2D] = []
 var _crossfade_color:Color = Color.BLACK
 var current_fade_tween:Tween
 
+@export var custom_overlay_image:ColorRect
+
+var current_custom_overlay_tween:Tween
+
 const Color_Clean:Color = Color(0, 0, 0, 0)
 
 func _ready() ->void:
@@ -68,6 +72,50 @@ func _shake(generation:int) -> void:
 		if is_instance_valid(module):
 			module.amplitude_gain = 0
 			module.frequency_gain = 60 
+			
+			
+func play_overlay_color(c:Color, tween:Tween, override_current:bool) -> void:
+	if custom_overlay_image == null:
+		push_warning("ScreenUtility: custom_overlay_image 未赋值")
+		if tween and tween.is_valid():
+			tween.kill()
+		return
+
+	# 已有 tween 在跑（未结束、未被 kill）
+	if current_custom_overlay_tween and current_custom_overlay_tween.is_valid():
+		if not override_current:
+			# 拒绝新请求，同时把调用方刚创建的 tween 干掉
+			if tween and tween.is_valid():
+				tween.kill()
+			return
+		current_custom_overlay_tween.kill()
+
+	# 初始 alpha = 0，后续由调用方 tween_method 推进
+	custom_overlay_image.color = Color(c.r, c.g, c.b, 0.0)
+	current_custom_overlay_tween = tween
+
+
+func play_overlay_gradient(gradient: Gradient, tween: Tween, override_current: bool) -> void:
+	if custom_overlay_image == null:
+		push_warning("ScreenUtility: custom_overlay_image 未赋值")
+		if tween and tween.is_valid():
+			tween.kill()
+		return
+
+	if current_custom_overlay_tween and current_custom_overlay_tween.is_valid():
+		if not override_current:
+			if tween and tween.is_valid():
+				tween.kill()
+			return
+		current_custom_overlay_tween.kill()
+
+	# 初始颜色取 gradient 的起点；若为 null 则退化为全透明
+	if gradient != null:
+		custom_overlay_image.color = gradient.sample(0.0)
+	else:
+		custom_overlay_image.color = Color(0, 0, 0, 0)
+
+	current_custom_overlay_tween = tween
 
 func set_crossfade_color(c:Color) -> void:
 	_crossfade_color = c
@@ -118,3 +166,5 @@ func _start_fade_tween(callback: Callable, delay: float, override_duration: floa
 	current_fade_tween.tween_property(crossfade_image, "color:a", to_a, duration).from(from_a)
 	if callback.is_valid():
 		current_fade_tween.tween_callback(callback)
+		
+		

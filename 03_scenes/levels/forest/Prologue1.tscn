@@ -630,7 +630,7 @@ editor_draw_drag_margin = true
 
 [node name="CamRooms" type="Node2D" parent="." unique_id=115851281]
 
-[node name="AttractorEntrance_1" type="Node2D" parent="CamRooms" unique_id=114089271]
+[node name="AttractorEntrance1" type="Node2D" parent="CamRooms" unique_id=114089271]
 position = Vector2(-49, 137)
 script = ExtResource("3_566mn")
 inner_radius = 0.0
@@ -638,7 +638,7 @@ outer_radius = 140.0
 type = 2
 metadata/_custom_type_script = "uid://cockw1nded82d"
 
-[node name="AttractorEntrance_2" type="Node2D" parent="CamRooms" unique_id=1854032028]
+[node name="AttractorEntrance2" type="Node2D" parent="CamRooms" unique_id=1854032028]
 position = Vector2(6799, 0)
 script = ExtResource("3_566mn")
 inner_radius = 0.0
@@ -3515,80 +3515,80 @@ debug_color = Color(0, 0.61960787, 0.5803922, 0.41960785)
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=175343963]
 
-[node name="CheckpointMini" type="Node2D" parent="Checkpoints" unique_id=422308258]
+[node name="CheckpointMini1" type="Node2D" parent="Checkpoints" unique_id=422308258]
 position = Vector2(1304, 63)
 script = ExtResource("73_3qrlp")
 mini_checkpoint = true
 set_cam = false
 metadata/_custom_type_script = "uid://6818dr5p86gn"
 
-[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini" unique_id=373227561]
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini1" unique_id=373227561]
 collision_layer = 0
 collision_mask = 256
 monitorable = false
 script = ExtResource("74_fiaul")
 metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini/Trigger" unique_id=596604315]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini1/Trigger" unique_id=596604315]
 position = Vector2(0, -62)
 shape = SubResource("RectangleShape2D_737w7")
 debug_color = Color(0.2, 0.8, 1, 0.25)
 
-[node name="CheckpointMini1" type="Node2D" parent="Checkpoints" unique_id=395519592]
+[node name="CheckpointMini2" type="Node2D" parent="Checkpoints" unique_id=395519592]
 position = Vector2(3203, 518)
 script = ExtResource("73_3qrlp")
 mini_checkpoint = true
 metadata/_custom_type_script = "uid://6818dr5p86gn"
 
-[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini1" unique_id=1396312086]
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini2" unique_id=1396312086]
 collision_layer = 0
 collision_mask = 256
 monitorable = false
 script = ExtResource("74_fiaul")
 metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini1/Trigger" unique_id=190928182]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini2/Trigger" unique_id=190928182]
 position = Vector2(0, -43)
 shape = SubResource("RectangleShape2D_fiaul")
 debug_color = Color(0.2, 0.8, 1, 0.25)
 
-[node name="CheckpointMini2" type="Node2D" parent="Checkpoints" unique_id=1658516019]
+[node name="CheckpointMini3" type="Node2D" parent="Checkpoints" unique_id=1658516019]
 position = Vector2(3790, 58)
 script = ExtResource("73_3qrlp")
 mini_checkpoint = true
 metadata/_custom_type_script = "uid://6818dr5p86gn"
 
-[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini2" unique_id=1897931322]
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini3" unique_id=1897931322]
 collision_layer = 0
 collision_mask = 256
 monitorable = false
 script = ExtResource("74_fiaul")
 metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini2/Trigger" unique_id=659998467]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini3/Trigger" unique_id=659998467]
 position = Vector2(0, -62)
 shape = SubResource("RectangleShape2D_docgg")
 debug_color = Color(0.2, 0.8, 1, 0.2509804)
 
-[node name="CheckpointMini3" type="Node2D" parent="Checkpoints" unique_id=1827108038]
+[node name="CheckpointMini4" type="Node2D" parent="Checkpoints" unique_id=1827108038]
 position = Vector2(5305, 53)
 script = ExtResource("73_3qrlp")
 mini_checkpoint = true
 metadata/_custom_type_script = "uid://6818dr5p86gn"
 
-[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini3" unique_id=496473955]
+[node name="Trigger" type="Area2D" parent="Checkpoints/CheckpointMini4" unique_id=496473955]
 collision_layer = 0
 collision_mask = 256
 monitorable = false
 script = ExtResource("74_fiaul")
 metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini3/Trigger" unique_id=1333977605]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMini4/Trigger" unique_id=1333977605]
 position = Vector2(0, -62)
 shape = SubResource("RectangleShape2D_hcpbq")
 debug_color = Color(0.2, 0.8, 1, 0.2509804)
 
-[connection signal="every_enter" from="Checkpoints/CheckpointMini/Trigger" to="Checkpoints/CheckpointMini" method="on_player_entered" unbinds=1]
 [connection signal="every_enter" from="Checkpoints/CheckpointMini1/Trigger" to="Checkpoints/CheckpointMini1" method="on_player_entered" unbinds=1]
 [connection signal="every_enter" from="Checkpoints/CheckpointMini2/Trigger" to="Checkpoints/CheckpointMini2" method="on_player_entered" unbinds=1]
 [connection signal="every_enter" from="Checkpoints/CheckpointMini3/Trigger" to="Checkpoints/CheckpointMini3" method="on_player_entered" unbinds=1]
+[connection signal="every_enter" from="Checkpoints/CheckpointMini4/Trigger" to="Checkpoints/CheckpointMini4" method="on_player_entered" unbinds=1]

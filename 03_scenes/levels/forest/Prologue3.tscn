@@ -297,7 +297,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.04, -0.05)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 3.1384292
+shader_parameter/y_zoom = 6.727503
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 3.0
@@ -338,7 +338,7 @@ metadata/_custom_type_script = "uid://ba5f8wcirub3u"
 
 [node name="Camera2D" type="Camera2D" parent="CameraFollowProxy" unique_id=887288964]
 process_priority = 200
-offset = Vector2(0, -15)
+offset = Vector2(0, -30)
 process_callback = 0
 limit_left = 0
 limit_top = -450
@@ -405,7 +405,9 @@ enabled = true
 
 [node name="CaveZone" type="Area2D" parent="." unique_id=1714303814 node_paths=PackedStringArray("rain_effect")]
 position = Vector2(-389, -155)
-collision_mask = 2
+collision_layer = 0
+collision_mask = 256
+monitorable = false
 script = ExtResource("91_80qhn")
 rain_effect = NodePath("../WeatherCanvas/雨")
 

@@ -262,6 +262,9 @@ collision_use_scale = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h3en2"]
 size = Vector2(85, 157)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_leeb2"]
+size = Vector2(85, 157)
+
 [node name="PrologueTown" type="Node2D" unique_id=871139879]
 
 [node name="PlayerSpawnPosition" type="Marker2D" parent="." unique_id=273173555]
@@ -301,7 +304,7 @@ editor_draw_limits = true
 editor_draw_drag_margin = true
 
 [node name="AttractorEntrance" type="Node2D" parent="." unique_id=71147268]
-position = Vector2(686, 111)
+position = Vector2(-75, 60)
 script = ExtResource("2_7u6eg")
 inner_radius = 0.0
 outer_radius = 100.0
@@ -1000,5 +1003,21 @@ metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/R" unique_id=823384770]
 position = Vector2(100, -50)
 shape = SubResource("RectangleShape2D_h3en2")
+disabled = true
+debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)
+
+[node name="L" type="Area2D" parent="Entrances" unique_id=859915010 groups=["SceneTransitionEntrance"]]
+position = Vector2(418, 150)
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+linear_damp_space_override = 1
+linear_damp = 100.0
+script = ExtResource("52_7u6eg")
+metadata/_custom_type_script = "uid://bbsbj04wpbv8b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrances/L" unique_id=995335841]
+position = Vector2(-110, -50)
+shape = SubResource("RectangleShape2D_leeb2")
 disabled = true
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)

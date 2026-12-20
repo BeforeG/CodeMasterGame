@@ -105,6 +105,7 @@ func scene_changed() -> void:
 	else:
 		## 由于levelManager是全局的，这里需要手动设置
 		player.reparent(get_tree().current_scene.get_node_or_null("PlayerNode"))
+		##active_scene_id 必须设置，后面需要这个变量
 		active_scene_id = get_tree().current_scene.name.to_lower()
 	var entrance:String = PlayerProfile.current.transitioning_entrance
 	if entrance != null and entrance != "" and entrance != "Invalid":
