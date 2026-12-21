@@ -26,6 +26,8 @@ var current_custom_overlay_tween:Tween
 
 const Color_Clean:Color = Color(0, 0, 0, 0)
 
+var _active_bloom_effects:Array[BloomFlashEffect] = []
+
 func _ready() ->void:
 	EventBus.camera_activated.connect(on_camera_activated)
 	
@@ -166,5 +168,11 @@ func _start_fade_tween(callback: Callable, delay: float, override_duration: floa
 	current_fade_tween.tween_property(crossfade_image, "color:a", to_a, duration).from(from_a)
 	if callback.is_valid():
 		current_fade_tween.tween_callback(callback)
-		
-		
+
+func register_bloom(fx:BloomFlashEffect) -> void:
+	_active_bloom_effects.append(fx)
+	
+func _cleanup_expired_blooms() -> void:
+	for item in _active_bloom_effects:
+		if not item.is_running():
+			_active_bloom_effects.erase(item)
