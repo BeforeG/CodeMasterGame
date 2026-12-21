@@ -113,10 +113,6 @@ func _ready() -> void:
 	super()
 	#测试状态机所有transition的函数()
 
-func init() -> void:
-	if PlayerProfile.current.current_weapon == 1:
-		_using_alt_weapon = true
-
 func _physics_process(delta: float) -> void:
 	direction = InputProvider.horizontal.analog_value
 	#if shadow: _update_shadow()
@@ -134,7 +130,10 @@ func restore() -> void:
 	movement.reset()
 	InputProvider.reset_axes()
 	
-	play_animation(&"Ground")
+	if PlayerProfile.current.current_weapon == 1:
+		_using_alt_weapon = true
+	
+	#play_animation(&"Ground")
 	
 func _update_timer(delta: float) -> void:
 	super(delta)

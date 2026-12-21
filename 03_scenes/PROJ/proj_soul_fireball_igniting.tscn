@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://c600apic2busm" path="res://02_core/combat/area_of_effect.gd" id="4_cdkqc"]
 [ext_resource type="Script" uid="uid://b2ex37mt7bj5g" path="res://02_core/combat/hit.gd" id="5_0id23"]
 [ext_resource type="Script" uid="uid://bug0tskh77roe" path="res://02_core/combat/proj/projectile_reflectable_mod.gd" id="6_0id23"]
-[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="7_kkjlf"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/utility/auto_destroy.gd" id="7_kkjlf"]
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="8_gbxvl"]
 [ext_resource type="Texture2D" uid="uid://cm3prigtxc2kk" path="res://00_assets/Texture2D/fire_glow.png" id="9_7vtwk"]
 

@@ -73,7 +73,7 @@ func _ready() -> void:
 	if player:
 		get_tree().root.add_child.call_deferred(player)
 		load_player_stats()
-		player.init()
+		#player.init()
 		
 	if enemy_lookup.is_empty():
 		for i in range(enemy_database.size()):
@@ -104,6 +104,7 @@ func scene_changed() -> void:
 		return
 	else:
 		## 由于levelManager是全局的，这里需要手动设置
+		player.restore()
 		player.reparent(get_tree().current_scene.get_node_or_null("PlayerNode"))
 		##active_scene_id 必须设置，后面需要这个变量
 		active_scene_id = get_tree().current_scene.name.to_lower()

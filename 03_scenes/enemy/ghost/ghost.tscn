@@ -70,7 +70,7 @@
 [ext_resource type="Script" uid="uid://dd87knmbuk6ds" path="res://02_core/effect/sprite_shake_effect.gd" id="59_o8s7u"]
 [ext_resource type="Texture2D" uid="uid://ea1rjtai58by" path="res://00_assets/Texture2D/WhiteToAlphaGradientQuarter128px.png" id="63_kvmsn"]
 [ext_resource type="Shader" uid="uid://cfggwi5trg431" path="res://04_shader/SpriteUnlitDefault.gdshader" id="63_pbhn6"]
-[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="65_m6wuy"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/utility/auto_destroy.gd" id="65_m6wuy"]
 [ext_resource type="Texture2D" uid="uid://c5t40cgj0leeg" path="res://00_assets/Texture2D/Circle128px.png" id="66_s0vpw"]
 
 [sub_resource type="Resource" id="Resource_0a1h4"]

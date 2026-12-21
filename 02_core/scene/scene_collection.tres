@@ -101,12 +101,20 @@ metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
 script = ExtResource("4_4f3nd")
 scene_a = "PrologueTown"
 scene_b = "Prologue2"
-entrance_a = "L"
+entrance_a = "TR"
 entrance_b = "BL_Script"
+metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
+
+[sub_resource type="Resource" id="Resource_xlyls"]
+script = ExtResource("4_4f3nd")
+scene_a = "PrologueTown"
+scene_b = "Prologue2"
+entrance_a = "TL"
+entrance_b = "BR_Script"
 metadata/_custom_type_script = "uid://bs2fbxf2b1xk7"
 
 [resource]
 script = ExtResource("3_blbou")
 scenes = Array[ExtResource("1_skfb7")]([SubResource("Resource_jtvr6"), SubResource("Resource_rjk6x"), SubResource("Resource_k3htw"), SubResource("Resource_0k64s"), SubResource("Resource_hdl8s")])
-transitions = Array[ExtResource("4_4f3nd")]([SubResource("Resource_4f3nd"), SubResource("Resource_qco3v"), SubResource("Resource_blbou"), SubResource("Resource_7u6eg")])
+transitions = Array[ExtResource("4_4f3nd")]([SubResource("Resource_4f3nd"), SubResource("Resource_qco3v"), SubResource("Resource_blbou"), SubResource("Resource_7u6eg"), SubResource("Resource_xlyls")])
 metadata/_custom_type_script = "uid://mg6iucbx6386"

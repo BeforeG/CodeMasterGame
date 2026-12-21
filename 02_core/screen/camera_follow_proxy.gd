@@ -63,6 +63,9 @@ func _ready() -> void:
 	_prev_target_pos = _player.global_position
 	if not EventBus.player_died.is_connected(on_player_died):
 		EventBus.player_died.connect(on_player_died)
+	var camera:Node2D = get_node_or_null("Camera2D")
+	if camera and camera is Camera2D:	
+		EventBus.camera_activated.emit(camera)
 
 func _exit_tree() -> void:
 	if instance == self:

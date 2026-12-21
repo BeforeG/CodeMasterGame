@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bua8ayn1dx8wj"]
 
-[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/auto_destroy.gd" id="1_72krl"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/utility/auto_destroy.gd" id="1_72krl"]
 [ext_resource type="Shader" uid="uid://2kwnjlsugyiw" path="res://04_shader/SpriteAdditive.gdshader" id="1_gccjn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lmaf7"]
