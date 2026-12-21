@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ba5f8wcirub3u" path="res://02_core/screen/camera_follow_proxy.gd" id="2_6vru5"]
 [ext_resource type="Script" uid="uid://dentjhak4u17k" path="res://02_core/screen/camera_offsetter_blender.gd" id="3_67f8p"]
+[ext_resource type="Texture2D" uid="uid://dj43y4xpugekr" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_27.png" id="11_0i12t"]
 [ext_resource type="TileSet" uid="uid://efvjihk06we5" path="res://03_scenes/levels/forest/梦境.tres" id="16_7ui1x"]
 [ext_resource type="Shader" uid="uid://y6souqmfnfmn" path="res://04_shader/噪点.gdshader" id="17_qjicy"]
 [ext_resource type="Shader" uid="uid://c8ncg2rj0l01r" path="res://04_shader/火星飞舞.gdshader" id="18_v841i"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cfnut0kvoiqfj" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_22.png" id="20_v3ln1"]
 [ext_resource type="Texture2D" uid="uid://c4li1q5lk6as" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_16.png" id="21_rnx1j"]
 [ext_resource type="Texture2D" uid="uid://i50chlvqbjoh" path="res://00_assets/02_EnvCaves/SceneProps/直立大石.png" id="22_n1fv3"]
+[ext_resource type="Texture2D" uid="uid://b7x85fxf8flau" path="res://00_assets/02_EnvCaves/StaticBackground/CAV_Ruins5.png" id="22_nsvdo"]
 [ext_resource type="Texture2D" uid="uid://b7yjfi5v6wqim" path="res://00_assets/02_EnvCaves/SceneProps/背景翅膀形石块.png" id="23_femcc"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/假发形石头.png" id="24_0n7ip"]
 [ext_resource type="Texture2D" uid="uid://1d6cpy5ikxdk" path="res://00_assets/02_EnvCaves/SceneProps/倒挂石头刺.png" id="25_fj2rr"]
@@ -17,8 +19,11 @@
 [ext_resource type="Texture2D" uid="uid://bxhrorh555kwa" path="res://00_assets/02_EnvCatacombs/StaticBackground/蜡烛/蜡烛(红)2.png" id="28_qfvg7"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="29_1b8y5"]
 [ext_resource type="Script" uid="uid://bj4unyf7ms7ye" path="res://03_scenes/levels/forest/光晕呼吸闪烁.gd" id="30_0wttt"]
+[ext_resource type="Texture2D" uid="uid://d3bvonel53bgs" path="res://00_assets/02_EnvCaves/MapTiles/背景或地下V形石块.png" id="30_nsvdo"]
+[ext_resource type="Texture2D" uid="uid://c2r5b5oankoxa" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_46.png" id="31_c1uor"]
 [ext_resource type="Texture2D" uid="uid://c1x7btd7dv00d" path="res://00_assets/02_EnvForest/StaticBackground/路边尖石头.png" id="31_g3wy8"]
 [ext_resource type="Texture2D" uid="uid://tifv4gvxc83p" path="res://00_assets/02_EnvCaves/StaticBackground/石碑.png" id="32_b3amb"]
+[ext_resource type="Texture2D" uid="uid://8ajbbg4l7l81" path="res://00_assets/02_EnvCaves/SceneProps/Selected_CAV_Props_47.png" id="32_m0fuk"]
 [ext_resource type="Texture2D" uid="uid://dfqstus33x0ts" path="res://00_assets/02_EnvForest/SceneProps/路边平头长石头.png" id="33_5j870"]
 [ext_resource type="Texture2D" uid="uid://c31if2x8tpwed" path="res://00_assets/02_EnvCaves/MapTiles/大Y字石块.png" id="34_jjnm3"]
 [ext_resource type="Texture2D" uid="uid://ckummlev74pra" path="res://00_assets/02_EnvCaves/MapTiles/-45°斜角石块.png" id="35_7w0rb"]
@@ -133,7 +138,7 @@ metadata/_custom_type_script = "uid://dentjhak4u17k"
 
 [node name="RoadLayer" type="TileMapLayer" parent="." unique_id=502304890]
 modulate = Color(0.9372549, 0.6745098, 0.6392157, 1)
-tile_map_data = PackedByteArray("AAAMAAEAAwAhAAkAAAANAAMAAwAhAAkAAAABAA4AAwAMAAEAAAAEAA4AAwAMAAEAAAAHAA4AAwAMAAEAAAAKAA4AAwAMAAEAAAALAA8AAwAhAAcAAAAQAA8AAwAhAAkAAAARAA8AAwAhAAkAAAASAA8AAwAhAAkAAAATAA8AAwAhAAkAAAALAAsAAwAkABAAABAMAAsAAwAEABAAAAANAAsAAwAFABAAAAAOAAsAAwAGABAAAAAPAAsAAwAHABAAAAAQAAsAAwADABAAAAARAAsAAwAEABAAAAASAAsAAwAFABAAAAATAAsAAwAGABAAAAAUAAsAAwAHABAAAAAVAAsAAwADABAAAAAWAAsAAwAEABAAAAAXAAsAAwAFABAAAAAYAAsAAwAGABAAAAAZAAsAAwAHABAAAAAaAAsAAwADABAAAAAbAAsAAwAEABAAAAAcAAsAAwAFABAAAAAdAAsAAwAGABAAAAAeAAsAAwAHABAAAAAfAAsAAwADABAAAAAgAAsAAwAEABAAAAAhAAsAAwAFABAAAAAiAAsAAwAGABAAAAAjAAsAAwAHABAAAAAkAAsAAwADABAAAAAlAAsAAwAEABAAAAAmAAsAAwAFABAAAAAnAAsAAwAGABAAAAAoAAsAAwAHABAAAAAWAAUAAwAhAAkAAAAVAAUAAwAhAAkAAAAZAAkAAwAhAAcAAAAZAAYAAwAhAAcAAAAOAAcAAwAhAAcAAAATAAcAAwAfAAkAAAAUAAcAAwAfAAkAAAAVAAcAAwAfAAkAAAAWAAcAAwAfAAkAAAAXAAcAAwAfAAkAAAARAAgAAwAfAAkAAAASAAgAAwAfAAkAAAATAAgAAwAfAAkAAAAUAAgAAwAfAAkAAAAVAAgAAwAfAAkAAAAWAAgAAwAfAAkAAAAXAAgAAwAhAAcAAAARAAkAAwAfAAkAAAASAAkAAwAfAAkAAAATAAkAAwAfAAkAAAAUAAkAAwAfAAkAAAAVAAkAAwAfAAkAAAAWAAkAAwAfAAkAAAAXAAkAAwAfAAkAAAAYAAkAAwAfAAkAAAASAAoAAwAfAAkAAAATAAoAAwAfAAkAAAAUAAoAAwAfAAkAAAAVAAoAAwAfAAkAAAAWAAoAAwAfAAkAAAAXAAoAAwAfAAkAAAAYAAoAAwAfAAkAAAAXAAUAAwAfAAkAAAAPAAQAAwAhAAkAAAAVAAYAAwAfAAkAAAAWAAYAAwAfAAkAAAAXAAYAAwAfAAkAAAAYAAcAAwAfAAkAAAAUAAYAAwAfAAkAAAAQAAgAAwAfAAkAAAARAAoAAwAfAAkAAAAZAAoAAwAfAAkAAAAaAAoAAwAfAAkAAAAbAAoAAwAfAAkAAAAQAAMAAwAhAAkAAAARAAMAAwAhAAkAAAASAAMAAwAhAAkAAAATAAMAAwAhAAkAAAAUAAMAAwAhAAkAAAAVAAMAAwAhAAkAAAAWAAMAAwAhAAkAAAAXAAMAAwAhAAkAAAAQAAQAAwAhAAkAAAARAAQAAwAhAAkAAAASAAQAAwAhAAkAAAATAAQAAwAhAAkAAAAUAAQAAwAhAAkAAAAVAAQAAwAhAAkAAAAWAAQAAwAhAAkAAAAOAAMAAwAhAAkAAAAPAAMAAwAhAAkAAAAMAAAAAwAhAAkAAAANAAAAAwAhAAkAAAAOAAAAAwAhAAkAAAAPAAAAAwAhAAkAAAAQAAAAAwAhAAkAAAARAAAAAwAhAAkAAAASAAAAAwAhAAkAAAATAAAAAwAhAAkAAAAUAAAAAwAhAAkAAAAVAAAAAwAhAAkAAAAWAAAAAwAhAAkAAAAXAAAAAwAhAAkAAAAYAAAAAwAhAAkAAAAZAAAAAwAhAAkAAAAaAAAAAwAhAAkAAAAbAAAAAwAhAAkAAAAcAAAAAwAhAAkAAAAdAAAAAwAhAAkAAAAeAAAAAwAhAAkAAAAfAAAAAwAhAAkAAAAbAAEAAwAhAAkAAAAcAAEAAwAhAAkAAAAdAAEAAwAhAAkAAAANAAIAAwAhAAkAAAAOAAIAAwAhAAkAAAAPAAIAAwAhAAkAAAANAAEAAwAhAAkAAAAOAAEAAwAhAAkAAAANAAwAAwAhAAkAAAAOAAwAAwAhAAkAAAAPAAwAAwAhAAkAAAAQAAwAAwAhAAkAAAARAAwAAwAhAAkAAAASAAwAAwAhAAkAAAATAAwAAwAhAAkAAAAUAAwAAwAhAAkAAAAVAAwAAwAhAAkAAAAWAAwAAwAhAAkAAAAXAAwAAwAhAAkAAAAYAAwAAwAhAAkAAAAZAAwAAwAhAAkAAAAaAAwAAwAhAAkAAAAbAAwAAwAhAAkAAAAcAAwAAwAhAAkAAAAdAAwAAwAhAAkAAAAeAAwAAwAhAAkAAAANAA0AAwAhAAkAAAAOAA0AAwAhAAkAAAAPAA0AAwAhAAkAAAAQAA0AAwAhAAkAAAARAA0AAwAhAAkAAAASAA0AAwAhAAkAAAATAA0AAwAhAAkAAAAUAA0AAwAhAAkAAAAVAA0AAwAhAAkAAAAWAA0AAwAhAAkAAAAXAA0AAwAhAAkAAAAYAA0AAwAhAAkAAAAZAA0AAwAhAAkAAAAaAA0AAwAhAAkAAAAbAA0AAwAhAAkAAAAcAA0AAwAhAAkAAAAdAA0AAwAhAAkAAAAeAA0AAwAhAAkAAAAfAA0AAwAhAAkAAAAfAAwAAwAhAAkAAAANAA4AAwAhAAkAAAAOAA4AAwAhAAkAAAAPAA4AAwAhAAkAAAAQAA4AAwAhAAkAAAARAA4AAwAhAAkAAAASAA4AAwAhAAkAAAATAA4AAwAhAAkAAAAUAA4AAwAhAAkAAAAVAA4AAwAhAAkAAAAWAA4AAwAhAAkAAAAXAA4AAwAhAAkAAAAYAA4AAwAhAAkAAAAZAA4AAwAhAAkAAAAaAA4AAwAhAAkAAAAbAA4AAwAhAAkAAAAcAA4AAwAhAAkAAAAdAA4AAwAhAAkAAAAeAA4AAwAhAAkAAAAfAA4AAwAhAAkAAAAMAA4AAwAhAAkAAAAXAA8AAwAhAAkAAAAYAA8AAwAhAAkAAAAZAA8AAwAhAAkAAAAaAA8AAwAhAAkAAAAbAA8AAwAhAAkAAAAcAA8AAwAhAAkAAAAdAA8AAwAhAAkAAAAMAA8AAwAhAAkAAAANAA8AAwAhAAkAAAAOAA8AAwAhAAkAAAAPAA8AAwAhAAkAAAAUAA8AAwAhAAkAAAAVAA8AAwAhAAkAAAAWAA8AAwAhAAkAAAAeAA8AAwAhAAkAAAAfAA8AAwAhAAkAAAA=")
+tile_map_data = PackedByteArray("AAAMAAEAAwAhAAkAAAANAAMAAwAhAAkAAAABAA4AAwAMAAEAAAAEAA4AAwAMAAEAAAAHAA4AAwAMAAEAAAAKAA4AAwAMAAEAAAALAA8AAwAhAAcAAAAQAA8AAwAhAAkAAAARAA8AAwAhAAkAAAASAA8AAwAhAAkAAAATAA8AAwAhAAkAAAALAAsAAwAkABAAABAMAAsAAwAEABAAAAANAAsAAwAFABAAAAAOAAsAAwAGABAAAAAPAAsAAwAHABAAAAAQAAsAAwADABAAAAARAAsAAwAEABAAAAASAAsAAwAFABAAAAATAAsAAwAGABAAAAAUAAsAAwAHABAAAAAVAAsAAwADABAAAAAWAAsAAwAEABAAAAAXAAsAAwAFABAAAAAYAAsAAwAGABAAAAAZAAsAAwAHABAAAAAaAAsAAwADABAAAAAbAAsAAwAEABAAAAAcAAsAAwAFABAAAAAdAAsAAwAGABAAAAAeAAsAAwAHABAAAAAfAAsAAwADABAAAAAgAAsAAwAEABAAAAAhAAsAAwAFABAAAAAiAAsAAwAGABAAAAAjAAsAAwAHABAAAAAkAAsAAwADABAAAAAlAAsAAwAEABAAAAAmAAsAAwAFABAAAAAnAAsAAwAGABAAAAAoAAsAAwAHABAAAAAWAAUAAwAhAAkAAAAVAAUAAwAhAAkAAAAZAAkAAwAhAAcAAAAZAAYAAwAhAAcAAAAOAAcAAwAhAAcAAAATAAcAAwAfAAkAAAAUAAcAAwAfAAkAAAAVAAcAAwAfAAkAAAAWAAcAAwAfAAkAAAAXAAcAAwAfAAkAAAARAAgAAwAfAAkAAAASAAgAAwAfAAkAAAATAAgAAwAfAAkAAAAUAAgAAwAfAAkAAAAVAAgAAwAfAAkAAAAWAAgAAwAfAAkAAAAXAAgAAwAhAAcAAAARAAkAAwAfAAkAAAASAAkAAwAfAAkAAAATAAkAAwAfAAkAAAAUAAkAAwAfAAkAAAAVAAkAAwAfAAkAAAAWAAkAAwAfAAkAAAAXAAkAAwAfAAkAAAAYAAkAAwAfAAkAAAASAAoAAwAfAAkAAAATAAoAAwAfAAkAAAAUAAoAAwAfAAkAAAAVAAoAAwAfAAkAAAAWAAoAAwAfAAkAAAAXAAoAAwAfAAkAAAAYAAoAAwAfAAkAAAAXAAUAAwAfAAkAAAAPAAQAAwAhAAkAAAAVAAYAAwAfAAkAAAAWAAYAAwAfAAkAAAAXAAYAAwAfAAkAAAAYAAcAAwAfAAkAAAAUAAYAAwAfAAkAAAAQAAgAAwAfAAkAAAARAAoAAwAfAAkAAAAZAAoAAwAfAAkAAAAaAAoAAwAfAAkAAAAbAAoAAwAfAAkAAAAQAAMAAwAhAAkAAAARAAMAAwAhAAkAAAASAAMAAwAhAAkAAAATAAMAAwAhAAkAAAAUAAMAAwAhAAkAAAAVAAMAAwAhAAkAAAAWAAMAAwAhAAkAAAAXAAMAAwAhAAkAAAAQAAQAAwAhAAkAAAARAAQAAwAhAAkAAAASAAQAAwAhAAkAAAATAAQAAwAhAAkAAAAUAAQAAwAhAAkAAAAVAAQAAwAhAAkAAAAWAAQAAwAhAAkAAAAOAAMAAwAhAAkAAAAPAAMAAwAhAAkAAAAMAAAAAwAhAAkAAAANAAAAAwAhAAkAAAAOAAAAAwAhAAkAAAAPAAAAAwAhAAkAAAAQAAAAAwAhAAkAAAARAAAAAwAhAAkAAAASAAAAAwAhAAkAAAATAAAAAwAhAAkAAAAUAAAAAwAhAAkAAAAVAAAAAwAhAAkAAAAWAAAAAwAhAAkAAAAXAAAAAwAhAAkAAAAYAAAAAwAhAAkAAAAZAAAAAwAhAAkAAAAaAAAAAwAhAAkAAAAbAAAAAwAhAAkAAAAcAAAAAwAhAAkAAAAdAAAAAwAhAAkAAAAeAAAAAwAhAAkAAAAfAAAAAwAhAAkAAAAbAAEAAwAhAAkAAAAcAAEAAwAhAAkAAAAdAAEAAwAhAAkAAAANAAIAAwAhAAkAAAAOAAIAAwAhAAkAAAAPAAIAAwAhAAkAAAANAAEAAwAhAAkAAAAOAAEAAwAhAAkAAAANAAwAAwAhAAkAAAAOAAwAAwAhAAkAAAAPAAwAAwAhAAkAAAAQAAwAAwAhAAkAAAARAAwAAwAhAAkAAAASAAwAAwAhAAkAAAATAAwAAwAhAAkAAAAUAAwAAwAhAAkAAAAVAAwAAwAhAAkAAAAWAAwAAwAhAAkAAAAXAAwAAwAhAAkAAAAYAAwAAwAhAAkAAAAZAAwAAwAhAAkAAAAaAAwAAwAhAAkAAAAbAAwAAwAhAAkAAAAcAAwAAwAhAAkAAAAdAAwAAwAhAAkAAAAeAAwAAwAhAAkAAAANAA0AAwAhAAkAAAAOAA0AAwAhAAkAAAAPAA0AAwAhAAkAAAAQAA0AAwAhAAkAAAARAA0AAwAhAAkAAAASAA0AAwAhAAkAAAATAA0AAwAhAAkAAAAUAA0AAwAhAAkAAAAVAA0AAwAhAAkAAAAWAA0AAwAhAAkAAAAXAA0AAwAhAAkAAAAYAA0AAwAhAAkAAAAZAA0AAwAhAAkAAAAaAA0AAwAhAAkAAAAbAA0AAwAhAAkAAAAcAA0AAwAhAAkAAAAdAA0AAwAhAAkAAAAeAA0AAwAhAAkAAAAfAA0AAwAhAAkAAAAfAAwAAwAhAAkAAAANAA4AAwAhAAkAAAAOAA4AAwAhAAkAAAAPAA4AAwAhAAkAAAAQAA4AAwAhAAkAAAARAA4AAwAhAAkAAAASAA4AAwAhAAkAAAATAA4AAwAhAAkAAAAUAA4AAwAhAAkAAAAVAA4AAwAhAAkAAAAWAA4AAwAhAAkAAAAXAA4AAwAhAAkAAAAYAA4AAwAhAAkAAAAZAA4AAwAhAAkAAAAaAA4AAwAhAAkAAAAbAA4AAwAhAAkAAAAcAA4AAwAhAAkAAAAdAA4AAwAhAAkAAAAeAA4AAwAhAAkAAAAfAA4AAwAhAAkAAAAMAA4AAwAhAAkAAAAXAA8AAwAhAAkAAAAYAA8AAwAhAAkAAAAZAA8AAwAhAAkAAAAaAA8AAwAhAAkAAAAbAA8AAwAhAAkAAAAcAA8AAwAhAAkAAAAdAA8AAwAhAAkAAAAMAA8AAwAhAAkAAAANAA8AAwAhAAkAAAAOAA8AAwAhAAkAAAAPAA8AAwAhAAkAAAAUAA8AAwAhAAkAAAAVAA8AAwAhAAkAAAAWAA8AAwAhAAkAAAAeAA8AAwAhAAkAAAAfAA8AAwAhAAkAAAAgAAwAAwAhAAkAAAAjAAwAAwAhAAkAAAAkAAwAAwAhAAkAAAAlAAwAAwAhAAkAAAAmAAwAAwAhAAkAAAAnAAwAAwAhAAkAAAAgAA0AAwAhAAkAAAAhAA0AAwAhAAkAAAAiAA0AAwAhAAkAAAAjAA0AAwAhAAkAAAAkAA0AAwAhAAkAAAAlAA0AAwAhAAkAAAAmAA0AAwAhAAkAAAAnAA0AAwAhAAkAAAAgAA4AAwAhAAkAAAAhAA4AAwAhAAkAAAAiAA4AAwAhAAkAAAAjAA4AAwAhAAkAAAAkAA4AAwAhAAkAAAAlAA4AAwAhAAkAAAAmAA4AAwAhAAkAAAAnAA4AAwAhAAkAAAAgAA8AAwAhAAkAAAAhAA8AAwAhAAkAAAAiAA8AAwAhAAkAAAAjAA8AAwAhAAkAAAAkAA8AAwAhAAkAAAAlAA8AAwAhAAkAAAAmAA8AAwAhAAkAAAAnAA8AAwAhAAkAAAA=")
 tile_set = ExtResource("16_7ui1x")
 use_kinematic_bodies = true
 navigation_enabled = false
@@ -181,6 +186,10 @@ centered = false
 
 [node name="SelectedCavProps22" type="Sprite2D" parent="背景(底图)/灰色框图背景" unique_id=1150016198]
 z_index = -1
+texture = ExtResource("20_v3ln1")
+centered = false
+
+[node name="SelectedCavProps23" type="Sprite2D" parent="背景(底图)/灰色框图背景/SelectedCavProps22" unique_id=1786862389]
 texture = ExtResource("20_v3ln1")
 centered = false
 
@@ -248,6 +257,12 @@ texture = ExtResource("23_femcc")
 centered = false
 flip_h = true
 
+[node name="巨大石堆" type="Sprite2D" parent="道路背景" unique_id=184138437]
+position = Vector2(341, 103)
+texture = ExtResource("11_0i12t")
+centered = false
+flip_h = true
+
 [node name="直立大石2" type="Sprite2D" parent="道路背景" unique_id=909217272]
 position = Vector2(430, 72)
 texture = ExtResource("22_n1fv3")
@@ -277,15 +292,16 @@ texture = ExtResource("25_fj2rr")
 centered = false
 
 [node name="路边平头短石头" type="Sprite2D" parent="道路背景" unique_id=1892347905]
-position = Vector2(467, 164)
+position = Vector2(445, 152)
 texture = ExtResource("26_jbadj")
+centered = false
 
 [node name="路边物体" type="Parallax2D" parent="." unique_id=1666027923]
-modulate = Color(0.972549, 0.7647059, 0.74509805, 1)
+modulate = Color(0.9563926, 0.6393469, 0.6133585, 1)
 z_index = -2
 
 [node name="红色蜡烛" type="AnimatedSprite2D" parent="路边物体" unique_id=124241617]
-position = Vector2(211.99998, 159)
+position = Vector2(211.99998, 158)
 scale = Vector2(0.14, 0.14)
 sprite_frames = SubResource("SpriteFrames_omwid")
 autoplay = "default"
@@ -315,6 +331,17 @@ position = Vector2(345, 153)
 texture = ExtResource("33_5j870")
 centered = false
 flip_h = true
+
+[node name="路边平头短石头2" type="Sprite2D" parent="路边物体" unique_id=1624944122]
+position = Vector2(472, 148)
+texture = ExtResource("26_jbadj")
+centered = false
+flip_h = true
+
+[node name="石碑2" type="Sprite2D" parent="路边物体" unique_id=1868726128]
+position = Vector2(511, 128)
+texture = ExtResource("22_nsvdo")
+centered = false
 
 [node name="道路前景" type="Parallax2D" parent="." unique_id=1937813807]
 modulate = Color(0.9251676, 0.631451, 0.5952078, 1)
@@ -390,6 +417,25 @@ flip_v = true
 [node name="小块阴影2" type="Sprite2D" parent="道路前景" unique_id=48998828]
 position = Vector2(246, 207)
 texture = ExtResource("40_tq8ka")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="背景或地下v形石块" type="Sprite2D" parent="道路前景" unique_id=907661513]
+position = Vector2(512, 203)
+texture = ExtResource("30_nsvdo")
+
+[node name="倒挂黑色尖刺宽" type="Sprite2D" parent="道路前景" unique_id=1672691000]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(429, -45)
+texture = ExtResource("31_c1uor")
+centered = false
+flip_h = true
+
+[node name="倒挂黑色尖刺窄" type="Sprite2D" parent="道路前景" unique_id=707075908]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(400, 189)
+texture = ExtResource("32_m0fuk")
 centered = false
 flip_h = true
 flip_v = true
