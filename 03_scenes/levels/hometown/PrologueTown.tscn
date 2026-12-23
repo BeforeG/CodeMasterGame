@@ -1028,7 +1028,8 @@ disabled = true
 debug_color = Color(1.0588765e-06, 0.6183938, 0.580933, 0.41960785)
 
 [node name="TL" type="Area2D" parent="Entrances" unique_id=888181734 groups=["SceneTransitionEntrance"]]
-position = Vector2(335, 151)
+position = Vector2(759, 150)
+monitoring = false
 monitorable = false
 script = ExtResource("52_7u6eg")
 metadata/_custom_type_script = "uid://bbsbj04wpbv8b"

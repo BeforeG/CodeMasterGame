@@ -24,7 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bvuqkbqywwmt" path="res://00_assets/Texture2D/ParticleFireworkPixel1px.png" id="12_ydlxo"]
 [ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="13_4ymv7"]
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="13_afn2b"]
-[ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
+[ext_resource type="Texture2D" uid="uid://cdykci6td3qfp" path="res://00_assets/gradient/WhiteToAlphaGradientOneSideUpwar-export.png" id="14_ydlxo"]
 [ext_resource type="Texture2D" uid="uid://rbb4v8bwjff1" path="res://00_assets/enemy/ghost/SPR_GhostFlip.png" id="15_4ymv7"]
 [ext_resource type="Shader" uid="uid://dolk3c6whmgjp" path="res://04_shader/SpriteExtendedLit.gdshader" id="15_bewxu"]
 [ext_resource type="Texture2D" uid="uid://crxvxj6e5j4a0" path="res://00_assets/Texture2D/HalfGlowOnly512px.png" id="15_luu44"]

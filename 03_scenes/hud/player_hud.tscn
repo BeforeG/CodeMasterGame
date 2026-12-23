@@ -204,6 +204,7 @@ horizontal_alignment = 1
 
 [node name="TitleLabel" type="RichTextLabel" parent="." unique_id=35752815]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/utility/auto_destroy.gd" id="2_n3gkd"]
 [ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="3_yo803"]
 [ext_resource type="Script" uid="uid://c3kjyhf20eeka" path="res://02_core/effect/light_effect.gd" id="4_c74bw"]
-[ext_resource type="Texture2D" uid="uid://dnxlk8kvlvr17" path="res://00_assets/Texture2D/WhiteToAlphaGradientOneSideUpwar.png" id="5_pobaq"]
+[ext_resource type="Texture2D" uid="uid://dnxlk8kvlvr17" path="res://00_assets/gradient/WhiteToAlphaGradientOneSideUpwar.png" id="5_pobaq"]
 [ext_resource type="Shader" uid="uid://cfggwi5trg431" path="res://04_shader/SpriteUnlitDefault.gdshader" id="5_tmjku"]
 [ext_resource type="Script" uid="uid://pl7bwfq7eg2r" path="res://02_core/effect/sprite_crossfade_effect.gd" id="7_tsm34"]
 [ext_resource type="Texture2D" uid="uid://dd5sjx1h52j1f" path="res://00_assets/Texture2D/WhiteToAlphaGradientHalfDithered.png" id="8_dj37b"]

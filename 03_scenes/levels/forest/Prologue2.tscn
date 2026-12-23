@@ -56,6 +56,7 @@
 [ext_resource type="Texture2D" uid="uid://by032d00w1w52" path="res://00_assets/02_EnvForest/SceneProps/黑灰色尖刺组合.png" id="60_1pile"]
 [ext_resource type="Script" uid="uid://bhjlclkbn5e42" path="res://02_core/effect/bloom_flash_effect.gd" id="60_xlyls"]
 [ext_resource type="Script" uid="uid://ca21e8tjjbsqk" path="res://02_core/utility/event_timer.gd" id="62_32qhh"]
+[ext_resource type="Texture2D" uid="uid://bdndgva3jtoti" path="res://03_scenes/VFX/bloom/orange_bloom_map.tres" id="62_g33uv"]
 [ext_resource type="Script" uid="uid://c3kjyhf20eeka" path="res://02_core/effect/light_effect.gd" id="62_wb6h2"]
 [ext_resource type="Texture2D" uid="uid://cwibmrpr5beq5" path="res://00_assets/gradient/WhiteToAlphaGradientLinearDithered.png" id="63_6jld8"]
 [ext_resource type="Shader" uid="uid://2kwnjlsugyiw" path="res://04_shader/SpriteAdditive.gdshader" id="63_dmgqy"]
@@ -72,6 +73,12 @@
 [ext_resource type="Shader" uid="uid://bqmv40ffm6nj0" path="res://04_shader/倒影.gdshader" id="70_1pile"]
 [ext_resource type="Texture2D" uid="uid://dg4eba7edcjnu" path="res://00_assets/gradient/_WhiteToAlphaGradientLinear.png" id="70_ckaxd"]
 [ext_resource type="Script" uid="uid://pl7bwfq7eg2r" path="res://02_core/effect/sprite_crossfade_effect.gd" id="70_rd5yc"]
+[ext_resource type="Script" uid="uid://txmdyjkuhhmg" path="res://02_core/effect/sprite_transparency_breath.gd" id="73_8xet7"]
+[ext_resource type="Texture2D" uid="uid://cph60avjkpady" path="res://00_assets/gradient/WhiteToAlphaGradientQuarter128px.png" id="73_f4y7w"]
+[ext_resource type="Texture2D" uid="uid://5n8y8qd6knv5" path="res://00_assets/Texture2D/ParticleFireworkPixel43px.png" id="75_7mjj5"]
+[ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="77_goexf"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="78_lqo0u"]
+[ext_resource type="Texture2D" uid="uid://c4m4ev68r4viu" path="res://00_assets/gradient/WhiteToAlphaGradientOneSideUpwar-Center.tres" id="79_keo26"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uo6iu"]
 
@@ -414,7 +421,7 @@ shader_parameter/fast_noise = SubResource("NoiseTexture2D_c6njm")
 shader_parameter/speed = Vector2(0.02, 0.03)
 shader_parameter/wave_strength = 0.2
 shader_parameter/scale_y = 1.0
-shader_parameter/y_zoom = 3.7974994
+shader_parameter/y_zoom = 5.054472
 shader_parameter/edge_fade = 0.08
 shader_parameter/vertical_wave = 0.25
 shader_parameter/rolling_bands = 5.0
@@ -477,16 +484,6 @@ point_count = 3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1toms"]
 
-[sub_resource type="Gradient" id="Gradient_xlyls"]
-colors = PackedColorArray(1, 0.555, 0.3754716, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4rq0e"]
-gradient = SubResource("Gradient_xlyls")
-use_hdr = true
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
 [sub_resource type="Environment" id="Environment_xlyls"]
 background_mode = 3
 glow_enabled = true
@@ -500,7 +497,7 @@ glow_levels/7 = 1.0
 glow_intensity = 5.0
 glow_strength = 0.64
 glow_hdr_threshold = 0.4
-glow_map = SubResource("GradientTexture2D_4rq0e")
+glow_map = ExtResource("62_g33uv")
 
 [sub_resource type="Curve" id="Curve_6jld8"]
 _data = [Vector2(0, 0), 0.0, 0.259, 0, 0, Vector2(1, 1), 2.0, 0.0, 0, 0]
@@ -528,6 +525,29 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="Gradient" id="Gradient_dmgqy"]
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0.45, 1, 1, 1, 0.08, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7u6eg"]
+gradient = SubResource("Gradient_dmgqy")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_8xet7"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dmgqy"]
+gradient = SubResource("Gradient_8xet7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lulps"]
 size = Vector2(80, 200)
 
@@ -542,11 +562,182 @@ point_count = 2
 [sub_resource type="Resource" id="Resource_1toms"]
 script = ExtResource("68_wb6h2")
 duration = 4.0
-intensity_multiplier = 3.0
+intensity_multiplier = 10.0
 frequency_multiplier = 20.0
 intensity_curve = SubResource("Curve_1yggi")
 frequency_curve = SubResource("Curve_rd5yc")
 metadata/_custom_type_script = "uid://dkmmhgyk21bgw"
+
+[sub_resource type="Gradient" id="Gradient_7mjj5"]
+colors = PackedColorArray(1, 0.59515816, 0.5113207, 1, 1, 0.7007306, 0.427451, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_goexf"]
+gradient = SubResource("Gradient_7mjj5")
+
+[sub_resource type="Gradient" id="Gradient_g33uv"]
+offsets = PackedFloat32Array(0, 0.284, 0.393, 0.538, 0.754, 1)
+colors = PackedColorArray(1, 1, 1, 0.9137255, 0.961, 0.753, 0.624, 0.7, 0.944856, 0.658228, 0.478105, 0.6666667, 0.925, 0.533, 0.286, 0.4, 0.894, 0.345, 0, 0.3, 0.89433956, 0.34513205, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_keo26"]
+gradient = SubResource("Gradient_g33uv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f4y7w"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 220.0
+emission_ring_inner_radius = 120.0
+emission_ring_cone_angle = 20.0
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -555.0
+radial_accel_max = -555.0
+damping_min = 0.1
+damping_max = 0.1
+scale_min = 0.5
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_keo26")
+color_initial_ramp = SubResource("GradientTexture1D_goexf")
+
+[sub_resource type="Curve" id="Curve_goexf"]
+_data = [Vector2(0, 0), 0.0, 0.569, 0, 0, Vector2(1, 0.569), 0.569, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_lqo0u"]
+_data = [Vector2(0, 0), 0.0, 3.577, 0, 0, Vector2(0.179, 0.851), -0.556, -0.556, 0, 0, Vector2(1, 0), -1.655, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_g33uv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_goexf"]
+offsets = PackedFloat32Array(0, 0.04, 0.3, 0.55, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.75, 1, 1, 1, 0.2, 1, 1, 1, 0.02, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_goexf"]
+gradient = SubResource("Gradient_goexf")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_keo26"]
+colors = PackedColorArray(0.2830189, 0.2830189, 0.2830189, 0.15294118, 0.4188679, 0.41096473, 0.40701315, 0.18039216)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_72gyy"]
+gradient = SubResource("Gradient_keo26")
+
+[sub_resource type="Gradient" id="Gradient_ulobh"]
+offsets = PackedFloat32Array(0, 0.054, 0.577, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_p7qso"]
+gradient = SubResource("Gradient_ulobh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ulobh"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 15.0
+emission_ring_radius = 28.55
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 5.0
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 0, 0)
+damping_min = 0.010000001
+damping_max = 0.040000003
+scale_min = 0.29999998
+scale_max = 0.39999998
+color_ramp = SubResource("GradientTexture1D_p7qso")
+color_initial_ramp = SubResource("GradientTexture1D_72gyy")
+
+[sub_resource type="Gradient" id="Gradient_lqo0u"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g33uv"]
+gradient = SubResource("Gradient_lqo0u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_keo26"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 1)
+emission_ring_height = 5.0
+emission_ring_radius = 160.0
+emission_ring_inner_radius = 159.0
+emission_ring_cone_angle = 12.66
+gravity = Vector3(0, -8, 0)
+color = Color(0.2, 0.2, 0.2, 1)
+color_ramp = SubResource("GradientTexture1D_g33uv")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_keo26"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_q71cn"]
+_limits = [0.0, 1.03, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 4.7228217, 0, 0, Vector2(0.20707071, 0.6844079), 2.1802795, 2.1802795, 0, 0, Vector2(0.6, 1.03), 0.06988092, 0.06988092, 0, 0, Vector2(0.9949496, 0.880921), -0.67085487, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_duvdi"]
+curve = SubResource("Curve_q71cn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lqo0u"]
+particle_flag_disable_z = true
+angle_min = -119.99999
+angle_max = 120.000015
+direction = Vector3(0, 0, 0)
+spread = 0.0
+angular_velocity_min = -17.000015
+angular_velocity_max = 4.999984
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.5, 1.5, 0)
+scale_3d_max = Vector3(0.5, 1.5, 0)
+scale_min = 0.39999998
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_duvdi")
+color = Color(1, 0.5176471, 0.29411766, 0.78431374)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ulobh"]
+blend_mode = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kd17y"]
+particle_flag_disable_z = true
+angle_min = -119.99999
+angle_max = 120.000015
+direction = Vector3(0, 0, 0)
+spread = 0.33
+angular_velocity_min = 3.619984
+angular_velocity_max = 16.659983
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.5, 1.5, 0)
+scale_3d_max = Vector3(0.5, 1.5, 0)
+scale_min = 0.39999998
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_duvdi")
+color = Color(1, 0.5176471, 0.29411766, 0.78431374)
+
+[sub_resource type="Curve" id="Curve_keo26"]
+_data = [Vector2(0, 0), 0.0, 0.581, 0, 0, Vector2(1, 1), -0.037, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_kd17y"]
+offsets = PackedFloat32Array(0, 0.188, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.67058825, 0.6392157, 0.6, 1, 0.671, 0.6392, 1, 1, 1, 1, 1)
+
+[sub_resource type="Curve" id="Curve_72gyy"]
+_data = [Vector2(0, 0), 0.0, 0.192, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Prologue2" type="Node2D" unique_id=1325667373]
 metadata/_edit_vertical_guides_ = [-158.0]
@@ -1596,7 +1787,7 @@ texture = ExtResource("17_5otdt")
 centered = false
 
 [node name="界碑组" parent="01洞穴附着" unique_id=1209716175 instance=ExtResource("48_eth0l")]
-position = Vector2(1597, 204)
+position = Vector2(1629, 279)
 
 [node name="Light13" type="Sprite2D" parent="01洞穴附着" unique_id=1070517711]
 texture_filter = 2
@@ -3690,12 +3881,12 @@ metadata/_custom_type_script = "uid://6818dr5p86gn"
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2053364533]
 environment = SubResource("Environment_xlyls")
 
-[node name="ObeliskLoaderPrologue" type="Node2D" parent="." unique_id=1625011708]
+[node name="ObeliskLoaderPrologue" type="Node" parent="." unique_id=1705312485]
 
-[node name="ObeliskPreDream" type="Node2D" parent="ObeliskLoaderPrologue" unique_id=1132680826]
+[node name="ObeliskPreDream" type="Node" parent="ObeliskLoaderPrologue" unique_id=1225797814]
 
 [node name="BGSpriteLightAdd_Normal" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=1492164757 node_paths=PackedStringArray("sprite")]
-position = Vector2(1597, 208)
+position = Vector2(1592, 212)
 script = ExtResource("70_rd5yc")
 sprite = NodePath("Sprite2D")
 duration = 4.0
@@ -3712,6 +3903,7 @@ centered = false
 offset = Vector2(-512, -512)
 
 [node name="LightStatic" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=2076809752 node_paths=PackedStringArray("light2d")]
+light_mask = 2
 script = ExtResource("62_wb6h2")
 light2d = NodePath("PointLight2D")
 curve = SubResource("Curve_wb6h2")
@@ -3721,11 +3913,36 @@ stop_to_zero = false
 metadata/_custom_type_script = "uid://c3kjyhf20eeka"
 
 [node name="PointLight2D" type="PointLight2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/LightStatic" unique_id=1442077483]
-position = Vector2(1593, 213)
+position = Vector2(1593, 180)
 color = Color(0.969, 0.362, 0.25490203, 1)
 energy = 0.0
 texture = SubResource("GradientTexture2D_wb6h2")
 texture_scale = 2.72
+
+[node name="Light2DSpot" type="PointLight2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=1330215814]
+position = Vector2(1592, 212)
+color = Color(0.713, 0.272, 0.241, 1)
+energy = 2.0
+blend_mode = 1
+texture = SubResource("GradientTexture2D_7u6eg")
+texture_scale = 2.34
+
+[node name="Light" type="PointLight2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=638374176]
+light_mask = 2
+position = Vector2(1592, 212)
+color = Color(1, 0.157, 0.199, 0.902)
+energy = 3.5
+texture = SubResource("GradientTexture2D_dmgqy")
+texture_scale = 0.94
+
+[node name="Glow" type="Sprite2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=2006178695]
+modulate = Color(1, 0.34901962, 0.15686275, 0.39215687)
+position = Vector2(1592, 212)
+texture = ExtResource("73_f4y7w")
+script = ExtResource("73_8xet7")
+speed = 2.0
+transparency_range = Vector2(0.08, 0.15)
+metadata/_custom_type_script = "uid://txmdyjkuhhmg"
 
 [node name="TransitionTrigger" type="Area2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=997005329]
 position = Vector2(1595, 257)
@@ -3736,11 +3953,11 @@ script = ExtResource("63_x6t68")
 metadata/_custom_type_script = "uid://bvjjnxgjgmhwm"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/TransitionTrigger" unique_id=233441254]
-position = Vector2(0, -50)
+position = Vector2(-3, -50)
 shape = SubResource("RectangleShape2D_lulps")
 debug_color = Color(0.2, 0.8, 1, 0.25)
 
-[node name="StartScenario" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=281513743]
+[node name="StartScenario" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=1647887909]
 
 [node name="StartTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario" unique_id=655838650]
 script = ExtResource("62_32qhh")
@@ -3769,24 +3986,201 @@ scale_with_force = false
 settings = SubResource("Resource_1toms")
 metadata/_custom_type_script = "uid://c4rsbqeiqjsou"
 
-[node name="FadeFXTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=308379237]
+[node name="FX_ObeliskToDream" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario" unique_id=67631856]
+script = ExtResource("62_32qhh")
+time = 0.0
+begin_on_ready = false
+metadata/_custom_type_script = "uid://ca21e8tjjbsqk"
+
+[node name="PFX_EnergyCondense" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" unique_id=956099938]
+position = Vector2(1593, 216)
+emitting = false
+amount = 100
+texture = ExtResource("75_7mjj5")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.1
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_f4y7w")
+
+[node name="BloomFlashEffect" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" unique_id=162662286 node_paths=PackedStringArray("world_environment")]
+script = ExtResource("60_xlyls")
+curve = SubResource("Curve_goexf")
+curve2 = SubResource("Curve_lqo0u")
+world_environment = NodePath("../../../../../WorldEnvironment")
+override_duration = true
+duration_override = 4.0
+glow_bloom = 0.5
+metadata/_custom_type_script = "uid://bhjlclkbn5e42"
+
+[node name="LightEffect" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" unique_id=2033214068 node_paths=PackedStringArray("light2d")]
+script = ExtResource("62_wb6h2")
+light2d = NodePath("PointLight2D")
+curve = SubResource("Curve_g33uv")
+duration = 3.0
+metadata/_custom_type_script = "uid://c3kjyhf20eeka"
+
+[node name="PointLight2D" type="PointLight2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/LightEffect" unique_id=1865645167]
+position = Vector2(1593, 215)
+color = Color(1, 0.687, 0.3150943, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_goexf")
+texture_scale = 1.51
+
+[node name="PFX_CeilingDust" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" unique_id=70891675]
+position = Vector2(1592, 212)
+script = ExtResource("77_goexf")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="PFX_DustWindFG2" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" unique_id=5950370]
+position = Vector2(-92, 24)
+emitting = false
+amount = 2
+texture = ExtResource("78_lqo0u")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ulobh")
+
+[node name="PFX_DustWindFG2_1" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" unique_id=616558918]
+position = Vector2(-37, 23)
+emitting = false
+amount = 2
+texture = ExtResource("78_lqo0u")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ulobh")
+
+[node name="PFX_DustWindFG2_2" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" unique_id=304712844]
+position = Vector2(40, 24)
+emitting = false
+amount = 2
+texture = ExtResource("78_lqo0u")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ulobh")
+
+[node name="PFX_DustWindFG2_3" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" unique_id=1695234748]
+position = Vector2(95, 27)
+emitting = false
+amount = 2
+texture = ExtResource("78_lqo0u")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ulobh")
+
+[node name="VFX_GenericHitPixels" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" unique_id=27298297]
+script = ExtResource("77_goexf")
+flip_to_hit_direction = true
+multiply_particles_by_hit_damage = true
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/VFX_GenericHitPixels" unique_id=114316136]
+emitting = false
+amount = 100
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_keo26")
+
+[node name="StartGlowTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario" unique_id=994070121]
+script = ExtResource("62_32qhh")
+time = 0.5
+begin_on_ready = false
+metadata/_custom_type_script = "uid://ca21e8tjjbsqk"
+
+[node name="RadiateFX" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" unique_id=262505423]
+position = Vector2(1592, 214)
+script = ExtResource("77_goexf")
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="CCW" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/RadiateFX" unique_id=1379255578]
+light_mask = 0
+material = SubResource("CanvasItemMaterial_keo26")
+emitting = false
+amount = 10
+texture = ExtResource("79_keo26")
+lifetime = 2.5
+randomness = 0.2
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_lqo0u")
+
+[node name="CW" type="GPUParticles2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/RadiateFX" unique_id=1614931578]
+material = SubResource("CanvasItemMaterial_ulobh")
+emitting = false
+amount = 10
+texture = ExtResource("79_keo26")
+lifetime = 2.5
+randomness = 0.2
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_kd17y")
+
+[node name="GlowGrow" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" unique_id=1530211098 node_paths=PackedStringArray("sprite")]
+position = Vector2(1592, 212)
+script = ExtResource("70_rd5yc")
+sprite = NodePath("Sprite2D")
+duration = 3.0
+_multiplier = 0.2
+curve = SubResource("Curve_keo26")
+start_from_zero = true
+play_on_ready = false
+metadata/_custom_type_script = "uid://pl7bwfq7eg2r"
+
+[node name="Sprite2D" type="Sprite2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/GlowGrow" unique_id=1013729491]
+modulate = Color(1, 0.3137255, 0.24705882, 0)
+position = Vector2(-256, -256)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("63_6jld8")
+centered = false
+
+[node name="FadeOutScreenEffect" type="Node2D" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" unique_id=1526226159]
+script = ExtResource("59_xlyls")
+use_gradient = true
+color = Color(1, 0.421, 0.33773577, 1)
+gradient = SubResource("Gradient_kd17y")
+curve = SubResource("Curve_72gyy")
+duration = 3.0
+delay = 1.0
+override_current = true
+metadata/_custom_type_script = "uid://ds23pk1s23qee"
+
+[node name="FadeFXTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario" unique_id=308379237]
 script = ExtResource("62_32qhh")
 time = 1.7
 begin_on_ready = false
 metadata/_custom_type_script = "uid://ca21e8tjjbsqk"
 
-[node name="TransitionTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream" unique_id=1348437583]
+[node name="TransitionTimer" type="Node" parent="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario" unique_id=1348437583]
 script = ExtResource("62_32qhh")
+time = 3.0
 begin_on_ready = false
 metadata/_custom_type_script = "uid://ca21e8tjjbsqk"
 
 [connection signal="transition_to_here" from="Entrances/BL_Script" to="Entrances/BL_Script/FadeInScreenEffect" method="play"]
 [connection signal="transition_to_here" from="Entrances/BL_Script" to="Entrances/BL_Script/BloomFlashEffect" method="play"]
 [connection signal="first_enter" from="ObeliskLoaderPrologue/ObeliskPreDream/TransitionTrigger" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" method="start_timer" unbinds=1]
+[connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/BGSpriteLightAdd_Normal" method="play"]
+[connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/LightStatic" method="play"]
 [connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/SFX_MagicChargeLong" method="play"]
 [connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/Screenshake_GiantWindUp5s" method="play"]
-[connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/LightStatic" method="play"]
-[connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/BGSpriteLightAdd_Normal" method="play"]
-[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/FadeFXTimer" method="start_timer"]
-[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/FadeFXTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/TransitionTimer" method="start_timer"]
-[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/TransitionTimer" to="Entrances/BR_Script" method="perform_transition"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" method="start_timer"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" method="start_timer"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FadeFXTimer" method="start_timer"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_EnergyCondense" method="restart"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/BloomFlashEffect" method="play"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/LightEffect" method="play"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" method="play"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/PFX_DustWindFG2" method="restart"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/PFX_DustWindFG2_1" method="restart"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/PFX_DustWindFG2_2" method="restart"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/PFX_DustWindFG2_3" method="restart"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/VFX_GenericHitPixels" method="play"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/VFX_GenericHitPixels" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FX_ObeliskToDream/PFX_CeilingDust/VFX_GenericHitPixels/GPUParticles2D" method="restart"]
+[connection signal="begin" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/RadiateFX" method="play"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/GlowGrow" method="play"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/FadeOutScreenEffect" method="play"]
+[connection signal="effect_play" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/RadiateFX" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/StartGlowTimer/RadiateFX/CCW" method="restart"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/FadeFXTimer" to="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/TransitionTimer" method="start_timer"]
+[connection signal="complete" from="ObeliskLoaderPrologue/ObeliskPreDream/StartScenario/TransitionTimer" to="Entrances/BR_Script" method="perform_transition"]
