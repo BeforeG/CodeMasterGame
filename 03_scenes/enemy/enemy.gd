@@ -23,10 +23,10 @@ class_name Enemy
 @export var state_list:Array[AnimationStateData] = []
 		 
 func _ready() -> void:		
-	for state_data in state_list:	
-		var state := AnimationState.new()
-		state_machine.register(state_data.id, state, self)
-		state.set_data(state_data)
+	#for state_data in state_list:	
+	#	var state := AnimationState.new()
+	#	state_machine.register(state_data.id, state, self)
+	#	state.set_data(state_data)
 	super()
 	
 	direction = 1 if randi() % 10 > 5 else -1

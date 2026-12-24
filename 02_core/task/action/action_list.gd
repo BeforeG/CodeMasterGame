@@ -7,7 +7,7 @@ enum ActionsExecutionMode {Sequence, Parallel}
 #执行模式：顺序或者并行
 @export var execution_mode:ActionsExecutionMode = ActionsExecutionMode.Parallel
 #任务列表
-@export var actions:Array[ActionTask] = []
+@export var actions:Array[ActionTask] = [] 
 #初始任务列表
 var initial_active_actions:Array[ActionTask] = []
 #当前执行的任务序号

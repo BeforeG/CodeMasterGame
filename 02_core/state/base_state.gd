@@ -1,11 +1,23 @@
-## 抽象状态基类
-extends Node
+extends Resource
 class_name BaseState
 
 ############################################
 var is_debug: bool = Global.State_Debug  #是否打印调试信息
 ############################################
 
+enum TransitionEvaluationMode{
+	CheckContinuously = 0,
+	CheckAfterStateFinished = 1,
+	CheckManually = 2
+}
+
+#图面板用
+@export_storage var graph_pos: Vector2 = Vector2.ZERO   
+## 条件转换列表
+@export_group("切换判断条件")
+@export var conditionlist_list:Array[ConditionList] = []
+
+var transitionEvaluation:TransitionEvaluationMode = TransitionEvaluationMode.CheckContinuously
 var state_machine:StateMachine
 var character:Character
 var id:StringName
@@ -20,6 +32,9 @@ func ready() -> void:
 	if _is_ready:
 		return
 	_ready()
+	for condition_list in conditionlist_list:
+		for condition in condition_list.conditions:
+			condition.enable(character, self)
 	_is_ready = true
 	_debug("ready()")
 

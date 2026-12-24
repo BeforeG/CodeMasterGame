@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bpnyo0ejqwif2"]
 
-[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://03_scenes/enemy/fallen_axe/cancel_rule.gd" id="1_3edeu"]
-[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://03_scenes/enemy/fallen_axe/attack_data.gd" id="2_d450i"]
+[ext_resource type="Script" uid="uid://buqqtyywh8eol" path="res://03_scenes/enemy/fallen_axe/废弃cancel_rule.gd" id="1_3edeu"]
+[ext_resource type="Script" uid="uid://08yt8f8p57la" path="res://03_scenes/enemy/fallen_axe/废弃attack_data.gd" id="2_d450i"]
 
 [resource]
 script = ExtResource("2_d450i")
