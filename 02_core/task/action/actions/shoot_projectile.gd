@@ -54,7 +54,7 @@ var target_vector:Variant = null
 func set_data(_agent:Character,_state:BaseState = null) -> void:
 	super(_agent, _state)
 	if source_path:
-		source_node = agent.get_node_or_null(source_path)
+		source_node = agent.state_machine.get_node_or_null(source_path)
 
 func on_execute() -> void:
 	super()	

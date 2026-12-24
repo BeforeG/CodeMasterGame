@@ -23,20 +23,20 @@ func initialize(character:Character) -> void:
 		_states[state_id].id = state_id	
 		_states[state_id].ready()
 		
-	current_state = states[start_state] if start_state else states[states.keys()[0]]		
+	current_state = _states[start_state] if start_state else _states[states.keys()[0]]		
 	if not current_state:
 		push_error("StateMachine 没有可用状态")
 		return
 	current_state.enter()
 	process_mode = Node.PROCESS_MODE_INHERIT #继承模式
 	
-#func register(id:StringName, state:BaseState, character:Character) -> void:
-#	state.state_machine = self
-#	state.character = character
-#	state.id = id
-#	
-#	state.ready()
-#	states[id] = state
+func register(id:StringName, state:BaseState, character:Character) -> void:
+	state.state_machine = self
+	state.character = character
+	state.id = id
+	
+	state.ready()
+	states[id] = state
 
 #func update(delta:float) -> void:
 #	if current_state and current_state.is_active:

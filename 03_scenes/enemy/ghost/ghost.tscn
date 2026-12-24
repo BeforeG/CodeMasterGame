@@ -334,6 +334,47 @@ _data = {
 &"RESET": SubResource("Animation_tjbk1")
 }
 
+[sub_resource type="Resource" id="Resource_hcpbq"]
+script = ExtResource("8_iycjq")
+mode = 1
+frame_number = Vector2i(6, 6)
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_318ha"]
+script = ExtResource("11_oeepp")
+meta_name = "aim"
+property_path = "target:global_position"
+frame_number = Vector2i(3, 3)
+metadata/_custom_type_script = "uid://xqfmqeoptyxu"
+
+[sub_resource type="Resource" id="Resource_r85iu"]
+script = ExtResource("13_afn2b")
+effect_path = NodePath("../VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays")
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_nlleh"]
+script = ExtResource("13_afn2b")
+effect_path = NodePath("../SFX/SFX_PL_Harvest_WeakRelease")
+frame_number = Vector2i(9, 9)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_tuibd"]
+script = ExtResource("9_2skrc")
+source_path = NodePath("../VFX/Flip/PFX_SOULFIRE_STATIC")
+target_vector_meta = "aim"
+offset_from_target = Vector2(0, -30)
+projectile_base = ExtResource("9_0a1h4")
+override_projectile_speed = 240.0
+damp_distance_factor = 0.2
+damp_shooting_down = true
+frame_number = Vector2i(9, 9)
+metadata/_custom_type_script = "uid://6p0wo8h6dkvo"
+
+[sub_resource type="Resource" id="Resource_docgg"]
+script = ExtResource("27_r85iu")
+actions = Array[ExtResource("3_ch5sk")]([SubResource("Resource_hcpbq"), SubResource("Resource_318ha"), SubResource("Resource_r85iu"), SubResource("Resource_nlleh"), SubResource("Resource_tuibd")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
 [sub_resource type="Resource" id="Resource_rups4"]
 script = ExtResource("4_1chfl")
 next_state = &"Idle"
@@ -343,6 +384,7 @@ metadata/_custom_type_script = "uid://cw7ichd1covp5"
 script = ExtResource("26_r85iu")
 anim_name = &"Ghost_Attack"
 lib_anim_name = &"Ghost_Attack"
+action_list = SubResource("Resource_docgg")
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_rups4")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
@@ -428,7 +470,7 @@ lib_anim_name = &"Ghost_Stun"
 conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_gxoub")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
-[sub_resource type="Resource" id="Resource_nlleh"]
+[sub_resource type="Resource" id="Resource_eaexd"]
 script = ExtResource("8_674fs")
 compare_method = 2
 target_path = NodePath("../Triggers/Main")
@@ -440,7 +482,7 @@ metadata/_custom_type_script = "uid://bsrouvo6b6jma"
 [sub_resource type="Resource" id="Resource_3hp3i"]
 script = ExtResource("4_1chfl")
 next_state = &"Attack"
-conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_nlleh")])
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_eaexd")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_y7y8q"]
@@ -448,7 +490,7 @@ script = ExtResource("13_4ymv7")
 expression_string = "target and (not is_facing_node2D(target))"
 metadata/_custom_type_script = "uid://c6w4ad7qagil8"
 
-[sub_resource type="Resource" id="Resource_r85iu"]
+[sub_resource type="Resource" id="Resource_nddtv"]
 script = ExtResource("4_1chfl")
 next_state = &"Flip"
 conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_y7y8q")])
@@ -486,7 +528,7 @@ resource_local_to_scene = true
 script = ExtResource("26_r85iu")
 anim_name = &"Ghost_Idle"
 lib_anim_name = &"Ghost_Idle"
-conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_3hp3i"), SubResource("Resource_r85iu"), SubResource("Resource_g8w3t")])
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_3hp3i"), SubResource("Resource_nddtv"), SubResource("Resource_g8w3t")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]

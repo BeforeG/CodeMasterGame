@@ -60,6 +60,7 @@
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/假发形石头.png" id="69_djb0w"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="70_75q3f"]
 [ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="70_737w7"]
+[ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="70_docgg"]
 [ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="71_d4k81"]
 [ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="72_qe6c0"]
 [ext_resource type="Script" uid="uid://6818dr5p86gn" path="res://02_core/interact/checkpoint.gd" id="73_3qrlp"]
@@ -3316,6 +3317,12 @@ position = Vector2(253, 136)
 
 [node name="Fallen2" parent="EnemyNode" unique_id=455720253 instance=ExtResource("70_737w7")]
 position = Vector2(173, 129)
+
+[node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("70_docgg")]
+position = Vector2(88, 78)
+
+[node name="Ghost2" parent="EnemyNode" unique_id=1305376861 instance=ExtResource("70_docgg")]
+position = Vector2(263, 68)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1
