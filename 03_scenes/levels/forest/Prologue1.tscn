@@ -59,6 +59,7 @@
 [ext_resource type="Texture2D" uid="uid://ck766m2vegrho" path="res://00_assets/02_EnvCaves/MapTiles/洞穴悬挂蔓藤.png" id="68_kq8ia"]
 [ext_resource type="Texture2D" uid="uid://s1xwadpnxok4" path="res://00_assets/02_EnvCaves/StaticBackground/假发形石头.png" id="69_djb0w"]
 [ext_resource type="Texture2D" uid="uid://daoh40dqm84ha" path="res://00_assets/02_EnvForest/SceneProps/地下长草石堆.png" id="70_75q3f"]
+[ext_resource type="PackedScene" uid="uid://bbi5tfo7gb57q" path="res://03_scenes/enemy/fallen/fallen.tscn" id="70_737w7"]
 [ext_resource type="Texture2D" uid="uid://do1lvfgq0osnk" path="res://00_assets/02_EnvCaves/StaticBackground/背景U形石头组合.png" id="71_d4k81"]
 [ext_resource type="Texture2D" uid="uid://bofxixxacoj5k" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_4.png" id="72_qe6c0"]
 [ext_resource type="Script" uid="uid://6818dr5p86gn" path="res://02_core/interact/checkpoint.gd" id="73_3qrlp"]
@@ -70,7 +71,6 @@
 [ext_resource type="Texture2D" uid="uid://4n26p3ru1dm5" path="res://00_assets/02_EnvCoast/SceneProps/背景或地下小Y字石块.png" id="77_6c6gu"]
 [ext_resource type="Texture2D" uid="uid://b6k4usb7tdb51" path="res://00_assets/02_EnvCaves/MapTiles/ASE_FOR_CavePF_1.png" id="78_jn3kc"]
 [ext_resource type="Texture2D" uid="uid://bu3kq51nfxqcm" path="res://00_assets/02_EnvCaves/SceneProps/悬垂蔓藤阴影大.png" id="79_3lnt4"]
-[ext_resource type="PackedScene" uid="uid://b07fp8m372bf7" path="res://03_scenes/enemy/ghost/ghost.tscn" id="80_bu2nd"]
 [ext_resource type="PackedScene" uid="uid://buyhtvs3cv2x1" path="res://02_core/physics/climb_area.tscn" id="82_lfgtd"]
 [ext_resource type="Shader" uid="uid://bpvl4ryh5g72p" path="res://04_shader/洞穴场景色调分级.gdshader" id="83_d8abw"]
 [ext_resource type="Script" uid="uid://bbsbj04wpbv8b" path="res://02_core/scene/scene_transition_entrance.gd" id="84_gagua"]
@@ -3309,11 +3309,13 @@ centered = false
 [node name="洞穴下方" type="Parallax2D" parent="." unique_id=299398220]
 
 [node name="EnemyNode" type="Node2D" parent="." unique_id=1119920252]
-process_mode = 4
 z_index = 1
 
-[node name="Ghost" parent="EnemyNode" unique_id=1664944425 instance=ExtResource("80_bu2nd")]
-position = Vector2(345, 78)
+[node name="Fallen" parent="EnemyNode" unique_id=459143825 instance=ExtResource("70_737w7")]
+position = Vector2(253, 136)
+
+[node name="Fallen2" parent="EnemyNode" unique_id=455720253 instance=ExtResource("70_737w7")]
+position = Vector2(173, 129)
 
 [node name="PlayerNode" type="Node2D" parent="." unique_id=1872710615]
 z_index = 1

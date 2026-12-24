@@ -10,16 +10,18 @@ var current_state:BaseState = null
 var pre_state_name:StringName = &""
 ## 状态机可以切换状态
 var can_change_state:bool = true 
+var _states:Dictionary[StringName, BaseState] = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED  #禁用process
 
 func initialize(character:Character) -> void:
 	for state_id in states.keys():
-		states[state_id].state_machine = self
-		states[state_id].character = character
-		states[state_id].id = state_id	
-		states[state_id].ready()
+		_states[state_id] = states[state_id].duplicate_deep()
+		_states[state_id].state_machine = self
+		_states[state_id].character = character
+		_states[state_id].id = state_id	
+		_states[state_id].ready()
 		
 	current_state = states[start_state] if start_state else states[states.keys()[0]]		
 	if not current_state:
@@ -28,13 +30,13 @@ func initialize(character:Character) -> void:
 	current_state.enter()
 	process_mode = Node.PROCESS_MODE_INHERIT #继承模式
 	
-func register(id:StringName, state:BaseState, character:Character) -> void:
-	state.state_machine = self
-	state.character = character
-	state.id = id
-	
-	state.ready()
-	states[id] = state
+#func register(id:StringName, state:BaseState, character:Character) -> void:
+#	state.state_machine = self
+#	state.character = character
+#	state.id = id
+#	
+#	state.ready()
+#	states[id] = state
 
 #func update(delta:float) -> void:
 #	if current_state and current_state.is_active:
@@ -46,10 +48,10 @@ func physics_update(delta:float) -> void:
 	
 func change_state(target_state_name:StringName) -> void:
 	if not can_change_state: return #保护状态保证状态不会切换
-	if not states.has(target_state_name):
+	if not _states.has(target_state_name):
 		push_warning("状态不存在: %s" % target_state_name)
 		return
-	var target_state:BaseState = states.get(target_state_name)
+	var target_state:BaseState = _states.get(target_state_name)
 	if target_state == current_state:
 		return
 	current_state.exit()

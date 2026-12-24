@@ -32,22 +32,28 @@ class_name AnimationState
 var last_frame:int = -1                          #上一次的动画帧数
 var _play_times:int =  1                         #动画播放次数
 
+var _action_list:FrameTimedActionList
+var _conditionlist_list:Array[ConditionList] = []
+
 var animation_end_timer:float = 0
 
 ##设置数据
 func _ready() -> void:
 	# 初始化action_list
-	if action_list and action_list.actions and action_list.actions.size() > 0:
-		for action in action_list.actions:
+	_action_list = FrameTimedActionList.new()
+	if action_list and action_list.actions.size() > 0:
+		_action_list.actions = action_list.actions.duplicate_deep() #深拷贝
+		for action in _action_list.actions:
 			action.set_data(character, self)
-			action_list.frame_numbers.append(action.frame_number)
+			_action_list.frame_numbers.append(action.frame_number)
 				
 	# 初始化conditionlist_list
 	if conditionlist_list and conditionlist_list.size() > 0:
-		for condition_list in conditionlist_list:
+		_conditionlist_list = conditionlist_list.duplicate_deep() #深拷贝
+		for condition_list in _conditionlist_list:
 			for condition in condition_list.conditions:
 				condition.enable(character, self)
-			
+					
 func _enter() -> void:
 	super()
 	if face_input_on_execute:
@@ -62,7 +68,7 @@ func _enter() -> void:
 	#{
 		#entryActions.Execute(animationAgent, base.graphBlackboard);
 	#}
-	action_list.execute()
+	_action_list.execute()
 	
 	animation_end_timer = character.get_animation_length(lib_anim_name)
 	character.play_animation(anim_name)
@@ -75,7 +81,7 @@ func _physics_update(delta: float) -> void:
 		#saveElapsedTime.value = base.elapsedTime;
 	#}
 	###################################################################
-	for conditionlist in conditionlist_list:	
+	for conditionlist in _conditionlist_list:	
 		if conditionlist.conditions.size() == 0:
 			if animation_finished or animation_end_timer <= 0:
 				if finish_on_anim_end:
@@ -83,8 +89,8 @@ func _physics_update(delta: float) -> void:
 					return
 				else:
 					_play_times += 1
-					for i in action_list.actions.size():
-						action_list.end_sub_action_if_running(i, ActionTask.Status.Success)
+					for i in _action_list.actions.size():
+						_action_list.end_sub_action_if_running(i, ActionTask.Status.Success)
 		elif conditionlist.check():
 			state_machine.change_state(conditionlist.next_state)
 			return
@@ -93,17 +99,17 @@ func _physics_update(delta: float) -> void:
 	if Global.Action_Debug:
 		print("%s[%s]:current_frame=>%d" % [character.name, self.id, current_frame])
 	var flag:bool = last_frame != current_frame #上一帧是否跟当前帧一致
-	for i in action_list.actions.size():
+	for i in _action_list.actions.size():
 		var flag2:bool = _is_one_frame_action(i) #检查是否为单帧执行
 		for j in range(last_frame + 1, current_frame):
 			if _is_in_range(i, j) or (flag2 and _is_in_point(i, j)):
-				action_list.actions[i].latch = false
-				action_list.execute_sub_action(i)
+				_action_list.actions[i].latch = false
+				_action_list.execute_sub_action(i)
 		if _is_in_range(i, current_frame) or ((flag and flag2) and _is_in_point(i, current_frame)):
-			action_list.actions[i].latch = false
-			action_list.execute_sub_action(i)
+			_action_list.actions[i].latch = false
+			_action_list.execute_sub_action(i)
 		elif flag and not flag2:
-			action_list.end_sub_action_if_running(i, ActionTask.Status.Success)
+			_action_list.end_sub_action_if_running(i, ActionTask.Status.Success)
 
 	last_frame = current_frame
 	animation_end_timer = max(0, animation_end_timer - delta)
@@ -111,20 +117,20 @@ func _physics_update(delta: float) -> void:
 func _exit() -> void:
 	super()
 	animation_end_timer = 0
-	action_list.end_action(ActionTask.Status.Success)
+	_action_list.end_action(ActionTask.Status.Success)
 	
 func _is_one_frame_action(action_id:int) -> bool:
-	var int_vector:Vector2i = action_list.frame_numbers[action_id]
+	var int_vector:Vector2i = _action_list.frame_numbers[action_id]
 	return 	int_vector.x == int_vector.y	
 
 func _is_in_range(action_id:int, frame:int) -> bool:
-	var int_vector:Vector2i = action_list.frame_numbers[action_id]
+	var int_vector:Vector2i = _action_list.frame_numbers[action_id]
 	if 	int_vector.x <= frame:
 		return int_vector.y > frame
 	return false
 
 func _is_in_point(action_id:int, frame:int) -> bool:
-	var int_vector:Vector2i = action_list.frame_numbers[action_id]
+	var int_vector:Vector2i = _action_list.frame_numbers[action_id]
 	if 	int_vector.x == frame:
 		return int_vector.y == frame
 	return false

@@ -33,8 +33,11 @@
 [ext_resource type="Script" uid="uid://cixfnue25y4t8" path="res://02_core/physics/movement/character_movement_native.gd" id="17_fol2o"]
 [ext_resource type="Animation" uid="uid://bntjeahrxb7wk" path="res://05_animation/Ghost/Ghost_Flip.res" id="19_w3fku"]
 [ext_resource type="Script" uid="uid://dm0efqtc0mrwv" path="res://02_core/effect/minimal_animation.gd" id="25_bkuya"]
+[ext_resource type="Script" uid="uid://dsgmo8bdjyvte" path="res://02_core/state/base_state.gd" id="25_rrk8j"]
 [ext_resource type="Texture2D" uid="uid://dw317t2pdl08n" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX.png" id="26_gagnj"]
+[ext_resource type="Script" uid="uid://s6oh8n5tlmpu" path="res://02_core/state/animation_state.gd" id="26_r85iu"]
 [ext_resource type="Texture2D" uid="uid://3tjankrbxuru" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX_Frame_2.png" id="27_fedmg"]
+[ext_resource type="Script" uid="uid://bk5oxfyvrepa5" path="res://02_core/task/action/frame_timed_action_list.gd" id="27_r85iu"]
 [ext_resource type="Texture2D" uid="uid://darflrvbtiqqh" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX_Frame_3.png" id="28_cjue7"]
 [ext_resource type="Texture2D" uid="uid://b7q857fam0y0e" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX_Frame_4.png" id="29_8rnxv"]
 [ext_resource type="Texture2D" uid="uid://c4hulvpoio3e" path="res://00_assets/Texture2D/DeathGenericFX/ASE_DeathGenericFX_Frame_4_0.png" id="30_n5vwa"]
@@ -199,7 +202,6 @@ metadata/_custom_type_script = "uid://xqfmqeoptyxu"
 
 [sub_resource type="Resource" id="Resource_dsilw"]
 script = ExtResource("13_afn2b")
-effect_name = &"VFX_ItemShineRays"
 effect_path = NodePath("VFX/Flip/PFX_SOULFIRE_STATIC/VFX_ItemShineRays")
 metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
 
@@ -331,6 +333,161 @@ _data = {
 &"Ghost_Stun": ExtResource("16_fol2o"),
 &"RESET": SubResource("Animation_tjbk1")
 }
+
+[sub_resource type="Resource" id="Resource_rups4"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_oclw1"]
+script = ExtResource("26_r85iu")
+anim_name = &"Ghost_Attack"
+lib_anim_name = &"Ghost_Attack"
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_rups4")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_y82b6"]
+script = ExtResource("7_iycjq")
+type = 1
+offset = Vector2(0, -25)
+force = 350.0
+frame_number = Vector2i(0, 99)
+metadata/_custom_type_script = "uid://ccj0jdk0wngb1"
+
+[sub_resource type="Resource" id="Resource_u0cut"]
+script = ExtResource("8_iycjq")
+mode = 1
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_jnv3u"]
+script = ExtResource("27_r85iu")
+actions = Array[ExtResource("3_ch5sk")]([SubResource("Resource_y82b6"), SubResource("Resource_u0cut")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_lxtlr"]
+script = ExtResource("8_674fs")
+compare_method = 2
+target_path = NodePath("../Triggers/Main")
+method_name = &"target_inside_time"
+check_value = 0.2
+threshold = 0.0
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
+
+[sub_resource type="Resource" id="Resource_y5xgl"]
+script = ExtResource("4_1chfl")
+next_state = &"Attack"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_lxtlr")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_8v6sj"]
+script = ExtResource("26_r85iu")
+anim_name = &"Ghost_Idle"
+lib_anim_name = &"Ghost_Idle"
+action_list = SubResource("Resource_jnv3u")
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_y5xgl")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_1rv1r"]
+script = ExtResource("8_iycjq")
+mode = 1
+metadata/_custom_type_script = "uid://dmuprpm51x72m"
+
+[sub_resource type="Resource" id="Resource_mfx2v"]
+script = ExtResource("27_r85iu")
+actions = Array[ExtResource("3_ch5sk")]([SubResource("Resource_1rv1r")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_vtn7q"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_a8eoa"]
+script = ExtResource("26_r85iu")
+anim_name = &"Ghost_Flip"
+lib_anim_name = &"Ghost_Flip"
+action_list = SubResource("Resource_mfx2v")
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_vtn7q")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_po6fh"]
+script = ExtResource("13_4ymv7")
+expression_string = "not is_stunned"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_gxoub"]
+script = ExtResource("4_1chfl")
+next_state = &"Idle"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_po6fh")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_p2fj0"]
+script = ExtResource("26_r85iu")
+anim_name = &"Ghost_Stun"
+lib_anim_name = &"Ghost_Stun"
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_gxoub")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_nlleh"]
+script = ExtResource("8_674fs")
+compare_method = 2
+target_path = NodePath("../Triggers/Main")
+method_name = &"target_inside_time"
+check_value = 0.2
+threshold = 0.0
+metadata/_custom_type_script = "uid://bsrouvo6b6jma"
+
+[sub_resource type="Resource" id="Resource_3hp3i"]
+script = ExtResource("4_1chfl")
+next_state = &"Attack"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_nlleh")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_y7y8q"]
+script = ExtResource("13_4ymv7")
+expression_string = "target and (not is_facing_node2D(target))"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_r85iu"]
+script = ExtResource("4_1chfl")
+next_state = &"Flip"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_y7y8q")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_c1tcy"]
+script = ExtResource("7_674fs")
+comparison = 2
+distance = 180.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_qgowv"]
+script = ExtResource("7_674fs")
+mode = 1
+comparison = 2
+distance = 120.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_2wdpk"]
+script = ExtResource("7_674fs")
+mode = 1
+check_y_abs = false
+comparison = 3
+distance = -50.0
+metadata/_custom_type_script = "uid://cpv5gddym0aqj"
+
+[sub_resource type="Resource" id="Resource_g8w3t"]
+script = ExtResource("4_1chfl")
+next_state = &"ComeCloser"
+conditions = Array[ExtResource("5_cbxk7")]([SubResource("Resource_c1tcy"), SubResource("Resource_qgowv"), SubResource("Resource_2wdpk")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_jrocn"]
+resource_local_to_scene = true
+script = ExtResource("26_r85iu")
+anim_name = &"Ghost_Idle"
+lib_anim_name = &"Ghost_Idle"
+conditionlist_list = Array[ExtResource("4_1chfl")]([SubResource("Resource_3hp3i"), SubResource("Resource_r85iu"), SubResource("Resource_g8w3t")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 size = Vector2(300, 176)
@@ -801,6 +958,14 @@ libraries/ = SubResource("AnimationLibrary_tjbk1")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2035413232]
 script = ExtResource("2_86jom")
+start_state = &"Idle"
+states = Dictionary[StringName, ExtResource("25_rrk8j")]({
+&"Attack": SubResource("Resource_oclw1"),
+&"ComeCloser": SubResource("Resource_8v6sj"),
+&"Flip": SubResource("Resource_a8eoa"),
+&"Hit": SubResource("Resource_p2fj0"),
+&"Idle": SubResource("Resource_jrocn")
+})
 metadata/_custom_type_script = "uid://cxmdp17y41tos"
 
 [node name="Movement" type="Node" parent="." unique_id=608344253 node_paths=PackedStringArray("character")]
