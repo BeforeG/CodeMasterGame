@@ -5,6 +5,7 @@ class_name StateMachine
 ## 存储所有注册的状态
 @export var states:Dictionary[StringName, BaseState] = {}
 @export var conditionlist_list:Array[ConditionList] = []
+@export var concurrent_states: Array[ConcurrentState] = []
 ## 当前状态
 var current_state:BaseState = null
 ## 上一个状态
@@ -30,13 +31,18 @@ func initialize(character:Character) -> void:
 		_conditionlist_list = conditionlist_list.duplicate_deep() #深拷贝
 		for condition_list in _conditionlist_list:
 			for condition in condition_list.conditions:
-				condition.enable(character, null)	
+				condition.enable(character, self)	
 		
 	current_state = _states[start_state] if start_state else _states[states.keys()[0]]		
 	if not current_state:
 		push_error("StateMachine 没有可用状态")
 		return
 	current_state.enter()
+	
+	 #启用并发状态
+	for concurrent in concurrent_states:
+		concurrent.enable(character, self)
+	
 	process_mode = Node.PROCESS_MODE_INHERIT #继承模式
 	
 func register(id:StringName, state:BaseState, character:Character) -> void:
@@ -52,6 +58,10 @@ func register(id:StringName, state:BaseState, character:Character) -> void:
 #		current_state.update(delta)
 	
 func physics_update(delta:float) -> void:
+	#并发状态先做更新
+	for concurrent in concurrent_states:
+		concurrent.update()
+		
 	if check_condition():
 		return
 	if current_state and current_state.is_active:
@@ -76,3 +86,19 @@ func check_condition() -> bool:
 			change_state(conditionlist.next_state)
 			return true
 	return false
+	
+func stop() -> void:
+	for concurrent in concurrent_states:
+		concurrent.disable()
+	if current_state:
+		current_state.exit()
+		current_state = null
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+func pause() -> void:
+	for concurrent in concurrent_states:
+		concurrent.pause()
+	set_physics_process(false)
+
+func resume() -> void:
+	set_physics_process(true)

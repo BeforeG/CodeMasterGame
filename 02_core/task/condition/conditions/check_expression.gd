@@ -22,7 +22,6 @@ func on_check() -> bool:
 		result = _expression.execute([], agent)
 	elif check_object == ConditionTask.CheckObject.State:
 		result = _expression.execute([], state)
-		
 	# 检查执行是否出错
 	if _expression.has_execute_failed():
 		push_error("ExpressionCondition: 表达式执行失败 - %s" % _expression.get_error_text())

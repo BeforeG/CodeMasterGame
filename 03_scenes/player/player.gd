@@ -70,7 +70,7 @@ var dodge_chance:int:
 var moving_and_no_obstacles:bool:
 	get:
 		if GameplayInputHandler.active:
-			if absf(InputProvider.horizontal.analogValue) > 0.1 and not is_on_wall():
+			if absf(InputProvider.horizontal.analog_value) > 0.1 and not is_on_wall():
 				return true
 		return false
 

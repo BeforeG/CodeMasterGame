@@ -29,8 +29,13 @@
 [ext_resource type="Texture2D" uid="uid://cq80kj4irhv3q" path="res://00_assets/player/attack/ground/SPR_PlayerSting.png" id="9_e0s0p"]
 [ext_resource type="Texture2D" uid="uid://btfw40chyeogm" path="res://00_assets/player/jump/SPR_Plr_LandRework.png" id="9_w00bp"]
 [ext_resource type="Texture2D" uid="uid://byusyecv585yu" path="res://00_assets/player/jump/SPR_Plr_FallRework.png" id="9_wl5im"]
+[ext_resource type="Script" uid="uid://c1txegym15717" path="res://02_core/state/concurrent_state.gd" id="10_chlv6"]
 [ext_resource type="Texture2D" uid="uid://dtkficpr51fvp" path="res://00_assets/player/attack/ground/SPR_Player_Uppercut.png" id="10_wxt84"]
 [ext_resource type="Texture2D" uid="uid://bxptq1o7r7nwk" path="res://00_assets/player/jump/SPR_Plr_JumpRework.png" id="11_mmxp0"]
+[ext_resource type="Script" uid="uid://c6w4ad7qagil8" path="res://02_core/task/condition/conditions/check_expression.gd" id="11_ylu2e"]
+[ext_resource type="Script" uid="uid://s1ewmjagwtt8" path="res://02_core/task/action/action_task.gd" id="12_i4d5h"]
+[ext_resource type="Script" uid="uid://b1cii5aay8we3" path="res://02_core/task/action/action_list.gd" id="13_wd0pg"]
+[ext_resource type="Script" uid="uid://ddbgtbapc73mc" path="res://02_core/task/action/actions/player_move.gd" id="13_ylu2e"]
 [ext_resource type="Animation" uid="uid://bcmphgk77sse0" path="res://05_animation/Player/Block.res" id="14_1nmi5"]
 [ext_resource type="Texture2D" uid="uid://bla881r5mhmv5" path="res://00_assets/player/attack/ground/SPR_Player_DefaultCombo1.png" id="14_uy8to"]
 [ext_resource type="Animation" uid="uid://og74r8m55pm5" path="res://05_animation/Player/DefaultCombo1.res" id="15_1nmi5"]
@@ -73,9 +78,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
 
+[sub_resource type="Resource" id="Resource_ylu2e"]
+script = ExtResource("11_ylu2e")
+expression_string = "moving_and_no_obstacles == true"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
 [sub_resource type="Resource" id="Resource_voxp4"]
 script = ExtResource("7_cejel")
 next_state = &"RunBegin"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_ylu2e")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
 [sub_resource type="Resource" id="Resource_d7d7e"]
@@ -84,6 +95,89 @@ anim_name = &"Ground/Idle"
 lib_anim_name = &"Ground/Idle"
 conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_voxp4")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_brqxc"]
+script = ExtResource("7_cejel")
+next_state = &"Run"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_7u6eg"]
+script = ExtResource("11_ylu2e")
+expression_string = "moving_and_no_obstacles == false"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_leeb2"]
+script = ExtResource("7_cejel")
+next_state = &"RunEnd"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_7u6eg")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_dfmh1"]
+script = ExtResource("8_mlrjs")
+anim_name = &"Ground/RunBegin"
+lib_anim_name = &"Ground/RunBegin"
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_brqxc"), SubResource("Resource_leeb2")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_i4d5h"]
+script = ExtResource("11_ylu2e")
+expression_string = "moving_and_no_obstacles == false"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_h8v38"]
+script = ExtResource("7_cejel")
+next_state = &"RunEnd"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_i4d5h")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_tfway"]
+script = ExtResource("8_mlrjs")
+anim_name = &"Ground/Run"
+lib_anim_name = &"Ground/Run"
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_h8v38")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_notve"]
+script = ExtResource("7_cejel")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_nyioa"]
+script = ExtResource("11_ylu2e")
+expression_string = "moving_and_no_obstacles == true"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_h3en2"]
+script = ExtResource("7_cejel")
+next_state = &"RunBegin"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_nyioa")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_wd0pg"]
+script = ExtResource("8_mlrjs")
+anim_name = &"Ground/RunEnd"
+lib_anim_name = &"Ground/RunEnd"
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_notve"), SubResource("Resource_h3en2")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_xakt6"]
+script = ExtResource("11_ylu2e")
+expression_string = "is_grounded"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_s566d"]
+script = ExtResource("7_cejel")
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_xakt6")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_3hp3i"]
+script = ExtResource("13_ylu2e")
+metadata/_custom_type_script = "uid://ddbgtbapc73mc"
+
+[sub_resource type="Resource" id="Resource_04gka"]
+script = ExtResource("13_wd0pg")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_3hp3i")])
+metadata/_custom_type_script = "uid://b1cii5aay8we3"
 
 [sub_resource type="Animation" id="Animation_dovo2"]
 length = 0.001
@@ -2335,12 +2429,22 @@ unique_name_in_owner = true
 position = Vector2(0.5, -17)
 shape = SubResource("RectangleShape2D_m1sdb")
 
-[node name="StateMachine" type="Node" parent="." unique_id=2029836448]
+[node name="StateMachine" type="Node" parent="." unique_id=2029836448 node_paths=PackedStringArray("concurrent_states")]
 script = ExtResource("6_u4p2n")
 start_state = &"Idle"
 states = Dictionary[StringName, ExtResource("6_voxp4")]({
-&"Idle": SubResource("Resource_d7d7e")
+&"Idle": SubResource("Resource_d7d7e"),
+&"Run": SubResource("Resource_tfway"),
+&"RunBegin": SubResource("Resource_dfmh1"),
+&"RunEnd": SubResource("Resource_wd0pg")
 })
+concurrent_states = [NodePath("ConcurrentState")]
+
+[node name="ConcurrentState" type="Node" parent="StateMachine" unique_id=602010087]
+script = ExtResource("10_chlv6")
+condition_list = SubResource("Resource_s566d")
+action_list = SubResource("Resource_04gka")
+metadata/_custom_type_script = "uid://c1txegym15717"
 
 [node name="Movement" type="Node" parent="." unique_id=1661669698 node_paths=PackedStringArray("character")]
 script = ExtResource("38_y4nxl")

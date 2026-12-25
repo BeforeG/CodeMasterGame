@@ -11,8 +11,11 @@ var _is_running:bool = false
 
 func enable(c: Character, bb:Variant = null) -> void:
 	character = c
-	if condition_list:
-		condition_list.enable(c, bb)
+	for condition in condition_list.conditions:
+		condition.enable(character, bb)
+	for action in action_list.actions:
+		action.set_data(character, null)
+	action_list.execute()
 	_was_running_last_frame = false
 	_is_running = false
 
@@ -34,10 +37,13 @@ func update() -> void:
 	if condition_list.check():
 		_was_running_last_frame = true
 		_is_running = true
-		var status := action_list.execute()
-		if status != ActionTask.Status.Running and not repeat_state_actions:
-			_is_running = false
-			_was_running_last_frame = false
+		
+		for action in action_list.actions:			
+			action.execute()
+		
+		#if status != ActionTask.Status.Running and not repeat_state_actions:
+		#	_is_running = false
+		#	_was_running_last_frame = false
 	elif _was_running_last_frame:
 		# 条件由真转假 → 结束动作（对应 NodeCanvas 的 _wasRunningLastFrame 分支）
 		action_list.end_action(ActionTask.Status.Success)
