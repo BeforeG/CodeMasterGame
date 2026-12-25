@@ -19,8 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://d3eix0ymsj6vv" path="res://00_assets/player/run/SPR_Plr_RunReworkBegin.png" id="6_2s68u"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c1wq77jpu502" path="res://03_scenes/player/Player动画状态机根节点.tres" id="6_e0s0p"]
 [ext_resource type="Script" uid="uid://cxmdp17y41tos" path="res://02_core/state/state_machine.gd" id="6_u4p2n"]
+[ext_resource type="Script" uid="uid://dsgmo8bdjyvte" path="res://02_core/state/base_state.gd" id="6_voxp4"]
+[ext_resource type="Script" uid="uid://cw7ichd1covp5" path="res://02_core/task/condition/condition_list.gd" id="7_cejel"]
 [ext_resource type="Texture2D" uid="uid://ray1o6pcghiw" path="res://00_assets/player/jump/SPR_Plr_FallBeginRework.png" id="8_4o5oq"]
+[ext_resource type="Script" uid="uid://c30pfggwyxvs1" path="res://02_core/task/condition/condition_task.gd" id="8_cejel"]
 [ext_resource type="Texture2D" uid="uid://ci7sglsori1t2" path="res://00_assets/player/run/SPR_Plr_RunRework.png" id="8_lfajb"]
+[ext_resource type="Script" uid="uid://s6oh8n5tlmpu" path="res://02_core/state/animation_state.gd" id="8_mlrjs"]
 [ext_resource type="Texture2D" uid="uid://cj1ebarwqd72q" path="res://00_assets/player/attack/ground/SPR_Plr_Sting_Metal.png" id="8_nlppo"]
 [ext_resource type="Texture2D" uid="uid://cq80kj4irhv3q" path="res://00_assets/player/attack/ground/SPR_PlayerSting.png" id="9_e0s0p"]
 [ext_resource type="Texture2D" uid="uid://btfw40chyeogm" path="res://00_assets/player/jump/SPR_Plr_LandRework.png" id="9_w00bp"]
@@ -68,6 +72,18 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
+
+[sub_resource type="Resource" id="Resource_voxp4"]
+script = ExtResource("7_cejel")
+next_state = &"RunBegin"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_d7d7e"]
+script = ExtResource("8_mlrjs")
+anim_name = &"Ground/Idle"
+lib_anim_name = &"Ground/Idle"
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_voxp4")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
 [sub_resource type="Animation" id="Animation_dovo2"]
 length = 0.001
@@ -2321,6 +2337,10 @@ shape = SubResource("RectangleShape2D_m1sdb")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2029836448]
 script = ExtResource("6_u4p2n")
+start_state = &"Idle"
+states = Dictionary[StringName, ExtResource("6_voxp4")]({
+&"Idle": SubResource("Resource_d7d7e")
+})
 
 [node name="Movement" type="Node" parent="." unique_id=1661669698 node_paths=PackedStringArray("character")]
 script = ExtResource("38_y4nxl")
@@ -2354,6 +2374,7 @@ current_value = 100
 metadata/_custom_type_script = "uid://cd6hggq6pnlsj"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1650751726]
+process_mode = 4
 active = false
 deterministic = false
 callback_mode_process = 0

@@ -5,7 +5,7 @@ class_name Timeout
 @export var timeout:float = 1.0
 var _enter_time:float
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 	_enter_time = Time.get_ticks_msec()
 	return true

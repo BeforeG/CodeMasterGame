@@ -15,7 +15,6 @@ var movement_x:float
 func set_data(_agent:Character,_state:BaseState = null) -> void:
 	super(_agent, _state)
 
-
 func on_execute() -> void:
 	super()
 	movement_x = agent.movement.controlled_movement.x

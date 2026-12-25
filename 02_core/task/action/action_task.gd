@@ -7,12 +7,12 @@ var is_debug:bool = Global.Action_Debug
 
 ## ActionTask中的任务状态	
 enum Status {
-	Failure,   #失败
-	Success,   #成功
-	Running,   #运行中
-	Resting,   #未启动
-	Error,
-	Optional   #可选
+	Failure = 0,   #失败
+	Success = 1,   #成功
+	Running = 2,   #运行中
+	Resting = 3,   #未启动
+	Error   = 4,
+	Optional= 5    #可选
 }
 
 @export var frame_number:Vector2i = Vector2i(0,0)  

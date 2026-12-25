@@ -8,7 +8,7 @@ class_name CheckInt
 ## 比较值
 @export var value:int
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 	return true
 

@@ -33,7 +33,7 @@ var last_frame:int = -1                          #上一次的动画帧数
 var _play_times:int =  1                         #动画播放次数
 
 var _action_list:FrameTimedActionList
-var _conditionlist_list:Array[ConditionList] = []
+
 
 var animation_end_timer:float = 0
 
@@ -74,8 +74,6 @@ func _enter() -> void:
 	character.play_animation(anim_name)
 	
 func _physics_update(delta: float) -> void:
-	super(delta)
-	if not is_active: return #检查super()后是否切换了状态
 	#if (saveElapsedTime.isDefined)
 	#{
 		#saveElapsedTime.value = base.elapsedTime;

@@ -14,7 +14,7 @@ enum DistanceCheckMode{
 
 var target:Node2D
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 	target = agent.target
 	return true

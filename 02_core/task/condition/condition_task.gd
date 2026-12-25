@@ -43,19 +43,16 @@ var _is_runtime_enabled: bool = false
 var _generation: int = 0
 ## 弱类型上下文，泛型版本由子类自行强类型化
 var agent: Node2D = null
-var state: BaseState = null
+var state: Variant = null
 
 # ------------------------------------------------------------
 # 生命周期函数
 # ------------------------------------------------------------
-func enable(agent_ref: Node2D, state_ref: BaseState) -> void:
+func enable(agent_ref: Node2D, state_ref: Variant) -> void:
 	if _is_runtime_enabled:
 		return
 	if not set_context(agent_ref, state_ref):
 		return
-
-	agent = agent_ref
-	state = state_ref
 	_generation += 1
 	_is_runtime_enabled = true
 	on_enable()
@@ -137,7 +134,7 @@ func yield_return(value: bool) -> void:
 func is_user_enabled() -> bool:
 	return not disabled
 	
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	agent = agent_ref
 	state = state_ref
 	return true

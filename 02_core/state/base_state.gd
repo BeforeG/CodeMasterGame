@@ -16,6 +16,7 @@ enum TransitionEvaluationMode{
 ## 条件转换列表
 @export_group("切换判断条件")
 @export var conditionlist_list:Array[ConditionList] = []
+var _conditionlist_list:Array[ConditionList] = []
 
 var transitionEvaluation:TransitionEvaluationMode = TransitionEvaluationMode.CheckContinuously
 var state_machine:StateMachine
@@ -68,15 +69,15 @@ func update(delta: float) -> void:
 		return
 	_update(delta)
 
-
 ## 物理更新
 func physics_update(delta: float) -> void:
+	var num:bool = (transitionEvaluation == TransitionEvaluationMode.CheckContinuously)
+	var flag:bool = (transitionEvaluation == TransitionEvaluationMode.CheckAfterStateFinished) and not is_active
+	if num or flag:
+		check_condition();
 	if not is_active:
-		return
-	_physics_update(delta)
-	_update_animation_parameters() #TODO 先放这处理
+		_physics_update(delta)
 	#_debug("physics_update()")
-
 
 ## 虚函数 - 准备
 func _ready() -> void:
@@ -102,14 +103,16 @@ func _update(_delta: float) -> void:
 func _physics_update(_delta: float) -> void:
 	pass
 
-
 ## 动画事件回调（由 Call Method Track 触发）=====
 func on_anim_event(_event_name: String) -> void:
 	pass
 
-## 更新动画参数
-func _update_animation_parameters() -> void: 
-	pass 
+func check_condition() -> bool:
+	for conditionlist in _conditionlist_list:	
+		if conditionlist.conditions.size() == 0 or conditionlist.check():
+			state_machine.change_state(conditionlist.next_state)
+			return true
+	return false
 	
 func _debug(debug_str: String) -> void:
 	if not is_debug:

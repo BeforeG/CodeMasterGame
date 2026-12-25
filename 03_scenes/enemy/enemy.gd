@@ -64,14 +64,14 @@ func flip() -> void:
 	shadow.scale.x *= -1
 	
 ## 播放动画	
-func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
-	# 如果要求重置，且当前正是这个动画，先停止并重置进度
-	if reset and animation_player.current_animation == anim_name:
-		animation_player.stop(true) # 停止并重置到 0
-	
-	# 如果 reset 为 false，或者播放的是不同动画，直接 play 即可
-	# play() 对相同动画会续播，对不同动画会从头播放
-	animation_player.play(anim_name)
+#func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
+#	# 如果要求重置，且当前正是这个动画，先停止并重置进度
+#	if reset and animation_player.current_animation == anim_name:
+#		animation_player.stop(true) # 停止并重置到 0
+#	
+#	# 如果 reset 为 false，或者播放的是不同动画，直接 play 即可
+#	# play() 对相同动画会续播，对不同动画会从头播放
+#	animation_player.play(anim_name)
 
 ## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:

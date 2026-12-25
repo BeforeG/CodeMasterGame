@@ -6,7 +6,7 @@ class_name CheckExpression
 ## 缓存 Expression 实例，避免每次检查都重新创建
 var _expression: Expression 
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 	_expression = Expression.new()
 	var error: int =_expression.parse(expression_string)

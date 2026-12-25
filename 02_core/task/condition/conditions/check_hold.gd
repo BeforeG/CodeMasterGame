@@ -8,7 +8,7 @@ class_name CheckHold
 
 var axis:VirtualAxis
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 	if axis_name:
 		axis = InputProvider.get_axis(axis_name) 

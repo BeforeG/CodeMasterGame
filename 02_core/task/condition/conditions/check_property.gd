@@ -14,7 +14,7 @@ class_name CheckProperty
 
 var target_node:Node = null
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 
 	target_node = agent if target_path.is_empty() else agent.state_machine.get_node_or_null(target_path)

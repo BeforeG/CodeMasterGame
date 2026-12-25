@@ -4,6 +4,7 @@ class_name StateMachine
 @export var start_state:StringName
 ## 存储所有注册的状态
 @export var states:Dictionary[StringName, BaseState] = {}
+@export var conditionlist_list:Array[ConditionList] = []
 ## 当前状态
 var current_state:BaseState = null
 ## 上一个状态
@@ -11,6 +12,7 @@ var pre_state_name:StringName = &""
 ## 状态机可以切换状态
 var can_change_state:bool = true 
 var _states:Dictionary[StringName, BaseState] = {}
+var _conditionlist_list:Array[ConditionList] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED  #禁用process
@@ -22,6 +24,13 @@ func initialize(character:Character) -> void:
 		_states[state_id].character = character
 		_states[state_id].id = state_id	
 		_states[state_id].ready()
+		
+	# 初始化conditionlist_list
+	if conditionlist_list and conditionlist_list.size() > 0:
+		_conditionlist_list = conditionlist_list.duplicate_deep() #深拷贝
+		for condition_list in _conditionlist_list:
+			for condition in condition_list.conditions:
+				condition.enable(character, null)	
 		
 	current_state = _states[start_state] if start_state else _states[states.keys()[0]]		
 	if not current_state:
@@ -43,6 +52,8 @@ func register(id:StringName, state:BaseState, character:Character) -> void:
 #		current_state.update(delta)
 	
 func physics_update(delta:float) -> void:
+	if check_condition():
+		return
 	if current_state and current_state.is_active:
 		current_state.physics_update(delta)
 	
@@ -58,3 +69,10 @@ func change_state(target_state_name:StringName) -> void:
 	pre_state_name = current_state.id
 	current_state = target_state
 	current_state.enter()
+	
+func check_condition() -> bool:
+	for conditionlist in _conditionlist_list:	
+		if conditionlist.check():
+			change_state(conditionlist.next_state)
+			return true
+	return false

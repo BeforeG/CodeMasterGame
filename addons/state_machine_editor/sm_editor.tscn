@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://btixjip17qvnk"]
+
+[ext_resource type="Script" uid="uid://wco8jv7575j1" path="res://addons/state_machine_editor/sm_editor.gd" id="1_xikal"]
+
+[node name="SMEditor" type="Control" unique_id=289408984]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xikal")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=97351424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="VBox" unique_id=1943745879]
+layout_mode = 2
+
+[node name="AddStateBtn" type="Button" parent="VBox/Toolbar" unique_id=1807968254]
+layout_mode = 2
+text = "添加状态"
+
+[node name="DeleteStateBtn" type="Button" parent="VBox/Toolbar" unique_id=1039324266]
+layout_mode = 2
+text = "删除选中"
+
+[node name="RefreshBtn" type="Button" parent="VBox/Toolbar" unique_id=1793949685]
+layout_mode = 2
+text = "刷新"
+
+[node name="HSplit" type="HSplitContainer" parent="VBox" unique_id=520724001]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GraphEdit" type="GraphEdit" parent="VBox/HSplit" unique_id=497422962]
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_offset = Vector2(0, -181)
+
+[node name="RightPanel" type="VBoxContainer" parent="VBox/HSplit" unique_id=1906100409]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="SelectedLabel" type="Label" parent="VBox/HSplit/RightPanel" unique_id=1580368756]
+layout_mode = 2
+text = "未选中"
+
+[node name="TransitionsLabel" type="Label" parent="VBox/HSplit/RightPanel" unique_id=1925924599]
+layout_mode = 2
+text = "转换列表（ConditionList）："
+
+[node name="TransitionsList" type="ItemList" parent="VBox/HSplit/RightPanel" unique_id=618359528]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HintLabel" type="Label" parent="VBox/HSplit/RightPanel" unique_id=1316896799]
+layout_mode = 2
+text = "双击节点=编辑状态  拖线=新建转换  点转换=编辑条件"
+autowrap_mode = 3

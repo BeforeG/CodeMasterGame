@@ -67,6 +67,13 @@ var dodge_chance:int:
 	get:
 		return 20 if is_on_floor() else 40
 
+var moving_and_no_obstacles:bool:
+	get:
+		if GameplayInputHandler.active:
+			if absf(InputProvider.horizontal.analogValue) > 0.1 and not is_on_wall():
+				return true
+		return false
+
 static var any_hittable_nearby:bool #TODO
 	
 @onready var catch_shape_cast: ShapeCast2D = %CatchShapeCast
@@ -94,17 +101,17 @@ const Skill_Data_List:Array[SkillData] = [
 func _ready() -> void:
 	EventBus.dialog_start.connect(on_dialog_start)
 	
-	state_machine.register(&"GroundState", PlayerGroundState.new(), self)
-	state_machine.register(&"FallState", PlayerFallState.new(), self)
-	state_machine.register(&"JumpState", PlayerJumpState.new(), self)
-	state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
-	state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
-	state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
-		
-	for skill_data in Skill_Data_List:		
-		var state := PlayerSkillState.new()	
-		state_machine.register(skill_data.id, state, self)
-		state.set_data(skill_data)
+	#state_machine.register(&"GroundState", PlayerGroundState.new(), self)
+	#state_machine.register(&"FallState", PlayerFallState.new(), self)
+	#state_machine.register(&"JumpState", PlayerJumpState.new(), self)
+	#state_machine.register(&"WallSlideState", PlayerWallSlideState.new(), self)
+	#state_machine.register(&"ClimbShortState", PlayerClimbShortState.new(), self)
+	#state_machine.register(&"ClimbHighState", PlayerClimbHighState.new(), self)
+	#	
+	#for skill_data in Skill_Data_List:		
+	#	var state := PlayerSkillState.new()	
+	#	state_machine.register(skill_data.id, state, self)
+	#	state.set_data(skill_data)
 		
 	if shadow:
 		original_shadow_position = shadow.position

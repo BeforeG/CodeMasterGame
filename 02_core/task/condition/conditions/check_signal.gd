@@ -9,7 +9,7 @@ var _conn: Callable = Callable()
 var _signal_has_arg: bool = false
 var obj:Object = null
 
-func set_context(agent_ref: Node2D, state_ref: BaseState) -> bool:
+func set_context(agent_ref: Node2D, state_ref: Variant) -> bool:
 	if not super(agent_ref, state_ref): return false
 
 	if not is_instance_valid(agent) or not agent.has_signal(signal_name):

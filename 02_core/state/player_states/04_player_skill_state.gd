@@ -8,7 +8,6 @@ var allowed_exit_frame:int = -1                  #允许退出动画的帧数
 
 #var _entry_actions:ActionList                   #入口执行动作
 var _action_list:FrameTimedActionList            #帧动作列表
-var _conditionlist_list:Array[ConditionList] = []#条件转换列表
 
 var combo:bool = false
 var animation_end_timer:float = 0
