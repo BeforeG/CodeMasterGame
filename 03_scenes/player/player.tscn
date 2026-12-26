@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://ci7sglsori1t2" path="res://00_assets/player/run/SPR_Plr_RunRework.png" id="8_lfajb"]
 [ext_resource type="Script" uid="uid://s6oh8n5tlmpu" path="res://02_core/state/animation_state.gd" id="8_mlrjs"]
 [ext_resource type="Texture2D" uid="uid://cj1ebarwqd72q" path="res://00_assets/player/attack/ground/SPR_Plr_Sting_Metal.png" id="8_nlppo"]
+[ext_resource type="Script" uid="uid://ct37voy8wv8mf" path="res://02_core/task/action/actions/character_restore_gravity.gd" id="8_wd0pg"]
+[ext_resource type="Script" uid="uid://bk5oxfyvrepa5" path="res://02_core/task/action/frame_timed_action_list.gd" id="9_brqxc"]
 [ext_resource type="Texture2D" uid="uid://cq80kj4irhv3q" path="res://00_assets/player/attack/ground/SPR_PlayerSting.png" id="9_e0s0p"]
 [ext_resource type="Texture2D" uid="uid://btfw40chyeogm" path="res://00_assets/player/jump/SPR_Plr_LandRework.png" id="9_w00bp"]
 [ext_resource type="Texture2D" uid="uid://byusyecv585yu" path="res://00_assets/player/jump/SPR_Plr_FallRework.png" id="9_wl5im"]
@@ -37,6 +39,7 @@
 [ext_resource type="Script" uid="uid://b1cii5aay8we3" path="res://02_core/task/action/action_list.gd" id="13_wd0pg"]
 [ext_resource type="Script" uid="uid://ddbgtbapc73mc" path="res://02_core/task/action/actions/player_move.gd" id="13_ylu2e"]
 [ext_resource type="Animation" uid="uid://bcmphgk77sse0" path="res://05_animation/Player/Block.res" id="14_1nmi5"]
+[ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="14_brqxc"]
 [ext_resource type="Texture2D" uid="uid://bla881r5mhmv5" path="res://00_assets/player/attack/ground/SPR_Player_DefaultCombo1.png" id="14_uy8to"]
 [ext_resource type="Animation" uid="uid://og74r8m55pm5" path="res://05_animation/Player/DefaultCombo1.res" id="15_1nmi5"]
 [ext_resource type="Animation" uid="uid://cjgp25pxa2fgc" path="res://05_animation/Player/BlockPerfect.res" id="15_ychrw"]
@@ -72,11 +75,37 @@
 [ext_resource type="Shader" uid="uid://bd71jdsfvn8ft" path="res://04_shader/玩家相关的黑暗效果.gdshader" id="59_fidg1"]
 [ext_resource type="Script" uid="uid://cd6hggq6pnlsj" path="res://02_core/combat/stat/rage.gd" id="59_r5tpi"]
 [ext_resource type="Script" uid="uid://d4dn2dpccckr0" path="res://02_core/physics/wall_cling_detector.gd" id="64_sfatq"]
+[ext_resource type="Script" uid="uid://dm0efqtc0mrwv" path="res://02_core/effect/minimal_animation.gd" id="66_gvslv"]
+[ext_resource type="Texture2D" uid="uid://b4adrvjpubsgy" path="res://00_assets/player/run/SPR_Plr_WalkDust.png" id="67_v013n"]
+[ext_resource type="Script" uid="uid://ciln3nnhkibtw" path="res://02_core/utility/auto_destroy.gd" id="68_34nxl"]
+[ext_resource type="AudioStream" uid="uid://cp2xth2tc1wmu" path="res://00_assets/audio/footstep-rock-01.wav" id="74_7yxtq"]
+[ext_resource type="AudioStream" uid="uid://54tl8dp4m2ky" path="res://00_assets/audio/footstep-rock-02.wav" id="75_gvslv"]
+[ext_resource type="AudioStream" uid="uid://d0si6ywxkbygk" path="res://00_assets/audio/footstep-rock-03.wav" id="76_v013n"]
+[ext_resource type="AudioStream" uid="uid://c4t6k0m75j8qo" path="res://00_assets/audio/footstep-rock-04.wav" id="77_34nxl"]
+[ext_resource type="AudioStream" uid="uid://crnopteg5jsxh" path="res://00_assets/audio/footstep-rock-05.wav" id="78_ybyg0"]
+[ext_resource type="AudioStream" uid="uid://dggqrx458eie3" path="res://00_assets/audio/footstep-rock-06.wav" id="79_5g8no"]
+[ext_resource type="AudioStream" uid="uid://dx6lpqhnsei8b" path="res://00_assets/audio/footstep-rock-07.wav" id="80_jw0al"]
+[ext_resource type="AudioStream" uid="uid://bwsaqwie1pllu" path="res://00_assets/audio/footstep-rock-09.wav" id="81_6hwos"]
+[ext_resource type="AudioStream" uid="uid://xoivp6orgxhs" path="res://00_assets/audio/footstep-rock-11.wav" id="82_3si18"]
+[ext_resource type="AudioStream" uid="uid://dfvicn8cg14to" path="res://00_assets/audio/footstep-rock-12.wav" id="83_uw26y"]
+[ext_resource type="AudioStream" uid="uid://dwkugkrgmq2yj" path="res://00_assets/audio/footstep-rock-13.wav" id="84_6bqpj"]
+[ext_resource type="AudioStream" uid="uid://c1aqtg2eulais" path="res://00_assets/audio/footstep-rock-14.wav" id="85_msyqf"]
+[ext_resource type="AudioStream" uid="uid://qar6uemxuwis" path="res://00_assets/audio/footstep-rock-15.wav" id="86_3xrpj"]
+[ext_resource type="AudioStream" uid="uid://di32qhhmigg0a" path="res://00_assets/audio/footstep-rock-16.wav" id="87_fgfr5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4y6t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1sdb"]
 size = Vector2(9, 34)
+
+[sub_resource type="Resource" id="Resource_p1qnu"]
+script = ExtResource("8_wd0pg")
+metadata/_custom_type_script = "uid://ct37voy8wv8mf"
+
+[sub_resource type="Resource" id="Resource_jxciw"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_p1qnu")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
 
 [sub_resource type="Resource" id="Resource_ylu2e"]
 script = ExtResource("11_ylu2e")
@@ -93,8 +122,72 @@ metadata/_custom_type_script = "uid://cw7ichd1covp5"
 script = ExtResource("8_mlrjs")
 anim_name = &"Ground/Idle"
 lib_anim_name = &"Ground/Idle"
+action_list = SubResource("Resource_jxciw")
 conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_voxp4")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_v013n"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_Rock_Footstep")
+frame_number = Vector2i(4, 4)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_34nxl"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_Rock_Footstep")
+frame_number = Vector2i(11, 11)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_ybyg0"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/Flip/VFX_Footstep")
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_5g8no"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/Flip/VFX_Footstep")
+frame_number = Vector2i(8, 8)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_gvslv"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_v013n"), SubResource("Resource_34nxl"), SubResource("Resource_ybyg0"), SubResource("Resource_5g8no")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_i4d5h"]
+script = ExtResource("11_ylu2e")
+expression_string = "moving_and_no_obstacles == false"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_3hp3i"]
+script = ExtResource("11_ylu2e")
+expression_string = "absf(velocity.x) <= 0.1"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_h8v38"]
+script = ExtResource("7_cejel")
+next_state = &"RunEnd"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_i4d5h"), SubResource("Resource_3hp3i")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_tfway"]
+script = ExtResource("8_mlrjs")
+anim_name = &"Ground/Run"
+lib_anim_name = &"Ground/Run"
+action_list = SubResource("Resource_gvslv")
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_h8v38")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_8hcm3"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_Rock_Footstep")
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_ex27l"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_8hcm3")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
 
 [sub_resource type="Resource" id="Resource_brqxc"]
 script = ExtResource("7_cejel")
@@ -116,25 +209,8 @@ metadata/_custom_type_script = "uid://cw7ichd1covp5"
 script = ExtResource("8_mlrjs")
 anim_name = &"Ground/RunBegin"
 lib_anim_name = &"Ground/RunBegin"
+action_list = SubResource("Resource_ex27l")
 conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_brqxc"), SubResource("Resource_leeb2")])
-metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
-
-[sub_resource type="Resource" id="Resource_i4d5h"]
-script = ExtResource("11_ylu2e")
-expression_string = "moving_and_no_obstacles == false"
-metadata/_custom_type_script = "uid://c6w4ad7qagil8"
-
-[sub_resource type="Resource" id="Resource_h8v38"]
-script = ExtResource("7_cejel")
-next_state = &"RunEnd"
-conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_i4d5h")])
-metadata/_custom_type_script = "uid://cw7ichd1covp5"
-
-[sub_resource type="Resource" id="Resource_tfway"]
-script = ExtResource("8_mlrjs")
-anim_name = &"Ground/Run"
-lib_anim_name = &"Ground/Run"
-conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_h8v38")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
 [sub_resource type="Resource" id="Resource_notve"]
@@ -170,13 +246,13 @@ script = ExtResource("7_cejel")
 conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_xakt6")])
 metadata/_custom_type_script = "uid://cw7ichd1covp5"
 
-[sub_resource type="Resource" id="Resource_3hp3i"]
+[sub_resource type="Resource" id="Resource_jw0al"]
 script = ExtResource("13_ylu2e")
 metadata/_custom_type_script = "uid://ddbgtbapc73mc"
 
 [sub_resource type="Resource" id="Resource_04gka"]
 script = ExtResource("13_wd0pg")
-actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_3hp3i")])
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_jw0al")])
 metadata/_custom_type_script = "uid://b1cii5aay8we3"
 
 [sub_resource type="Animation" id="Animation_dovo2"]
@@ -2353,6 +2429,63 @@ _data = {
 &"ClingLoop": SubResource("Animation_y4nxl")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_34nxl"]
+atlas = ExtResource("67_v013n")
+region = Rect2(0, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybyg0"]
+atlas = ExtResource("67_v013n")
+region = Rect2(36, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g8no"]
+atlas = ExtResource("67_v013n")
+region = Rect2(72, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw0al"]
+atlas = ExtResource("67_v013n")
+region = Rect2(108, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hwos"]
+atlas = ExtResource("67_v013n")
+region = Rect2(144, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3si18"]
+atlas = ExtResource("67_v013n")
+region = Rect2(180, 0, 36, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw26y"]
+atlas = ExtResource("67_v013n")
+region = Rect2(216, 0, 36, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v013n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34nxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybyg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g8no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw0al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hwos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3si18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw26y")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r5tpi"]
 shader = ExtResource("59_fidg1")
 shader_parameter/radius = 110.000004845
@@ -2571,6 +2704,29 @@ metadata/_custom_type_script = "uid://b2ex37mt7bj5g"
 [node name="VFX" type="Node2D" parent="." unique_id=1553192055]
 unique_name_in_owner = true
 
+[node name="Flip" type="Node2D" parent="VFX" unique_id=1329249161]
+
+[node name="VFX_Footstep" type="Node2D" parent="VFX/Flip" unique_id=765227570 node_paths=PackedStringArray("animated_sprite")]
+visible = false
+position = Vector2(0, -8)
+script = ExtResource("66_gvslv")
+animated_sprite = NodePath("AnimatedSprite2D")
+instantiable = true
+metadata/_custom_type_script = "uid://dm0efqtc0mrwv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VFX/Flip/VFX_Footstep" unique_id=1663099692]
+sprite_frames = SubResource("SpriteFrames_v013n")
+frame = 6
+frame_progress = 1.0
+
+[node name="AutoDestroy" type="Node" parent="VFX/Flip/VFX_Footstep" unique_id=1381094545 node_paths=PackedStringArray("destroy_node")]
+script = ExtResource("68_34nxl")
+min_duration = 0.0
+max_duration = 0.0
+activate_timer_on_ready = false
+destroy_node = NodePath("..")
+metadata/_custom_type_script = "uid://ciln3nnhkibtw"
+
 [node name="Screenshake_Great" parent="VFX" unique_id=935164736 instance=ExtResource("44_6qg7x")]
 
 [node name="VFX_Sparks" parent="VFX" unique_id=1676462966 instance=ExtResource("41_e0s0p")]
@@ -2610,6 +2766,18 @@ group = ExtResource("54_qdjm7")
 clips = Array[AudioStream]([ExtResource("54_ndjf5")])
 volume = 0.34
 
+[node name="SFX_Rock_Footstep" type="Node2D" parent="SFX" unique_id=2046143534]
+visible = false
+script = ExtResource("45_jknjd")
+group = ExtResource("54_qdjm7")
+clips = Array[AudioStream]([ExtResource("74_7yxtq"), ExtResource("75_gvslv"), ExtResource("76_v013n"), ExtResource("77_34nxl"), ExtResource("78_ybyg0"), ExtResource("79_5g8no"), ExtResource("80_jw0al"), ExtResource("81_6hwos"), ExtResource("82_3si18"), ExtResource("83_uw26y"), ExtResource("84_6bqpj"), ExtResource("85_msyqf"), ExtResource("86_3xrpj"), ExtResource("87_fgfr5")])
+min_pitch = 1.0
+max_pitch = 1.0
+volume = 0.3
+min_distance = 120.0
+max_distance = 400.0
+metadata/_custom_type_script = "uid://b1bngjgb8220g"
+
 [node name="PlayerLightMask" type="ColorRect" parent="." unique_id=2073241792]
 z_index = 100
 material = SubResource("ShaderMaterial_r5tpi")
@@ -2643,3 +2811,4 @@ metadata/_custom_type_script = "uid://d4dn2dpccckr0"
 [connection signal="activated" from="Skills/DefaultCombo2/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo3/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo4/AreaOfEffect" to="." method="send_attacked_event"]
+[connection signal="animation_finished" from="VFX/Flip/VFX_Footstep/AnimatedSprite2D" to="VFX/Flip/VFX_Footstep/AutoDestroy" method="activate"]

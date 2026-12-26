@@ -931,7 +931,7 @@ func _aggro_around() -> void:
 #		#current_animation = anim_name
 #	_animation_state_machine.travel(anim_name, reset_on_teleport)
 
-func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
+func play_animation(anim_name: StringName = &"", reset: bool = false) -> void:
 	# 如果要求重置，且当前正是这个动画，先停止并重置进度
 	if reset and animation_player.current_animation == anim_name:
 		animation_player.stop(true) # 停止并重置到 0
@@ -941,14 +941,47 @@ func play_animation(anim_name: StringName = &"", reset: bool = true) -> void:
 	animation_player.play(anim_name)
 
 ## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
+#func get_current_animation_frame(anim_name:String) -> int:
+#	var current_pos:float = _animation_state_machine.get_current_play_position()
+#	var animation:Animation = animation_player.get_animation(anim_name)
+#	var step:float = animation.step  # 动画的步长（帧间隔）
+#	if step > 0:
+#		# 计算最近的一帧
+#		return round(current_pos / step)
+#	return 0	
+
+
+## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
 func get_current_animation_frame(anim_name:String) -> int:
-	var current_pos:float = _animation_state_machine.get_current_play_position()
+	if animation_player.current_animation != anim_name:
+		return -1  # 表示当前并未播放该动画
+		
+	#获取动画资源并判空
+	var animation: Animation = animation_player.get_animation(anim_name)
+	if animation == null:
+		return -1
+		
+	#step 必须大于 0
+	var step: float = animation.step
+	if step <= 0.0:
+		return 0 
+		
+	#当前播放时间（秒）
+	var current_pos: float = animation_player.current_animation_position
+	#四舍五入到最近帧（使用 roundi 返回 int）
+	var frame: int = roundi(current_pos / step)
+	#可选：限制在有效帧范围内
+	var max_frame: int = int(floor(animation.length / step))
+	return clampi(frame, 0, max_frame)			
+
+## 获取动画的总长度
+func get_animation_length(anim_name:String) -> float:
 	var animation:Animation = animation_player.get_animation(anim_name)
-	var step:float = animation.step  # 动画的步长（帧间隔）
-	if step > 0:
-		# 计算最近的一帧
-		return round(current_pos / step)
-	return 0	
+	if animation:
+	#if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
+		return animation.length
+	else:
+		return 0
 	
 func get_animation_motion() -> Vector2:
 	if not animation_player or animation_player.current_animation == "":
@@ -967,13 +1000,13 @@ func get_animation_motion() -> Vector2:
 		return Vector2(value.x * facing_direction, value.y) * animation.step
 	return Vector2.ZERO		
 
-## 获取动画的总长度
-func get_animation_length(anim_name:String) -> float:
-	var animation:Animation = animation_player.get_animation(anim_name)
-	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
-		return animation.length
-	else:
-		return 0
+### 获取动画的总长度
+#func get_animation_length(anim_name:String) -> float:
+#	var animation:Animation = animation_player.get_animation(anim_name)
+#	if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
+#		return animation.length
+#	else:
+#		return 0
 
 #给攻击状态中转做的桥接，动画无法直接调用状态中的函数
 func on_anim_event(event_name: String) -> void:

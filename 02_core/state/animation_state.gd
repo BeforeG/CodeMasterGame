@@ -76,9 +76,9 @@ func _enter() -> void:
 func _physics_update(delta: float) -> void:
 	#if (saveElapsedTime.isDefined)
 	#{
-		#saveElapsedTime.value = base.elapsedTime;
+	#	saveElapsedTime.value = base.elapsedTime;
 	#}
-	###################################################################
+	##################################################################
 	for conditionlist in _conditionlist_list:	
 		if conditionlist.conditions.size() == 0:
 			if animation_finished or animation_end_timer <= 0:

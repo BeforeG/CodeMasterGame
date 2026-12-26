@@ -75,7 +75,7 @@ func physics_update(delta: float) -> void:
 	var flag:bool = (transitionEvaluation == TransitionEvaluationMode.CheckAfterStateFinished) and not is_active
 	if num or flag:
 		check_condition();
-	if not is_active:
+	if is_active:
 		_physics_update(delta)
 	#_debug("physics_update()")
 

@@ -73,34 +73,34 @@ func flip() -> void:
 #	# play() 对相同动画会续播，对不同动画会从头播放
 #	animation_player.play(anim_name)
 
-## 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
-func get_current_animation_frame(anim_name:String) -> int:
-	if animation_player.current_animation != anim_name:
-		return -1  # 表示当前并未播放该动画
-		
-	#获取动画资源并判空
-	var animation: Animation = animation_player.get_animation(anim_name)
-	if animation == null:
-		return -1
-		
-	#step 必须大于 0
-	var step: float = animation.step
-	if step <= 0.0:
-		return 0 
-		
-	#当前播放时间（秒）
-	var current_pos: float = animation_player.current_animation_position
-	#四舍五入到最近帧（使用 roundi 返回 int）
-	var frame: int = roundi(current_pos / step)
-	#可选：限制在有效帧范围内
-	var max_frame: int = int(floor(animation.length / step))
-	return clampi(frame, 0, max_frame)			
-
-## 获取动画的总长度
-func get_animation_length(anim_name:String) -> float:
-	var animation:Animation = animation_player.get_animation(anim_name)
-	if animation:
-	#if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
-		return animation.length
-	else:
-		return 0
+### 获取当前动画播放到哪一帧，目前是给动画流转判断条件用的
+#func get_current_animation_frame(anim_name:String) -> int:
+#	if animation_player.current_animation != anim_name:
+#		return -1  # 表示当前并未播放该动画
+#		
+#	#获取动画资源并判空
+#	var animation: Animation = animation_player.get_animation(anim_name)
+#	if animation == null:
+#		return -1
+#		
+#	#step 必须大于 0
+#	var step: float = animation.step
+#	if step <= 0.0:
+#		return 0 
+#		
+#	#当前播放时间（秒）
+#	var current_pos: float = animation_player.current_animation_position
+#	#四舍五入到最近帧（使用 roundi 返回 int）
+#	var frame: int = roundi(current_pos / step)
+#	#可选：限制在有效帧范围内
+#	var max_frame: int = int(floor(animation.length / step))
+#	return clampi(frame, 0, max_frame)			
+#
+### 获取动画的总长度
+#func get_animation_length(anim_name:String) -> float:
+#	var animation:Animation = animation_player.get_animation(anim_name)
+#	if animation:
+#	#if animation and animation.loop_mode == Animation.LoopMode.LOOP_NONE:
+#		return animation.length
+#	else:
+#		return 0

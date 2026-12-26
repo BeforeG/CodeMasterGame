@@ -39,7 +39,7 @@ func play() -> void:
 	
 func _make_instance() -> EffectBase:
 	# 使用 DUPLICATE_USE_INSTANTIATION 更贴近预制体实例化行为
-	var effect_base: EffectBase = duplicate(DUPLICATE_USE_INSTANTIATION) as EffectBase
+	var effect_base: EffectBase = duplicate() as EffectBase
 	if effect_base == null:
 		push_error("Failed to duplicate EffectBase")
 		return null
