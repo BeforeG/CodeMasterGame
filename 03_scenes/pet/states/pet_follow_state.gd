@@ -68,7 +68,6 @@ func _exit() -> void:
 	_current_velocity = Vector2.ZERO
 	
 func _update_animation_parameters() -> void: 
-	super()
 	character._animation_tree["parameters/Run/TimeScale/scale"] = character.velocity.x / max_speed
 
 #extends BaseState

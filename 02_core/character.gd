@@ -206,8 +206,8 @@ var facing_vector:Vector2:
 @onready var collision: CollisionShape2D = %CollisionShape2D
 
 # 动画
-@onready var _animation_tree:AnimationTree
-@onready var _animation_state_machine:AnimationNodeStateMachinePlayback
+#@onready var _animation_tree:AnimationTree
+#@onready var _animation_state_machine:AnimationNodeStateMachinePlayback
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
 # 状态机
 @onready var state_machine:StateMachine = $StateMachine
@@ -608,11 +608,11 @@ func die(hit:Hit) -> void:
 		movement.stop_forces()
 		movement.set_physics_process(false)
 		
-		if _animation_tree:
-			_animation_tree.active = false
-			animation_player.active = false
-		else:
-			animation_player.active = false
+		#if _animation_tree:
+		#	_animation_tree.active = false
+		#	animation_player.active = false
+		#else:
+		#	animation_player.active = false
 		
 		if collision:
 			collision.set_deferred("disabled", true)	

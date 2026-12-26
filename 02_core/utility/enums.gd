@@ -64,3 +64,13 @@ enum StunType {
 	Default = 0,        #默认
 	Heavy = 1           #重晕
 }
+
+## 玩家状态组
+enum PlayerStateGroup
+{
+	Grounded = 0,
+	Aerial = 1,
+	Jumping = 2,
+	Action = 3,
+	Priority = 4
+}

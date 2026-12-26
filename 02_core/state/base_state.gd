@@ -12,7 +12,8 @@ enum TransitionEvaluationMode{
 }
 
 #图面板用
-@export_storage var graph_pos: Vector2 = Vector2.ZERO   
+@export_storage var graph_pos: Vector2 = Vector2.ZERO  
+@export var tag:StringName 
 ## 条件转换列表
 @export_group("切换判断条件")
 @export var conditionlist_list:Array[ConditionList] = []
@@ -108,7 +109,8 @@ func on_anim_event(_event_name: String) -> void:
 	pass
 
 func check_condition() -> bool:
-	for conditionlist in _conditionlist_list:	
+	for conditionlist in _conditionlist_list:
+		if conditionlist.conditions.size() == 0:continue	
 		if conditionlist.conditions.size() == 0 or conditionlist.check():
 			state_machine.change_state(conditionlist.next_state)
 			return true

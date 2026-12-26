@@ -1,6 +1,8 @@
 extends BaseState
 class_name AnimationState
 
+## 状态组
+@export var state_group:Enums.PlayerStateGroup
 @export_group("动画数据")
 ## 主动画 状态进入后播放的主角色动画
 @export var anim_name:StringName = &"" 
@@ -33,7 +35,6 @@ var last_frame:int = -1                          #上一次的动画帧数
 var _play_times:int =  1                         #动画播放次数
 
 var _action_list:FrameTimedActionList
-
 
 var animation_end_timer:float = 0
 
@@ -69,7 +70,10 @@ func _enter() -> void:
 		#entryActions.Execute(animationAgent, base.graphBlackboard);
 	#}
 	_action_list.execute()
-	
+	state_machine.set_meta("allowedExitFrame", allowed_exit_frame)
+	if character is Player:
+		state_machine.set_meta("CurrentStateGroup", state_group)
+		LevelManager.player.state_group = state_group
 	animation_end_timer = character.get_animation_length(lib_anim_name)
 	character.play_animation(anim_name)
 	
@@ -79,6 +83,7 @@ func _physics_update(delta: float) -> void:
 	#	saveElapsedTime.value = base.elapsedTime;
 	#}
 	##################################################################
+	## 检查是否动画已经执行完，并且有无条件跳转状态
 	for conditionlist in _conditionlist_list:	
 		if conditionlist.conditions.size() == 0:
 			if animation_finished or animation_end_timer <= 0:
@@ -89,14 +94,16 @@ func _physics_update(delta: float) -> void:
 					_play_times += 1
 					for i in _action_list.actions.size():
 						_action_list.end_sub_action_if_running(i, ActionTask.Status.Success)
-		elif conditionlist.check():
-			state_machine.change_state(conditionlist.next_state)
-			return
+		#elif conditionlist.check():
+		#	state_machine.change_state(conditionlist.next_state)
+		#	return
 	###################################################################	
 	var current_frame:int = character.get_current_animation_frame(lib_anim_name)
 	if Global.Action_Debug:
 		print("%s[%s]:current_frame=>%d" % [character.name, self.id, current_frame])
 	var flag:bool = last_frame != current_frame #上一帧是否跟当前帧一致
+	if not flag:
+		state_machine.set_meta("CurrentAnimationFrame", current_frame)
 	for i in _action_list.actions.size():
 		var flag2:bool = _is_one_frame_action(i) #检查是否为单帧执行
 		for j in range(last_frame + 1, current_frame):

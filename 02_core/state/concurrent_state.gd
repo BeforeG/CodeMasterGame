@@ -9,10 +9,10 @@ var character:Character
 var _was_running_last_frame:bool = false
 var _is_running:bool = false
 
-func enable(c: Character, bb:Variant = null) -> void:
+func enable(c: Character, s:Variant = null) -> void:
 	character = c
 	for condition in condition_list.conditions:
-		condition.enable(character, bb)
+		condition.enable(character, s)
 	for action in action_list.actions:
 		action.set_data(character, null)
 	action_list.execute()

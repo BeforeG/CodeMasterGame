@@ -42,10 +42,19 @@
 [ext_resource type="Script" uid="uid://co8mo6vl1sqpp" path="res://02_core/task/action/actions/play_fx.gd" id="14_brqxc"]
 [ext_resource type="Texture2D" uid="uid://bla881r5mhmv5" path="res://00_assets/player/attack/ground/SPR_Player_DefaultCombo1.png" id="14_uy8to"]
 [ext_resource type="Animation" uid="uid://og74r8m55pm5" path="res://05_animation/Player/DefaultCombo1.res" id="15_1nmi5"]
+[ext_resource type="Script" uid="uid://cxcf4knttwosh" path="res://02_core/task/action/actions/stop_force.gd" id="15_5g8no"]
 [ext_resource type="Animation" uid="uid://cjgp25pxa2fgc" path="res://05_animation/Player/BlockPerfect.res" id="15_ychrw"]
+[ext_resource type="Script" uid="uid://c2a3p7pyg8fio" path="res://02_core/task/action/actions/player_catchup_melee.gd" id="16_jw0al"]
 [ext_resource type="Animation" uid="uid://dcupjygvflkji" path="res://05_animation/Player/DefaultCombo2.res" id="16_ychrw"]
+[ext_resource type="Script" uid="uid://b7qws0w7ix6na" path="res://02_core/task/action/actions/anticipate_block.gd" id="17_jw0al"]
 [ext_resource type="Animation" uid="uid://2a8rtx5km80k" path="res://05_animation/Player/DefaultCombo3.res" id="17_m1sdb"]
+[ext_resource type="Script" uid="uid://cfj7oa05j32c3" path="res://02_core/task/action/actions/hit_area.gd" id="18_6hwos"]
 [ext_resource type="Animation" uid="uid://cahrap760u3sg" path="res://05_animation/Player/DefaultCombo4.res" id="18_jknjd"]
+[ext_resource type="Script" uid="uid://dqrgajygm4lq6" path="res://02_core/task/condition/conditions/consume_released_if_pressed.gd" id="19_3si18"]
+[ext_resource type="Script" uid="uid://baaek7l16j8y6" path="res://02_core/task/condition/conditions/check_int.gd" id="19_6bqpj"]
+[ext_resource type="Script" uid="uid://dv4v7nhdfnldk" path="res://02_core/task/action/actions/modify_character_shadow.gd" id="19_uw26y"]
+[ext_resource type="Script" uid="uid://bpmfkt6voribl" path="res://02_core/task/condition/conditions/check_meta_int.gd" id="22_msyqf"]
+[ext_resource type="Script" uid="uid://dhymvsvygdnio" path="res://02_core/task/condition/conditions/check_meta_enum.gd" id="23_3xrpj"]
 [ext_resource type="Texture2D" uid="uid://hgsau6upvw0m" path="res://00_assets/player/run/SPR_PlayerRunFast.png" id="24_e0s0p"]
 [ext_resource type="Texture2D" uid="uid://dyu5fbi6m8ivq" path="res://00_assets/player/attack/land_strike/SPR_Plr_LandStrikeFallBegin_Metal.png" id="25_0l8aq"]
 [ext_resource type="Texture2D" uid="uid://cfyx51k1jt4kt" path="res://00_assets/player/run/SPR_PlayerRunFastEnd.png" id="25_wxt84"]
@@ -82,8 +91,11 @@
 [ext_resource type="AudioStream" uid="uid://54tl8dp4m2ky" path="res://00_assets/audio/footstep-rock-02.wav" id="75_gvslv"]
 [ext_resource type="AudioStream" uid="uid://d0si6ywxkbygk" path="res://00_assets/audio/footstep-rock-03.wav" id="76_v013n"]
 [ext_resource type="AudioStream" uid="uid://c4t6k0m75j8qo" path="res://00_assets/audio/footstep-rock-04.wav" id="77_34nxl"]
+[ext_resource type="PackedScene" uid="uid://20gdnnqcd8ja" path="res://03_scenes/VFX/fx_vibration_weak.tscn" id="78_fgfr5"]
 [ext_resource type="AudioStream" uid="uid://crnopteg5jsxh" path="res://00_assets/audio/footstep-rock-05.wav" id="78_ybyg0"]
 [ext_resource type="AudioStream" uid="uid://dggqrx458eie3" path="res://00_assets/audio/footstep-rock-06.wav" id="79_5g8no"]
+[ext_resource type="Script" uid="uid://dqucayho7w3ay" path="res://02_core/effect/generic_effect.gd" id="79_yga6l"]
+[ext_resource type="Texture2D" uid="uid://yknod0815nav" path="res://00_assets/Texture2D/粒子云白色.png" id="80_35sk6"]
 [ext_resource type="AudioStream" uid="uid://dx6lpqhnsei8b" path="res://00_assets/audio/footstep-rock-07.wav" id="80_jw0al"]
 [ext_resource type="AudioStream" uid="uid://bwsaqwie1pllu" path="res://00_assets/audio/footstep-rock-09.wav" id="81_6hwos"]
 [ext_resource type="AudioStream" uid="uid://xoivp6orgxhs" path="res://00_assets/audio/footstep-rock-11.wav" id="82_3si18"]
@@ -124,6 +136,331 @@ anim_name = &"Ground/Idle"
 lib_anim_name = &"Ground/Idle"
 action_list = SubResource("Resource_jxciw")
 conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_voxp4")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_uw26y"]
+script = ExtResource("15_5g8no")
+metadata/_custom_type_script = "uid://cxcf4knttwosh"
+
+[sub_resource type="Resource" id="Resource_6bqpj"]
+script = ExtResource("16_jw0al")
+start_distance = 39.0
+max_distance = 69.0
+frame_number = Vector2i(2, 5)
+metadata/_custom_type_script = "uid://c2a3p7pyg8fio"
+
+[sub_resource type="Resource" id="Resource_6hwos"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_PlayerSwordAttack_10")
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_3si18"]
+script = ExtResource("17_jw0al")
+frame_number = Vector2i(1, 2)
+metadata/_custom_type_script = "uid://b7qws0w7ix6na"
+
+[sub_resource type="Resource" id="Resource_fgfr5"]
+script = ExtResource("18_6hwos")
+type = 1
+skill_id = "DefaultCombo1"
+frame_number = Vector2i(2, 4)
+metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_msyqf"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_uw26y"), SubResource("Resource_6bqpj"), SubResource("Resource_6hwos"), SubResource("Resource_3si18"), SubResource("Resource_fgfr5")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_lmrl8"]
+script = ExtResource("7_cejel")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_b1xs5"]
+script = ExtResource("19_6bqpj")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 7
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_3xrpj"]
+script = ExtResource("11_ylu2e")
+expression_string = "is_grounded"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_k0bbr"]
+script = ExtResource("19_3si18")
+axis = &"primary_attack"
+metadata/_custom_type_script = "uid://dqrgajygm4lq6"
+
+[sub_resource type="Resource" id="Resource_purep"]
+script = ExtResource("7_cejel")
+next_state = &"PlayerMelee_2"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_b1xs5"), SubResource("Resource_3xrpj"), SubResource("Resource_k0bbr")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_dsowu"]
+script = ExtResource("8_mlrjs")
+state_group = 3
+anim_name = &"DefaultCombo/DefaultCombo1"
+lib_anim_name = &"DefaultCombo/DefaultCombo1"
+face_input_on_execute = true
+allowed_exit_frame = 7
+action_list = SubResource("Resource_msyqf")
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_lmrl8"), SubResource("Resource_purep")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_4l8dg"]
+script = ExtResource("16_jw0al")
+start_distance = 40.0
+max_distance = 70.0
+frame_number = Vector2i(1, 3)
+metadata/_custom_type_script = "uid://c2a3p7pyg8fio"
+
+[sub_resource type="Resource" id="Resource_k4243"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_PlayerSwordAttack_10")
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_annbp"]
+script = ExtResource("17_jw0al")
+frame_number = Vector2i(1, 2)
+metadata/_custom_type_script = "uid://b7qws0w7ix6na"
+
+[sub_resource type="Resource" id="Resource_17rav"]
+script = ExtResource("18_6hwos")
+type = 1
+skill_id = "DefaultCombo2"
+frame_number = Vector2i(1, 4)
+metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_sfhuy"]
+script = ExtResource("19_uw26y")
+pos_offset = Vector2(3, 0)
+size_change = Vector2(6, 0)
+frame_number = Vector2i(2, 14)
+metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
+
+[sub_resource type="Resource" id="Resource_de122"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_4l8dg"), SubResource("Resource_k4243"), SubResource("Resource_annbp"), SubResource("Resource_17rav"), SubResource("Resource_sfhuy")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_ublhn"]
+script = ExtResource("7_cejel")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_fysvx"]
+script = ExtResource("19_6bqpj")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 6
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_yga6l"]
+script = ExtResource("11_ylu2e")
+expression_string = "is_grounded"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_35sk6"]
+script = ExtResource("19_3si18")
+axis = &"primary_attack"
+metadata/_custom_type_script = "uid://dqrgajygm4lq6"
+
+[sub_resource type="Resource" id="Resource_13jlv"]
+script = ExtResource("7_cejel")
+next_state = &"PlayerMelee_3"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_fysvx"), SubResource("Resource_yga6l"), SubResource("Resource_35sk6")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_737w7"]
+script = ExtResource("8_mlrjs")
+state_group = 3
+anim_name = &"DefaultCombo/DefaultCombo2"
+lib_anim_name = &"DefaultCombo/DefaultCombo2"
+face_input_on_execute = true
+allowed_exit_frame = 7
+action_list = SubResource("Resource_de122")
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_ublhn"), SubResource("Resource_13jlv")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_1j8d5"]
+script = ExtResource("16_jw0al")
+start_distance = 40.0
+max_distance = 70.0
+frame_number = Vector2i(2, 4)
+metadata/_custom_type_script = "uid://c2a3p7pyg8fio"
+
+[sub_resource type="Resource" id="Resource_4tmue"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_PlayerSwordAttack_15")
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_n1hlp"]
+script = ExtResource("17_jw0al")
+frame_number = Vector2i(1, 2)
+metadata/_custom_type_script = "uid://b7qws0w7ix6na"
+
+[sub_resource type="Resource" id="Resource_poj82"]
+script = ExtResource("18_6hwos")
+type = 1
+skill_id = "DefaultCombo3"
+frame_number = Vector2i(2, 4)
+metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_0bjat"]
+script = ExtResource("19_uw26y")
+pos_offset = Vector2(3, 0)
+size_change = Vector2(6, 0)
+frame_number = Vector2i(0, 13)
+metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
+
+[sub_resource type="Resource" id="Resource_basp5"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_1j8d5"), SubResource("Resource_4tmue"), SubResource("Resource_n1hlp"), SubResource("Resource_poj82"), SubResource("Resource_0bjat")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_u0ft6"]
+script = ExtResource("7_cejel")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_sifyd"]
+script = ExtResource("19_6bqpj")
+property_path = "last_frame"
+check_object = 1
+compare_method = 4
+value = 8
+metadata/_custom_type_script = "uid://baaek7l16j8y6"
+
+[sub_resource type="Resource" id="Resource_62tr0"]
+script = ExtResource("11_ylu2e")
+expression_string = "is_grounded"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_6rrli"]
+script = ExtResource("19_3si18")
+axis = &"primary_attack"
+metadata/_custom_type_script = "uid://dqrgajygm4lq6"
+
+[sub_resource type="Resource" id="Resource_ma1pf"]
+script = ExtResource("7_cejel")
+next_state = &"PlayerMelee_4"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_sifyd"), SubResource("Resource_62tr0"), SubResource("Resource_6rrli")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_t3rw7"]
+script = ExtResource("8_mlrjs")
+state_group = 3
+anim_name = &"DefaultCombo/DefaultCombo3"
+lib_anim_name = &"DefaultCombo/DefaultCombo3"
+face_input_on_execute = true
+interruptable_until_frame = 2
+allowed_exit_frame = 9
+action_list = SubResource("Resource_basp5")
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_u0ft6"), SubResource("Resource_ma1pf")])
+metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
+
+[sub_resource type="Resource" id="Resource_j6w5t"]
+script = ExtResource("17_jw0al")
+frame_number = Vector2i(2, 3)
+metadata/_custom_type_script = "uid://b7qws0w7ix6na"
+
+[sub_resource type="Resource" id="Resource_2s66e"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/Screenshake_Great")
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_0154m"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_PlayerSwordAttack_15")
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_eyc76"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/FX_Vibration_Weak")
+frame_number = Vector2i(4, 4)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_ywtuo"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_PL_Sword_Whoosh")
+frame_number = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_76cu2"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/Flip/VFX_OfsakorSmokeNova")
+conditional = true
+condition_string = "not use_prologue_sword"
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_r6x5a"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../VFX/VFX_Sparks")
+frame_number = Vector2i(3, 3)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_i31q6"]
+script = ExtResource("16_jw0al")
+start_distance = 45.0
+max_distance = 80.0
+frame_number = Vector2i(2, 5)
+metadata/_custom_type_script = "uid://c2a3p7pyg8fio"
+
+[sub_resource type="Resource" id="Resource_7rntu"]
+script = ExtResource("18_6hwos")
+type = 1
+skill_id = "DefaultCombo4"
+frame_number = Vector2i(2, 5)
+metadata/_custom_type_script = "uid://cfj7oa05j32c3"
+
+[sub_resource type="Resource" id="Resource_50sym"]
+script = ExtResource("14_brqxc")
+effect_path = NodePath("../SFX/SFX_ExplosionLiquid")
+frame_number = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://co8mo6vl1sqpp"
+
+[sub_resource type="Resource" id="Resource_0w8p8"]
+script = ExtResource("19_uw26y")
+pos_offset = Vector2(3, 0)
+size_change = Vector2(6, 0)
+frame_number = Vector2i(0, 2)
+metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
+
+[sub_resource type="Resource" id="Resource_ol70o"]
+script = ExtResource("19_uw26y")
+size_change = Vector2(6, 0)
+frame_number = Vector2i(2, 18)
+metadata/_custom_type_script = "uid://dv4v7nhdfnldk"
+
+[sub_resource type="Resource" id="Resource_kvdbd"]
+script = ExtResource("9_brqxc")
+actions = Array[ExtResource("12_i4d5h")]([SubResource("Resource_j6w5t"), SubResource("Resource_2s66e"), SubResource("Resource_0154m"), SubResource("Resource_eyc76"), SubResource("Resource_ywtuo"), SubResource("Resource_76cu2"), SubResource("Resource_r6x5a"), SubResource("Resource_i31q6"), SubResource("Resource_7rntu"), SubResource("Resource_50sym"), SubResource("Resource_0w8p8"), SubResource("Resource_ol70o")])
+metadata/_custom_type_script = "uid://bk5oxfyvrepa5"
+
+[sub_resource type="Resource" id="Resource_3j1nm"]
+script = ExtResource("7_cejel")
+next_state = &"Idle"
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
+[sub_resource type="Resource" id="Resource_1vv2v"]
+script = ExtResource("8_mlrjs")
+state_group = 3
+anim_name = &"DefaultCombo/DefaultCombo4"
+lib_anim_name = &"DefaultCombo/DefaultCombo4"
+face_input_on_execute = true
+allowed_exit_frame = 11
+action_list = SubResource("Resource_kvdbd")
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_3j1nm")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
 [sub_resource type="Resource" id="Resource_v013n"]
@@ -236,9 +573,42 @@ lib_anim_name = &"Ground/RunEnd"
 conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_notve"), SubResource("Resource_h3en2")])
 metadata/_custom_type_script = "uid://s6oh8n5tlmpu"
 
+[sub_resource type="Resource" id="Resource_burwq"]
+script = ExtResource("22_msyqf")
+nameA = "CurrentAnimationFrame"
+nameB = "allowedExitFrame"
+check_object = 1
+compare_method = 4
+metadata/_custom_type_script = "uid://bpmfkt6voribl"
+
+[sub_resource type="Resource" id="Resource_3xuct"]
+script = ExtResource("11_ylu2e")
+expression_string = "not use_spear and is_grounded and has_weapon"
+metadata/_custom_type_script = "uid://c6w4ad7qagil8"
+
+[sub_resource type="Resource" id="Resource_rbxgn"]
+script = ExtResource("19_3si18")
+axis = &"primary_attack"
+metadata/_custom_type_script = "uid://dqrgajygm4lq6"
+
+[sub_resource type="Resource" id="Resource_bwiac"]
+script = ExtResource("23_3xrpj")
+name = "CurrentStateGroup"
+check_object = 1
+enum_value = 2
+invert = true
+metadata/_custom_type_script = "uid://dhymvsvygdnio"
+
+[sub_resource type="Resource" id="Resource_cg1l1"]
+script = ExtResource("7_cejel")
+next_state = &"PlayerMelee_1"
+conditions = Array[ExtResource("8_cejel")]([SubResource("Resource_burwq"), SubResource("Resource_3xuct"), SubResource("Resource_rbxgn"), SubResource("Resource_bwiac")])
+metadata/_custom_type_script = "uid://cw7ichd1covp5"
+
 [sub_resource type="Resource" id="Resource_xakt6"]
 script = ExtResource("11_ylu2e")
-expression_string = "is_grounded"
+check_object = 1
+expression_string = "get_meta(\"CurrentStateGroup\", -1) == 0"
 metadata/_custom_type_script = "uid://c6w4ad7qagil8"
 
 [sub_resource type="Resource" id="Resource_s566d"]
@@ -2486,6 +2856,42 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_35sk6"]
+offsets = PackedFloat32Array(0, 0.018, 0.071, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eyc76"]
+gradient = SubResource("Gradient_35sk6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yga6l"]
+lifetime_randomness = 0.09
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 5.16
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, -1)
+spread = 0.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 0, 0)
+damping_min = 0.009000001
+damping_max = 0.009000001
+scale_min = 0.17
+scale_max = 0.19999999
+color = Color(0.6784314, 0.13537997, 0, 0.11372549)
+color_ramp = SubResource("GradientTexture1D_eyc76")
+
+[sub_resource type="Curve" id="Curve_fgfr5"]
+_data = [Vector2(0, 1), 0.0, 0.006, 0, 0, Vector2(0.52, 0.843), -0.958, -0.958, 0, 0, Vector2(1, 0), -2.861, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r5tpi"]
 shader = ExtResource("59_fidg1")
 shader_parameter/radius = 110.000004845
@@ -2567,10 +2973,15 @@ script = ExtResource("6_u4p2n")
 start_state = &"Idle"
 states = Dictionary[StringName, ExtResource("6_voxp4")]({
 &"Idle": SubResource("Resource_d7d7e"),
+&"PlayerMelee_1": SubResource("Resource_dsowu"),
+&"PlayerMelee_2": SubResource("Resource_737w7"),
+&"PlayerMelee_3": SubResource("Resource_t3rw7"),
+&"PlayerMelee_4": SubResource("Resource_1vv2v"),
 &"Run": SubResource("Resource_tfway"),
 &"RunBegin": SubResource("Resource_dfmh1"),
 &"RunEnd": SubResource("Resource_wd0pg")
 })
+conditionlist_list = Array[ExtResource("7_cejel")]([SubResource("Resource_cg1l1")])
 concurrent_states = [NodePath("ConcurrentState")]
 
 [node name="ConcurrentState" type="Node" parent="StateMachine" unique_id=602010087]
@@ -2708,7 +3119,7 @@ unique_name_in_owner = true
 
 [node name="VFX_Footstep" type="Node2D" parent="VFX/Flip" unique_id=765227570 node_paths=PackedStringArray("animated_sprite")]
 visible = false
-position = Vector2(0, -8)
+position = Vector2(-5, -8)
 script = ExtResource("66_gvslv")
 animated_sprite = NodePath("AnimatedSprite2D")
 instantiable = true
@@ -2727,10 +3138,32 @@ activate_timer_on_ready = false
 destroy_node = NodePath("..")
 metadata/_custom_type_script = "uid://ciln3nnhkibtw"
 
+[node name="VFX_OfsakorSmokeNova" type="Node2D" parent="VFX/Flip" unique_id=934706593]
+position = Vector2(37, -4)
+script = ExtResource("79_yga6l")
+inherit_scale = false
+inherit_rotation = false
+metadata/_custom_type_script = "uid://dqucayho7w3ay"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="VFX/Flip/VFX_OfsakorSmokeNova" unique_id=507683713]
+emitting = false
+texture = ExtResource("80_35sk6")
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yga6l")
+
 [node name="Screenshake_Great" parent="VFX" unique_id=935164736 instance=ExtResource("44_6qg7x")]
 
 [node name="VFX_Sparks" parent="VFX" unique_id=1676462966 instance=ExtResource("41_e0s0p")]
 position = Vector2(38, -2)
+
+[node name="FX_Vibration_Weak" parent="VFX" unique_id=362584696 instance=ExtResource("78_fgfr5")]
+weak_magnitude = 0.75
+strong_magnitude = 0.75
+duration = 0.25
+vibration_curve = SubResource("Curve_fgfr5")
 
 [node name="SFX" type="Node2D" parent="." unique_id=61046239]
 
@@ -2812,3 +3245,4 @@ metadata/_custom_type_script = "uid://d4dn2dpccckr0"
 [connection signal="activated" from="Skills/DefaultCombo3/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="activated" from="Skills/DefaultCombo4/AreaOfEffect" to="." method="send_attacked_event"]
 [connection signal="animation_finished" from="VFX/Flip/VFX_Footstep/AnimatedSprite2D" to="VFX/Flip/VFX_Footstep/AutoDestroy" method="activate"]
+[connection signal="effect_play" from="VFX/Flip/VFX_OfsakorSmokeNova" to="VFX/Flip/VFX_OfsakorSmokeNova/GPUParticles2D" method="restart"]

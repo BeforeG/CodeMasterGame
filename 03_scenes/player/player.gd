@@ -30,6 +30,8 @@ signal heavy_stunned
 @export_group("攻击参数") 
 @export var counter_attack_duration:float = 0.2  #弹反状态持续时间
 
+var state_group:Enums.PlayerStateGroup 
+
 ## 计时器
 var jump_buffer_timer: float = 0.0              #跳跃缓冲计时器
 var since_wall_cling_timer:float = 0.0          #贴墙计时器  
@@ -47,6 +49,9 @@ var no_y_catchup:bool = false                    #不检测Y轴敌方碰撞体
 
 var original_shadow_position:Vector2
 var original_shadow_size:Vector2
+
+var use_spear:bool = false
+var use_prologue_sword:bool = false
 
 ## 格挡相关参数
 ## 完美弹反窗口是否打开
@@ -213,7 +218,7 @@ func flip() -> void:
 	skills.scale.x *= -1
 	vfx.scale.x *= -1
 	shadow.scale.x *= -1
-	$VFX/Flip.scale.x *= -1
+	$VFX/Flip.position.x *= -1
 	
 
 #region	攻击相关函数	
@@ -454,38 +459,4 @@ func on_dialog_start(_player: Node2D, npc: Node2D) -> void:
 func send_attacked_event() -> void:
 	EventBus.player_used_attack_event.emit()
 	
-#endregion
-
-#region	debug函数	
-func 测试状态机所有transition的函数():
-	var root = _animation_tree.tree_root
-	# 1. 确认根节点是状态机
-	if root is AnimationNodeStateMachine:
-		var animation_state_machine = root as AnimationNodeStateMachine
-		
-		# 2. 获取过渡的总数
-		var transition_count: int = animation_state_machine.get_transition_count()
-		print("找到 %d 个过渡。" % transition_count)
-		
-		# 3. 遍历所有索引，获取每个过渡资源
-		for i in transition_count:
-			var transition: AnimationNodeStateMachineTransition = animation_state_machine.get_transition(i)
-			var from_state: String = animation_state_machine.get_transition_from(i)
-			var to_state: String = animation_state_machine.get_transition_to(i)
-			print("过渡 %d: %s -> %s [%s]" % [i, from_state, to_state, transition.advance_expression])
-			var	_expression = Expression.new()
-			var error: int = _expression.parse(transition.advance_expression)
-			if error != OK:		
-				#print("error:",_expression.get_error_text())
-				pass	
-			else:				
-				var result = _expression.execute([], self)
-				print("result：",result)
-			
-			
-			# 此时 transition 变量就是你要找的 AnimationNodeStateMachineTransition 对象
-			# 你可以读取或修改它的属性，例如：
-			# print("  高级表达式: ", transition.advance_expression)
-	else:
-		print("当前 AnimationTree 的根节点不是 AnimationNodeStateMachine。")
 #endregion

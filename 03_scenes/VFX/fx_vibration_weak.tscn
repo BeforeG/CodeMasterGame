@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://20gdnnqcd8ja"]
+
+[ext_resource type="Script" uid="uid://1um4iiljyva7" path="res://02_core/task/action/actions/gamepad_vibration_effect.gd" id="1_1gval"]
+
+[node name="FX_Vibration_Weak" type="Node2D" unique_id=362584696]
+script = ExtResource("1_1gval")
+metadata/_custom_type_script = "uid://1um4iiljyva7"
